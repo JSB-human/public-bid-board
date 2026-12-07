@@ -1,7 +1,761 @@
 {
- "updatedAt": "2026-12-07T03:03:51.264Z",
+ "updatedAt": "2026-12-07T13:30:07.417Z",
  "source": "조달청 나라장터 낙찰정보·계약정보서비스",
  "items": [
+  {
+   "id": "R26BK01854680",
+   "ord": "000",
+   "title": "2027 서초 빅데이터 플랫폼 유지보수 용역",
+   "org": "서울특별시 서초구",
+   "amount": 53000000,
+   "deadline": "2026-12-07 17:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854680&bidPbancOrd=000",
+   "keywords": [
+    "빅데이터",
+    "플랫폼",
+    "데이터"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "유찰",
+   "openedAt": "2026-12-07 18:00:00",
+   "participants": 0,
+   "note": "단독응찰",
+   "openingKey": "0/0/0",
+   "final": true,
+   "checkedAt": "2026-12-07T13:30:06.367Z"
+  },
+  {
+   "id": "R26BK01853646",
+   "ord": "000",
+   "title": "[긴급] 2027 서초코인 시스템 유지보수 용역",
+   "org": "서울특별시 서초구",
+   "amount": 50000000,
+   "deadline": "2026-12-07 17:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853646&bidPbancOrd=000",
+   "keywords": [
+    "시스템"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "유찰",
+   "openedAt": "2026-12-07 18:00:00",
+   "participants": 0,
+   "note": "단독응찰",
+   "openingKey": "0/0/0",
+   "final": true,
+   "checkedAt": "2026-12-07T13:30:06.476Z"
+  },
+  {
+   "id": "R26BK01853001",
+   "ord": "000",
+   "title": "2027년 직업공통능력 인증 시스템 기술지원 및 고도화",
+   "org": "대한상공회의소",
+   "amount": 572727273,
+   "deadline": "2026-12-07 18:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853001&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "고도화"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "SW 및 시스템 개발",
+    "정보시스템개발서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.640Z"
+  },
+  {
+   "id": "R26BK01852878",
+   "ord": "000",
+   "title": "2027년 직업공통능력 인증 전산시스템 유지보수",
+   "org": "대한상공회의소",
+   "amount": 211818182,
+   "deadline": "2026-12-07 18:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852878&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "전산"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.676Z"
+  },
+  {
+   "id": "R26BK01883523",
+   "ord": "000",
+   "title": "개발제한구역 관리전산망 유지관리 및 운영지원",
+   "org": "한국국토정보공사",
+   "amount": 189090909,
+   "deadline": "2026-12-07 16:00:00",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01883523&bidPbancOrd=000",
+   "keywords": [
+    "유지관리",
+    "전산"
+   ],
+   "award": "수의시담-수의시담",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰완료",
+   "openedAt": "2026-12-07 17:00:00",
+   "participants": 1,
+   "note": "전자시담 개찰완료",
+   "openingKey": "0/0/0",
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "주식회사 신영이에스디",
+     "bizno": "2148843829",
+     "ceo": "함영한",
+     "amount": 203840000,
+     "rate": 99.434,
+     "note": "정상"
+    }
+   ],
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.083Z"
+  },
+  {
+   "id": "R26BK01859048",
+   "ord": "000",
+   "title": "2027년 빅데이터 통합플랫폼 유지관리 용역",
+   "org": "전남광주통합특별시 광주청사",
+   "amount": 163179091,
+   "deadline": "2026-12-07 17:00:00",
+   "method": "일반경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859048&bidPbancOrd=000",
+   "keywords": [
+    "빅데이터",
+    "플랫폼",
+    "데이터",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.600Z"
+  },
+  {
+   "id": "R26BK01855928",
+   "ord": "000",
+   "title": "2027년 평택시문화재단 홈페이지 유지관리 용역",
+   "org": "재단법인 평택시문화재단",
+   "amount": 88180000,
+   "deadline": "2026-12-07 17:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855928&bidPbancOrd=000",
+   "keywords": [
+    "홈페이지",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.263Z"
+  },
+  {
+   "id": "R26BK01853325",
+   "ord": "000",
+   "title": "2027년 전남광주통합특별시 공간정보시스템 통합 유지보수 용역(협상)",
+   "org": "전남광주통합특별시 광주청사",
+   "amount": 176705455,
+   "deadline": "2026-12-07 17:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853325&bidPbancOrd=000",
+   "keywords": [
+    "공간정보",
+    "정보시스템",
+    "시스템"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "소프트웨어유지및지원서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.566Z"
+  },
+  {
+   "id": "R26BK01877031",
+   "ord": "000",
+   "title": "파라과이 감염병 대응을 위한 국립중앙보건연구소 실험실 정보 시스템(LIS) 구축 PC 용역",
+   "org": "한국국제협력단",
+   "amount": 1927507805,
+   "deadline": "2026-12-07 15:00:00",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01877031&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템"
+   ],
+   "award": "수의시담-수의시담",
+   "category": [
+    "SW 및 시스템 개발",
+    "정보시스템개발서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰완료",
+   "openedAt": "2026-12-07 16:00:00",
+   "participants": 1,
+   "note": "전자시담 개찰완료",
+   "openingKey": "0/0/0",
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "(주)에이씨케이",
+     "bizno": "1108146016",
+     "ceo": "조선주",
+     "amount": 2035400000,
+     "rate": 100,
+     "note": "정상"
+    }
+   ],
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.691Z"
+  },
+  {
+   "id": "R26BK01856943",
+   "ord": "000",
+   "title": "2027년 종로구 홈페이지 유지관리",
+   "org": "서울특별시 종로구",
+   "amount": 188672727,
+   "deadline": "2026-12-07 16:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856943&bidPbancOrd=000",
+   "keywords": [
+    "홈페이지",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.012Z"
+  },
+  {
+   "id": "R26BK01856930",
+   "ord": "000",
+   "title": "2027년 판교 제2TV 스마트산단 정보시스템 용역",
+   "org": "경기주택도시공사",
+   "amount": 392657273,
+   "deadline": "2026-12-07 16:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856930&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "기타",
+    "기타사업지원서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.024Z"
+  },
+  {
+   "id": "R26BK01856471",
+   "ord": "000",
+   "title": "2027년 연천군 통신시스템 통합유지관리",
+   "org": "경기도 연천군",
+   "amount": 230340909,
+   "deadline": "2026-12-07 16:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856471&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.154Z"
+  },
+  {
+   "id": "R26BK01875652",
+   "ord": "000",
+   "title": "2027년 AI홍수예보시스템 유지보수",
+   "org": "기후에너지환경부 한강홍수통제소",
+   "amount": 636363636,
+   "deadline": "2026-12-07 15:00:00",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01875652&bidPbancOrd=000",
+   "keywords": [
+    "AI",
+    "시스템"
+   ],
+   "award": "수의시담-일반경쟁->수의",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰완료",
+   "openedAt": "2026-12-07 15:01:00",
+   "participants": 1,
+   "note": "",
+   "openingKey": "0/1/0",
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "한국토코넷(주)",
+     "bizno": "2038128023",
+     "ceo": "이준석",
+     "amount": 686000000,
+     "rate": 99.492,
+     "note": "정상"
+    }
+   ],
+   "winner": {
+    "name": "한국토코넷(주)",
+    "bizno": "2038128023",
+    "ceo": "이준석",
+    "amount": 686000000,
+    "rate": 99.492,
+    "date": "2026-12-07"
+   },
+   "contract": {
+    "no": "R26TE20609991",
+    "name": "2027년 AI홍수예보시스템 유지보수",
+    "date": null,
+    "amount": 0,
+    "thisYear": 686000000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "재공고입찰등과 수의계약",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02517326&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "한국토코넷(주)",
+      "ceo": "이준석",
+      "share": 100,
+      "bizno": "2038128023"
+     }
+    ]
+   },
+   "final": true,
+   "checkedAt": "2026-12-07T13:30:05.708Z"
+  },
+  {
+   "id": "R26BK01858067",
+   "ord": "000",
+   "title": "전통건축수리기술진흥재단 통합 업무시스템 구축 용역",
+   "org": "전통건축수리기술진흥재단",
+   "amount": 90909091,
+   "deadline": "2026-12-07 15:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858067&bidPbancOrd=000",
+   "keywords": [
+    "시스템"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "SW 및 시스템 개발",
+    "패키지소프트웨어개발및도입서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.859Z"
+  },
+  {
+   "id": "R26BK01857812",
+   "ord": "000",
+   "title": "서울 디지털성범죄 안심지원센터 2027년 온라인 업무시스템 유지보수 용역 (협상에 의한 계약)",
+   "org": "서울특별시 여성가족재단",
+   "amount": 180909091,
+   "deadline": "2026-12-07 14:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857812&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "디지털"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [
+    "서울"
+   ],
+   "status": "유찰",
+   "openedAt": "2026-12-07 15:00:00",
+   "participants": 0,
+   "note": "단독 응찰",
+   "openingKey": "0/0/0",
+   "final": true,
+   "checkedAt": "2026-12-07T13:30:05.869Z"
+  },
+  {
+   "id": "R26BK01859750",
+   "ord": "000",
+   "title": "2027년 거제시 홈페이지 통합 유지관리 용역",
+   "org": "경상남도 거제시",
+   "amount": 80069091,
+   "deadline": "2026-12-07 14:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859750&bidPbancOrd=000",
+   "keywords": [
+    "홈페이지",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "기타",
+    "기타사업지원서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.547Z"
+  },
+  {
+   "id": "R26BK01858485",
+   "ord": "000",
+   "title": "연구비 통합모듈 연계 및 기능개선 고도화 용역",
+   "org": "재단법인 한국나노기술원",
+   "amount": 63854545,
+   "deadline": "2026-12-07 14:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858485&bidPbancOrd=000",
+   "keywords": [
+    "고도화"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "SW 및 시스템 개발",
+    "정보시스템개발서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.753Z"
+  },
+  {
+   "id": "R26BK01863486",
+   "ord": "000",
+   "title": "2027년 회원관리시스템 연간 유지관리 용역 견적제출 안내 공고",
+   "org": "성남도시개발공사",
+   "amount": 49440000,
+   "deadline": "2026-12-07 12:00:00",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863486&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "유지관리"
+   ],
+   "award": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+   "category": [
+    "운영 및 유지관리",
+    "소프트웨어유지및지원서비스"
+   ],
+   "reNotice": false,
+   "regions": [
+    "서울",
+    "경기"
+   ],
+   "status": "개찰완료",
+   "openedAt": "2026-12-07 13:00:00",
+   "participants": 19,
+   "note": "개찰완료",
+   "openingKey": "0/0/0",
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "주식회사 해피링크",
+     "bizno": "3798800729",
+     "ceo": "류재순",
+     "amount": 47528900,
+     "rate": 88.197,
+     "note": "정상"
+    },
+    {
+     "rank": 2,
+     "name": "(주)다큐멘테크",
+     "bizno": "2018164227",
+     "ceo": "임지연",
+     "amount": 47640380,
+     "rate": 88.404,
+     "note": "정상"
+    },
+    {
+     "rank": 3,
+     "name": "(주)에이치티엠",
+     "bizno": "2208188477",
+     "ceo": "정기채",
+     "amount": 47750527,
+     "rate": 88.609,
+     "note": "정상"
+    },
+    {
+     "rank": 4,
+     "name": "주식회사 다온",
+     "bizno": "3318702636",
+     "ceo": "손은영",
+     "amount": 47774457,
+     "rate": 88.653,
+     "note": "정상"
+    },
+    {
+     "rank": 5,
+     "name": "두성건설주식회사",
+     "bizno": "1138607924",
+     "ceo": "안성병",
+     "amount": 48017190,
+     "rate": 89.104,
+     "note": "정상"
+    },
+    {
+     "rank": 6,
+     "name": "(주)유건네트웍스",
+     "bizno": "2548801550",
+     "ceo": "한지희",
+     "amount": 48023222,
+     "rate": 89.115,
+     "note": "정상"
+    },
+    {
+     "rank": 7,
+     "name": "골든엑세스주식회사",
+     "bizno": "2148842252",
+     "ceo": "강희경",
+     "amount": 48086100,
+     "rate": 89.231,
+     "note": "정상"
+    },
+    {
+     "rank": 8,
+     "name": "(주)이담에스티",
+     "bizno": "1138611622",
+     "ceo": "최명순",
+     "amount": 48129754,
+     "rate": 89.312,
+     "note": "정상"
+    },
+    {
+     "rank": 9,
+     "name": "(주)비엠더코리아",
+     "bizno": "1168135502",
+     "ceo": "구자혁",
+     "amount": 48188619,
+     "rate": 89.422,
+     "note": "정상"
+    },
+    {
+     "rank": 10,
+     "name": "주식회사 이너시스템즈",
+     "bizno": "2208819213",
+     "ceo": "김영찬",
+     "amount": 48225900,
+     "rate": 89.491,
+     "note": "정상"
+    },
+    {
+     "rank": 11,
+     "name": "주식회사 루트웰",
+     "bizno": "6768601611",
+     "ceo": "노덕권",
+     "amount": 48284500,
+     "rate": 89.6,
+     "note": "정상"
+    },
+    {
+     "rank": 12,
+     "name": "주식회사 에이치앤엠",
+     "bizno": "1298639945",
+     "ceo": "강윤구",
+     "amount": 48287400,
+     "rate": 89.605,
+     "note": "정상"
+    },
+    {
+     "rank": 13,
+     "name": "안티고네 주식회사",
+     "bizno": "1198700703",
+     "ceo": "김준휘",
+     "amount": 48380000,
+     "rate": 89.777,
+     "note": "정상"
+    },
+    {
+     "rank": 14,
+     "name": "주식회사 우성텔레콤",
+     "bizno": "1288602824",
+     "ceo": "송상의",
+     "amount": 48719300,
+     "rate": 90.406,
+     "note": "정상"
+    },
+    {
+     "rank": 15,
+     "name": "주식회사 조양테크",
+     "bizno": "3078143613",
+     "ceo": "송윤서",
+     "amount": 49054000,
+     "rate": 91.028,
+     "note": "정상"
+    },
+    {
+     "rank": 16,
+     "name": "주군이앤씨주식회사",
+     "bizno": "1298661597",
+     "ceo": "권규향",
+     "amount": 49110000,
+     "rate": 91.131,
+     "note": "정상"
+    },
+    {
+     "rank": 17,
+     "name": "투앤원정보통신주식회사",
+     "bizno": "2148647194",
+     "ceo": "서승호",
+     "amount": 51120960,
+     "rate": 94.863,
+     "note": "정상"
+    },
+    {
+     "rank": null,
+     "name": "주식회사 에이앤티플러스",
+     "bizno": "1208817900",
+     "ceo": "김은아",
+     "amount": 44881170,
+     "rate": 83.284,
+     "note": "낙찰하한선 미달"
+    },
+    {
+     "rank": null,
+     "name": "주식회사유진솔루션",
+     "bizno": "1078151890",
+     "ceo": "이훈희",
+     "amount": 47189872,
+     "rate": 87.568,
+     "note": "낙찰하한선 미달"
+    }
+   ],
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.958Z"
+  },
+  {
+   "id": "R26BK01851705",
+   "ord": "000",
+   "title": "2027~2028년 통합포털 유지관리 사업",
+   "org": "한국항공우주연구원",
+   "amount": 941636364,
+   "deadline": "2026-12-07 12:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851705&bidPbancOrd=000",
+   "keywords": [
+    "포털",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "소프트웨어유지및지원서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "유찰",
+   "openedAt": "2026-12-07 13:00:00",
+   "participants": 0,
+   "note": "단독응찰",
+   "openingKey": "0/0/0",
+   "final": true,
+   "checkedAt": "2026-12-07T13:30:06.795Z"
+  },
+  {
+   "id": "R26BK01854518",
+   "ord": "000",
+   "title": "2027년 정보시스템 통합유지관리사업",
+   "org": "사단법인 남북교류협력지원협회",
+   "amount": 213936364,
+   "deadline": "2026-12-07 12:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854518&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.416Z"
+  },
   {
    "id": "R26BK01870367",
    "ord": "000",
@@ -50,7 +804,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:53.192Z"
+   "checkedAt": "2026-12-07T13:30:06.108Z"
   },
   {
    "id": "R26BK01852370",
@@ -102,7 +856,62 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:03:01.786Z"
+   "checkedAt": "2026-12-07T13:30:06.944Z"
+  },
+  {
+   "id": "R26BK01855778",
+   "ord": "000",
+   "title": "2027년 통합홈페이지 유지관리 용역",
+   "org": "경기도교육청 경기도부천교육지원청",
+   "amount": 37330000,
+   "deadline": "2026-12-07 10:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855778&bidPbancOrd=000",
+   "keywords": [
+    "홈페이지",
+    "유지관리"
+   ],
+   "award": "규격가격동시입찰-제안적격자 중 예가 내 최저가 투찰자",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "유찰",
+   "final": true,
+   "checkedAt": "2026-12-07T13:30:06.310Z",
+   "openedAt": "2026-12-07 11:00:00",
+   "participants": 0,
+   "note": "단독응찰",
+   "openingKey": "0/0/0"
+  },
+  {
+   "id": "R26BK01852377",
+   "ord": "000",
+   "title": "2027년 정보화 통합유지보수 용역",
+   "org": "한국해외인프라도시개발지원공사",
+   "amount": 382486364,
+   "deadline": "2026-12-07 10:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852377&bidPbancOrd=000",
+   "keywords": [
+    "정보화"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "유찰",
+   "final": true,
+   "checkedAt": "2026-12-07T13:30:06.732Z",
+   "openedAt": "2026-12-07 11:00:00",
+   "participants": 0,
+   "note": "단독응찰",
+   "openingKey": "0/0/0"
   },
   {
    "id": "R26BK01860130",
@@ -126,7 +935,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:49.800Z"
+   "checkedAt": "2026-12-07T13:30:05.413Z"
   },
   {
    "id": "R26BK01858540",
@@ -150,7 +959,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:51.920Z"
+   "checkedAt": "2026-12-07T13:30:05.703Z"
   },
   {
    "id": "R26BK01857266",
@@ -173,31 +982,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:52.023Z"
-  },
-  {
-   "id": "R26BK01855778",
-   "ord": "000",
-   "title": "2027년 통합홈페이지 유지관리 용역",
-   "org": "경기도교육청 경기도부천교육지원청",
-   "amount": 37330000,
-   "deadline": "2026-12-07 10:00:00",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855778&bidPbancOrd=000",
-   "keywords": [
-    "홈페이지",
-    "유지관리"
-   ],
-   "award": "규격가격동시입찰-제안적격자 중 예가 내 최저가 투찰자",
-   "category": [
-    "운영 및 유지관리",
-    "정보시스템유지관리서비스"
-   ],
-   "reNotice": false,
-   "regions": [],
-   "status": "개찰 전",
-   "final": false,
-   "checkedAt": "2026-12-07T03:02:55.544Z"
+   "checkedAt": "2026-12-07T13:30:05.902Z"
   },
   {
    "id": "R26BK01855591",
@@ -221,7 +1006,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:55.959Z"
+   "checkedAt": "2026-12-07T13:30:06.324Z"
   },
   {
    "id": "R26BK01853624",
@@ -245,30 +1030,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:57.686Z"
-  },
-  {
-   "id": "R26BK01852377",
-   "ord": "000",
-   "title": "2027년 정보화 통합유지보수 용역",
-   "org": "한국해외인프라도시개발지원공사",
-   "amount": 382486364,
-   "deadline": "2026-12-07 10:00:00",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852377&bidPbancOrd=000",
-   "keywords": [
-    "정보화"
-   ],
-   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-   "category": [
-    "운영 및 유지관리",
-    "정보시스템유지관리서비스"
-   ],
-   "reNotice": false,
-   "regions": [],
-   "status": "개찰 전",
-   "final": false,
-   "checkedAt": "2026-12-07T03:02:59.133Z"
+   "checkedAt": "2026-12-07T13:30:06.491Z"
   },
   {
    "id": "R26BK01850817",
@@ -292,7 +1054,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:03:00.744Z"
+   "checkedAt": "2026-12-07T13:30:06.830Z"
   },
   {
    "id": "R26BK01849296",
@@ -460,7 +1222,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:03:02.227Z"
+   "checkedAt": "2026-12-07T13:30:06.984Z"
   },
   {
    "id": "R26BK01849600",
@@ -2648,7 +3410,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:03:00.875Z"
+   "checkedAt": "2026-12-07T13:30:06.882Z"
   },
   {
    "id": "R26BK01850286",
@@ -2672,7 +3434,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:03:01.269Z"
+   "checkedAt": "2026-12-07T13:30:06.930Z"
   },
   {
    "id": "R26BK01849965",
@@ -2695,7 +3457,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:03:01.210Z"
+   "checkedAt": "2026-12-07T13:30:06.943Z"
   },
   {
    "id": "R26BK01849520",
@@ -3957,7 +4719,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:57.424Z"
+   "checkedAt": "2026-12-07T13:30:06.465Z"
   },
   {
    "id": "R26BK01862813",
@@ -7598,7 +8360,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:53.329Z"
+   "checkedAt": "2026-12-07T13:30:06.174Z"
   },
   {
    "id": "R26BK01856316",
@@ -7621,7 +8383,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:54.500Z"
+   "checkedAt": "2026-12-07T13:30:06.179Z"
   },
   {
    "id": "R26BK01859016",
@@ -9968,7 +10730,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:55.951Z"
+   "checkedAt": "2026-12-07T13:30:06.215Z"
   },
   {
    "id": "R26BK01845932",
@@ -955210,7 +955972,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-07T03:02:58.350Z"
+   "checkedAt": "2026-12-07T13:30:06.641Z"
   },
   {
    "id": "R26BK01848002",
@@ -955233,6 +955995,246 @@
    "status": "개찰 전",
    "final": false,
    "checkedAt": "2026-12-07T03:03:11.437Z"
+  },
+  {
+   "id": "R26BK01859835",
+   "ord": "000",
+   "title": "2027년 나주시 민원콜센터 시스템 통합 유지보수 용역",
+   "org": "전남광주통합특별시 나주시",
+   "amount": 54545455,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859835&bidPbancOrd=000",
+   "keywords": [
+    "시스템"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "소프트웨어유지및지원서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.237Z"
+  },
+  {
+   "id": "R26BK01859773",
+   "ord": "000",
+   "title": "2027년 행정정보시스템 통합유지관리 용역",
+   "org": "경기도 양주시",
+   "amount": 283603636,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859773&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.399Z"
+  },
+  {
+   "id": "R26BK01858117",
+   "ord": "000",
+   "title": "2027년 충남형 행정정보시스템 통합 유지관리용역",
+   "org": "충청남도",
+   "amount": 180490909,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858117&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:05.842Z"
+  },
+  {
+   "id": "R26BK01857050",
+   "ord": "000",
+   "title": "2027년 청주시 데이터허브플랫폼 유지관리 사업(긴급)",
+   "org": "충청북도 청주시",
+   "amount": 357669091,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857050&bidPbancOrd=000",
+   "keywords": [
+    "데이터허브",
+    "플랫폼",
+    "데이터",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.002Z"
+  },
+  {
+   "id": "R26BK01856580",
+   "ord": "000",
+   "title": "2027년 데이터 통합관리 플랫폼 유지관리 용역",
+   "org": "서울특별시 광진구",
+   "amount": 107415455,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856580&bidPbancOrd=000",
+   "keywords": [
+    "플랫폼",
+    "데이터",
+    "유지관리",
+    "통합관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "소프트웨어유지및지원서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.062Z"
+  },
+  {
+   "id": "R26BK01855443",
+   "ord": "000",
+   "title": "정보시스템 통합유지관리 용역",
+   "org": "경상북도문화관광공사",
+   "amount": 512727273,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855443&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "소프트웨어유지및지원서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.338Z"
+  },
+  {
+   "id": "R26BK01853457",
+   "ord": "000",
+   "title": "2027년 고용노동부 디지털영상게시판 유지 보수 용역",
+   "org": "고용노동부",
+   "amount": 45454545,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853457&bidPbancOrd=000",
+   "keywords": [
+    "디지털"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.524Z"
+  },
+  {
+   "id": "R26BK01853265",
+   "ord": "000",
+   "title": "(긴급)디지털 트윈시스템 유지관리 용역(협상에 의한 계약)",
+   "org": "강원특별자치도 춘천시",
+   "amount": 104545455,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853265&bidPbancOrd=000",
+   "keywords": [
+    "디지털트윈",
+    "디지털 트윈",
+    "시스템",
+    "유지관리",
+    "디지털"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정",
+   "category": [
+    "운영 및 유지관리",
+    "소프트웨어유지및지원서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.619Z"
+  },
+  {
+   "id": "R26BK01851749",
+   "ord": "000",
+   "title": "2027년 온라인 소통 플랫폼 충남서로이음 운영 용역",
+   "org": "충청남도",
+   "amount": 200000000,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851749&bidPbancOrd=000",
+   "keywords": [
+    "플랫폼"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.772Z"
+  },
+  {
+   "id": "R26BK01850989",
+   "ord": "000",
+   "title": "화물복지재단 홈페이지 유지보수 및 개선 용역",
+   "org": "(재)화물복지재단",
+   "amount": 163636364,
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01850989&bidPbancOrd=000",
+   "keywords": [
+    "홈페이지"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": false,
+   "regions": [
+    "서울",
+    "인천",
+    "경기"
+   ],
+   "status": "개찰 전",
+   "final": false,
+   "checkedAt": "2026-12-07T13:30:06.792Z"
   }
  ]
 }
