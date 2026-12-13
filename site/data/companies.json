@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T03:04:25.263Z",
+ "updatedAt": "2026-12-13T07:41:01.682Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -55065,6 +55065,1517 @@
    ]
   },
   {
+   "bizno": "1388162921",
+   "name": "주식회사튠시스템",
+   "ceo": "이승민",
+   "stats": {
+    "bids": 87,
+    "wins": 76,
+    "wonAmount": 32082090290,
+    "partners": 4,
+    "lastAt": "2026-12-10 16:00:00"
+   },
+   "basic": {
+    "opened": "2010-10-14",
+    "region": "경기도 안양시 동안구",
+    "address": "경기도 안양시 동안구 평촌대로 239-0 (비산동, 신안메트로칸) 509호",
+    "employees": 30,
+    "homepage": "www.tunesys.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 72
+    },
+    {
+     "ym": "202511",
+     "cnt": 71
+    },
+    {
+     "ym": "202512",
+     "cnt": 71
+    },
+    {
+     "ym": "202601",
+     "cnt": 66
+    },
+    {
+     "ym": "202602",
+     "cnt": 65
+    },
+    {
+     "ym": "202603",
+     "cnt": 66
+    },
+    {
+     "ym": "202604",
+     "cnt": 68
+    },
+    {
+     "ym": "202605",
+     "cnt": 67
+    },
+    {
+     "ym": "202606",
+     "cnt": 67
+    },
+    {
+     "ym": "202607",
+     "cnt": 67
+    },
+    {
+     "ym": "202608",
+     "cnt": 67
+    },
+    {
+     "ym": "202609",
+     "cnt": 67
+    },
+    {
+     "ym": "202610",
+     "cnt": 67
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01885078",
+     "title": "2027~2028년 국립민속박물관 전산시스템 및 누리집 유지관리 용역",
+     "org": "문화체육관광부 국립민속박물관",
+     "amount": 834545455,
+     "openedAt": "2026-12-10 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 904229700,
+     "rate": 99.999,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01845319",
+     "title": "이천시 자체 클라우드 및 통합백업시스템 구축 사업",
+     "org": "경기도 이천시",
+     "amount": 669711673,
+     "openedAt": "2026-12-01 19:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 733000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01824268",
+     "title": "2027년 공간정보시스템 통합유지보수 용역",
+     "org": "경기도 남양주시",
+     "amount": 81358182,
+     "openedAt": "2026-12-01 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01801584",
+     "title": "(긴급)2027년 안산시 공간정보시스템 통합 운영·유지관리 용역(협상에 의한 계약)",
+     "org": "경기도 안산시",
+     "amount": 152509091,
+     "openedAt": "2026-11-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01782974",
+     "title": "2027년 용인시 공간정보체계 통합 유지관리 용역",
+     "org": "경기도 용인시",
+     "amount": 129227273,
+     "openedAt": "2026-11-06 14:10:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01539243",
+     "title": "2026년 평택시 홈페이지망 가상화시스템 고도화 사업 용역",
+     "org": "경기도 평택시",
+     "amount": 290909091,
+     "openedAt": "2026-05-28 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 314239200,
+     "rate": 99.695,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01319112",
+     "title": "2026년 정보화시스템 통합유지관리 사업 공고",
+     "org": "한국공정거래조정원",
+     "amount": 102272727,
+     "openedAt": "2026-02-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 111368400,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01278791",
+     "title": "2026년 스마트시티 정보시스템 유지보수 용역",
+     "org": "경기도 수원시 도시안전통합센터",
+     "amount": 336309091,
+     "openedAt": "2026-01-21 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 364389960,
+     "rate": 99.999,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01250687",
+     "title": "TTA 정보시스템 통합 유지보수",
+     "org": "한국정보통신기술협회",
+     "amount": 846818182,
+     "openedAt": "2025-12-29 16:06:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 917518800,
+     "rate": 99.999,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 917518800
+    },
+    {
+     "id": "R25BK01248472",
+     "title": "2026년 행정정보시스템 통합 유지관리 용역",
+     "org": "경기도 안성시",
+     "amount": 333478182,
+     "openedAt": "2025-12-29 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 361176200,
+     "rate": 99.96,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01248401",
+     "title": "2026년 안산시 공간정보시스템 통합 운영·유지관리 용역(협상에 의한 계약)",
+     "org": "경기도 안산시",
+     "amount": 131247273,
+     "openedAt": "2025-12-29 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 141477600,
+     "rate": 99.491,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01247797",
+     "title": "2026~2027년 행정정보시스템 통합 유지관리 용역",
+     "org": "경기도 시흥시",
+     "amount": 664593000,
+     "openedAt": "2025-12-29 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 719353800,
+     "rate": 99.91,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 721072100
+    },
+    {
+     "id": "R25BK01241418",
+     "title": "(협상)(긴급)2026년 용인시 공간정보체계 통합 유지관리 용역",
+     "org": "경기도 용인시",
+     "amount": 134900000,
+     "openedAt": "2025-12-24 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 145411200,
+     "rate": 99.487,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01240891",
+     "title": "2026년 오산시 스마트시티 통합운영센터 정보시스템 통합유지보수 용역",
+     "org": "경기도 오산시",
+     "amount": 452115455,
+     "openedAt": "2025-12-22 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 489369100,
+     "rate": 99.912,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01234845",
+     "title": "2026년 행정정보시스템 장비 통합 유지보수 용역",
+     "org": "경기도 포천시",
+     "amount": 516090909,
+     "openedAt": "2025-12-22 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 558616080,
+     "rate": 99.898,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01229082",
+     "title": "2026년 행정정보시스템 통합유지보수",
+     "org": "경기도 남양주시",
+     "amount": 201314545,
+     "openedAt": "2025-12-17 12:30:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 219225600,
+     "rate": 99.997,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01227998",
+     "title": "2026년 정보시스템 통합 유지보수",
+     "org": "한국양성평등교육진흥원",
+     "amount": 1254545455,
+     "openedAt": "2025-12-17 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1359296400,
+     "rate": 99.999,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01223810",
+     "title": "2026년 정보시스템 통합유지관리 용역",
+     "org": "경기도 군포시",
+     "amount": 609245455,
+     "openedAt": "2025-12-17 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 658776360,
+     "rate": 99.799,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01225716",
+     "title": "2026년 공간정보시스템 통합 유지보수용역",
+     "org": "경기도 이천시",
+     "amount": 132062545,
+     "openedAt": "2025-12-16 16:30:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 142363100,
+     "rate": 99.498,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01213987",
+     "title": "(긴급)2026년 용인시 행정정보 운영시스템 통합유지관리 용역",
+     "org": "경기도 용인시",
+     "amount": 228590909,
+     "openedAt": "2025-12-12 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 246417600,
+     "rate": 99.522,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01177541",
+     "title": "2026년 양평군 도서관 정보시스템 유지관리",
+     "org": "경기도 양평군",
+     "amount": 174702727,
+     "openedAt": "2025-12-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 189288000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01135117",
+     "title": "2026년 스마트도시통합센터 정보시스템 통합유지보수 용역",
+     "org": "경기도 안양시",
+     "amount": 1786295455,
+     "openedAt": "2025-12-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1817547600,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 80,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01198318",
+     "title": "2026년 행정정보시스템 통합 유지관리 용역",
+     "org": "경기도 하남시",
+     "amount": 124006364,
+     "openedAt": "2025-12-08 15:30:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 134360600,
+     "rate": 99.999,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01143502",
+     "title": "2026년 안양시 도서관 정보시스템 통합 유지보수",
+     "org": "경기도 안양시",
+     "amount": 176624736,
+     "openedAt": "2025-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 191360400,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01141988",
+     "title": "2026년 한국보건산업진흥원 정보시스템 통합유지관리사업",
+     "org": "한국보건산업진흥원",
+     "amount": 1809090909,
+     "openedAt": "2025-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1960147200,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01131852",
+     "title": "2026년 안양시 정보시스템 통합유지관리 용역",
+     "org": "경기도 안양시",
+     "amount": 876072727,
+     "openedAt": "2025-12-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 951152100,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01168798",
+     "title": "2026년 평택시 전산장비 통합 유지보수 용역",
+     "org": "경기도 평택시",
+     "amount": 319748182,
+     "openedAt": "2025-11-26 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 346193100,
+     "rate": 99.928,
+     "won": true,
+     "role": "주계약업체",
+     "share": 60,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01147454",
+     "title": "2026년 행정정보시스템 통합유지관리용역",
+     "org": "경기도 가평군",
+     "amount": 87092909,
+     "openedAt": "2025-11-25 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 93885000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 93493000
+    },
+    {
+     "id": "R25BK01122132",
+     "title": "2026~2027년도 정보시스템 통합 유지관리",
+     "org": "한국장기조직기증원",
+     "amount": 443636364,
+     "openedAt": "2025-11-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 478236000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01156004",
+     "title": "2026년 평택시 인터넷시스템 등 통합 유지보수 용역",
+     "org": "경기도 평택시",
+     "amount": 115309091,
+     "openedAt": "2025-11-20 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 124746600,
+     "rate": 99.877,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01109559",
+     "title": "2026~2027년 국립현대미술관 전산시스템 유지관리",
+     "org": "문화체육관광부 국립현대미술관",
+     "amount": 734545455,
+     "openedAt": "2025-11-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 783750000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 783750000
+    },
+    {
+     "id": "R25BK01103448",
+     "title": "2026년 여주시 행정정보시스템 통합유지관리",
+     "org": "경기도 여주시",
+     "amount": 347403636,
+     "openedAt": "2025-11-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 378312000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01091373",
+     "title": "국립한글박물관 전산통합 유지관리",
+     "org": "문화체육관광부 국립한글박물관",
+     "amount": 1178181818,
+     "openedAt": "2025-11-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1283040000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01106723",
+     "title": "2026년도 국어정보시스템 유지관리",
+     "org": "문화체육관광부 국립국어원",
+     "amount": 345454545,
+     "openedAt": "2025-11-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 374312400,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01100297",
+     "title": "2026년 여주시립도서관 정보시스템 유지관리 용역",
+     "org": "경기도 여주시",
+     "amount": 184923636,
+     "openedAt": "2025-11-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 201379200,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00998596",
+     "title": "공인망 노후 가상화시스템 교체사업",
+     "org": "경기도 가평군",
+     "amount": 209318182,
+     "openedAt": "2025-08-08 11:35:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 226710000,
+     "rate": 99.964,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00965257",
+     "title": "2025년 어린이박물관 누리집 기능 고도화 사업",
+     "org": "문화체육관광부 국립민속박물관",
+     "amount": 70000000,
+     "openedAt": "2025-07-29 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 30,
+     "contractAmount": 22407000
+    },
+    {
+     "id": "R25BK00924312",
+     "title": "2025년 안산시 부동산종합공부시스템 노후 서버 교체(협상에 의한 계약)",
+     "org": "경기도 안산시",
+     "amount": 263000000,
+     "openedAt": "2025-06-26 17:39:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 283509600,
+     "rate": 99.693,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00725265",
+     "title": "2025년 정보화시스템 통합유지관리",
+     "org": "한국공정거래조정원",
+     "amount": 56037273,
+     "openedAt": "2025-03-21 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 61024500,
+     "rate": 98.999,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 61024500
+    },
+    {
+     "id": "R25BK00662683",
+     "title": "2025년 국립세계문자박물관 정보시스템 통합유지관리",
+     "org": "재단법인국립세계문자박물관",
+     "amount": 362727273,
+     "openedAt": "2025-03-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 397016400,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00557943",
+     "title": "2025년 행정정보시스템 통합 유지관리 용역",
+     "org": "경기도 안성시",
+     "amount": 345378182,
+     "openedAt": "2025-01-14 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 373837200,
+     "rate": 99.9,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241237025",
+     "title": "2025년 정보시스템 통합 유지보수",
+     "org": "한국양성평등교육진흥원",
+     "amount": 1263636364,
+     "openedAt": "2024-12-23 17:31:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1369143600,
+     "rate": 99.999,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241230945",
+     "title": "2025년도 행정정보시스템 통합유지관리 용역",
+     "org": "경기도 화성시",
+     "amount": 63763636,
+     "openedAt": "2024-12-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 68732400,
+     "rate": 97.623,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 68732400
+    },
+    {
+     "id": "20241232159",
+     "title": "2025년 행정정보시스템 장비 통합유지보수 용역",
+     "org": "경기도 포천시",
+     "amount": 423200909,
+     "openedAt": "2024-12-20 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 456205200,
+     "rate": 99.499,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 453219200
+    },
+    {
+     "id": "20241232367",
+     "title": "2025년 안산시 공간정보시스템 통합 운영·유지관리",
+     "org": "경기도 안산시",
+     "amount": 143983636,
+     "openedAt": "2024-12-19 14:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 155997600,
+     "rate": 99.934,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241227761",
+     "title": "2025년 용인시 공간정보체계 통합유지관리 용역",
+     "org": "경기도 용인시",
+     "amount": 126700000,
+     "openedAt": "2024-12-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 137266800,
+     "rate": 99.975,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241221701",
+     "title": "2025년 행정정보시스템 통합 유지관리 용역",
+     "org": "경기도 하남시",
+     "amount": 117775455,
+     "openedAt": "2024-12-17 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 126314100,
+     "rate": 99.821,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241209804",
+     "title": "2025년 정보시스템 통합유지관리 용역",
+     "org": "경기도 군포시",
+     "amount": 569090909,
+     "openedAt": "2024-12-17 14:14:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 613479900,
+     "rate": 99.493,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241223793",
+     "title": "2025년 공간정보시스템 통합 유지보수 용역",
+     "org": "경기도 이천시",
+     "amount": 129240000,
+     "openedAt": "2024-12-17 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 140031100,
+     "rate": 99.95,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241220688",
+     "title": "전산시스템 통합 유지보수 용역(2025년~2026년)",
+     "org": "충청남도 천안시",
+     "amount": 1361714545,
+     "openedAt": "2024-12-17 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1467928000,
+     "rate": 99.495,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1461041540
+    },
+    {
+     "id": "20241204125",
+     "title": "2025년 평택시 인터넷시스템 등 통합 유지보수 용역",
+     "org": "경기도 평택시",
+     "amount": 108080000,
+     "openedAt": "2024-12-11 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 116509800,
+     "rate": 99.495,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241123317",
+     "title": "2025년 오산시 스마트시티 통합운영센터 정보시스템 유지보수 용역",
+     "org": "경기도 오산시",
+     "amount": 354541818,
+     "openedAt": "2024-12-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 378285600,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241122854",
+     "title": "2025~2026년 서버 통합 유지관리 용역",
+     "org": "경기도 부천시",
+     "amount": 983327273,
+     "openedAt": "2024-12-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1060026000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1054890000
+    },
+    {
+     "id": "20241211261",
+     "title": "2025년도 국어정보시스템 유지관리",
+     "org": "문화체육관광부 국립국어원",
+     "amount": 345454545,
+     "openedAt": "2024-12-10 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 374299200,
+     "rate": 99.999,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241133236",
+     "title": "2025~2026년 공간정보시스템 통합유지보수 용역[협상에 의한 계약]",
+     "org": "경기도 남양주시",
+     "amount": 176220909,
+     "openedAt": "2024-12-10 14:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 184140000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241213153",
+     "title": "2025년 여주시 행정정보시스템 통합유지관리",
+     "org": "경기도 여주시",
+     "amount": 315190000,
+     "openedAt": "2024-12-10 11:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 341497200,
+     "rate": 99.999,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241139617",
+     "title": "2025년 평택시 전산장비 통합 유지보수 용역",
+     "org": "경기도 평택시",
+     "amount": 296319091,
+     "openedAt": "2024-12-06 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 320734700,
+     "rate": 99.917,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241200117",
+     "title": "2025~2026년 국립민속박물관 전산시스템 및 누리집 유지관리 용역",
+     "org": "문화체육관광부 국립민속박물관",
+     "amount": 740000000,
+     "openedAt": "2024-12-04 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 801790000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 801790000
+    },
+    {
+     "id": "20241032534",
+     "title": "2025~26년 강남구 통합전산실 유지관리 용역",
+     "org": "서울특별시 강남구",
+     "amount": 804183636,
+     "openedAt": "2024-11-28 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 743054400,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 737751550
+    },
+    {
+     "id": "20241115843",
+     "title": "2025년 도서관 정보시스템 통합 유지관리 용역(협상에 의한 계약)",
+     "org": "경기도 수원시",
+     "amount": 95465973,
+     "openedAt": "2024-11-27 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 95554800,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241108365",
+     "title": "2025년 안양시 도서관 정보시스템 통합 유지보수",
+     "org": "경기도 안양시",
+     "amount": 151807682,
+     "openedAt": "2024-11-26 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 163640400,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240927610",
+     "title": "2025년 국립한글박물관 전산통합유지관리",
+     "org": "문화체육관광부 국립한글박물관",
+     "amount": 290909091,
+     "openedAt": "2024-11-15 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 303996000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241024855",
+     "title": "2025년 안양시 정보시스템 통합유지보수 용역",
+     "org": "경기도 안양시",
+     "amount": 901056364,
+     "openedAt": "2024-11-14 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 971335200,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241021375",
+     "title": "2025년 스마트시티 정보시스템 유지보수 용역",
+     "org": "경기도 수원시 도시안전통합센터",
+     "amount": 338709091,
+     "openedAt": "2024-11-14 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 365125200,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241019990",
+     "title": "2025년 여주시립도서관 정보시스템 유지관리 용역",
+     "org": "경기도 여주시",
+     "amount": 155369091,
+     "openedAt": "2024-11-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 160644000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 163510000
+    },
+    {
+     "id": "20241022022",
+     "title": "2025년 용인시 행정정보 운영시스템 통합유지관리 용역",
+     "org": "경기도 용인시",
+     "amount": 221390909,
+     "openedAt": "2024-11-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 231343200,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 222422560
+    },
+    {
+     "id": "20241027550",
+     "title": "2025년 행정정보시스템 통합유지보수 용역",
+     "org": "경기도 남양주시",
+     "amount": 206672727,
+     "openedAt": "2024-11-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 220440000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241023747",
+     "title": "2025년 스마트도시통합센터 정보시스템 통합유지보수 용역",
+     "org": "경기도 안양시",
+     "amount": 1339840000,
+     "openedAt": "2024-11-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1430000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 75,
+     "contractAmount": 1103227500
+    },
+    {
+     "id": "20240806659",
+     "title": "국립현대미술관 정보시스템 대구센터 클라우드 이전 용역",
+     "org": "문화체육관광부 국립현대미술관",
+     "amount": 100000000,
+     "openedAt": "2024-08-23 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 108900000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240639582",
+     "title": "부동산종합공부시스템 고도화 사업",
+     "org": "경기도 가평군",
+     "amount": 182050000,
+     "openedAt": "2024-07-08 10:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 192231600,
+     "rate": 99.974,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240614415",
+     "title": "2024년 부동산종합공부시스템 H/W 서버 교체",
+     "org": "경기도 양주시",
+     "amount": 182050000,
+     "openedAt": "2024-06-17 16:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 193237000,
+     "rate": 99.755,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240538831",
+     "title": "전산실 네트워크 환경개선 사업",
+     "org": "충청남도 천안시",
+     "amount": 300000000,
+     "openedAt": "2024-05-30 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 321750000,
+     "rate": 99.693,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240426128",
+     "title": "2024년 정보화시스템 통합유지관리(전자수의)",
+     "org": "한국공정거래조정원",
+     "amount": 74945455,
+     "openedAt": "2024-04-19 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 78315600,
+     "rate": 94.997,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240124676",
+     "title": "2024년 행정정보시스템 장비 통합유지보수 용역",
+     "org": "경기도 포천시",
+     "amount": 379453636,
+     "openedAt": "2024-01-30 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 394438000,
+     "rate": 99.56,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231243308",
+     "title": "2024년 정보시스템 통합유지관리 용역",
+     "org": "경기도 군포시",
+     "amount": 529563636,
+     "openedAt": "2023-12-29 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 570868320,
+     "rate": 99.506,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231243233",
+     "title": "2024년 용인시 행정정보 운영시스템 통합유지관리 용역",
+     "org": "경기도 용인시",
+     "amount": 251745455,
+     "openedAt": "2023-12-28 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 271999200,
+     "rate": 99.743,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231241827",
+     "title": "2024년 행정정보시스템 통합 유지관리 용역",
+     "org": "경기도 안성시",
+     "amount": 332158182,
+     "openedAt": "2023-12-28 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 358066500,
+     "rate": 99.518,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231238729",
+     "title": "2024년 정보시스템 통합 유지보수",
+     "org": "한국양성평등교육진흥원",
+     "amount": 1036363636,
+     "openedAt": "2023-12-27 11:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1122898920,
+     "rate": 99.999,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231236679",
+     "title": "TTA 정보화시스템 통합 유지보수",
+     "org": "한국정보통신기술협회",
+     "amount": 900000000,
+     "openedAt": "2023-12-26 11:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 975150000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231233954",
+     "title": "TTA 백업시스템 고도화",
+     "org": "한국정보통신기술협회",
+     "amount": 181818182,
+     "openedAt": "2023-12-20 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 195993600,
+     "rate": 99.996,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231223164",
+     "title": "2024년 행정정보시스템 통합유지관리 용역",
+     "org": "경기도 양주시",
+     "amount": 247479091,
+     "openedAt": "2023-12-20 11:10:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 266772000,
+     "rate": 99.504,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231216804",
+     "title": "2024년 국립민속박물관 전산시스템 및 누리집 유지관리 용역",
+     "org": "문화체육관광부 국립민속박물관",
+     "amount": 370000000,
+     "openedAt": "2023-12-14 16:05:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 398851200,
+     "rate": 99.513,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231218749",
+     "title": "2024년 평택시 전산장비 통합 유지보수 용역",
+     "org": "경기도 평택시",
+     "amount": 274149091,
+     "openedAt": "2023-12-14 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 295532600,
+     "rate": 99.505,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231201356",
+     "title": "2024년도 행정정보시스템 통합유지관리 용역",
+     "org": "경기도 화성시",
+     "amount": 48000000,
+     "openedAt": "2023-12-07 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 47520000,
+     "rate": 89.666,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231202394",
+     "title": "2024년 공간정보시스템 통합 유지보수 용역",
+     "org": "경기도 이천시",
+     "amount": 118795918,
+     "openedAt": "2023-12-06 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 128053200,
+     "rate": 99.497,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231201382",
+     "title": "2024년 용인시 공간정보체계 통합유지관리 용역",
+     "org": "경기도 용인시",
+     "amount": 114263636,
+     "openedAt": "2023-12-06 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 123169200,
+     "rate": 99.49,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231131221",
+     "title": "「2024년도 정보시스템 통합 유지관리」 사업",
+     "org": "한국의료기기안전정보원",
+     "amount": 376181818,
+     "openedAt": "2023-12-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 393096000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1078624267",
+     "name": "주식회사 다누시스",
+     "count": 2,
+     "share": 23
+    },
+    {
+     "bizno": "1258163128",
+     "name": "주식회사 다현정보통신",
+     "count": 1,
+     "share": 20
+    },
+    {
+     "bizno": "2158768879",
+     "name": "주식회사 에이치씨인포",
+     "count": 1,
+     "share": 20
+    },
+    {
+     "bizno": "8898100848",
+     "name": "주식회사 고클",
+     "count": 1,
+     "share": 70
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "2208674911",
+     "name": "주식회사 아임솔텍",
+     "count": 5
+    },
+    {
+     "bizno": "1388120877",
+     "name": "주식회사 시스게이트",
+     "count": 5
+    },
+    {
+     "bizno": "6918100014",
+     "name": "에스큐앤티 주식회사(SQ&T Inc.)",
+     "count": 5
+    },
+    {
+     "bizno": "1148712499",
+     "name": "주식회사 프리다임",
+     "count": 3
+    },
+    {
+     "bizno": "6478700829",
+     "name": "주식회사 핌",
+     "count": 3
+    },
+    {
+     "bizno": "1088162366",
+     "name": "(주)퓨처젠",
+     "count": 3
+    },
+    {
+     "bizno": "2158714581",
+     "name": "씨엠티정보통신(주)",
+     "count": 2
+    },
+    {
+     "bizno": "1228125877",
+     "name": "오상자이엘 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "4468600215",
+     "name": "주식회사 에스엔비플러스",
+     "count": 2
+    },
+    {
+     "bizno": "2148641303",
+     "name": "(주)아이티앤씨",
+     "count": 2
+    },
+    {
+     "bizno": "2018198106",
+     "name": "카파정보기술(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1298680880",
+     "name": "주식회사 브이앤지",
+     "count": 1
+    },
+    {
+     "bizno": "8208601635",
+     "name": "주식회사 다원데이터",
+     "count": 1
+    },
+    {
+     "bizno": "1078655270",
+     "name": "주식회사 유알피",
+     "count": 1
+    },
+    {
+     "bizno": "1298638418",
+     "name": "한국정보기술 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1238170036",
+     "name": "주식회사 앤로보틱스",
+     "count": 1
+    },
+    {
+     "bizno": "1388150425",
+     "name": "주식회사 유니와이드",
+     "count": 1
+    },
+    {
+     "bizno": "1078677070",
+     "name": "씨지에스아이티(주)",
+     "count": 1
+    },
+    {
+     "bizno": "6768601611",
+     "name": "주식회사 루트웰",
+     "count": 1
+    },
+    {
+     "bizno": "2208131391",
+     "name": "호진산업기연(주)",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "8598800604",
    "name": "주식회사 나도기브",
    "ceo": "정유진",
@@ -56547,1502 +58058,6 @@
      "bizno": "8518800406",
      "name": "이너플러스그룹 주식회사",
      "count": 6
-    }
-   ]
-  },
-  {
-   "bizno": "1388162921",
-   "name": "주식회사튠시스템",
-   "ceo": "이승민",
-   "stats": {
-    "bids": 86,
-    "wins": 75,
-    "wonAmount": 31349090290,
-    "partners": 4,
-    "lastAt": "2026-12-10 16:00:00"
-   },
-   "basic": {
-    "opened": "2010-10-14",
-    "region": "경기도 안양시 동안구",
-    "address": "경기도 안양시 동안구 평촌대로 239-0 (비산동, 신안메트로칸) 509호",
-    "employees": 30,
-    "homepage": "www.tunesys.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 72
-    },
-    {
-     "ym": "202511",
-     "cnt": 71
-    },
-    {
-     "ym": "202512",
-     "cnt": 71
-    },
-    {
-     "ym": "202601",
-     "cnt": 66
-    },
-    {
-     "ym": "202602",
-     "cnt": 65
-    },
-    {
-     "ym": "202603",
-     "cnt": 66
-    },
-    {
-     "ym": "202604",
-     "cnt": 68
-    },
-    {
-     "ym": "202605",
-     "cnt": 67
-    },
-    {
-     "ym": "202606",
-     "cnt": 67
-    },
-    {
-     "ym": "202607",
-     "cnt": 67
-    },
-    {
-     "ym": "202608",
-     "cnt": 67
-    },
-    {
-     "ym": "202609",
-     "cnt": 67
-    },
-    {
-     "ym": "202610",
-     "cnt": 67
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01885078",
-     "title": "2027~2028년 국립민속박물관 전산시스템 및 누리집 유지관리 용역",
-     "org": "문화체육관광부 국립민속박물관",
-     "amount": 834545455,
-     "openedAt": "2026-12-10 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 904229700,
-     "rate": 99.999,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01824268",
-     "title": "2027년 공간정보시스템 통합유지보수 용역",
-     "org": "경기도 남양주시",
-     "amount": 81358182,
-     "openedAt": "2026-12-01 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01801584",
-     "title": "(긴급)2027년 안산시 공간정보시스템 통합 운영·유지관리 용역(협상에 의한 계약)",
-     "org": "경기도 안산시",
-     "amount": 152509091,
-     "openedAt": "2026-11-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01782974",
-     "title": "2027년 용인시 공간정보체계 통합 유지관리 용역",
-     "org": "경기도 용인시",
-     "amount": 129227273,
-     "openedAt": "2026-11-06 14:10:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01539243",
-     "title": "2026년 평택시 홈페이지망 가상화시스템 고도화 사업 용역",
-     "org": "경기도 평택시",
-     "amount": 290909091,
-     "openedAt": "2026-05-28 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 314239200,
-     "rate": 99.695,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01319112",
-     "title": "2026년 정보화시스템 통합유지관리 사업 공고",
-     "org": "한국공정거래조정원",
-     "amount": 102272727,
-     "openedAt": "2026-02-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 111368400,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01278791",
-     "title": "2026년 스마트시티 정보시스템 유지보수 용역",
-     "org": "경기도 수원시 도시안전통합센터",
-     "amount": 336309091,
-     "openedAt": "2026-01-21 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 364389960,
-     "rate": 99.999,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01250687",
-     "title": "TTA 정보시스템 통합 유지보수",
-     "org": "한국정보통신기술협회",
-     "amount": 846818182,
-     "openedAt": "2025-12-29 16:06:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 917518800,
-     "rate": 99.999,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 917518800
-    },
-    {
-     "id": "R25BK01248472",
-     "title": "2026년 행정정보시스템 통합 유지관리 용역",
-     "org": "경기도 안성시",
-     "amount": 333478182,
-     "openedAt": "2025-12-29 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 361176200,
-     "rate": 99.96,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01248401",
-     "title": "2026년 안산시 공간정보시스템 통합 운영·유지관리 용역(협상에 의한 계약)",
-     "org": "경기도 안산시",
-     "amount": 131247273,
-     "openedAt": "2025-12-29 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 141477600,
-     "rate": 99.491,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01247797",
-     "title": "2026~2027년 행정정보시스템 통합 유지관리 용역",
-     "org": "경기도 시흥시",
-     "amount": 664593000,
-     "openedAt": "2025-12-29 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 719353800,
-     "rate": 99.91,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 721072100
-    },
-    {
-     "id": "R25BK01241418",
-     "title": "(협상)(긴급)2026년 용인시 공간정보체계 통합 유지관리 용역",
-     "org": "경기도 용인시",
-     "amount": 134900000,
-     "openedAt": "2025-12-24 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 145411200,
-     "rate": 99.487,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01240891",
-     "title": "2026년 오산시 스마트시티 통합운영센터 정보시스템 통합유지보수 용역",
-     "org": "경기도 오산시",
-     "amount": 452115455,
-     "openedAt": "2025-12-22 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 489369100,
-     "rate": 99.912,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01234845",
-     "title": "2026년 행정정보시스템 장비 통합 유지보수 용역",
-     "org": "경기도 포천시",
-     "amount": 516090909,
-     "openedAt": "2025-12-22 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 558616080,
-     "rate": 99.898,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01229082",
-     "title": "2026년 행정정보시스템 통합유지보수",
-     "org": "경기도 남양주시",
-     "amount": 201314545,
-     "openedAt": "2025-12-17 12:30:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 219225600,
-     "rate": 99.997,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01227998",
-     "title": "2026년 정보시스템 통합 유지보수",
-     "org": "한국양성평등교육진흥원",
-     "amount": 1254545455,
-     "openedAt": "2025-12-17 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1359296400,
-     "rate": 99.999,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01223810",
-     "title": "2026년 정보시스템 통합유지관리 용역",
-     "org": "경기도 군포시",
-     "amount": 609245455,
-     "openedAt": "2025-12-17 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 658776360,
-     "rate": 99.799,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01225716",
-     "title": "2026년 공간정보시스템 통합 유지보수용역",
-     "org": "경기도 이천시",
-     "amount": 132062545,
-     "openedAt": "2025-12-16 16:30:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 142363100,
-     "rate": 99.498,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01213987",
-     "title": "(긴급)2026년 용인시 행정정보 운영시스템 통합유지관리 용역",
-     "org": "경기도 용인시",
-     "amount": 228590909,
-     "openedAt": "2025-12-12 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 246417600,
-     "rate": 99.522,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01177541",
-     "title": "2026년 양평군 도서관 정보시스템 유지관리",
-     "org": "경기도 양평군",
-     "amount": 174702727,
-     "openedAt": "2025-12-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 189288000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01135117",
-     "title": "2026년 스마트도시통합센터 정보시스템 통합유지보수 용역",
-     "org": "경기도 안양시",
-     "amount": 1786295455,
-     "openedAt": "2025-12-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1817547600,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 80,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01198318",
-     "title": "2026년 행정정보시스템 통합 유지관리 용역",
-     "org": "경기도 하남시",
-     "amount": 124006364,
-     "openedAt": "2025-12-08 15:30:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 134360600,
-     "rate": 99.999,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01143502",
-     "title": "2026년 안양시 도서관 정보시스템 통합 유지보수",
-     "org": "경기도 안양시",
-     "amount": 176624736,
-     "openedAt": "2025-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 191360400,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01141988",
-     "title": "2026년 한국보건산업진흥원 정보시스템 통합유지관리사업",
-     "org": "한국보건산업진흥원",
-     "amount": 1809090909,
-     "openedAt": "2025-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1960147200,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01131852",
-     "title": "2026년 안양시 정보시스템 통합유지관리 용역",
-     "org": "경기도 안양시",
-     "amount": 876072727,
-     "openedAt": "2025-12-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 951152100,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01168798",
-     "title": "2026년 평택시 전산장비 통합 유지보수 용역",
-     "org": "경기도 평택시",
-     "amount": 319748182,
-     "openedAt": "2025-11-26 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 346193100,
-     "rate": 99.928,
-     "won": true,
-     "role": "주계약업체",
-     "share": 60,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01147454",
-     "title": "2026년 행정정보시스템 통합유지관리용역",
-     "org": "경기도 가평군",
-     "amount": 87092909,
-     "openedAt": "2025-11-25 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 93885000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 93493000
-    },
-    {
-     "id": "R25BK01122132",
-     "title": "2026~2027년도 정보시스템 통합 유지관리",
-     "org": "한국장기조직기증원",
-     "amount": 443636364,
-     "openedAt": "2025-11-21 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 478236000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01156004",
-     "title": "2026년 평택시 인터넷시스템 등 통합 유지보수 용역",
-     "org": "경기도 평택시",
-     "amount": 115309091,
-     "openedAt": "2025-11-20 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 124746600,
-     "rate": 99.877,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01109559",
-     "title": "2026~2027년 국립현대미술관 전산시스템 유지관리",
-     "org": "문화체육관광부 국립현대미술관",
-     "amount": 734545455,
-     "openedAt": "2025-11-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 783750000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 783750000
-    },
-    {
-     "id": "R25BK01103448",
-     "title": "2026년 여주시 행정정보시스템 통합유지관리",
-     "org": "경기도 여주시",
-     "amount": 347403636,
-     "openedAt": "2025-11-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 378312000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01091373",
-     "title": "국립한글박물관 전산통합 유지관리",
-     "org": "문화체육관광부 국립한글박물관",
-     "amount": 1178181818,
-     "openedAt": "2025-11-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1283040000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01106723",
-     "title": "2026년도 국어정보시스템 유지관리",
-     "org": "문화체육관광부 국립국어원",
-     "amount": 345454545,
-     "openedAt": "2025-11-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 374312400,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01100297",
-     "title": "2026년 여주시립도서관 정보시스템 유지관리 용역",
-     "org": "경기도 여주시",
-     "amount": 184923636,
-     "openedAt": "2025-11-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 201379200,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00998596",
-     "title": "공인망 노후 가상화시스템 교체사업",
-     "org": "경기도 가평군",
-     "amount": 209318182,
-     "openedAt": "2025-08-08 11:35:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 226710000,
-     "rate": 99.964,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00965257",
-     "title": "2025년 어린이박물관 누리집 기능 고도화 사업",
-     "org": "문화체육관광부 국립민속박물관",
-     "amount": 70000000,
-     "openedAt": "2025-07-29 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 30,
-     "contractAmount": 22407000
-    },
-    {
-     "id": "R25BK00924312",
-     "title": "2025년 안산시 부동산종합공부시스템 노후 서버 교체(협상에 의한 계약)",
-     "org": "경기도 안산시",
-     "amount": 263000000,
-     "openedAt": "2025-06-26 17:39:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 283509600,
-     "rate": 99.693,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00725265",
-     "title": "2025년 정보화시스템 통합유지관리",
-     "org": "한국공정거래조정원",
-     "amount": 56037273,
-     "openedAt": "2025-03-21 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 61024500,
-     "rate": 98.999,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 61024500
-    },
-    {
-     "id": "R25BK00662683",
-     "title": "2025년 국립세계문자박물관 정보시스템 통합유지관리",
-     "org": "재단법인국립세계문자박물관",
-     "amount": 362727273,
-     "openedAt": "2025-03-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 397016400,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00557943",
-     "title": "2025년 행정정보시스템 통합 유지관리 용역",
-     "org": "경기도 안성시",
-     "amount": 345378182,
-     "openedAt": "2025-01-14 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 373837200,
-     "rate": 99.9,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241237025",
-     "title": "2025년 정보시스템 통합 유지보수",
-     "org": "한국양성평등교육진흥원",
-     "amount": 1263636364,
-     "openedAt": "2024-12-23 17:31:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1369143600,
-     "rate": 99.999,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241230945",
-     "title": "2025년도 행정정보시스템 통합유지관리 용역",
-     "org": "경기도 화성시",
-     "amount": 63763636,
-     "openedAt": "2024-12-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 68732400,
-     "rate": 97.623,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 68732400
-    },
-    {
-     "id": "20241232159",
-     "title": "2025년 행정정보시스템 장비 통합유지보수 용역",
-     "org": "경기도 포천시",
-     "amount": 423200909,
-     "openedAt": "2024-12-20 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 456205200,
-     "rate": 99.499,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 453219200
-    },
-    {
-     "id": "20241232367",
-     "title": "2025년 안산시 공간정보시스템 통합 운영·유지관리",
-     "org": "경기도 안산시",
-     "amount": 143983636,
-     "openedAt": "2024-12-19 14:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 155997600,
-     "rate": 99.934,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241227761",
-     "title": "2025년 용인시 공간정보체계 통합유지관리 용역",
-     "org": "경기도 용인시",
-     "amount": 126700000,
-     "openedAt": "2024-12-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 137266800,
-     "rate": 99.975,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241221701",
-     "title": "2025년 행정정보시스템 통합 유지관리 용역",
-     "org": "경기도 하남시",
-     "amount": 117775455,
-     "openedAt": "2024-12-17 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 126314100,
-     "rate": 99.821,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241209804",
-     "title": "2025년 정보시스템 통합유지관리 용역",
-     "org": "경기도 군포시",
-     "amount": 569090909,
-     "openedAt": "2024-12-17 14:14:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 613479900,
-     "rate": 99.493,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241223793",
-     "title": "2025년 공간정보시스템 통합 유지보수 용역",
-     "org": "경기도 이천시",
-     "amount": 129240000,
-     "openedAt": "2024-12-17 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 140031100,
-     "rate": 99.95,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241220688",
-     "title": "전산시스템 통합 유지보수 용역(2025년~2026년)",
-     "org": "충청남도 천안시",
-     "amount": 1361714545,
-     "openedAt": "2024-12-17 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1467928000,
-     "rate": 99.495,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1461041540
-    },
-    {
-     "id": "20241204125",
-     "title": "2025년 평택시 인터넷시스템 등 통합 유지보수 용역",
-     "org": "경기도 평택시",
-     "amount": 108080000,
-     "openedAt": "2024-12-11 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 116509800,
-     "rate": 99.495,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241123317",
-     "title": "2025년 오산시 스마트시티 통합운영센터 정보시스템 유지보수 용역",
-     "org": "경기도 오산시",
-     "amount": 354541818,
-     "openedAt": "2024-12-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 378285600,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241122854",
-     "title": "2025~2026년 서버 통합 유지관리 용역",
-     "org": "경기도 부천시",
-     "amount": 983327273,
-     "openedAt": "2024-12-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1060026000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1054890000
-    },
-    {
-     "id": "20241211261",
-     "title": "2025년도 국어정보시스템 유지관리",
-     "org": "문화체육관광부 국립국어원",
-     "amount": 345454545,
-     "openedAt": "2024-12-10 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 374299200,
-     "rate": 99.999,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241133236",
-     "title": "2025~2026년 공간정보시스템 통합유지보수 용역[협상에 의한 계약]",
-     "org": "경기도 남양주시",
-     "amount": 176220909,
-     "openedAt": "2024-12-10 14:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 184140000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241213153",
-     "title": "2025년 여주시 행정정보시스템 통합유지관리",
-     "org": "경기도 여주시",
-     "amount": 315190000,
-     "openedAt": "2024-12-10 11:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 341497200,
-     "rate": 99.999,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241139617",
-     "title": "2025년 평택시 전산장비 통합 유지보수 용역",
-     "org": "경기도 평택시",
-     "amount": 296319091,
-     "openedAt": "2024-12-06 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 320734700,
-     "rate": 99.917,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241200117",
-     "title": "2025~2026년 국립민속박물관 전산시스템 및 누리집 유지관리 용역",
-     "org": "문화체육관광부 국립민속박물관",
-     "amount": 740000000,
-     "openedAt": "2024-12-04 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 801790000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 801790000
-    },
-    {
-     "id": "20241032534",
-     "title": "2025~26년 강남구 통합전산실 유지관리 용역",
-     "org": "서울특별시 강남구",
-     "amount": 804183636,
-     "openedAt": "2024-11-28 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 743054400,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 737751550
-    },
-    {
-     "id": "20241115843",
-     "title": "2025년 도서관 정보시스템 통합 유지관리 용역(협상에 의한 계약)",
-     "org": "경기도 수원시",
-     "amount": 95465973,
-     "openedAt": "2024-11-27 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 95554800,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241108365",
-     "title": "2025년 안양시 도서관 정보시스템 통합 유지보수",
-     "org": "경기도 안양시",
-     "amount": 151807682,
-     "openedAt": "2024-11-26 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 163640400,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240927610",
-     "title": "2025년 국립한글박물관 전산통합유지관리",
-     "org": "문화체육관광부 국립한글박물관",
-     "amount": 290909091,
-     "openedAt": "2024-11-15 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 303996000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241024855",
-     "title": "2025년 안양시 정보시스템 통합유지보수 용역",
-     "org": "경기도 안양시",
-     "amount": 901056364,
-     "openedAt": "2024-11-14 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 971335200,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241021375",
-     "title": "2025년 스마트시티 정보시스템 유지보수 용역",
-     "org": "경기도 수원시 도시안전통합센터",
-     "amount": 338709091,
-     "openedAt": "2024-11-14 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 365125200,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241019990",
-     "title": "2025년 여주시립도서관 정보시스템 유지관리 용역",
-     "org": "경기도 여주시",
-     "amount": 155369091,
-     "openedAt": "2024-11-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 160644000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 163510000
-    },
-    {
-     "id": "20241022022",
-     "title": "2025년 용인시 행정정보 운영시스템 통합유지관리 용역",
-     "org": "경기도 용인시",
-     "amount": 221390909,
-     "openedAt": "2024-11-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 231343200,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 222422560
-    },
-    {
-     "id": "20241027550",
-     "title": "2025년 행정정보시스템 통합유지보수 용역",
-     "org": "경기도 남양주시",
-     "amount": 206672727,
-     "openedAt": "2024-11-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 220440000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241023747",
-     "title": "2025년 스마트도시통합센터 정보시스템 통합유지보수 용역",
-     "org": "경기도 안양시",
-     "amount": 1339840000,
-     "openedAt": "2024-11-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1430000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 75,
-     "contractAmount": 1103227500
-    },
-    {
-     "id": "20240806659",
-     "title": "국립현대미술관 정보시스템 대구센터 클라우드 이전 용역",
-     "org": "문화체육관광부 국립현대미술관",
-     "amount": 100000000,
-     "openedAt": "2024-08-23 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 108900000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240639582",
-     "title": "부동산종합공부시스템 고도화 사업",
-     "org": "경기도 가평군",
-     "amount": 182050000,
-     "openedAt": "2024-07-08 10:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 192231600,
-     "rate": 99.974,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240614415",
-     "title": "2024년 부동산종합공부시스템 H/W 서버 교체",
-     "org": "경기도 양주시",
-     "amount": 182050000,
-     "openedAt": "2024-06-17 16:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 193237000,
-     "rate": 99.755,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240538831",
-     "title": "전산실 네트워크 환경개선 사업",
-     "org": "충청남도 천안시",
-     "amount": 300000000,
-     "openedAt": "2024-05-30 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 321750000,
-     "rate": 99.693,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240426128",
-     "title": "2024년 정보화시스템 통합유지관리(전자수의)",
-     "org": "한국공정거래조정원",
-     "amount": 74945455,
-     "openedAt": "2024-04-19 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 78315600,
-     "rate": 94.997,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240124676",
-     "title": "2024년 행정정보시스템 장비 통합유지보수 용역",
-     "org": "경기도 포천시",
-     "amount": 379453636,
-     "openedAt": "2024-01-30 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 394438000,
-     "rate": 99.56,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231243308",
-     "title": "2024년 정보시스템 통합유지관리 용역",
-     "org": "경기도 군포시",
-     "amount": 529563636,
-     "openedAt": "2023-12-29 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 570868320,
-     "rate": 99.506,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231243233",
-     "title": "2024년 용인시 행정정보 운영시스템 통합유지관리 용역",
-     "org": "경기도 용인시",
-     "amount": 251745455,
-     "openedAt": "2023-12-28 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 271999200,
-     "rate": 99.743,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231241827",
-     "title": "2024년 행정정보시스템 통합 유지관리 용역",
-     "org": "경기도 안성시",
-     "amount": 332158182,
-     "openedAt": "2023-12-28 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 358066500,
-     "rate": 99.518,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231238729",
-     "title": "2024년 정보시스템 통합 유지보수",
-     "org": "한국양성평등교육진흥원",
-     "amount": 1036363636,
-     "openedAt": "2023-12-27 11:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1122898920,
-     "rate": 99.999,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231236679",
-     "title": "TTA 정보화시스템 통합 유지보수",
-     "org": "한국정보통신기술협회",
-     "amount": 900000000,
-     "openedAt": "2023-12-26 11:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 975150000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231233954",
-     "title": "TTA 백업시스템 고도화",
-     "org": "한국정보통신기술협회",
-     "amount": 181818182,
-     "openedAt": "2023-12-20 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 195993600,
-     "rate": 99.996,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231223164",
-     "title": "2024년 행정정보시스템 통합유지관리 용역",
-     "org": "경기도 양주시",
-     "amount": 247479091,
-     "openedAt": "2023-12-20 11:10:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 266772000,
-     "rate": 99.504,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231216804",
-     "title": "2024년 국립민속박물관 전산시스템 및 누리집 유지관리 용역",
-     "org": "문화체육관광부 국립민속박물관",
-     "amount": 370000000,
-     "openedAt": "2023-12-14 16:05:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 398851200,
-     "rate": 99.513,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231218749",
-     "title": "2024년 평택시 전산장비 통합 유지보수 용역",
-     "org": "경기도 평택시",
-     "amount": 274149091,
-     "openedAt": "2023-12-14 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 295532600,
-     "rate": 99.505,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231201356",
-     "title": "2024년도 행정정보시스템 통합유지관리 용역",
-     "org": "경기도 화성시",
-     "amount": 48000000,
-     "openedAt": "2023-12-07 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 47520000,
-     "rate": 89.666,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231202394",
-     "title": "2024년 공간정보시스템 통합 유지보수 용역",
-     "org": "경기도 이천시",
-     "amount": 118795918,
-     "openedAt": "2023-12-06 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 128053200,
-     "rate": 99.497,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231201382",
-     "title": "2024년 용인시 공간정보체계 통합유지관리 용역",
-     "org": "경기도 용인시",
-     "amount": 114263636,
-     "openedAt": "2023-12-06 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 123169200,
-     "rate": 99.49,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231131221",
-     "title": "「2024년도 정보시스템 통합 유지관리」 사업",
-     "org": "한국의료기기안전정보원",
-     "amount": 376181818,
-     "openedAt": "2023-12-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 393096000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1078624267",
-     "name": "주식회사 다누시스",
-     "count": 2,
-     "share": 23
-    },
-    {
-     "bizno": "1258163128",
-     "name": "주식회사 다현정보통신",
-     "count": 1,
-     "share": 20
-    },
-    {
-     "bizno": "2158768879",
-     "name": "주식회사 에이치씨인포",
-     "count": 1,
-     "share": 20
-    },
-    {
-     "bizno": "8898100848",
-     "name": "주식회사 고클",
-     "count": 1,
-     "share": 70
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "2208674911",
-     "name": "주식회사 아임솔텍",
-     "count": 5
-    },
-    {
-     "bizno": "1388120877",
-     "name": "주식회사 시스게이트",
-     "count": 5
-    },
-    {
-     "bizno": "6918100014",
-     "name": "에스큐앤티 주식회사(SQ&T Inc.)",
-     "count": 5
-    },
-    {
-     "bizno": "1148712499",
-     "name": "주식회사 프리다임",
-     "count": 3
-    },
-    {
-     "bizno": "6478700829",
-     "name": "주식회사 핌",
-     "count": 3
-    },
-    {
-     "bizno": "1088162366",
-     "name": "(주)퓨처젠",
-     "count": 3
-    },
-    {
-     "bizno": "2158714581",
-     "name": "씨엠티정보통신(주)",
-     "count": 2
-    },
-    {
-     "bizno": "1228125877",
-     "name": "오상자이엘 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "4468600215",
-     "name": "주식회사 에스엔비플러스",
-     "count": 2
-    },
-    {
-     "bizno": "2148641303",
-     "name": "(주)아이티앤씨",
-     "count": 2
-    },
-    {
-     "bizno": "1298680880",
-     "name": "주식회사 브이앤지",
-     "count": 1
-    },
-    {
-     "bizno": "8208601635",
-     "name": "주식회사 다원데이터",
-     "count": 1
-    },
-    {
-     "bizno": "1078655270",
-     "name": "주식회사 유알피",
-     "count": 1
-    },
-    {
-     "bizno": "1298638418",
-     "name": "한국정보기술 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1238170036",
-     "name": "주식회사 앤로보틱스",
-     "count": 1
-    },
-    {
-     "bizno": "1388150425",
-     "name": "주식회사 유니와이드",
-     "count": 1
-    },
-    {
-     "bizno": "1078677070",
-     "name": "씨지에스아이티(주)",
-     "count": 1
-    },
-    {
-     "bizno": "6768601611",
-     "name": "주식회사 루트웰",
-     "count": 1
-    },
-    {
-     "bizno": "2208131391",
-     "name": "호진산업기연(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1198700703",
-     "name": "안티고네 주식회사",
-     "count": 1
     }
    ]
   },
@@ -244749,6 +244764,10 @@
     {
      "ym": "202609",
      "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -254892,6 +254911,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
      "cnt": 4
     }
    ],
@@ -279336,6 +279359,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -280834,6 +280861,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 8
+    },
+    {
+     "ym": "202610",
      "cnt": 8
     }
    ],
@@ -290321,6 +290352,10 @@
     {
      "ym": "202609",
      "cnt": 33
+    },
+    {
+     "ym": "202610",
+     "cnt": 32
     }
    ],
    "dart": [],
@@ -290813,6 +290848,10 @@
     {
      "ym": "202609",
      "cnt": 13
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -291290,6 +291329,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -292216,6 +292259,10 @@
     {
      "ym": "202601",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 4
     }
    ],
    "dart": [],
@@ -292693,6 +292740,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -301003,6 +301054,10 @@
     {
      "ym": "202609",
      "cnt": 34
+    },
+    {
+     "ym": "202610",
+     "cnt": 33
     }
    ],
    "dart": [],
@@ -301487,6 +301542,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 44
+    },
+    {
+     "ym": "202610",
      "cnt": 44
     }
    ],
@@ -301975,6 +302034,10 @@
     {
      "ym": "202609",
      "cnt": 31
+    },
+    {
+     "ym": "202610",
+     "cnt": 30
     }
    ],
    "dart": [],
@@ -302882,6 +302945,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -303810,6 +303877,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 5
+    },
+    {
+     "ym": "202610",
      "cnt": 5
     }
    ],
@@ -311884,6 +311955,10 @@
     {
      "ym": "202609",
      "cnt": 420
+    },
+    {
+     "ym": "202610",
+     "cnt": 422
     }
    ],
    "dart": [
@@ -312361,6 +312436,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 4
     }
    ],
    "dart": [],
@@ -312808,6 +312887,10 @@
     {
      "ym": "202609",
      "cnt": 7
+    },
+    {
+     "ym": "202610",
+     "cnt": 7
     }
    ],
    "dart": [],
@@ -313254,6 +313337,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 7
+    },
+    {
+     "ym": "202610",
      "cnt": 7
     }
    ],
@@ -314099,6 +314186,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 18
+    },
+    {
+     "ym": "202610",
      "cnt": 18
     }
    ],
@@ -315387,6 +315478,10 @@
     {
      "ym": "202609",
      "cnt": 98
+    },
+    {
+     "ym": "202610",
+     "cnt": 99
     }
    ],
    "dart": [],
@@ -315912,6 +316007,10 @@
     {
      "ym": "202609",
      "cnt": 34
+    },
+    {
+     "ym": "202610",
+     "cnt": 34
     }
    ],
    "dart": [],
@@ -316371,6 +316470,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 26
+    },
+    {
+     "ym": "202610",
      "cnt": 26
     }
    ],
@@ -324120,6 +324223,10 @@
     {
      "ym": "202609",
      "cnt": 387
+    },
+    {
+     "ym": "202610",
+     "cnt": 387
     }
    ],
    "dart": [],
@@ -326851,6 +326958,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 4
     }
    ],
    "dart": [],
@@ -327283,6 +327394,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -327714,6 +327829,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 13
+    },
+    {
+     "ym": "202610",
      "cnt": 13
     }
    ],
@@ -335118,6 +335237,10 @@
     {
      "ym": "202609",
      "cnt": 28
+    },
+    {
+     "ym": "202610",
+     "cnt": 28
     }
    ],
    "dart": [
@@ -335984,6 +336107,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 5
+    },
+    {
+     "ym": "202610",
      "cnt": 5
     }
    ],
@@ -336853,6 +336980,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -337270,6 +337401,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -337687,6 +337822,10 @@
     {
      "ym": "202609",
      "cnt": 16
+    },
+    {
+     "ym": "202610",
+     "cnt": 15
     }
    ],
    "dart": [],
@@ -338103,6 +338242,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 71
+    },
+    {
+     "ym": "202610",
      "cnt": 71
     }
    ],
@@ -338546,6 +338689,10 @@
     {
      "ym": "202609",
      "cnt": 27
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
     }
    ],
    "dart": [],
@@ -338963,6 +339110,10 @@
     {
      "ym": "202609",
      "cnt": 24
+    },
+    {
+     "ym": "202610",
+     "cnt": 23
     }
    ],
    "dart": [],
@@ -339379,6 +339530,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -339797,6 +339952,10 @@
     {
      "ym": "202609",
      "cnt": 421
+    },
+    {
+     "ym": "202610",
+     "cnt": 425
     }
    ],
    "dart": [
@@ -340670,6 +340829,10 @@
     {
      "ym": "202609",
      "cnt": 31
+    },
+    {
+     "ym": "202610",
+     "cnt": 30
     }
    ],
    "dart": [],
@@ -341880,6 +342043,10 @@
     {
      "ym": "202609",
      "cnt": 48
+    },
+    {
+     "ym": "202610",
+     "cnt": 46
     }
    ],
    "dart": [],
@@ -344017,6 +344184,10 @@
     {
      "ym": "202609",
      "cnt": 344
+    },
+    {
+     "ym": "202610",
+     "cnt": 339
     }
    ],
    "dart": [
@@ -344908,6 +345079,10 @@
     {
      "ym": "202609",
      "cnt": 16
+    },
+    {
+     "ym": "202610",
+     "cnt": 16
     }
    ],
    "dart": [],
@@ -345342,6 +345517,10 @@
     {
      "ym": "202609",
      "cnt": 34
+    },
+    {
+     "ym": "202610",
+     "cnt": 33
     }
    ],
    "dart": [],
@@ -347358,6 +347537,10 @@
     {
      "ym": "202609",
      "cnt": 43
+    },
+    {
+     "ym": "202610",
+     "cnt": 42
     }
    ],
    "dart": [],
@@ -348070,6 +348253,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 16
+    },
+    {
+     "ym": "202610",
      "cnt": 16
     }
    ],
@@ -349658,6 +349845,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -350059,6 +350250,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 14
+    },
+    {
+     "ym": "202610",
      "cnt": 14
     }
    ],
@@ -350462,6 +350657,10 @@
     {
      "ym": "202609",
      "cnt": 13
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -350831,6 +351030,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -351294,6 +351497,10 @@
     {
      "ym": "202609",
      "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
     }
    ],
    "dart": [],
@@ -351696,6 +351903,10 @@
     {
      "ym": "202609",
      "cnt": 40
+    },
+    {
+     "ym": "202610",
+     "cnt": 39
     }
    ],
    "dart": [],
@@ -352098,6 +352309,10 @@
     {
      "ym": "202609",
      "cnt": 331
+    },
+    {
+     "ym": "202610",
+     "cnt": 334
     }
    ],
    "dart": [],
@@ -352408,6 +352623,432 @@
    ]
   },
   {
+   "bizno": "2648137380",
+   "name": "디토닉 주식회사",
+   "ceo": "전용주",
+   "stats": {
+    "bids": 15,
+    "wins": 12,
+    "wonAmount": 8662285990,
+    "partners": 9,
+    "lastAt": "2026-11-27 18:00:00"
+   },
+   "basic": {
+    "opened": "2014-07-01",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 서현로 200-0 (서현동) 7층",
+    "employees": 75,
+    "homepage": "https://www.dtonic.io",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 84
+    },
+    {
+     "ym": "202511",
+     "cnt": 83
+    },
+    {
+     "ym": "202512",
+     "cnt": 82
+    },
+    {
+     "ym": "202601",
+     "cnt": 84
+    },
+    {
+     "ym": "202602",
+     "cnt": 87
+    },
+    {
+     "ym": "202603",
+     "cnt": 0
+    },
+    {
+     "ym": "202604",
+     "cnt": 97
+    },
+    {
+     "ym": "202605",
+     "cnt": 104
+    },
+    {
+     "ym": "202606",
+     "cnt": 105
+    },
+    {
+     "ym": "202607",
+     "cnt": 109
+    },
+    {
+     "ym": "202608",
+     "cnt": 107
+    },
+    {
+     "ym": "202609",
+     "cnt": 112
+    },
+    {
+     "ym": "202610",
+     "cnt": 122
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01829857",
+     "title": "2027년 스마트도시 플랫폼 통합 운영 및 유지관리사업",
+     "org": "충청남도",
+     "amount": 300000000,
+     "openedAt": "2026-11-27 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01760154",
+     "title": "2025년 스마트도시 데이터허브 시범솔루션 발굴사업(긴급, 협상에 의한 계약)",
+     "org": "울산광역시",
+     "amount": 979090909,
+     "openedAt": "2026-10-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1057937100,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 90,
+     "contractAmount": 952143390
+    },
+    {
+     "id": "R26BK01685562",
+     "title": "데이터허브 시범솔루션 발굴사업(경남AI관광서비스 플랫폼 구축)",
+     "org": "경상남도",
+     "amount": 1726340000,
+     "openedAt": "2026-08-31 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1898974000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1898974000
+    },
+    {
+     "id": "R26BK01579419",
+     "title": "AI 기반 도로 포트홀 검출 및 알림 서비스 구축 사업",
+     "org": "제주특별자치도",
+     "amount": 818181818,
+     "openedAt": "2026-07-08 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 30,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01582873",
+     "title": "평택시 탄소중립 도시통합 데이터허브 구축사업",
+     "org": "대지정공(주)",
+     "amount": 2146000000,
+     "openedAt": "2026-06-29 10:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 2348797000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 2348797000
+    },
+    {
+     "id": "R26BK01525711",
+     "title": "2026년 스마트도시 데이터허브 유지관리 용역",
+     "org": "제주특별자치도",
+     "amount": 154545455,
+     "openedAt": "2026-05-19 13:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 30,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01340009",
+     "title": "‘25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
+     "org": "제주특별자치도",
+     "amount": 1727272727,
+     "openedAt": "2026-03-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1900000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 40,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01183982",
+     "title": "2026년 스마트시티 데이터허브 유지관리 용역(긴급, 협상에의한계약)",
+     "org": "울산광역시",
+     "amount": 111915000,
+     "openedAt": "2025-12-09 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 116951175,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01210992",
+     "title": "2026년 역학조사지원시스템 유지관리 사업",
+     "org": "질병관리청",
+     "amount": 127272727,
+     "openedAt": "2025-12-09 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 14.54,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01176900",
+     "title": "2026년 충남 스마트시티 데이터 활용기반 통합 운영 및 유지관리 용역",
+     "org": "충청남도",
+     "amount": 272727273,
+     "openedAt": "2025-12-05 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 285000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 0,
+     "contractAmount": 0
+    },
+    {
+     "id": "R25BK01064939",
+     "title": "태안군 강소형 스마트시티 모험 데이터허브 연계 및 하드웨어 구축",
+     "org": "재단법인충남콘텐츠진흥원",
+     "amount": 1844545455,
+     "openedAt": "2025-10-16 17:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1629287000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241211484",
+     "title": "2025년 스마트시티 데이터허브 유지관리 용역(협상에 의한 계약, 긴급)",
+     "org": "울산광역시",
+     "amount": 111823300,
+     "openedAt": "2024-12-17 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 122366000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241133127",
+     "title": "2025년 충남 스마트시티 데이터 활용기반 통합 운영 및 유지관리 사업",
+     "org": "충청남도",
+     "amount": 310909091,
+     "openedAt": "2024-12-04 17:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240927073",
+     "title": "경상남도 스마트시티 데이터허브 구축 용역",
+     "org": "경상남도",
+     "amount": 833636364,
+     "openedAt": "2024-10-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 734333600,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240802318",
+     "title": "부산 스마트시티 데이터허브 구축사업",
+     "org": "부산광역시",
+     "amount": 654545455,
+     "openedAt": "2024-08-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 705672000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "6168181146",
+     "name": "메티스정보주식회사",
+     "count": 2,
+     "share": 40
+    },
+    {
+     "bizno": "2048651274",
+     "name": "주식회사 이노팸",
+     "count": 2,
+     "share": 18
+    },
+    {
+     "bizno": "8418800637",
+     "name": "주식회사 파로스시스템",
+     "count": 2,
+     "share": 0
+    },
+    {
+     "bizno": "6858600969",
+     "name": "주식회사에이테크",
+     "count": 1,
+     "share": 10
+    },
+    {
+     "bizno": "8738800217",
+     "name": "주식회사 무한정보기술",
+     "count": 1,
+     "share": 40
+    },
+    {
+     "bizno": "6168129946",
+     "name": "주식회사 진우소프트이노베이션",
+     "count": 1,
+     "share": 15
+    },
+    {
+     "bizno": "1138618789",
+     "name": "이노뎁(주)",
+     "count": 1,
+     "share": 30
+    },
+    {
+     "bizno": "1108170006",
+     "name": "(주)파인씨앤아이",
+     "count": 1,
+     "share": 18
+    },
+    {
+     "bizno": "2118754714",
+     "name": "(주)엔투엠",
+     "count": 1,
+     "share": 67
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1138629442",
+     "name": "주식회사 이든티앤에스",
+     "count": 2
+    },
+    {
+     "bizno": "1248172075",
+     "name": "이에스이 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "2158717690",
+     "name": "주식회사 새움",
+     "count": 1
+    },
+    {
+     "bizno": "5308101983",
+     "name": "주식회사 블루스카이",
+     "count": 1
+    },
+    {
+     "bizno": "6138178017",
+     "name": "주식회사 케이시스",
+     "count": 1
+    },
+    {
+     "bizno": "8498102998",
+     "name": "주식회사 제이디원",
+     "count": 1
+    },
+    {
+     "bizno": "2208193121",
+     "name": "(주)엔텔스",
+     "count": 1
+    },
+    {
+     "bizno": "6858600969",
+     "name": "주식회사에이테크",
+     "count": 1
+    },
+    {
+     "bizno": "2148641303",
+     "name": "(주)아이티앤씨",
+     "count": 1
+    },
+    {
+     "bizno": "3178105687",
+     "name": "(주)한신정보기술",
+     "count": 1
+    },
+    {
+     "bizno": "2118641963",
+     "name": "주식회사 젠시스",
+     "count": 1
+    },
+    {
+     "bizno": "2158169556",
+     "name": "네이버시스템 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1278644587",
+     "name": "주식회사 서원정보",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1078784622",
    "name": "주식회사 에스지앤아이",
    "ceo": "윤종환",
@@ -352474,6 +353115,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 58
+    },
+    {
+     "ym": "202610",
      "cnt": 58
     }
    ],
@@ -355514,6 +356159,10 @@
     {
      "ym": "202609",
      "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -355915,6 +356564,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 7
+    },
+    {
+     "ym": "202610",
      "cnt": 7
     }
    ],
@@ -357527,6 +358180,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -357929,6 +358586,10 @@
     {
      "ym": "202609",
      "cnt": 85
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -358344,6 +359005,10 @@
     {
      "ym": "202609",
      "cnt": 10
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -358746,6 +359411,10 @@
     {
      "ym": "202609",
      "cnt": 117
+    },
+    {
+     "ym": "202610",
+     "cnt": 114
     }
    ],
    "dart": [],
@@ -359561,6 +360230,10 @@
     {
      "ym": "202609",
      "cnt": 43
+    },
+    {
+     "ym": "202610",
+     "cnt": 44
     }
    ],
    "dart": [],
@@ -360317,6 +360990,10 @@
     {
      "ym": "202609",
      "cnt": 24
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
     }
    ],
    "dart": [],
@@ -360704,6 +361381,10 @@
     {
      "ym": "202609",
      "cnt": 19
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
     }
    ],
    "dart": [],
@@ -361065,6 +361746,10 @@
     {
      "ym": "202609",
      "cnt": 32
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -361462,6 +362147,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -361865,6 +362554,10 @@
     {
      "ym": "202609",
      "cnt": 10
+    },
+    {
+     "ym": "202610",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -362267,6 +362960,10 @@
     {
      "ym": "202609",
      "cnt": 71
+    },
+    {
+     "ym": "202610",
+     "cnt": 70
     }
    ],
    "dart": [],
@@ -362996,6 +363693,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -363398,6 +364099,10 @@
     {
      "ym": "202609",
      "cnt": 20
+    },
+    {
+     "ym": "202610",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -364147,6 +364852,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -364955,6 +365664,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -365310,6 +366023,26 @@
    },
    "industries": [],
    "nps": [
+    {
+     "ym": "202511",
+     "cnt": 173
+    },
+    {
+     "ym": "202512",
+     "cnt": 172
+    },
+    {
+     "ym": "202601",
+     "cnt": 155
+    },
+    {
+     "ym": "202602",
+     "cnt": 158
+    },
+    {
+     "ym": "202603",
+     "cnt": 155
+    },
     {
      "ym": "202604",
      "cnt": 156
@@ -366082,6 +366815,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 87
     }
    ],
    "dart": [],
@@ -366434,6 +367171,10 @@
     {
      "ym": "202609",
      "cnt": 90
+    },
+    {
+     "ym": "202610",
+     "cnt": 89
     }
    ],
    "dart": [],
@@ -366775,6 +367516,10 @@
    "industries": [],
    "nps": [
     {
+     "ym": "202511",
+     "cnt": 34
+    },
+    {
      "ym": "202512",
      "cnt": 34
     },
@@ -366813,6 +367558,10 @@
     {
      "ym": "202609",
      "cnt": 34
+    },
+    {
+     "ym": "202610",
+     "cnt": 35
     }
    ],
    "dart": [],
@@ -367219,6 +367968,10 @@
     {
      "ym": "202609",
      "cnt": 460
+    },
+    {
+     "ym": "202610",
+     "cnt": 479
     }
    ],
    "dart": [],
@@ -367606,6 +368359,10 @@
     {
      "ym": "202609",
      "cnt": 36
+    },
+    {
+     "ym": "202610",
+     "cnt": 36
     }
    ],
    "dart": [],
@@ -367960,6 +368717,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 16
+    },
+    {
+     "ym": "202610",
      "cnt": 16
     }
    ],
@@ -368761,6 +369522,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -369083,6 +369848,10 @@
     {
      "ym": "202609",
      "cnt": 68
+    },
+    {
+     "ym": "202610",
+     "cnt": 64
     }
    ],
    "dart": [],
@@ -369818,412 +370587,6 @@
     {
      "bizno": "2038800529",
      "name": "(주)쿠로엔시스",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "2648137380",
-   "name": "디토닉 주식회사",
-   "ceo": "전용주",
-   "stats": {
-    "bids": 14,
-    "wins": 12,
-    "wonAmount": 8662285990,
-    "partners": 9,
-    "lastAt": "2026-10-20 11:00:00"
-   },
-   "basic": {
-    "opened": "2014-07-01",
-    "region": "경기도 성남시 분당구",
-    "address": "경기도 성남시 분당구 서현로 200-0 (서현동) 7층",
-    "employees": 75,
-    "homepage": "https://www.dtonic.io",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 84
-    },
-    {
-     "ym": "202511",
-     "cnt": 83
-    },
-    {
-     "ym": "202512",
-     "cnt": 82
-    },
-    {
-     "ym": "202601",
-     "cnt": 84
-    },
-    {
-     "ym": "202602",
-     "cnt": 87
-    },
-    {
-     "ym": "202603",
-     "cnt": 0
-    },
-    {
-     "ym": "202604",
-     "cnt": 97
-    },
-    {
-     "ym": "202605",
-     "cnt": 104
-    },
-    {
-     "ym": "202606",
-     "cnt": 105
-    },
-    {
-     "ym": "202607",
-     "cnt": 109
-    },
-    {
-     "ym": "202608",
-     "cnt": 107
-    },
-    {
-     "ym": "202609",
-     "cnt": 112
-    },
-    {
-     "ym": "202610",
-     "cnt": 122
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01760154",
-     "title": "2025년 스마트도시 데이터허브 시범솔루션 발굴사업(긴급, 협상에 의한 계약)",
-     "org": "울산광역시",
-     "amount": 979090909,
-     "openedAt": "2026-10-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1057937100,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 90,
-     "contractAmount": 952143390
-    },
-    {
-     "id": "R26BK01685562",
-     "title": "데이터허브 시범솔루션 발굴사업(경남AI관광서비스 플랫폼 구축)",
-     "org": "경상남도",
-     "amount": 1726340000,
-     "openedAt": "2026-08-31 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1898974000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1898974000
-    },
-    {
-     "id": "R26BK01579419",
-     "title": "AI 기반 도로 포트홀 검출 및 알림 서비스 구축 사업",
-     "org": "제주특별자치도",
-     "amount": 818181818,
-     "openedAt": "2026-07-08 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 30,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01582873",
-     "title": "평택시 탄소중립 도시통합 데이터허브 구축사업",
-     "org": "대지정공(주)",
-     "amount": 2146000000,
-     "openedAt": "2026-06-29 10:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 2348797000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 2348797000
-    },
-    {
-     "id": "R26BK01525711",
-     "title": "2026년 스마트도시 데이터허브 유지관리 용역",
-     "org": "제주특별자치도",
-     "amount": 154545455,
-     "openedAt": "2026-05-19 13:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 30,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01340009",
-     "title": "‘25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
-     "org": "제주특별자치도",
-     "amount": 1727272727,
-     "openedAt": "2026-03-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1900000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 40,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01183982",
-     "title": "2026년 스마트시티 데이터허브 유지관리 용역(긴급, 협상에의한계약)",
-     "org": "울산광역시",
-     "amount": 111915000,
-     "openedAt": "2025-12-09 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 116951175,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01210992",
-     "title": "2026년 역학조사지원시스템 유지관리 사업",
-     "org": "질병관리청",
-     "amount": 127272727,
-     "openedAt": "2025-12-09 12:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 14.54,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01176900",
-     "title": "2026년 충남 스마트시티 데이터 활용기반 통합 운영 및 유지관리 용역",
-     "org": "충청남도",
-     "amount": 272727273,
-     "openedAt": "2025-12-05 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 285000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 0,
-     "contractAmount": 0
-    },
-    {
-     "id": "R25BK01064939",
-     "title": "태안군 강소형 스마트시티 모험 데이터허브 연계 및 하드웨어 구축",
-     "org": "재단법인충남콘텐츠진흥원",
-     "amount": 1844545455,
-     "openedAt": "2025-10-16 17:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1629287000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241211484",
-     "title": "2025년 스마트시티 데이터허브 유지관리 용역(협상에 의한 계약, 긴급)",
-     "org": "울산광역시",
-     "amount": 111823300,
-     "openedAt": "2024-12-17 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 122366000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241133127",
-     "title": "2025년 충남 스마트시티 데이터 활용기반 통합 운영 및 유지관리 사업",
-     "org": "충청남도",
-     "amount": 310909091,
-     "openedAt": "2024-12-04 17:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240927073",
-     "title": "경상남도 스마트시티 데이터허브 구축 용역",
-     "org": "경상남도",
-     "amount": 833636364,
-     "openedAt": "2024-10-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 734333600,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240802318",
-     "title": "부산 스마트시티 데이터허브 구축사업",
-     "org": "부산광역시",
-     "amount": 654545455,
-     "openedAt": "2024-08-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 705672000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "6168181146",
-     "name": "메티스정보주식회사",
-     "count": 2,
-     "share": 40
-    },
-    {
-     "bizno": "2048651274",
-     "name": "주식회사 이노팸",
-     "count": 2,
-     "share": 18
-    },
-    {
-     "bizno": "8418800637",
-     "name": "주식회사 파로스시스템",
-     "count": 2,
-     "share": 0
-    },
-    {
-     "bizno": "6858600969",
-     "name": "주식회사에이테크",
-     "count": 1,
-     "share": 10
-    },
-    {
-     "bizno": "8738800217",
-     "name": "주식회사 무한정보기술",
-     "count": 1,
-     "share": 40
-    },
-    {
-     "bizno": "6168129946",
-     "name": "주식회사 진우소프트이노베이션",
-     "count": 1,
-     "share": 15
-    },
-    {
-     "bizno": "1138618789",
-     "name": "이노뎁(주)",
-     "count": 1,
-     "share": 30
-    },
-    {
-     "bizno": "1108170006",
-     "name": "(주)파인씨앤아이",
-     "count": 1,
-     "share": 18
-    },
-    {
-     "bizno": "2118754714",
-     "name": "(주)엔투엠",
-     "count": 1,
-     "share": 67
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1138629442",
-     "name": "주식회사 이든티앤에스",
-     "count": 2
-    },
-    {
-     "bizno": "1248172075",
-     "name": "이에스이 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "5308101983",
-     "name": "주식회사 블루스카이",
-     "count": 1
-    },
-    {
-     "bizno": "6138178017",
-     "name": "주식회사 케이시스",
-     "count": 1
-    },
-    {
-     "bizno": "8498102998",
-     "name": "주식회사 제이디원",
-     "count": 1
-    },
-    {
-     "bizno": "2208193121",
-     "name": "(주)엔텔스",
-     "count": 1
-    },
-    {
-     "bizno": "6858600969",
-     "name": "주식회사에이테크",
-     "count": 1
-    },
-    {
-     "bizno": "2148641303",
-     "name": "(주)아이티앤씨",
-     "count": 1
-    },
-    {
-     "bizno": "3178105687",
-     "name": "(주)한신정보기술",
-     "count": 1
-    },
-    {
-     "bizno": "2118641963",
-     "name": "주식회사 젠시스",
-     "count": 1
-    },
-    {
-     "bizno": "2158169556",
-     "name": "네이버시스템 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1278644587",
-     "name": "주식회사 서원정보",
      "count": 1
     }
    ]
@@ -371455,6 +371818,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -371842,6 +372209,10 @@
     {
      "ym": "202609",
      "cnt": 36
+    },
+    {
+     "ym": "202610",
+     "cnt": 37
     }
    ],
    "dart": [],
@@ -372229,6 +372600,10 @@
     {
      "ym": "202609",
      "cnt": 26
+    },
+    {
+     "ym": "202610",
+     "cnt": 28
     }
    ],
    "dart": [],
@@ -372615,6 +372990,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 29
+    },
+    {
+     "ym": "202610",
      "cnt": 29
     }
    ],
@@ -373016,6 +373395,10 @@
     {
      "ym": "202609",
      "cnt": 37
+    },
+    {
+     "ym": "202610",
+     "cnt": 37
     }
    ],
    "dart": [],
@@ -373342,6 +373725,10 @@
     {
      "ym": "202609",
      "cnt": 33
+    },
+    {
+     "ym": "202610",
+     "cnt": 34
     }
    ],
    "dart": [],
@@ -373677,6 +374064,10 @@
     {
      "ym": "202609",
      "cnt": 53
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -374064,6 +374455,10 @@
     {
      "ym": "202609",
      "cnt": 29
+    },
+    {
+     "ym": "202610",
+     "cnt": 29
     }
    ],
    "dart": [],
@@ -374389,6 +374784,10 @@
     {
      "ym": "202609",
      "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 19
     }
    ],
    "dart": [],
@@ -374720,6 +375119,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 38
+    },
+    {
+     "ym": "202610",
      "cnt": 38
     }
    ],
@@ -375092,6 +375495,10 @@
     {
      "ym": "202609",
      "cnt": 93
+    },
+    {
+     "ym": "202610",
+     "cnt": 94
     }
    ],
    "dart": [
@@ -375516,6 +375923,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 6
+    },
+    {
+     "ym": "202610",
      "cnt": 6
     }
    ],
@@ -376242,6 +376653,10 @@
     {
      "ym": "202609",
      "cnt": 15
+    },
+    {
+     "ym": "202610",
+     "cnt": 15
     }
    ],
    "dart": [],
@@ -376642,6 +377057,10 @@
     {
      "ym": "202609",
      "cnt": 7
+    },
+    {
+     "ym": "202610",
+     "cnt": 7
     }
    ],
    "dart": [],
@@ -377025,6 +377444,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 30
+    },
+    {
+     "ym": "202610",
      "cnt": 30
     }
    ],
@@ -378161,6 +378584,10 @@
     {
      "ym": "202609",
      "cnt": 11
+    },
+    {
+     "ym": "202610",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -378548,6 +378975,10 @@
     {
      "ym": "202609",
      "cnt": 7
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -378898,6 +379329,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 15
+    },
+    {
+     "ym": "202610",
      "cnt": 15
     }
    ],
@@ -379286,6 +379721,10 @@
     {
      "ym": "202609",
      "cnt": 47
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -379661,6 +380100,10 @@
     {
      "ym": "202608",
      "cnt": 0
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -380032,6 +380475,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 23
+    },
+    {
+     "ym": "202610",
      "cnt": 23
     }
    ],
@@ -380411,6 +380858,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 141
+    },
+    {
+     "ym": "202610",
      "cnt": 141
     }
    ],
@@ -381107,6 +381558,10 @@
     {
      "ym": "202609",
      "cnt": 24
+    },
+    {
+     "ym": "202610",
+     "cnt": 23
     }
    ],
    "dart": [],
@@ -381479,6 +381934,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 12
     }
    ],
    "dart": [],
@@ -381850,6 +382309,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 22
+    },
+    {
+     "ym": "202610",
      "cnt": 22
     }
    ],
@@ -382229,6 +382692,10 @@
     {
      "ym": "202609",
      "cnt": 62
+    },
+    {
+     "ym": "202610",
+     "cnt": 64
     }
    ],
    "dart": [
@@ -382660,6 +383127,10 @@
     {
      "ym": "202609",
      "cnt": 180
+    },
+    {
+     "ym": "202610",
+     "cnt": 177
     }
    ],
    "dart": [],
@@ -383039,6 +383510,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 75
+    },
+    {
+     "ym": "202610",
      "cnt": 75
     }
    ],
@@ -384634,6 +385109,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 28
     }
    ],
    "dart": [],
@@ -384965,6 +385444,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 180
+    },
+    {
+     "ym": "202610",
      "cnt": 180
     }
    ],
@@ -385338,6 +385821,10 @@
     {
      "ym": "202609",
      "cnt": 60
+    },
+    {
+     "ym": "202610",
+     "cnt": 61
     }
    ],
    "dart": [],
@@ -385741,6 +386228,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -386120,6 +386611,10 @@
     {
      "ym": "202609",
      "cnt": 65
+    },
+    {
+     "ym": "202610",
+     "cnt": 68
     }
    ],
    "dart": [],
@@ -386491,6 +386986,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 12
+    },
+    {
+     "ym": "202610",
      "cnt": 12
     }
    ],
@@ -387243,6 +387742,10 @@
     {
      "ym": "202609",
      "cnt": 167
+    },
+    {
+     "ym": "202610",
+     "cnt": 165
     }
    ],
    "dart": [],
@@ -387593,6 +388096,10 @@
     {
      "ym": "202609",
      "cnt": 61
+    },
+    {
+     "ym": "202610",
+     "cnt": 60
     }
    ],
    "dart": [],
@@ -387908,6 +388415,10 @@
     {
      "ym": "202609",
      "cnt": 17
+    },
+    {
+     "ym": "202610",
+     "cnt": 16
     }
    ],
    "dart": [],
@@ -388279,6 +388790,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
      "cnt": 4
     }
    ],
@@ -388652,6 +389167,10 @@
     {
      "ym": "202609",
      "cnt": 51
+    },
+    {
+     "ym": "202610",
+     "cnt": 42
     }
    ],
    "dart": [],
@@ -388973,6 +389492,10 @@
     {
      "ym": "202609",
      "cnt": 212
+    },
+    {
+     "ym": "202610",
+     "cnt": 214
     }
    ],
    "dart": [],
@@ -389345,6 +389868,10 @@
     {
      "ym": "202609",
      "cnt": 392
+    },
+    {
+     "ym": "202610",
+     "cnt": 397
     }
    ],
    "dart": [],
@@ -389742,6 +390269,10 @@
     {
      "ym": "202609",
      "cnt": 52
+    },
+    {
+     "ym": "202610",
+     "cnt": 51
     }
    ],
    "dart": [],
@@ -390046,6 +390577,10 @@
     {
      "ym": "202609",
      "cnt": 173
+    },
+    {
+     "ym": "202610",
+     "cnt": 172
     }
    ],
    "dart": [],
@@ -390479,6 +391014,10 @@
     {
      "ym": "202609",
      "cnt": 22
+    },
+    {
+     "ym": "202610",
+     "cnt": 22
     }
    ],
    "dart": [],
@@ -390858,6 +391397,10 @@
     {
      "ym": "202609",
      "cnt": 29
+    },
+    {
+     "ym": "202610",
+     "cnt": 28
     }
    ],
    "dart": [],
@@ -391160,6 +391703,10 @@
     {
      "ym": "202609",
      "cnt": 39
+    },
+    {
+     "ym": "202610",
+     "cnt": 38
     }
    ],
    "dart": [],
@@ -391532,6 +392079,10 @@
     {
      "ym": "202609",
      "cnt": 7
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -391904,6 +392455,10 @@
     {
      "ym": "202609",
      "cnt": 22
+    },
+    {
+     "ym": "202610",
+     "cnt": 22
     }
    ],
    "dart": [],
@@ -392226,6 +392781,10 @@
     {
      "ym": "202609",
      "cnt": 367
+    },
+    {
+     "ym": "202610",
+     "cnt": 373
     }
    ],
    "dart": [],
@@ -392583,6 +393142,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -392955,6 +393518,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 4
     }
    ],
    "dart": [],
@@ -393327,6 +393894,10 @@
     {
      "ym": "202609",
      "cnt": 109
+    },
+    {
+     "ym": "202610",
+     "cnt": 107
     }
    ],
    "dart": [],
@@ -393648,6 +394219,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 26
+    },
+    {
+     "ym": "202610",
      "cnt": 26
     }
    ],
@@ -394028,6 +394603,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -394400,6 +394979,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 17
     }
    ],
    "dart": [],
@@ -394779,6 +395362,10 @@
     {
      "ym": "202609",
      "cnt": 205
+    },
+    {
+     "ym": "202610",
+     "cnt": 203
     }
    ],
    "dart": [],
@@ -395525,6 +396112,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -395897,6 +396488,10 @@
     {
      "ym": "202609",
      "cnt": 19
+    },
+    {
+     "ym": "202610",
+     "cnt": 20
     }
    ],
    "dart": [],
@@ -396211,6 +396806,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 15
+    },
+    {
+     "ym": "202610",
      "cnt": 15
     }
    ],
@@ -396583,6 +397182,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 17
+    },
+    {
+     "ym": "202610",
      "cnt": 17
     }
    ],
@@ -396963,6 +397566,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -397671,6 +398278,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -398042,6 +398653,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -398415,6 +399030,10 @@
     {
      "ym": "202609",
      "cnt": 44
+    },
+    {
+     "ym": "202610",
+     "cnt": 44
     }
    ],
    "dart": [],
@@ -398731,6 +399350,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 13
+    },
+    {
+     "ym": "202610",
      "cnt": 13
     }
    ],
@@ -399052,6 +399675,10 @@
     {
      "ym": "202609",
      "cnt": 102
+    },
+    {
+     "ym": "202610",
+     "cnt": 101
     }
    ],
    "dart": [
@@ -399735,6 +400362,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 6
+    },
+    {
+     "ym": "202610",
      "cnt": 6
     }
    ],
@@ -400442,6 +401073,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -400799,6 +401434,10 @@
     {
      "ym": "202609",
      "cnt": 65
+    },
+    {
+     "ym": "202610",
+     "cnt": 67
     }
    ],
    "dart": [],
@@ -401156,6 +401795,10 @@
     {
      "ym": "202609",
      "cnt": 21
+    },
+    {
+     "ym": "202610",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -401494,6 +402137,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 26
+    },
+    {
+     "ym": "202610",
      "cnt": 26
     }
    ],
@@ -401869,6 +402516,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -402524,6 +403175,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -402881,6 +403536,10 @@
     {
      "ym": "202609",
      "cnt": 166
+    },
+    {
+     "ym": "202610",
+     "cnt": 165
     }
    ],
    "dart": [
@@ -403211,6 +403870,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -403523,6 +404186,10 @@
    "nps": [
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -403881,6 +404548,10 @@
     {
      "ym": "202609",
      "cnt": 36
+    },
+    {
+     "ym": "202610",
+     "cnt": 38
     }
    ],
    "dart": [],
@@ -404192,6 +404863,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
      "cnt": 4
     }
    ],
@@ -405954,6 +406629,10 @@
     {
      "ym": "202609",
      "cnt": 10
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -406310,6 +406989,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 7
+    },
+    {
+     "ym": "202610",
      "cnt": 7
     }
    ],
@@ -406668,6 +407351,10 @@
     {
      "ym": "202609",
      "cnt": 37
+    },
+    {
+     "ym": "202610",
+     "cnt": 35
     }
    ],
    "dart": [],
@@ -407032,6 +407719,10 @@
     {
      "ym": "202609",
      "cnt": 28
+    },
+    {
+     "ym": "202610",
+     "cnt": 27
     }
    ],
    "dart": [],
@@ -407347,6 +408038,10 @@
     {
      "ym": "202609",
      "cnt": 48
+    },
+    {
+     "ym": "202610",
+     "cnt": 47
     }
    ],
    "dart": [],
@@ -407696,6 +408391,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 28
+    },
+    {
+     "ym": "202610",
      "cnt": 28
     }
    ],
@@ -408060,6 +408759,10 @@
     {
      "ym": "202609",
      "cnt": 19
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
     }
    ],
    "dart": [],
@@ -408417,6 +409120,10 @@
     {
      "ym": "202609",
      "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -408692,6 +409399,10 @@
     {
      "ym": "202609",
      "cnt": 26
+    },
+    {
+     "ym": "202610",
+     "cnt": 24
     }
    ],
    "dart": [],
@@ -409049,6 +409760,10 @@
     {
      "ym": "202609",
      "cnt": 103
+    },
+    {
+     "ym": "202610",
+     "cnt": 102
     }
    ],
    "dart": [],
@@ -409350,6 +410065,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 26
+    },
+    {
+     "ym": "202610",
      "cnt": 26
     }
    ],
@@ -409976,6 +410695,10 @@
     {
      "ym": "202609",
      "cnt": 43
+    },
+    {
+     "ym": "202610",
+     "cnt": 42
     }
    ],
    "dart": [],
@@ -410306,6 +411029,10 @@
     {
      "ym": "202609",
      "cnt": 54
+    },
+    {
+     "ym": "202610",
+     "cnt": 56
     }
    ],
    "dart": [],
@@ -410688,6 +411415,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -411035,6 +411766,10 @@
     {
      "ym": "202609",
      "cnt": 40
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -411391,6 +412126,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 12
+    },
+    {
+     "ym": "202610",
      "cnt": 12
     }
    ],
@@ -411749,6 +412488,10 @@
     {
      "ym": "202609",
      "cnt": 85
+    },
+    {
+     "ym": "202610",
+     "cnt": 85
     }
    ],
    "dart": [],
@@ -412099,6 +412842,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 34
+    },
+    {
+     "ym": "202610",
      "cnt": 34
     }
    ],
@@ -412769,6 +413516,10 @@
     {
      "ym": "202609",
      "cnt": 35
+    },
+    {
+     "ym": "202610",
+     "cnt": 35
     }
    ],
    "dart": [],
@@ -413126,6 +413877,10 @@
     {
      "ym": "202609",
      "cnt": 17
+    },
+    {
+     "ym": "202610",
+     "cnt": 17
     }
    ],
    "dart": [],
@@ -413415,6 +414170,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 20
+    },
+    {
+     "ym": "202610",
      "cnt": 20
     }
    ],
@@ -413772,6 +414531,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 11
+    },
+    {
+     "ym": "202610",
      "cnt": 11
     }
    ],
@@ -414450,6 +415213,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -414807,6 +415574,10 @@
     {
      "ym": "202609",
      "cnt": 10
+    },
+    {
+     "ym": "202610",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -415163,6 +415934,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 20
+    },
+    {
+     "ym": "202610",
      "cnt": 20
     }
    ],
@@ -416110,6 +416885,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -416467,6 +417246,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -416820,6 +417603,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -417502,6 +418289,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -417863,6 +418654,10 @@
     {
      "ym": "202609",
      "cnt": 7
+    },
+    {
+     "ym": "202610",
+     "cnt": 7
     }
    ],
    "dart": [],
@@ -418205,6 +419000,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -418547,6 +419346,10 @@
     {
      "ym": "202609",
      "cnt": 7
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -418889,6 +419692,10 @@
     {
      "ym": "202609",
      "cnt": 16
+    },
+    {
+     "ym": "202610",
+     "cnt": 16
     }
    ],
    "dart": [],
@@ -419174,6 +419981,10 @@
     {
      "ym": "202609",
      "cnt": 41
+    },
+    {
+     "ym": "202610",
+     "cnt": 42
     }
    ],
    "dart": [],
@@ -419869,6 +420680,10 @@
     {
      "ym": "202609",
      "cnt": 17
+    },
+    {
+     "ym": "202610",
+     "cnt": 17
     }
    ],
    "dart": [],
@@ -420143,6 +420958,10 @@
     {
      "ym": "202609",
      "cnt": 86
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -420504,6 +421323,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -420845,6 +421668,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 20
+    },
+    {
+     "ym": "202610",
      "cnt": 20
     }
    ],
@@ -421188,6 +422015,10 @@
     {
      "ym": "202609",
      "cnt": 41
+    },
+    {
+     "ym": "202610",
+     "cnt": 42
     }
    ],
    "dart": [],
@@ -421555,6 +422386,10 @@
     {
      "ym": "202609",
      "cnt": 84
+    },
+    {
+     "ym": "202610",
+     "cnt": 83
     }
    ],
    "dart": [],
@@ -421839,6 +422674,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 16
+    },
+    {
+     "ym": "202610",
      "cnt": 16
     }
    ],
@@ -422181,6 +423020,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 18
+    },
+    {
+     "ym": "202610",
      "cnt": 18
     }
    ],
@@ -423823,6 +424666,10 @@
     {
      "ym": "202609",
      "cnt": 32
+    },
+    {
+     "ym": "202610",
+     "cnt": 31
     }
    ],
    "dart": [],
@@ -424176,6 +425023,10 @@
     {
      "ym": "202609",
      "cnt": 66
+    },
+    {
+     "ym": "202610",
+     "cnt": 67
     }
    ],
    "dart": [],
@@ -424507,6 +425358,10 @@
     {
      "ym": "202609",
      "cnt": 133
+    },
+    {
+     "ym": "202610",
+     "cnt": 130
     }
    ],
    "dart": [],
@@ -424847,6 +425702,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -425111,6 +425970,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 10
+    },
+    {
+     "ym": "202610",
      "cnt": 10
     }
    ],
@@ -425784,6 +426647,10 @@
     {
      "ym": "202609",
      "cnt": 81
+    },
+    {
+     "ym": "202610",
+     "cnt": 83
     }
    ],
    "dart": [],
@@ -426205,6 +427072,10 @@
     {
      "ym": "202609",
      "cnt": 17
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
     }
    ],
    "dart": [],
@@ -426554,6 +427425,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -426863,6 +427738,10 @@
     {
      "ym": "202609",
      "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
     }
    ],
    "dart": [],
@@ -427153,6 +428032,10 @@
     {
      "ym": "202609",
      "cnt": 102
+    },
+    {
+     "ym": "202610",
+     "cnt": 98
     }
    ],
    "dart": [],
@@ -427480,6 +428363,10 @@
     {
      "ym": "202609",
      "cnt": 25
+    },
+    {
+     "ym": "202610",
+     "cnt": 24
     }
    ],
    "dart": [],
@@ -427859,6 +428746,10 @@
     {
      "ym": "202609",
      "cnt": 13
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -428200,6 +429091,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 14
+    },
+    {
+     "ym": "202610",
      "cnt": 14
     }
    ],
@@ -428543,6 +429438,10 @@
     {
      "ym": "202609",
      "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
     }
    ],
    "dart": [],
@@ -428876,6 +429775,10 @@
     {
      "ym": "202609",
      "cnt": 10
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -429218,6 +430121,10 @@
     {
      "ym": "202609",
      "cnt": 24
+    },
+    {
+     "ym": "202610",
+     "cnt": 23
     }
    ],
    "dart": [],
@@ -429525,6 +430432,10 @@
     {
      "ym": "202609",
      "cnt": 145
+    },
+    {
+     "ym": "202610",
+     "cnt": 151
     }
    ],
    "dart": [
@@ -429908,6 +430819,10 @@
     {
      "ym": "202609",
      "cnt": 137
+    },
+    {
+     "ym": "202610",
+     "cnt": 135
     }
    ],
    "dart": [],
@@ -430220,6 +431135,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 12
+    },
+    {
+     "ym": "202610",
      "cnt": 12
     }
    ],
@@ -430548,6 +431467,10 @@
     {
      "ym": "202609",
      "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 19
     }
    ],
    "dart": [],
@@ -431190,6 +432113,10 @@
     {
      "ym": "202609",
      "cnt": 313
+    },
+    {
+     "ym": "202610",
+     "cnt": 314
     }
    ],
    "dart": [],
@@ -431531,6 +432458,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 148
+    },
+    {
+     "ym": "202610",
      "cnt": 148
     }
    ],
@@ -431915,6 +432846,10 @@
     {
      "ym": "202609",
      "cnt": 55
+    },
+    {
+     "ym": "202610",
+     "cnt": 56
     }
    ],
    "dart": [],
@@ -432264,6 +433199,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -432605,6 +433544,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 5
+    },
+    {
+     "ym": "202610",
      "cnt": 5
     }
    ],
@@ -432955,6 +433898,10 @@
     {
      "ym": "202609",
      "cnt": 143
+    },
+    {
+     "ym": "202610",
+     "cnt": 142
     }
    ],
    "dart": [
@@ -433325,6 +434272,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -433667,6 +434618,10 @@
     {
      "ym": "202609",
      "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -433946,6 +434901,10 @@
     {
      "ym": "202609",
      "cnt": 27
+    },
+    {
+     "ym": "202610",
+     "cnt": 27
     }
    ],
    "dart": [],
@@ -434204,6 +435163,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 27
+    },
+    {
+     "ym": "202610",
      "cnt": 27
     }
    ],
@@ -434545,6 +435508,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 249
+    },
+    {
+     "ym": "202610",
      "cnt": 249
     }
    ],
@@ -434888,6 +435855,10 @@
     {
      "ym": "202609",
      "cnt": 30
+    },
+    {
+     "ym": "202610",
+     "cnt": 30
     }
    ],
    "dart": [],
@@ -435229,6 +436200,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 6
+    },
+    {
+     "ym": "202610",
      "cnt": 6
     }
    ],
@@ -435572,6 +436547,10 @@
     {
      "ym": "202609",
      "cnt": 34
+    },
+    {
+     "ym": "202610",
+     "cnt": 35
     }
    ],
    "dart": [],
@@ -435922,6 +436901,10 @@
     {
      "ym": "202609",
      "cnt": 15
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -436857,6 +437840,10 @@
     {
      "ym": "202609",
      "cnt": 11
+    },
+    {
+     "ym": "202610",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -437198,6 +438185,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
      "cnt": 4
     }
    ],
@@ -437541,6 +438532,10 @@
     {
      "ym": "202609",
      "cnt": 29
+    },
+    {
+     "ym": "202610",
+     "cnt": 30
     }
    ],
    "dart": [],
@@ -437883,6 +438878,10 @@
     {
      "ym": "202609",
      "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -438215,6 +439214,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -438540,6 +439543,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 6
+    },
+    {
+     "ym": "202610",
      "cnt": 6
     }
    ],
@@ -438868,6 +439875,10 @@
     {
      "ym": "202609",
      "cnt": 13
+    },
+    {
+     "ym": "202610",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -439194,6 +440205,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 5
+    },
+    {
+     "ym": "202610",
      "cnt": 5
     }
    ],
@@ -439522,6 +440537,10 @@
     {
      "ym": "202609",
      "cnt": 26
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
     }
    ],
    "dart": [],
@@ -439868,6 +440887,10 @@
     {
      "ym": "202609",
      "cnt": 33
+    },
+    {
+     "ym": "202610",
+     "cnt": 33
     }
    ],
    "dart": [],
@@ -440121,6 +441144,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 11
+    },
+    {
+     "ym": "202610",
      "cnt": 11
     }
    ],
@@ -441005,6 +442032,10 @@
     {
      "ym": "202609",
      "cnt": 16
+    },
+    {
+     "ym": "202610",
+     "cnt": 15
     }
    ],
    "dart": [],
@@ -441332,6 +442363,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 4
     }
    ],
    "dart": [],
@@ -441654,6 +442689,10 @@
     {
      "ym": "202609",
      "cnt": 22
+    },
+    {
+     "ym": "202610",
+     "cnt": 22
     }
    ],
    "dart": [],
@@ -441904,6 +442943,10 @@
     {
      "ym": "202609",
      "cnt": 31
+    },
+    {
+     "ym": "202610",
+     "cnt": 30
     }
    ],
    "dart": [],
@@ -444477,6 +445520,10 @@
     {
      "ym": "202609",
      "cnt": 32
+    },
+    {
+     "ym": "202610",
+     "cnt": 32
     }
    ],
    "dart": [],
@@ -444778,6 +445825,10 @@
     {
      "ym": "202609",
      "cnt": 91
+    },
+    {
+     "ym": "202610",
+     "cnt": 94
     }
    ],
    "dart": [],
@@ -445022,6 +446073,10 @@
     {
      "ym": "202609",
      "cnt": 68
+    },
+    {
+     "ym": "202610",
+     "cnt": 66
     }
    ],
    "dart": [],
@@ -445374,6 +446429,10 @@
     {
      "ym": "202609",
      "cnt": 16
+    },
+    {
+     "ym": "202610",
+     "cnt": 17
     }
    ],
    "dart": [],
@@ -445738,6 +446797,10 @@
     {
      "ym": "202609",
      "cnt": 29
+    },
+    {
+     "ym": "202610",
+     "cnt": 33
     }
    ],
    "dart": [],
@@ -446060,6 +447123,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 34
+    },
+    {
+     "ym": "202610",
      "cnt": 34
     }
    ],
@@ -446401,6 +447468,10 @@
     {
      "ym": "202609",
      "cnt": 597
+    },
+    {
+     "ym": "202610",
+     "cnt": 570
     }
    ],
    "dart": [],
@@ -446683,6 +447754,10 @@
     {
      "ym": "202609",
      "cnt": 140
+    },
+    {
+     "ym": "202610",
+     "cnt": 132
     }
    ],
    "dart": [],
@@ -446971,6 +448046,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -447278,6 +448357,10 @@
     {
      "ym": "202609",
      "cnt": 19
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
     }
    ],
    "dart": [],
@@ -447551,6 +448634,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -447879,6 +448966,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -448155,6 +449246,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 25
+    },
+    {
+     "ym": "202610",
      "cnt": 25
     }
    ],
@@ -448466,6 +449561,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 29
+    },
+    {
+     "ym": "202610",
      "cnt": 29
     }
    ],
@@ -449105,6 +450204,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -449439,6 +450542,10 @@
     {
      "ym": "202609",
      "cnt": 54
+    },
+    {
+     "ym": "202610",
+     "cnt": 54
     }
    ],
    "dart": [],
@@ -449754,6 +450861,10 @@
     {
      "ym": "202609",
      "cnt": 11
+    },
+    {
+     "ym": "202610",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -450081,6 +451192,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -450408,6 +451523,10 @@
     {
      "ym": "202609",
      "cnt": 32
+    },
+    {
+     "ym": "202610",
+     "cnt": 31
     }
    ],
    "dart": [],
@@ -450666,6 +451785,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 27
+    },
+    {
+     "ym": "202610",
      "cnt": 27
     }
    ],
@@ -450963,6 +452086,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 17
+    },
+    {
+     "ym": "202610",
      "cnt": 17
     }
    ],
@@ -451290,6 +452417,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 19
+    },
+    {
+     "ym": "202610",
      "cnt": 19
     }
    ],
@@ -451625,6 +452756,10 @@
     {
      "ym": "202609",
      "cnt": 69
+    },
+    {
+     "ym": "202610",
+     "cnt": 70
     }
    ],
    "dart": [],
@@ -451959,6 +453094,10 @@
     {
      "ym": "202609",
      "cnt": 64
+    },
+    {
+     "ym": "202610",
+     "cnt": 64
     }
    ],
    "dart": [],
@@ -452222,6 +453361,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 9
+    },
+    {
+     "ym": "202610",
      "cnt": 9
     }
    ],
@@ -452550,6 +453693,10 @@
     {
      "ym": "202609",
      "cnt": 99
+    },
+    {
+     "ym": "202610",
+     "cnt": 102
     }
    ],
    "dart": [
@@ -452905,6 +454052,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -453232,6 +454383,10 @@
     {
      "ym": "202609",
      "cnt": 44
+    },
+    {
+     "ym": "202610",
+     "cnt": 44
     }
    ],
    "dart": [],
@@ -453523,6 +454678,10 @@
     {
      "ym": "202609",
      "cnt": 56
+    },
+    {
+     "ym": "202610",
+     "cnt": 51
     }
    ],
    "dart": [],
@@ -453850,6 +455009,10 @@
     {
      "ym": "202609",
      "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 19
     }
    ],
    "dart": [],
@@ -454746,6 +455909,10 @@
     {
      "ym": "202609",
      "cnt": 11
+    },
+    {
+     "ym": "202610",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -455072,6 +456239,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 13
+    },
+    {
+     "ym": "202610",
      "cnt": 13
     }
    ],
@@ -455400,6 +456571,10 @@
     {
      "ym": "202609",
      "cnt": 21
+    },
+    {
+     "ym": "202610",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -455643,6 +456818,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 42
+    },
+    {
+     "ym": "202610",
      "cnt": 42
     }
    ],
@@ -455971,6 +457150,10 @@
     {
      "ym": "202609",
      "cnt": 25
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
     }
    ],
    "dart": [],
@@ -456298,6 +457481,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 12
     }
    ],
    "dart": [],
@@ -456624,6 +457811,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 8
+    },
+    {
+     "ym": "202610",
      "cnt": 8
     }
    ],
@@ -456965,6 +458156,10 @@
     {
      "ym": "202609",
      "cnt": 31
+    },
+    {
+     "ym": "202610",
+     "cnt": 31
     }
    ],
    "dart": [],
@@ -457294,6 +458489,10 @@
     {
      "ym": "202609",
      "cnt": 53
+    },
+    {
+     "ym": "202610",
+     "cnt": 51
     }
    ],
    "dart": [],
@@ -457565,6 +458764,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
      "cnt": 4
     }
    ],
@@ -457893,6 +459096,10 @@
     {
      "ym": "202609",
      "cnt": 84
+    },
+    {
+     "ym": "202610",
+     "cnt": 83
     }
    ],
    "dart": [],
@@ -458226,6 +459433,10 @@
     {
      "ym": "202609",
      "cnt": 0
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -458553,6 +459764,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -458848,6 +460063,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -459174,6 +460393,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 38
+    },
+    {
+     "ym": "202610",
      "cnt": 38
     }
    ],
@@ -459502,6 +460725,10 @@
     {
      "ym": "202609",
      "cnt": 10
+    },
+    {
+     "ym": "202610",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -459829,6 +461056,10 @@
     {
      "ym": "202609",
      "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -460155,6 +461386,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
      "cnt": 4
     }
    ],
@@ -461697,6 +462932,10 @@
     {
      "ym": "202609",
      "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 7
     }
    ],
    "dart": [],
@@ -461973,6 +463212,10 @@
     {
      "ym": "202609",
      "cnt": 35
+    },
+    {
+     "ym": "202610",
+     "cnt": 33
     }
    ],
    "dart": [],
@@ -462473,6 +463716,10 @@
     {
      "ym": "202609",
      "cnt": 12
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -462784,6 +464031,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 10
+    },
+    {
+     "ym": "202610",
      "cnt": 10
     }
    ],
@@ -463097,6 +464348,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -463408,6 +464663,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 13
+    },
+    {
+     "ym": "202610",
      "cnt": 13
     }
    ],
@@ -463721,6 +464980,10 @@
     {
      "ym": "202609",
      "cnt": 13
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -463951,6 +465214,10 @@
     {
      "ym": "202609",
      "cnt": 20
+    },
+    {
+     "ym": "202610",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -464262,6 +465529,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 9
+    },
+    {
+     "ym": "202610",
      "cnt": 9
     }
    ],
@@ -465150,6 +466421,10 @@
     {
      "ym": "202609",
      "cnt": 188
+    },
+    {
+     "ym": "202610",
+     "cnt": 187
     }
    ],
    "dart": [],
@@ -465462,6 +466737,10 @@
     {
      "ym": "202609",
      "cnt": 139
+    },
+    {
+     "ym": "202610",
+     "cnt": 135
     }
    ],
    "dart": [],
@@ -465781,6 +467060,10 @@
     {
      "ym": "202609",
      "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 19
     }
    ],
    "dart": [],
@@ -466093,6 +467376,10 @@
     {
      "ym": "202609",
      "cnt": 23
+    },
+    {
+     "ym": "202610",
+     "cnt": 24
     }
    ],
    "dart": [],
@@ -466335,6 +467622,10 @@
     {
      "ym": "202609",
      "cnt": 75
+    },
+    {
+     "ym": "202610",
+     "cnt": 76
     }
    ],
    "dart": [],
@@ -466876,6 +468167,10 @@
     {
      "ym": "202609",
      "cnt": 11
+    },
+    {
+     "ym": "202610",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -467195,6 +468490,10 @@
     {
      "ym": "202609",
      "cnt": 53
+    },
+    {
+     "ym": "202610",
+     "cnt": 52
     }
    ],
    "dart": [],
@@ -467507,6 +468806,10 @@
     {
      "ym": "202609",
      "cnt": 51
+    },
+    {
+     "ym": "202610",
+     "cnt": 49
     }
    ],
    "dart": [],
@@ -467818,6 +469121,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 19
+    },
+    {
+     "ym": "202610",
      "cnt": 19
     }
    ],
@@ -468131,6 +469438,10 @@
     {
      "ym": "202609",
      "cnt": 40
+    },
+    {
+     "ym": "202610",
+     "cnt": 41
     }
    ],
    "dart": [],
@@ -468449,6 +469760,10 @@
     {
      "ym": "202609",
      "cnt": 31
+    },
+    {
+     "ym": "202610",
+     "cnt": 31
     }
    ],
    "dart": [],
@@ -468761,6 +470076,10 @@
     {
      "ym": "202609",
      "cnt": 59
+    },
+    {
+     "ym": "202610",
+     "cnt": 65
     }
    ],
    "dart": [],
@@ -469072,6 +470391,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 12
+    },
+    {
+     "ym": "202610",
      "cnt": 12
     }
    ],
@@ -470849,6 +472172,10 @@
     {
      "ym": "202609",
      "cnt": 36
+    },
+    {
+     "ym": "202610",
+     "cnt": 38
     }
    ],
    "dart": [],
@@ -471161,6 +472488,10 @@
     {
      "ym": "202609",
      "cnt": 67
+    },
+    {
+     "ym": "202610",
+     "cnt": 68
     }
    ],
    "dart": [],
@@ -471486,6 +472817,10 @@
     {
      "ym": "202609",
      "cnt": 94
+    },
+    {
+     "ym": "202610",
+     "cnt": 94
     }
    ],
    "dart": [],
@@ -471747,6 +473082,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 25
+    },
+    {
+     "ym": "202610",
      "cnt": 25
     }
    ],
@@ -472046,6 +473385,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 32
+    },
+    {
+     "ym": "202610",
      "cnt": 32
     }
    ],
@@ -472368,6 +473711,10 @@
     {
      "ym": "202609",
      "cnt": 30
+    },
+    {
+     "ym": "202610",
+     "cnt": 23
     }
    ],
    "dart": [],
@@ -472680,6 +474027,10 @@
     {
      "ym": "202609",
      "cnt": 72
+    },
+    {
+     "ym": "202610",
+     "cnt": 75
     }
    ],
    "dart": [],
@@ -472948,6 +474299,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 24
+    },
+    {
+     "ym": "202610",
      "cnt": 24
     }
    ],
@@ -473268,6 +474623,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -473469,6 +474828,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 16
+    },
+    {
+     "ym": "202610",
      "cnt": 16
     }
    ],
@@ -473762,6 +475125,10 @@
     {
      "ym": "202609",
      "cnt": 86
+    },
+    {
+     "ym": "202610",
+     "cnt": 87
     }
    ],
    "dart": [],
@@ -474081,6 +475448,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -474307,6 +475678,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 10
+    },
+    {
+     "ym": "202610",
      "cnt": 10
     }
    ],
@@ -474883,6 +476258,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -475195,6 +476574,10 @@
     {
      "ym": "202609",
      "cnt": 368
+    },
+    {
+     "ym": "202610",
+     "cnt": 364
     }
    ],
    "dart": [
@@ -475510,6 +476893,10 @@
     {
      "ym": "202609",
      "cnt": 22
+    },
+    {
+     "ym": "202610",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -475784,6 +477171,10 @@
     {
      "ym": "202609",
      "cnt": 27
+    },
+    {
+     "ym": "202610",
+     "cnt": 26
     }
    ],
    "dart": [],
@@ -476045,6 +477436,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 14
+    },
+    {
+     "ym": "202610",
      "cnt": 14
     }
    ],
@@ -476319,6 +477714,18 @@
    "industries": [],
    "nps": [
     {
+     "ym": "202511",
+     "cnt": 49
+    },
+    {
+     "ym": "202512",
+     "cnt": 49
+    },
+    {
+     "ym": "202601",
+     "cnt": 38
+    },
+    {
      "ym": "202602",
      "cnt": 37
     },
@@ -476349,6 +477756,10 @@
     {
      "ym": "202609",
      "cnt": 39
+    },
+    {
+     "ym": "202610",
+     "cnt": 38
     }
    ],
    "dart": [],
@@ -476660,6 +478071,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 69
+    },
+    {
+     "ym": "202610",
      "cnt": 69
     }
    ],
@@ -476986,6 +478401,10 @@
     {
      "ym": "202609",
      "cnt": 26
+    },
+    {
+     "ym": "202610",
+     "cnt": 26
     }
    ],
    "dart": [],
@@ -477298,6 +478717,10 @@
     {
      "ym": "202609",
      "cnt": 60
+    },
+    {
+     "ym": "202610",
+     "cnt": 58
     }
    ],
    "dart": [],
@@ -477609,6 +479032,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 7
+    },
+    {
+     "ym": "202610",
      "cnt": 7
     }
    ],
@@ -477922,6 +479349,10 @@
     {
      "ym": "202609",
      "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -478229,6 +479660,10 @@
     {
      "ym": "202609",
      "cnt": 158
+    },
+    {
+     "ym": "202610",
+     "cnt": 155
     }
    ],
    "dart": [
@@ -478509,6 +479944,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -478762,6 +480201,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 10
+    },
+    {
+     "ym": "202610",
      "cnt": 10
     }
    ],
@@ -479075,6 +480518,10 @@
     {
      "ym": "202609",
      "cnt": 51
+    },
+    {
+     "ym": "202610",
+     "cnt": 52
     }
    ],
    "dart": [],
@@ -479315,6 +480762,10 @@
     {
      "ym": "202609",
      "cnt": 21
+    },
+    {
+     "ym": "202610",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -479532,6 +480983,10 @@
     {
      "ym": "202609",
      "cnt": 22
+    },
+    {
+     "ym": "202610",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -479863,6 +481318,10 @@
     {
      "ym": "202609",
      "cnt": 26
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
     }
    ],
    "dart": [],
@@ -480130,6 +481589,10 @@
     {
      "ym": "202609",
      "cnt": 255
+    },
+    {
+     "ym": "202610",
+     "cnt": 249
     }
    ],
    "dart": [],
@@ -480403,6 +481866,10 @@
     {
      "ym": "202609",
      "cnt": 98
+    },
+    {
+     "ym": "202610",
+     "cnt": 106
     }
    ],
    "dart": [],
@@ -480721,6 +482188,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 39
+    },
+    {
+     "ym": "202610",
      "cnt": 39
     }
    ],
@@ -481059,6 +482530,10 @@
     {
      "ym": "202609",
      "cnt": 56
+    },
+    {
+     "ym": "202610",
+     "cnt": 56
     }
    ],
    "dart": [],
@@ -481371,6 +482846,10 @@
     {
      "ym": "202609",
      "cnt": 53
+    },
+    {
+     "ym": "202610",
+     "cnt": 50
     }
    ],
    "dart": [],
@@ -481647,6 +483126,10 @@
     {
      "ym": "202609",
      "cnt": 20
+    },
+    {
+     "ym": "202610",
+     "cnt": 19
     }
    ],
    "dart": [],
@@ -481954,6 +483437,10 @@
     {
      "ym": "202609",
      "cnt": 127
+    },
+    {
+     "ym": "202610",
+     "cnt": 128
     }
    ],
    "dart": [],
@@ -482234,6 +483721,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 20
+    },
+    {
+     "ym": "202610",
      "cnt": 20
     }
    ],
@@ -482560,6 +484051,10 @@
     {
      "ym": "202609",
      "cnt": 109
+    },
+    {
+     "ym": "202610",
+     "cnt": 117
     }
    ],
    "dart": [],
@@ -482891,6 +484386,10 @@
     {
      "ym": "202609",
      "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -483210,6 +484709,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -483522,6 +485025,10 @@
     {
      "ym": "202609",
      "cnt": 5
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -483834,6 +485341,10 @@
     {
      "ym": "202609",
      "cnt": 25
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
     }
    ],
    "dart": [],
@@ -484131,6 +485642,10 @@
     {
      "ym": "202609",
      "cnt": 48
+    },
+    {
+     "ym": "202610",
+     "cnt": 48
     }
    ],
    "dart": [],
@@ -484382,6 +485897,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
      "cnt": 3
     }
    ],
@@ -484744,6 +486263,10 @@
     {
      "ym": "202609",
      "cnt": 26
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
     }
    ],
    "dart": [],
@@ -484972,6 +486495,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 31
+    },
+    {
+     "ym": "202610",
      "cnt": 31
     }
    ],
@@ -485238,6 +486765,10 @@
     {
      "ym": "202609",
      "cnt": 81
+    },
+    {
+     "ym": "202610",
+     "cnt": 81
     }
    ],
    "dart": [],
@@ -485461,6 +486992,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 11
+    },
+    {
+     "ym": "202610",
      "cnt": 11
     }
    ],
@@ -485706,6 +487241,10 @@
     {
      "ym": "202609",
      "cnt": 71
+    },
+    {
+     "ym": "202610",
+     "cnt": 72
     }
    ],
    "dart": [],
@@ -486017,6 +487556,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
      "cnt": 4
     }
    ],
@@ -486330,6 +487873,10 @@
     {
      "ym": "202609",
      "cnt": 6
+    },
+    {
+     "ym": "202610",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -486638,6 +488185,10 @@
     {
      "ym": "202609",
      "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -486933,6 +488484,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 5
+    },
+    {
+     "ym": "202610",
      "cnt": 5
     }
    ],
@@ -487246,6 +488801,10 @@
     {
      "ym": "202609",
      "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 15
     }
    ],
    "dart": [],
@@ -487558,6 +489117,10 @@
     {
      "ym": "202609",
      "cnt": 36
+    },
+    {
+     "ym": "202610",
+     "cnt": 36
     }
    ],
    "dart": [],
@@ -487794,6 +489357,10 @@
     },
     {
      "ym": "202609",
+     "cnt": 22
+    },
+    {
+     "ym": "202610",
      "cnt": 22
     }
    ],
@@ -488061,11 +489628,47 @@
    "industries": [],
    "nps": [
     {
+     "ym": "202512",
+     "cnt": 11
+    },
+    {
+     "ym": "202601",
+     "cnt": 11
+    },
+    {
+     "ym": "202602",
+     "cnt": 11
+    },
+    {
+     "ym": "202603",
+     "cnt": 11
+    },
+    {
+     "ym": "202604",
+     "cnt": 11
+    },
+    {
+     "ym": "202605",
+     "cnt": 11
+    },
+    {
+     "ym": "202606",
+     "cnt": 11
+    },
+    {
+     "ym": "202607",
+     "cnt": 11
+    },
+    {
      "ym": "202608",
      "cnt": 11
     },
     {
      "ym": "202609",
+     "cnt": 11
+    },
+    {
+     "ym": "202610",
      "cnt": 11
     }
    ],
@@ -566303,6 +567906,203 @@
     {
      "bizno": "6078151293",
      "name": "앤시정보기술주식회사",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "2018198106",
+   "name": "카파정보기술(주)",
+   "ceo": "이정필",
+   "stats": {
+    "bids": 6,
+    "wins": 1,
+    "wonAmount": 119790000,
+    "partners": 0,
+    "lastAt": "2026-12-01 19:00:00"
+   },
+   "basic": {
+    "opened": "2006-08-01",
+    "region": "서울특별시 마포구",
+    "address": "서울특별시 마포구 독막로 331 (도화동, 마스터즈타워) 17층 1707호",
+    "employees": 9,
+    "homepage": "www.hellokappa.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202511",
+     "cnt": 8
+    },
+    {
+     "ym": "202512",
+     "cnt": 8
+    },
+    {
+     "ym": "202601",
+     "cnt": 8
+    },
+    {
+     "ym": "202602",
+     "cnt": 7
+    },
+    {
+     "ym": "202603",
+     "cnt": 7
+    },
+    {
+     "ym": "202604",
+     "cnt": 8
+    },
+    {
+     "ym": "202605",
+     "cnt": 8
+    },
+    {
+     "ym": "202606",
+     "cnt": 8
+    },
+    {
+     "ym": "202607",
+     "cnt": 8
+    },
+    {
+     "ym": "202608",
+     "cnt": 8
+    },
+    {
+     "ym": "202609",
+     "cnt": 8
+    },
+    {
+     "ym": "202610",
+     "cnt": 9
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01845319",
+     "title": "이천시 자체 클라우드 및 통합백업시스템 구축 사업",
+     "org": "경기도 이천시",
+     "amount": 669711673,
+     "openedAt": "2026-12-01 19:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 704110000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01215872",
+     "title": "(보존관리과) 2026년 RFID기록물관리시스템 유지관리 사업",
+     "org": "행정안전부 국가기록원",
+     "amount": 110000000,
+     "openedAt": "2025-12-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 110880000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00923566",
+     "title": "(보존관리과) 국가기록원 성남분원 RFID시스템 교체 2차 사업",
+     "org": "행정안전부 국가기록원",
+     "amount": 172636364,
+     "openedAt": "2025-07-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 189750000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241119276",
+     "title": "(보존관리과) 2025년 RFID기록물관리시스템 유지관리",
+     "org": "행정안전부 국가기록원",
+     "amount": 109090909,
+     "openedAt": "2024-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 119790000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240340214",
+     "title": "(보존관리과) 나라기록관 RFID시스템 노후장비 교체사업",
+     "org": "행정안전부 국가기록원",
+     "amount": 313636364,
+     "openedAt": "2024-04-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 344800000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240306199",
+     "title": "대통령기록관 RFID시스템 노후장비 교체",
+     "org": "행정안전부 대통령기록관",
+     "amount": 525454545,
+     "openedAt": "2024-04-02 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "2118697088",
+     "name": "(주)가온아이",
+     "count": 5
+    },
+    {
+     "bizno": "5108601378",
+     "name": "주식회사 이노테나",
+     "count": 2
+    },
+    {
+     "bizno": "2118848878",
+     "name": "보아스소프트주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "1238170036",
+     "name": "주식회사 앤로보틱스",
+     "count": 2
+    },
+    {
+     "bizno": "1388162921",
+     "name": "주식회사튠시스템",
+     "count": 1
+    },
+    {
+     "bizno": "2208131391",
+     "name": "호진산업기연(주)",
      "count": 1
     }
    ]
@@ -653195,183 +654995,6 @@
     {
      "bizno": "5348801096",
      "name": "주식회사 한국데이터뱅크",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "2018198106",
-   "name": "카파정보기술(주)",
-   "ceo": "이정필",
-   "stats": {
-    "bids": 5,
-    "wins": 1,
-    "wonAmount": 119790000,
-    "partners": 0,
-    "lastAt": "2025-12-30 11:00:00"
-   },
-   "basic": {
-    "opened": "2006-08-01",
-    "region": "서울특별시 마포구",
-    "address": "서울특별시 마포구 독막로 331 (도화동, 마스터즈타워) 17층 1707호",
-    "employees": 9,
-    "homepage": "www.hellokappa.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202511",
-     "cnt": 8
-    },
-    {
-     "ym": "202512",
-     "cnt": 8
-    },
-    {
-     "ym": "202601",
-     "cnt": 8
-    },
-    {
-     "ym": "202602",
-     "cnt": 7
-    },
-    {
-     "ym": "202603",
-     "cnt": 7
-    },
-    {
-     "ym": "202604",
-     "cnt": 8
-    },
-    {
-     "ym": "202605",
-     "cnt": 8
-    },
-    {
-     "ym": "202606",
-     "cnt": 8
-    },
-    {
-     "ym": "202607",
-     "cnt": 8
-    },
-    {
-     "ym": "202608",
-     "cnt": 8
-    },
-    {
-     "ym": "202609",
-     "cnt": 8
-    },
-    {
-     "ym": "202610",
-     "cnt": 9
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R25BK01215872",
-     "title": "(보존관리과) 2026년 RFID기록물관리시스템 유지관리 사업",
-     "org": "행정안전부 국가기록원",
-     "amount": 110000000,
-     "openedAt": "2025-12-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 110880000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00923566",
-     "title": "(보존관리과) 국가기록원 성남분원 RFID시스템 교체 2차 사업",
-     "org": "행정안전부 국가기록원",
-     "amount": 172636364,
-     "openedAt": "2025-07-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 189750000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241119276",
-     "title": "(보존관리과) 2025년 RFID기록물관리시스템 유지관리",
-     "org": "행정안전부 국가기록원",
-     "amount": 109090909,
-     "openedAt": "2024-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 119790000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240340214",
-     "title": "(보존관리과) 나라기록관 RFID시스템 노후장비 교체사업",
-     "org": "행정안전부 국가기록원",
-     "amount": 313636364,
-     "openedAt": "2024-04-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 344800000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240306199",
-     "title": "대통령기록관 RFID시스템 노후장비 교체",
-     "org": "행정안전부 대통령기록관",
-     "amount": 525454545,
-     "openedAt": "2024-04-02 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "2118697088",
-     "name": "(주)가온아이",
-     "count": 5
-    },
-    {
-     "bizno": "5108601378",
-     "name": "주식회사 이노테나",
-     "count": 2
-    },
-    {
-     "bizno": "2118848878",
-     "name": "보아스소프트주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "1238170036",
-     "name": "주식회사 앤로보틱스",
-     "count": 2
-    },
-    {
-     "bizno": "2208131391",
-     "name": "호진산업기연(주)",
      "count": 1
     }
    ]
@@ -751599,6 +753222,247 @@
     {
      "bizno": "5888603423",
      "name": "주식회사 핸디",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "2158717690",
+   "name": "주식회사 새움",
+   "ceo": "이세희",
+   "stats": {
+    "bids": 3,
+    "wins": 1,
+    "wonAmount": 0,
+    "partners": 3,
+    "lastAt": "2026-11-27 18:00:00"
+   },
+   "basic": {
+    "opened": "2008-08-30",
+    "region": "경기도 하남시",
+    "address": "경기도 하남시 미사대로 540, B동 928~930, 221호",
+    "employees": 48,
+    "homepage": "www.swoom.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202511",
+     "cnt": 4
+    },
+    {
+     "ym": "202512",
+     "cnt": 4
+    },
+    {
+     "ym": "202601",
+     "cnt": 0
+    },
+    {
+     "ym": "202602",
+     "cnt": 4
+    },
+    {
+     "ym": "202603",
+     "cnt": 4
+    },
+    {
+     "ym": "202604",
+     "cnt": 3
+    },
+    {
+     "ym": "202605",
+     "cnt": 4
+    },
+    {
+     "ym": "202606",
+     "cnt": 4
+    },
+    {
+     "ym": "202607",
+     "cnt": 4
+    },
+    {
+     "ym": "202608",
+     "cnt": 0
+    },
+    {
+     "ym": "202609",
+     "cnt": 3
+    },
+    {
+     "ym": "202610",
+     "cnt": 0
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01829857",
+     "title": "2027년 스마트도시 플랫폼 통합 운영 및 유지관리사업",
+     "org": "충청남도",
+     "amount": 300000000,
+     "openedAt": "2026-11-27 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241144747",
+     "title": "2024년 당진시 스마트도시 솔루션 확산사업(협상에 의한 계약)",
+     "org": "충청남도 당진시",
+     "amount": 2227272727,
+     "openedAt": "2025-01-14 14:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 0,
+     "contractAmount": 0
+    },
+    {
+     "id": "20241201948",
+     "title": "2025년 노후경유차 운행제한 단속시스템 유지관리 용역",
+     "org": "인천광역시",
+     "amount": 190255455,
+     "openedAt": "2024-12-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 186844450,
+     "rate": 88.438,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "2158622444",
+     "name": "(주)동림티엔에스",
+     "count": 1,
+     "share": 0
+    },
+    {
+     "bizno": "2208174333",
+     "name": "지미디어 주식회사",
+     "count": 1,
+     "share": 0
+    },
+    {
+     "bizno": "1138618789",
+     "name": "이노뎁(주)",
+     "count": 1,
+     "share": 0
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "2648137380",
+     "name": "디토닉 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1288159133",
+     "name": "주식회사 아이티에스 뱅크",
+     "count": 1
+    },
+    {
+     "bizno": "1218140540",
+     "name": "영현정보통신(주)",
+     "count": 1
+    },
+    {
+     "bizno": "2158637817",
+     "name": "(주)스마트비전",
+     "count": 1
+    },
+    {
+     "bizno": "2078115520",
+     "name": "주식회사 토페스",
+     "count": 1
+    },
+    {
+     "bizno": "1018703183",
+     "name": "(주)아이티퍼플",
+     "count": 1
+    },
+    {
+     "bizno": "2158185459",
+     "name": "주식회사 한일에스티엠",
+     "count": 1
+    },
+    {
+     "bizno": "2018603701",
+     "name": "소성정보기술 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "4028147350",
+     "name": "렉스젠 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6118700363",
+     "name": "주식회사 서경산업",
+     "count": 1
+    },
+    {
+     "bizno": "1088149704",
+     "name": "에스제이넷주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1348171146",
+     "name": "주식회사 유진인프라코어",
+     "count": 1
+    },
+    {
+     "bizno": "1288641996",
+     "name": "해용정보통신주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1068621874",
+     "name": "주식회사디브이알씨앤씨",
+     "count": 1
+    },
+    {
+     "bizno": "1388121202",
+     "name": "(주)에스에이텍",
+     "count": 1
+    },
+    {
+     "bizno": "2398100645",
+     "name": "주식회사 글로벌브릿지",
+     "count": 1
+    },
+    {
+     "bizno": "7280702634",
+     "name": "에이아이솔루션(AI Solution)",
+     "count": 1
+    },
+    {
+     "bizno": "1308674020",
+     "name": "주식회사 와치캠",
+     "count": 1
+    },
+    {
+     "bizno": "1298638418",
+     "name": "한국정보기술 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1268194167",
+     "name": "(주)인포인네트웍스",
      "count": 1
     }
    ]
@@ -954656,232 +956520,6 @@
     {
      "bizno": "1178188813",
      "name": "주식회사 기원테크",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "2158717690",
-   "name": "주식회사 새움",
-   "ceo": "이세희",
-   "stats": {
-    "bids": 2,
-    "wins": 1,
-    "wonAmount": 0,
-    "partners": 3,
-    "lastAt": "2025-01-14 14:00:00"
-   },
-   "basic": {
-    "opened": "2008-08-30",
-    "region": "경기도 하남시",
-    "address": "경기도 하남시 미사대로 540, B동 928~930, 221호",
-    "employees": 48,
-    "homepage": "www.swoom.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202511",
-     "cnt": 4
-    },
-    {
-     "ym": "202512",
-     "cnt": 4
-    },
-    {
-     "ym": "202601",
-     "cnt": 0
-    },
-    {
-     "ym": "202602",
-     "cnt": 4
-    },
-    {
-     "ym": "202603",
-     "cnt": 4
-    },
-    {
-     "ym": "202604",
-     "cnt": 3
-    },
-    {
-     "ym": "202605",
-     "cnt": 4
-    },
-    {
-     "ym": "202606",
-     "cnt": 4
-    },
-    {
-     "ym": "202607",
-     "cnt": 4
-    },
-    {
-     "ym": "202608",
-     "cnt": 0
-    },
-    {
-     "ym": "202609",
-     "cnt": 3
-    },
-    {
-     "ym": "202610",
-     "cnt": 0
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "20241144747",
-     "title": "2024년 당진시 스마트도시 솔루션 확산사업(협상에 의한 계약)",
-     "org": "충청남도 당진시",
-     "amount": 2227272727,
-     "openedAt": "2025-01-14 14:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 0,
-     "contractAmount": 0
-    },
-    {
-     "id": "20241201948",
-     "title": "2025년 노후경유차 운행제한 단속시스템 유지관리 용역",
-     "org": "인천광역시",
-     "amount": 190255455,
-     "openedAt": "2024-12-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 186844450,
-     "rate": 88.438,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "2158622444",
-     "name": "(주)동림티엔에스",
-     "count": 1,
-     "share": 0
-    },
-    {
-     "bizno": "2208174333",
-     "name": "지미디어 주식회사",
-     "count": 1,
-     "share": 0
-    },
-    {
-     "bizno": "1138618789",
-     "name": "이노뎁(주)",
-     "count": 1,
-     "share": 0
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1288159133",
-     "name": "주식회사 아이티에스 뱅크",
-     "count": 1
-    },
-    {
-     "bizno": "1218140540",
-     "name": "영현정보통신(주)",
-     "count": 1
-    },
-    {
-     "bizno": "2158637817",
-     "name": "(주)스마트비전",
-     "count": 1
-    },
-    {
-     "bizno": "2078115520",
-     "name": "주식회사 토페스",
-     "count": 1
-    },
-    {
-     "bizno": "1018703183",
-     "name": "(주)아이티퍼플",
-     "count": 1
-    },
-    {
-     "bizno": "2158185459",
-     "name": "주식회사 한일에스티엠",
-     "count": 1
-    },
-    {
-     "bizno": "2018603701",
-     "name": "소성정보기술 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "4028147350",
-     "name": "렉스젠 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6118700363",
-     "name": "주식회사 서경산업",
-     "count": 1
-    },
-    {
-     "bizno": "1088149704",
-     "name": "에스제이넷주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1348171146",
-     "name": "주식회사 유진인프라코어",
-     "count": 1
-    },
-    {
-     "bizno": "1288641996",
-     "name": "해용정보통신주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1068621874",
-     "name": "주식회사디브이알씨앤씨",
-     "count": 1
-    },
-    {
-     "bizno": "1388121202",
-     "name": "(주)에스에이텍",
-     "count": 1
-    },
-    {
-     "bizno": "2398100645",
-     "name": "주식회사 글로벌브릿지",
-     "count": 1
-    },
-    {
-     "bizno": "7280702634",
-     "name": "에이아이솔루션(AI Solution)",
-     "count": 1
-    },
-    {
-     "bizno": "1308674020",
-     "name": "주식회사 와치캠",
-     "count": 1
-    },
-    {
-     "bizno": "1298638418",
-     "name": "한국정보기술 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1268194167",
-     "name": "(주)인포인네트웍스",
-     "count": 1
-    },
-    {
-     "bizno": "1198603630",
-     "name": "유에프엠시스템즈 주식회사",
      "count": 1
     }
    ]
