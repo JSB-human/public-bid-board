@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T15:06:10.824Z",
+ "updatedAt": "2026-12-16T22:45:48.325Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -100677,8 +100677,8 @@
    "ceo": "조유복",
    "stats": {
     "bids": 56,
-    "wins": 45,
-    "wonAmount": 43081558603,
+    "wins": 46,
+    "wonAmount": 45100718603,
     "partners": 21,
     "lastAt": "2026-12-14 13:00:00"
    },
@@ -100757,9 +100757,9 @@
      "rank": 1,
      "bidAmount": 2019160000,
      "rate": 99.998,
-     "won": false,
-     "role": "입찰",
-     "share": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -123480,7 +123480,7 @@
    "ceo": "이제동",
    "stats": {
     "bids": 49,
-    "wins": 25,
+    "wins": 26,
     "wonAmount": 20312795000,
     "partners": 8,
     "lastAt": "2026-12-14 10:10:00"
@@ -123603,7 +123603,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -156234,6 +156234,818 @@
    ]
   },
   {
+   "bizno": "2108600955",
+   "name": "랜드소프트 주식회사",
+   "ceo": "강세영",
+   "stats": {
+    "bids": 40,
+    "wins": 22,
+    "wonAmount": 6519274500,
+    "partners": 5,
+    "lastAt": "2026-12-15 13:00:00"
+   },
+   "basic": {
+    "opened": "2018-04-30",
+    "region": "서울특별시 마포구 서교동",
+    "address": "서울특별시 마포구 양화로10길 19, 4층 (서교동) ",
+    "employees": 34,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 71
+    },
+    {
+     "ym": "202511",
+     "cnt": 70
+    },
+    {
+     "ym": "202512",
+     "cnt": 70
+    },
+    {
+     "ym": "202601",
+     "cnt": 67
+    },
+    {
+     "ym": "202602",
+     "cnt": 64
+    },
+    {
+     "ym": "202603",
+     "cnt": 68
+    },
+    {
+     "ym": "202604",
+     "cnt": 72
+    },
+    {
+     "ym": "202605",
+     "cnt": 72
+    },
+    {
+     "ym": "202606",
+     "cnt": 72
+    },
+    {
+     "ym": "202607",
+     "cnt": 77
+    },
+    {
+     "ym": "202608",
+     "cnt": 72
+    },
+    {
+     "ym": "202609",
+     "cnt": 73
+    },
+    {
+     "ym": "202610",
+     "cnt": 78
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01891809",
+     "title": "2027년도 한국예술종합학교 정보시스템 운영 및 유지관리 용역",
+     "org": "문화체육관광부 한국예술종합학교",
+     "amount": 690909091,
+     "openedAt": "2026-12-15 13:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 33.8,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01831373",
+     "title": "2027년 포천시도서관 정보시스템 통합유지관리 용역",
+     "org": "경기도 포천시",
+     "amount": 149069091,
+     "openedAt": "2026-12-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01684763",
+     "title": "삼척시 도계 탄광유산 디지털 아카이빙 플랫폼 구축 용역",
+     "org": "강원특별자치도 삼척시",
+     "amount": 272727273,
+     "openedAt": "2026-09-15 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 240000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01628724",
+     "title": "2026-2027 통합미술정보시스템 구축 용역",
+     "org": "예술경영지원센터",
+     "amount": 909090909,
+     "openedAt": "2026-07-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 800000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01634136",
+     "title": "디지털도서관 이용서비스 예약시스템 개편",
+     "org": "문화체육관광부 국립중앙도서관",
+     "amount": 145454545,
+     "openedAt": "2026-07-29 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 159500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01624808",
+     "title": "2026년도 법원도서관 시소러스 관리시스템 구축 사업",
+     "org": "대법원 법원도서관",
+     "amount": 88181818,
+     "openedAt": "2026-07-21 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 97000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 97000000
+    },
+    {
+     "id": "R26BK01572950",
+     "title": "2026년 공연장안전정보시스템 운영 및 기능 고도화 사업 용역",
+     "org": "한국산업기술시험원",
+     "amount": 136363636,
+     "openedAt": "2026-07-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 147000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01580729",
+     "title": "국립중앙박물관 고객정보통합관리(CRM) 시스템 구축",
+     "org": "문화체육관광부 국립중앙박물관",
+     "amount": 358181818,
+     "openedAt": "2026-07-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 380000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01486584",
+     "title": "세계기록유산 디지털 플랫폼구축 사업 용역",
+     "org": "재단법인 유네스코 국제기록유산센터",
+     "amount": 823636364,
+     "openedAt": "2026-05-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 724800000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01506731",
+     "title": "근현대사 지능형 학예 지식 플랫폼 개발 사업",
+     "org": "문화체육관광부 대한민국역사박물관",
+     "amount": 50000000,
+     "openedAt": "2026-05-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 54000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 54000000
+    },
+    {
+     "id": "R26BK01482417",
+     "title": "2026년도 국회전자도서관시스템 개발사업",
+     "org": "국회 국회도서관",
+     "amount": 450000000,
+     "openedAt": "2026-05-14 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 445500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01477891",
+     "title": "2026년도 국가전략포털 및 입법자료포털 시스템 개발사업",
+     "org": "국회 국회도서관",
+     "amount": 250909091,
+     "openedAt": "2026-05-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 234597000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01467566",
+     "title": "서서울미술관 디지털플랫폼 관리시스템 및 홈페이지 구축",
+     "org": "서울특별시",
+     "amount": 587929091,
+     "openedAt": "2026-04-28 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 518000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 95,
+     "contractAmount": 492100000
+    },
+    {
+     "id": "R26BK01435462",
+     "title": "2026년 미술시장 정보시스템 및 작가 디지털 아카이브 통합 유지보수",
+     "org": "예술경영지원센터",
+     "amount": 213636364,
+     "openedAt": "2026-04-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 235000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 70.21,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01422526",
+     "title": "기획예산처 대표 홈페이지 고도화 사업",
+     "org": "기획예산처",
+     "amount": 361818182,
+     "openedAt": "2026-04-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 7,
+     "bidAmount": 318400000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01448564",
+     "title": "국립항공박물관 대표홈페이지 재구축",
+     "org": "국립항공박물관",
+     "amount": 214000000,
+     "openedAt": "2026-04-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 211860000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01428349",
+     "title": "국토교통과학기술진흥원 대표 홈페이지 디자인 개편 및 기능 개선",
+     "org": "국토교통과학기술진흥원",
+     "amount": 181818182,
+     "openedAt": "2026-04-14 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 160000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01399141",
+     "title": "AI기반 해양사고 분석시스템 개발 용역",
+     "org": "해양수산부 중앙해양안전심판원",
+     "amount": 252727273,
+     "openedAt": "2026-04-14 11:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 236300000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01397176",
+     "title": "[긴급] AI 계약서류 검토시스템 구축 용역",
+     "org": "서울특별시 서초구",
+     "amount": 100000000,
+     "openedAt": "2026-03-27 17:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 99000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01117317",
+     "title": "2026~2027년 국립세종도서관 정보시스템 유지관리",
+     "org": "문화체육관광부 국립중앙도서관 국립세종도서관",
+     "amount": 850909091,
+     "openedAt": "2025-12-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 935055000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 935055000
+    },
+    {
+     "id": "R25BK01121426",
+     "title": "26-27년 통합전산유지보수(홈페이지부분) 용역사업",
+     "org": "한국산업기술시험원",
+     "amount": 560000000,
+     "openedAt": "2025-11-28 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 554400000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01152438",
+     "title": "2026년 대한민국역사박물관 정보시스템 통합유지 관리",
+     "org": "문화체육관광부 대한민국역사박물관",
+     "amount": 301051818,
+     "openedAt": "2025-11-18 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 46,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01115343",
+     "title": "2026년 법원도서관 정보시스템 운영 및 유지관리 용역",
+     "org": "대법원 법원도서관",
+     "amount": 531818182,
+     "openedAt": "2025-11-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 584900000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01079392",
+     "title": "2026년 화성시 대표홈페이지 유지관리 및 기능개선",
+     "org": "경기도 화성시",
+     "amount": 436363636,
+     "openedAt": "2025-10-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 407990000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00995783",
+     "title": "박물관 스마트뮤지엄시스템(통합관리) 개발 및 소장품 기록화(DB) 용역",
+     "org": "(주)강원랜드",
+     "amount": 1387659091,
+     "openedAt": "2025-09-18 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 1373636000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00966934",
+     "title": "현장형 안전조치 지식정보관리시스템 시작품 기능 개선",
+     "org": "한국원자력통제기술원",
+     "amount": 82574989,
+     "openedAt": "2025-07-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 86289500,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 86289500
+    },
+    {
+     "id": "R25BK00872514",
+     "title": "작가 디지털 아카이브 시스템 유지보수",
+     "org": "예술경영지원센터",
+     "amount": 136363636,
+     "openedAt": "2025-06-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 150000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00848492",
+     "title": "법원사자료전산관리시스템 및 e-법원역사관 사이트 고도화 사업",
+     "org": "대법원 법원도서관",
+     "amount": 297272727,
+     "openedAt": "2025-06-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 327000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00813410",
+     "title": "전자도서관시스템 및 국회기록통합관리시스템 개발사업",
+     "org": "국회 국회도서관",
+     "amount": 913636364,
+     "openedAt": "2025-05-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 904200000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241216042",
+     "title": "2025년 재단 정보시스템 통합 유지관리 용역",
+     "org": "시청자미디어재단",
+     "amount": 72727273,
+     "openedAt": "2024-12-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 80000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241021735",
+     "title": "2025년 국악원 정보시스템 통합유지관리",
+     "org": "문화체육관광부 국립국악원",
+     "amount": 512727273,
+     "openedAt": "2024-11-15 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 560000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241027644",
+     "title": "2024년 온라인 법고을 고도화",
+     "org": "대법원 법원도서관",
+     "amount": 132418182,
+     "openedAt": "2024-11-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 145200000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240814111",
+     "title": "우주항공청 대표 누리집 고도화 사업",
+     "org": "우주항공청",
+     "amount": 181818182,
+     "openedAt": "2024-08-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 168000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240806659",
+     "title": "국립현대미술관 정보시스템 대구센터 클라우드 이전 용역",
+     "org": "문화체육관광부 국립현대미술관",
+     "amount": 100000000,
+     "openedAt": "2024-08-23 15:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240734632",
+     "title": "대한민국역사박물관 정보시스템 클라우드 전환 및 개선",
+     "org": "문화체육관광부 대한민국역사박물관",
+     "amount": 545454545,
+     "openedAt": "2024-08-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 588588000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240627367",
+     "title": "한국예술종합학교 K-Arts 누리 웹 개선",
+     "org": "문화체육관광부 한국예술종합학교",
+     "amount": 272727273,
+     "openedAt": "2024-06-24 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 295400000,
+     "rate": 99.967,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240300208",
+     "title": "국악원 정보시스템 개선 및 통합센터 이전",
+     "org": "문화체육관광부 국립국악원",
+     "amount": 277272727,
+     "openedAt": "2024-03-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 295845000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231243456",
+     "title": "2024년도 국민통합위원회 홈페이지 유지관리 및 기능개선 사업",
+     "org": "국민통합위원회",
+     "amount": 123636364,
+     "openedAt": "2024-01-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 130559000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231241801",
+     "title": "2024년 디지털플랫폼정부위원회 홈페이지 유지관리 및 운영  대행 용역",
+     "org": "디지털플랫폼정부위원회",
+     "amount": 54545455,
+     "openedAt": "2024-01-10 18:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 59700000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231223660",
+     "title": "누리집 관리자 사이트 재개발 및 망분리를 위한 시스템 이관",
+     "org": "문화체육관광부 국립중앙박물관",
+     "amount": 272727273,
+     "openedAt": "2023-12-14 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 294000000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1148670930",
+     "name": "씨앤에프시스템(주)",
+     "count": 1,
+     "share": 14
+    },
+    {
+     "bizno": "1078813541",
+     "name": "주식회사 넥스트정보기술",
+     "count": 1,
+     "share": 52
+    },
+    {
+     "bizno": "1148665058",
+     "name": "주식회사 코비즈라인",
+     "count": 1,
+     "share": 5
+    },
+    {
+     "bizno": "1478602432",
+     "name": "(주)나라원시스템",
+     "count": 1,
+     "share": 30
+    },
+    {
+     "bizno": "2148727031",
+     "name": "(주)에쎈정보통신",
+     "count": 1,
+     "share": 54
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1478602432",
+     "name": "(주)나라원시스템",
+     "count": 5
+    },
+    {
+     "bizno": "1438133020",
+     "name": "주식회사 파란샘",
+     "count": 4
+    },
+    {
+     "bizno": "1208657776",
+     "name": "주식회사 이노디스",
+     "count": 4
+    },
+    {
+     "bizno": "3148141684",
+     "name": "케이엘정보통신 주식회사",
+     "count": 4
+    },
+    {
+     "bizno": "4738102020",
+     "name": "주식회사 데이터쿡",
+     "count": 4
+    },
+    {
+     "bizno": "1088199034",
+     "name": "주식회사 아키아카",
+     "count": 3
+    },
+    {
+     "bizno": "2158607972",
+     "name": "주식회사 피씨엔",
+     "count": 3
+    },
+    {
+     "bizno": "7798600871",
+     "name": "주식회사 더픽트",
+     "count": 2
+    },
+    {
+     "bizno": "1358188617",
+     "name": "주식회사 지에프씨코리아",
+     "count": 2
+    },
+    {
+     "bizno": "1058761720",
+     "name": "(주)스톤인테그리티",
+     "count": 2
+    },
+    {
+     "bizno": "1242280578",
+     "name": "가피아",
+     "count": 2
+    },
+    {
+     "bizno": "8208700384",
+     "name": "주식회사 유투비이",
+     "count": 2
+    },
+    {
+     "bizno": "5048177349",
+     "name": "주식회사 평화",
+     "count": 2
+    },
+    {
+     "bizno": "7068602890",
+     "name": "플리트소프트 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "1018801111",
+     "name": "올빛아이티 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "1208654987",
+     "name": "(주)버츄얼드림",
+     "count": 2
+    },
+    {
+     "bizno": "3358100429",
+     "name": "(주)지오넷",
+     "count": 2
+    },
+    {
+     "bizno": "1878801658",
+     "name": "주식회사 휘스커",
+     "count": 2
+    },
+    {
+     "bizno": "3498601795",
+     "name": "(주)큐비트엑스",
+     "count": 2
+    },
+    {
+     "bizno": "1358614177",
+     "name": "주식회사 니트로아이",
+     "count": 2
+    }
+   ]
+  },
+  {
    "bizno": "1088159691",
    "name": "(주)다우텔레콤",
    "ceo": "이영순",
@@ -161021,791 +161833,6 @@
      "bizno": "2178127829",
      "name": "(주)유투에스알",
      "count": 13
-    }
-   ]
-  },
-  {
-   "bizno": "2108600955",
-   "name": "랜드소프트 주식회사",
-   "ceo": "강세영",
-   "stats": {
-    "bids": 39,
-    "wins": 21,
-    "wonAmount": 6519274500,
-    "partners": 3,
-    "lastAt": "2026-12-01 11:00:00"
-   },
-   "basic": {
-    "opened": "2018-04-30",
-    "region": "서울특별시 마포구 서교동",
-    "address": "서울특별시 마포구 양화로10길 19, 4층 (서교동) ",
-    "employees": 34,
-    "homepage": "",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 71
-    },
-    {
-     "ym": "202511",
-     "cnt": 70
-    },
-    {
-     "ym": "202512",
-     "cnt": 70
-    },
-    {
-     "ym": "202601",
-     "cnt": 67
-    },
-    {
-     "ym": "202602",
-     "cnt": 64
-    },
-    {
-     "ym": "202603",
-     "cnt": 68
-    },
-    {
-     "ym": "202604",
-     "cnt": 72
-    },
-    {
-     "ym": "202605",
-     "cnt": 72
-    },
-    {
-     "ym": "202606",
-     "cnt": 72
-    },
-    {
-     "ym": "202607",
-     "cnt": 77
-    },
-    {
-     "ym": "202608",
-     "cnt": 72
-    },
-    {
-     "ym": "202609",
-     "cnt": 73
-    },
-    {
-     "ym": "202610",
-     "cnt": 78
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01831373",
-     "title": "2027년 포천시도서관 정보시스템 통합유지관리 용역",
-     "org": "경기도 포천시",
-     "amount": 149069091,
-     "openedAt": "2026-12-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01684763",
-     "title": "삼척시 도계 탄광유산 디지털 아카이빙 플랫폼 구축 용역",
-     "org": "강원특별자치도 삼척시",
-     "amount": 272727273,
-     "openedAt": "2026-09-15 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 240000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01628724",
-     "title": "2026-2027 통합미술정보시스템 구축 용역",
-     "org": "예술경영지원센터",
-     "amount": 909090909,
-     "openedAt": "2026-07-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 800000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01634136",
-     "title": "디지털도서관 이용서비스 예약시스템 개편",
-     "org": "문화체육관광부 국립중앙도서관",
-     "amount": 145454545,
-     "openedAt": "2026-07-29 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 159500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01624808",
-     "title": "2026년도 법원도서관 시소러스 관리시스템 구축 사업",
-     "org": "대법원 법원도서관",
-     "amount": 88181818,
-     "openedAt": "2026-07-21 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 97000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 97000000
-    },
-    {
-     "id": "R26BK01572950",
-     "title": "2026년 공연장안전정보시스템 운영 및 기능 고도화 사업 용역",
-     "org": "한국산업기술시험원",
-     "amount": 136363636,
-     "openedAt": "2026-07-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 147000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01580729",
-     "title": "국립중앙박물관 고객정보통합관리(CRM) 시스템 구축",
-     "org": "문화체육관광부 국립중앙박물관",
-     "amount": 358181818,
-     "openedAt": "2026-07-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 380000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01486584",
-     "title": "세계기록유산 디지털 플랫폼구축 사업 용역",
-     "org": "재단법인 유네스코 국제기록유산센터",
-     "amount": 823636364,
-     "openedAt": "2026-05-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 724800000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01506731",
-     "title": "근현대사 지능형 학예 지식 플랫폼 개발 사업",
-     "org": "문화체육관광부 대한민국역사박물관",
-     "amount": 50000000,
-     "openedAt": "2026-05-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 54000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 54000000
-    },
-    {
-     "id": "R26BK01482417",
-     "title": "2026년도 국회전자도서관시스템 개발사업",
-     "org": "국회 국회도서관",
-     "amount": 450000000,
-     "openedAt": "2026-05-14 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 445500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01477891",
-     "title": "2026년도 국가전략포털 및 입법자료포털 시스템 개발사업",
-     "org": "국회 국회도서관",
-     "amount": 250909091,
-     "openedAt": "2026-05-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 234597000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01467566",
-     "title": "서서울미술관 디지털플랫폼 관리시스템 및 홈페이지 구축",
-     "org": "서울특별시",
-     "amount": 587929091,
-     "openedAt": "2026-04-28 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 518000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 95,
-     "contractAmount": 492100000
-    },
-    {
-     "id": "R26BK01435462",
-     "title": "2026년 미술시장 정보시스템 및 작가 디지털 아카이브 통합 유지보수",
-     "org": "예술경영지원센터",
-     "amount": 213636364,
-     "openedAt": "2026-04-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 235000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 70.21,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01422526",
-     "title": "기획예산처 대표 홈페이지 고도화 사업",
-     "org": "기획예산처",
-     "amount": 361818182,
-     "openedAt": "2026-04-21 11:00:00",
-     "status": "개찰완료",
-     "rank": 7,
-     "bidAmount": 318400000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01448564",
-     "title": "국립항공박물관 대표홈페이지 재구축",
-     "org": "국립항공박물관",
-     "amount": 214000000,
-     "openedAt": "2026-04-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 211860000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01428349",
-     "title": "국토교통과학기술진흥원 대표 홈페이지 디자인 개편 및 기능 개선",
-     "org": "국토교통과학기술진흥원",
-     "amount": 181818182,
-     "openedAt": "2026-04-14 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 160000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01399141",
-     "title": "AI기반 해양사고 분석시스템 개발 용역",
-     "org": "해양수산부 중앙해양안전심판원",
-     "amount": 252727273,
-     "openedAt": "2026-04-14 11:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 236300000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01397176",
-     "title": "[긴급] AI 계약서류 검토시스템 구축 용역",
-     "org": "서울특별시 서초구",
-     "amount": 100000000,
-     "openedAt": "2026-03-27 17:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 99000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01117317",
-     "title": "2026~2027년 국립세종도서관 정보시스템 유지관리",
-     "org": "문화체육관광부 국립중앙도서관 국립세종도서관",
-     "amount": 850909091,
-     "openedAt": "2025-12-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 935055000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 935055000
-    },
-    {
-     "id": "R25BK01121426",
-     "title": "26-27년 통합전산유지보수(홈페이지부분) 용역사업",
-     "org": "한국산업기술시험원",
-     "amount": 560000000,
-     "openedAt": "2025-11-28 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 554400000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01152438",
-     "title": "2026년 대한민국역사박물관 정보시스템 통합유지 관리",
-     "org": "문화체육관광부 대한민국역사박물관",
-     "amount": 301051818,
-     "openedAt": "2025-11-18 12:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 46,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01115343",
-     "title": "2026년 법원도서관 정보시스템 운영 및 유지관리 용역",
-     "org": "대법원 법원도서관",
-     "amount": 531818182,
-     "openedAt": "2025-11-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 584900000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01079392",
-     "title": "2026년 화성시 대표홈페이지 유지관리 및 기능개선",
-     "org": "경기도 화성시",
-     "amount": 436363636,
-     "openedAt": "2025-10-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 407990000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00995783",
-     "title": "박물관 스마트뮤지엄시스템(통합관리) 개발 및 소장품 기록화(DB) 용역",
-     "org": "(주)강원랜드",
-     "amount": 1387659091,
-     "openedAt": "2025-09-18 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 1373636000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00966934",
-     "title": "현장형 안전조치 지식정보관리시스템 시작품 기능 개선",
-     "org": "한국원자력통제기술원",
-     "amount": 82574989,
-     "openedAt": "2025-07-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 86289500,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 86289500
-    },
-    {
-     "id": "R25BK00872514",
-     "title": "작가 디지털 아카이브 시스템 유지보수",
-     "org": "예술경영지원센터",
-     "amount": 136363636,
-     "openedAt": "2025-06-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 150000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00848492",
-     "title": "법원사자료전산관리시스템 및 e-법원역사관 사이트 고도화 사업",
-     "org": "대법원 법원도서관",
-     "amount": 297272727,
-     "openedAt": "2025-06-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 327000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00813410",
-     "title": "전자도서관시스템 및 국회기록통합관리시스템 개발사업",
-     "org": "국회 국회도서관",
-     "amount": 913636364,
-     "openedAt": "2025-05-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 904200000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241216042",
-     "title": "2025년 재단 정보시스템 통합 유지관리 용역",
-     "org": "시청자미디어재단",
-     "amount": 72727273,
-     "openedAt": "2024-12-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 80000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241021735",
-     "title": "2025년 국악원 정보시스템 통합유지관리",
-     "org": "문화체육관광부 국립국악원",
-     "amount": 512727273,
-     "openedAt": "2024-11-15 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 560000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241027644",
-     "title": "2024년 온라인 법고을 고도화",
-     "org": "대법원 법원도서관",
-     "amount": 132418182,
-     "openedAt": "2024-11-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 145200000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240814111",
-     "title": "우주항공청 대표 누리집 고도화 사업",
-     "org": "우주항공청",
-     "amount": 181818182,
-     "openedAt": "2024-08-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 168000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240806659",
-     "title": "국립현대미술관 정보시스템 대구센터 클라우드 이전 용역",
-     "org": "문화체육관광부 국립현대미술관",
-     "amount": 100000000,
-     "openedAt": "2024-08-23 15:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240734632",
-     "title": "대한민국역사박물관 정보시스템 클라우드 전환 및 개선",
-     "org": "문화체육관광부 대한민국역사박물관",
-     "amount": 545454545,
-     "openedAt": "2024-08-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 588588000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240627367",
-     "title": "한국예술종합학교 K-Arts 누리 웹 개선",
-     "org": "문화체육관광부 한국예술종합학교",
-     "amount": 272727273,
-     "openedAt": "2024-06-24 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 295400000,
-     "rate": 99.967,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240300208",
-     "title": "국악원 정보시스템 개선 및 통합센터 이전",
-     "org": "문화체육관광부 국립국악원",
-     "amount": 277272727,
-     "openedAt": "2024-03-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 295845000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231243456",
-     "title": "2024년도 국민통합위원회 홈페이지 유지관리 및 기능개선 사업",
-     "org": "국민통합위원회",
-     "amount": 123636364,
-     "openedAt": "2024-01-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 130559000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231241801",
-     "title": "2024년 디지털플랫폼정부위원회 홈페이지 유지관리 및 운영  대행 용역",
-     "org": "디지털플랫폼정부위원회",
-     "amount": 54545455,
-     "openedAt": "2024-01-10 18:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 59700000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231223660",
-     "title": "누리집 관리자 사이트 재개발 및 망분리를 위한 시스템 이관",
-     "org": "문화체육관광부 국립중앙박물관",
-     "amount": 272727273,
-     "openedAt": "2023-12-14 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 294000000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1148665058",
-     "name": "주식회사 코비즈라인",
-     "count": 1,
-     "share": 5
-    },
-    {
-     "bizno": "1478602432",
-     "name": "(주)나라원시스템",
-     "count": 1,
-     "share": 30
-    },
-    {
-     "bizno": "2148727031",
-     "name": "(주)에쎈정보통신",
-     "count": 1,
-     "share": 54
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1478602432",
-     "name": "(주)나라원시스템",
-     "count": 5
-    },
-    {
-     "bizno": "1438133020",
-     "name": "주식회사 파란샘",
-     "count": 4
-    },
-    {
-     "bizno": "1208657776",
-     "name": "주식회사 이노디스",
-     "count": 4
-    },
-    {
-     "bizno": "3148141684",
-     "name": "케이엘정보통신 주식회사",
-     "count": 4
-    },
-    {
-     "bizno": "4738102020",
-     "name": "주식회사 데이터쿡",
-     "count": 4
-    },
-    {
-     "bizno": "1088199034",
-     "name": "주식회사 아키아카",
-     "count": 3
-    },
-    {
-     "bizno": "2158607972",
-     "name": "주식회사 피씨엔",
-     "count": 3
-    },
-    {
-     "bizno": "7798600871",
-     "name": "주식회사 더픽트",
-     "count": 2
-    },
-    {
-     "bizno": "1358188617",
-     "name": "주식회사 지에프씨코리아",
-     "count": 2
-    },
-    {
-     "bizno": "1058761720",
-     "name": "(주)스톤인테그리티",
-     "count": 2
-    },
-    {
-     "bizno": "1242280578",
-     "name": "가피아",
-     "count": 2
-    },
-    {
-     "bizno": "8208700384",
-     "name": "주식회사 유투비이",
-     "count": 2
-    },
-    {
-     "bizno": "5048177349",
-     "name": "주식회사 평화",
-     "count": 2
-    },
-    {
-     "bizno": "7068602890",
-     "name": "플리트소프트 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "1018801111",
-     "name": "올빛아이티 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "1208654987",
-     "name": "(주)버츄얼드림",
-     "count": 2
-    },
-    {
-     "bizno": "3358100429",
-     "name": "(주)지오넷",
-     "count": 2
-    },
-    {
-     "bizno": "1878801658",
-     "name": "주식회사 휘스커",
-     "count": 2
-    },
-    {
-     "bizno": "3498601795",
-     "name": "(주)큐비트엑스",
-     "count": 2
-    },
-    {
-     "bizno": "1358614177",
-     "name": "주식회사 니트로아이",
-     "count": 2
     }
    ]
   },
@@ -213624,8 +213651,8 @@
    "ceo": "김영식",
    "stats": {
     "bids": 29,
-    "wins": 0,
-    "wonAmount": 0,
+    "wins": 1,
+    "wonAmount": 394307354,
     "partners": 0,
     "lastAt": "2026-12-11 13:00:00"
    },
@@ -213696,7 +213723,7 @@
      "rank": 1,
      "bidAmount": 394307354,
      "rate": 86.798,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -214313,9 +214340,9 @@
      "bidAmount": 1870000000,
      "rate": 99.954,
      "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1870000000
     },
     {
      "id": "R26BK01631407",
@@ -288584,7 +288611,7 @@
    "ceo": "박홍락",
    "stats": {
     "bids": 21,
-    "wins": 11,
+    "wins": 12,
     "wonAmount": 3127467020,
     "partners": 0,
     "lastAt": "2026-12-04 11:00:00"
@@ -288664,9 +288691,9 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -343679,8 +343706,8 @@
      "bidAmount": 613470000,
      "rate": 99.589,
      "won": true,
-     "role": "입찰",
-     "share": null,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -385132,8 +385159,8 @@
    "ceo": "심규섭",
    "stats": {
     "bids": 13,
-    "wins": 11,
-    "wonAmount": 3123561760,
+    "wins": 12,
+    "wonAmount": 3300861760,
     "partners": 0,
     "lastAt": "2026-12-15 13:00:00"
    },
@@ -385212,9 +385239,9 @@
      "rank": 1,
      "bidAmount": 177300000,
      "rate": 100,
-     "won": false,
-     "role": "입찰",
-     "share": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -465906,8 +465933,8 @@
    "ceo": "윤철한",
    "stats": {
     "bids": 9,
-    "wins": 8,
-    "wonAmount": 3973483000,
+    "wins": 9,
+    "wonAmount": 4439153000,
     "partners": 0,
     "lastAt": "2026-12-15 16:00:00"
    },
@@ -465986,9 +466013,9 @@
      "rank": 1,
      "bidAmount": 465670000,
      "rate": 99.95,
-     "won": false,
-     "role": "입찰",
-     "share": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -471546,7 +471573,7 @@
    "ceo": "김유길",
    "stats": {
     "bids": 9,
-    "wins": 7,
+    "wins": 8,
     "wonAmount": 3286800000,
     "partners": 0,
     "lastAt": "2026-12-01 11:00:00"
@@ -471626,9 +471653,9 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -532536,8 +532563,8 @@
      "bidAmount": null,
      "rate": null,
      "won": true,
-     "role": "입찰",
-     "share": null,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -572022,8 +572049,8 @@
    "ceo": "이균환",
    "stats": {
     "bids": 6,
-    "wins": 3,
-    "wonAmount": 299000000,
+    "wins": 4,
+    "wonAmount": 398900000,
     "partners": 0,
     "lastAt": "2026-12-15 16:10:00"
    },
@@ -572098,7 +572125,7 @@
      "rank": 1,
      "bidAmount": 99900000,
      "rate": 99.9,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -755639,7 +755666,7 @@
     "bids": 3,
     "wins": 2,
     "wonAmount": 748600000,
-    "partners": 1,
+    "partners": 3,
     "lastAt": "2026-12-15 13:00:00"
    },
    "basic": {
@@ -755714,8 +755741,8 @@
      "bidAmount": 748600000,
      "rate": 100,
      "won": true,
-     "role": "입찰",
-     "share": null,
+     "role": "주계약업체",
+     "share": 52.2,
      "contractAmount": null
     },
     {
@@ -755751,6 +755778,18 @@
    ],
    "partners": [
     {
+     "bizno": "1148670930",
+     "name": "씨앤에프시스템(주)",
+     "count": 1,
+     "share": 14
+    },
+    {
+     "bizno": "2108600955",
+     "name": "랜드소프트 주식회사",
+     "count": 1,
+     "share": 34
+    },
+    {
      "bizno": "2208170996",
      "name": "주식회사 아이티룩스",
      "count": 1,
@@ -755774,6 +755813,146 @@
      "count": 1
     }
    ]
+  },
+  {
+   "bizno": "1148670930",
+   "name": "씨앤에프시스템(주)",
+   "ceo": "박정수",
+   "stats": {
+    "bids": 3,
+    "wins": 3,
+    "wonAmount": 1317650000,
+    "partners": 3,
+    "lastAt": "2026-12-15 13:00:00"
+   },
+   "basic": {
+    "opened": "2009-01-02",
+    "region": "서울특별시 송파구",
+    "address": "서울특별시 송파구 법원로11길 11, 에이동 12층 1207,1208,1209,1210호 (문정동, 문정현대지식산업센터1-1)",
+    "employees": 60,
+    "homepage": "http://www.cnfsystem.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202511",
+     "cnt": 129
+    },
+    {
+     "ym": "202512",
+     "cnt": 125
+    },
+    {
+     "ym": "202601",
+     "cnt": 124
+    },
+    {
+     "ym": "202602",
+     "cnt": 123
+    },
+    {
+     "ym": "202603",
+     "cnt": 121
+    },
+    {
+     "ym": "202604",
+     "cnt": 128
+    },
+    {
+     "ym": "202605",
+     "cnt": 128
+    },
+    {
+     "ym": "202606",
+     "cnt": 128
+    },
+    {
+     "ym": "202607",
+     "cnt": 128
+    },
+    {
+     "ym": "202608",
+     "cnt": 125
+    },
+    {
+     "ym": "202609",
+     "cnt": 127
+    },
+    {
+     "ym": "202610",
+     "cnt": 126
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01891809",
+     "title": "2027년도 한국예술종합학교 정보시스템 운영 및 유지관리 용역",
+     "org": "문화체육관광부 한국예술종합학교",
+     "amount": 690909091,
+     "openedAt": "2026-12-15 13:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 14,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00956869",
+     "title": "동북아역사재단 업무관리 디지털 플랫폼 재구축 사업",
+     "org": "동북아역사재단",
+     "amount": 527272727,
+     "openedAt": "2025-07-18 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 571100000,
+     "rate": 99.964,
+     "won": true,
+     "role": "주계약업체",
+     "share": 57,
+     "contractAmount": null
+    },
+    {
+     "id": "20240609940",
+     "title": "차세대 행정정보시스템 2차 구축 사업",
+     "org": "축산물품질평가원",
+     "amount": 689090909,
+     "openedAt": "2024-06-13 11:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 746550000,
+     "rate": 99.989,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1078813541",
+     "name": "주식회사 넥스트정보기술",
+     "count": 1,
+     "share": 52
+    },
+    {
+     "bizno": "2108600955",
+     "name": "랜드소프트 주식회사",
+     "count": 1,
+     "share": 34
+    },
+    {
+     "bizno": "7128802996",
+     "name": "주식회사 하람아이",
+     "count": 1,
+     "share": 43
+    }
+   ],
+   "rivals": []
   },
   {
    "bizno": "2208177117",
@@ -942460,119 +942639,6 @@
    ]
   },
   {
-   "bizno": "1148670930",
-   "name": "씨앤에프시스템(주)",
-   "ceo": "박정수",
-   "stats": {
-    "bids": 2,
-    "wins": 2,
-    "wonAmount": 1317650000,
-    "partners": 1,
-    "lastAt": "2025-07-18 15:00:00"
-   },
-   "basic": {
-    "opened": "2009-01-02",
-    "region": "서울특별시 송파구",
-    "address": "서울특별시 송파구 법원로11길 11, 에이동 12층 1207,1208,1209,1210호 (문정동, 문정현대지식산업센터1-1)",
-    "employees": 60,
-    "homepage": "http://www.cnfsystem.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202511",
-     "cnt": 129
-    },
-    {
-     "ym": "202512",
-     "cnt": 125
-    },
-    {
-     "ym": "202601",
-     "cnt": 124
-    },
-    {
-     "ym": "202602",
-     "cnt": 123
-    },
-    {
-     "ym": "202603",
-     "cnt": 121
-    },
-    {
-     "ym": "202604",
-     "cnt": 128
-    },
-    {
-     "ym": "202605",
-     "cnt": 128
-    },
-    {
-     "ym": "202606",
-     "cnt": 128
-    },
-    {
-     "ym": "202607",
-     "cnt": 128
-    },
-    {
-     "ym": "202608",
-     "cnt": 125
-    },
-    {
-     "ym": "202609",
-     "cnt": 127
-    },
-    {
-     "ym": "202610",
-     "cnt": 126
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R25BK00956869",
-     "title": "동북아역사재단 업무관리 디지털 플랫폼 재구축 사업",
-     "org": "동북아역사재단",
-     "amount": 527272727,
-     "openedAt": "2025-07-18 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 571100000,
-     "rate": 99.964,
-     "won": true,
-     "role": "주계약업체",
-     "share": 57,
-     "contractAmount": null
-    },
-    {
-     "id": "20240609940",
-     "title": "차세대 행정정보시스템 2차 구축 사업",
-     "org": "축산물품질평가원",
-     "amount": 689090909,
-     "openedAt": "2024-06-13 11:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 746550000,
-     "rate": 99.989,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "7128802996",
-     "name": "주식회사 하람아이",
-     "count": 1,
-     "share": 43
-    }
-   ],
-   "rivals": []
-  },
-  {
    "bizno": "7128802996",
    "name": "주식회사 하람아이",
    "ceo": "진성훈",
@@ -1005637,7 +1005703,7 @@
    "ceo": "권민길",
    "stats": {
     "bids": 1,
-    "wins": 0,
+    "wins": 1,
     "wonAmount": 0,
     "partners": 0,
     "lastAt": "2026-12-03 11:00:00"
@@ -1005669,7 +1005735,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -1139748,7 +1139814,12 @@
     "kinds": "물품,일반용역,용역"
    },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202601",
+     "cnt": 0
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1139792,9 +1139863,21 @@
     "partners": 0,
     "lastAt": "2024-08-02 13:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-08-04",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산디지털1로 204-0 (가산동) 1315호",
+    "employees": 20,
+    "homepage": "www.gnhtech.com",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 19
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1139819,7 +1139902,7 @@
   {
    "bizno": "1048137225",
    "name": "에스케이텔레콤(주)",
-   "ceo": "유영상",
+   "ceo": "정재헌",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1139827,9 +1139910,21 @@
     "partners": 0,
     "lastAt": "2024-08-01 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1984-04-20",
+    "region": "서울특별시 중구",
+    "address": "서울특별시 중구 을지로 65-0 (을지로2가)",
+    "employees": 5030,
+    "homepage": "http://www.sktelecom.com",
+    "kinds": "물품,외자,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1139862,9 +1139957,21 @@
     "partners": 0,
     "lastAt": "2024-08-01 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-04-02",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 선유로13길 25(문래동6가) 에이스하이테크시티2 1315호",
+    "employees": 9,
+    "homepage": "www.daonhns.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 13
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1139913,9 +1140020,21 @@
     "partners": 0,
     "lastAt": "2024-08-01 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-06-01",
+    "region": "서울특별시 송파구",
+    "address": "서울특별시 송파구 송파대로 167, 제비동 9층 906호(문정동, 문정역테라타워)",
+    "employees": 10,
+    "homepage": "http://devrock.io",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202604",
+     "cnt": 0
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1139964,9 +1140083,21 @@
     "partners": 0,
     "lastAt": "2024-08-01 11:10:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-06-28",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 테헤란로25길 48-0 (역삼동) 세화빌딩 1층",
+    "employees": 11,
+    "homepage": "http://www.dnacare.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 10
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1139999,9 +1140130,21 @@
     "partners": 0,
     "lastAt": "2024-07-31 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-08-19",
+    "region": "서울특별시 마포구",
+    "address": "서울특별시 마포구 동교로27길 53, 4층 509호(연남동,지남빌딩)",
+    "employees": 18,
+    "homepage": "www.i-bms.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202607",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140040,9 +1140183,21 @@
     "partners": 0,
     "lastAt": "2024-07-31 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-05-20",
+    "region": "경기도 화성시 만세구 팔탄면 월문리",
+    "address": "경기도 화성시 만세구 팔탄면 칙골길 55 , 2동",
+    "employees": 14,
+    "homepage": "http://www.bione.co.kr/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 14
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140081,9 +1140236,21 @@
     "partners": 0,
     "lastAt": "2024-07-30 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-07-10",
+    "region": "서울특별시 마포구",
+    "address": "서울특별시 마포구 성암로 330-0 (상암동) B동 314, 315호",
+    "employees": 21,
+    "homepage": "https://ablearn.kr/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 54
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140137,7 +1140304,14 @@
     "partners": 0,
     "lastAt": "2024-07-30 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1977-04-20",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 의사당대로 22, 8층 9층 10층(여의도동, 이룸센터)",
+    "employees": 90,
+    "homepage": "www.kma.or.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1140193,9 +1140367,21 @@
     "partners": 0,
     "lastAt": "2024-07-30 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-01-25",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 테헤란로 151, 602, 603호(역삼동, 하이츠빌딩)",
+    "employees": 250,
+    "homepage": "",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 13
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140249,7 +1140435,14 @@
     "partners": 0,
     "lastAt": "2024-07-30 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-05-09",
+    "region": "세종특별자치시",
+    "address": "세종특별자치시  조치원읍 으뜸길 177, 1층 101호",
+    "employees": 6,
+    "homepage": "https://be-safe.kr/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1140305,7 +1140498,14 @@
     "partners": 0,
     "lastAt": "2024-07-30 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-06-30",
+    "region": "세종특별자치시",
+    "address": "세종특별자치시  조치원읍 군청로 93-0 SB플라자707호",
+    "employees": 2,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1140361,9 +1140561,21 @@
     "partners": 1,
     "lastAt": "2024-07-26 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-09-04",
+    "region": "서울특별시 강서구",
+    "address": "서울특별시 강서구 마곡중앙6로 70, 제5층 제509호(마곡동, 매그넘797)",
+    "employees": 6,
+    "homepage": "www.flexis.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202602",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140402,9 +1140614,21 @@
     "partners": 0,
     "lastAt": "2024-07-25 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2005-12-01",
+    "region": "경기도 안양시 동안구 평촌동",
+    "address": "경기도 안양시 동안구 흥안대로 457-25 (평촌동) 인덕원역AK밸리 10층05호, 10층06호, 10층21호, 10층22호",
+    "employees": 11,
+    "homepage": "www.tae-heung.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 22
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140443,9 +1140667,21 @@
     "partners": 2,
     "lastAt": "2024-07-23 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2004-05-31",
+    "region": "경기도 고양시 일산서구",
+    "address": "경기도 고양시 일산서구 킨텍스로 240 (대화동) GIFC타워 24층",
+    "employees": 195,
+    "homepage": "www.newen.ai",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 206
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140489,9 +1140725,21 @@
     "partners": 0,
     "lastAt": "2024-07-23 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-08-16",
+    "region": "충청북도 청주시 청원구",
+    "address": "충청북도 청주시 청원구 상당로 314 (내덕동)",
+    "employees": 13,
+    "homepage": "http://nescorp.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 15
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140524,9 +1140772,21 @@
     "partners": 0,
     "lastAt": "2024-07-22 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-07-01",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 테크노4로 17 대덕비즈 C동 517호",
+    "employees": 18,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 14
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140575,9 +1140835,21 @@
     "partners": 0,
     "lastAt": "2024-07-19 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-02-20",
+    "region": "부산광역시 동구",
+    "address": "부산광역시 동구 중앙대로214번길 7-8 (초량동), 24층(초량동)(초량동,아스티호텔부산)",
+    "employees": 28,
+    "homepage": "https://apply.softsquared.com/home.html",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 30
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140631,9 +1140903,21 @@
     "partners": 0,
     "lastAt": "2024-07-19 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-01-28",
+    "region": "경기도 안양시 동안구 관양동",
+    "address": "경기도 안양시 동안구 벌말로 80 (관양동) 더에이치타워 505호",
+    "employees": 17,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140666,9 +1140950,21 @@
     "partners": 0,
     "lastAt": "2024-07-19 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2004-03-02",
+    "region": "부산광역시 수영구",
+    "address": "부산광역시 수영구 장대골로31번길 12(광안동) 3층",
+    "employees": 40,
+    "homepage": "http://www.pomit.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 45
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140712,7 +1141008,14 @@
     "partners": 0,
     "lastAt": "2024-07-18 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2023-11-01",
+    "region": "세종특별자치시",
+    "address": "세종특별자치시  한누리대로 2129-0, 303호(보람동, 스타힐타워2)",
+    "employees": 2,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1140747,9 +1141050,21 @@
     "partners": 0,
     "lastAt": "2024-07-17 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-09-30",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 테크노2로 187, 씨동 223호(용산동)",
+    "employees": 4,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202609",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140788,9 +1141103,21 @@
     "partners": 0,
     "lastAt": "2024-07-16 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-12-02",
+    "region": "서울특별시 종로구",
+    "address": "서울특별시 종로구 새문안로5가길 28, 811호 (적선동, 광화문 플래티넘)",
+    "employees": 4,
+    "homepage": "https://www.viewrix.com/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1140924,7 +1141251,14 @@
     "partners": 0,
     "lastAt": "2024-07-16 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2002-06-01",
+    "region": "전북특별자치도 전주시 완산구",
+    "address": "전북특별자치도 전주시 완산구 백제대로 260-0 (중화산동2가) 2층",
+    "employees": 2,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1141060,7 +1141394,14 @@
     "partners": 0,
     "lastAt": "2024-07-16 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-06-11",
+    "region": "충청남도 공주시",
+    "address": "충청남도 공주시 신금1길 44-13 (신관동)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1141196,9 +1141537,21 @@
     "partners": 0,
     "lastAt": "2024-07-16 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-06-01",
+    "region": "경기도 성남시 분당구 서현동",
+    "address": "경기도 성남시 분당구 황새울로 315 (서현동) 303-2호",
+    "employees": 10,
+    "homepage": "www.valiantdata.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 13
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141242,9 +1141595,21 @@
     "partners": 0,
     "lastAt": "2024-07-16 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-01-22",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산디지털1로 131, A동 901-나호(가산동, BYC HIGHCITY)",
+    "employees": 78,
+    "homepage": "www.radcns.com",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 29
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141283,9 +1141648,21 @@
     "partners": 0,
     "lastAt": "2024-07-15 13:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1999-09-01",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 언주로81길 13 진일빌딩 5층(역삼동)",
+    "employees": 80,
+    "homepage": "www.aceworks.ai",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 78
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141318,9 +1141695,21 @@
     "partners": 0,
     "lastAt": "2024-07-15 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2005-09-12",
+    "region": "전남광주통합특별시 나주시",
+    "address": "전남광주통합특별시 나주시 우정로 10, 가동 407호 (빛가람동, 이노파크식스틴지식산업센터)",
+    "employees": 65,
+    "homepage": "www.elsys.kr",
+    "kinds": "물품,외자,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 73
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141364,9 +1141753,21 @@
     "partners": 0,
     "lastAt": "2024-07-12 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-04-19",
+    "region": "전북특별자치도 전주시 덕진구 팔복동2가",
+    "address": "전북특별자치도 전주시 덕진구 유상로 67 (팔복동2가) 성장동 408호",
+    "employees": 17,
+    "homepage": "http://www.goback.world",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 12
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141415,9 +1141816,21 @@
     "partners": 0,
     "lastAt": "2024-07-12 10:10:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-10-31",
+    "region": "서울특별시 성동구",
+    "address": "서울특별시 성동구 연무장5가길 7, 더블유동 14층 1402호(성수동2가, 성수역 현대테라스타워)",
+    "employees": 8,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141450,7 +1141863,14 @@
     "partners": 0,
     "lastAt": "2024-07-11 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-07-06",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산디지털2로 43-14, 801-802호(가산동, 한화비즈메트로2차)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1141483,7 +1141903,7 @@
   {
    "bizno": "4028132158",
    "name": "주식회사 아이엠시티",
-   "ceo": "신광식",
+   "ceo": "이충혁",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1141491,9 +1141911,21 @@
     "partners": 0,
     "lastAt": "2024-07-11 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2000-05-10",
+    "region": "전북특별자치도 전주시 덕진구",
+    "address": "전북특별자치도 전주시 덕진구 만성북로 47-0 (만성동) 4층",
+    "employees": 25,
+    "homepage": "www.imct.net",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 22
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141537,9 +1141969,21 @@
     "partners": 0,
     "lastAt": "2024-07-11 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2006-01-02",
+    "region": "경기도 광명시",
+    "address": "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명에스케이테크노파크)",
+    "employees": 30,
+    "homepage": "www.krsys.net",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 28
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141583,9 +1142027,21 @@
     "partners": 0,
     "lastAt": "2024-07-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1999-10-14",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 경인로 775-0 (문래동3가, 에이스하이테크시티)",
+    "employees": 37,
+    "homepage": "http://itsconv.com/",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 38
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141629,7 +1142085,14 @@
     "partners": 0,
     "lastAt": "2024-07-09 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-09-07",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 서부샛길 606-0 (가산동) A-1008-1호",
+    "employees": 2,
+    "homepage": "www.cratos.biz",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1141672,7 +1142135,7 @@
   {
    "bizno": "1078655192",
    "name": "주식회사 홈페이지코리아",
-   "ceo": "송준철",
+   "ceo": "염하은",
    "stats": {
     "bids": 1,
     "wins": 0,
@@ -1141680,9 +1142143,21 @@
     "partners": 0,
     "lastAt": "2024-07-09 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2004-09-24",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 경인로 775-0, 2동 202호(문래동3가)",
+    "employees": 20,
+    "homepage": "www.homepagekorea.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 15
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141731,9 +1142206,21 @@
     "partners": 0,
     "lastAt": "2024-07-09 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-07-01",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 논현로63길 25, 403호(역삼동)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141777,9 +1142264,21 @@
     "partners": 0,
     "lastAt": "2024-07-09 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-05-12",
+    "region": "경상남도 함안군",
+    "address": "경상남도 함안군 칠원읍 돈담내길 34",
+    "employees": 7,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141818,9 +1142317,21 @@
     "partners": 0,
     "lastAt": "2024-07-09 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-12-17",
+    "region": "서울특별시 중구",
+    "address": "서울특별시 중구 삼일대로 363 810호 (장교동, 장교빌딩)",
+    "employees": 10,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141859,9 +1142370,21 @@
     "partners": 0,
     "lastAt": "2024-07-08 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2000-12-27",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 가정북로 26-41, 402호 (장동)",
+    "employees": 10,
+    "homepage": "www.modutech.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141894,9 +1142417,21 @@
     "partners": 0,
     "lastAt": "2024-07-08 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-07-01",
+    "region": "경기도 화성시 동탄구 영천동",
+    "address": "경기도 화성시 동탄구 동탄대로 635 (영천동) 810호,811호,812호",
+    "employees": 11,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 11
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141929,9 +1142464,21 @@
     "partners": 0,
     "lastAt": "2024-07-05 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2024-01-11",
+    "region": "서울특별시 영등포구 여의도동",
+    "address": "서울특별시 영등포구 국회대로76길 중앙보훈회관 5층 503호",
+    "employees": 23,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 19
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1141975,10 +1142522,50 @@
     "partners": 0,
     "lastAt": "2024-07-05 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2002-11-01",
+    "region": "서울특별시 중구",
+    "address": "서울특별시 중구 소공로 70 (충무로1가)",
+    "employees": 376,
+    "homepage": "www.nicednb.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
-   "dart": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 310
+    }
+   ],
+   "dart": [
+    {
+     "year": 2025,
+     "매출액": 61934425039,
+     "영업이익": 10941172278,
+     "당기순이익": 9385314483,
+     "자산총계": 103706406912,
+     "부채총계": 16125021785,
+     "자본총계": 87581385127
+    },
+    {
+     "year": 2024,
+     "매출액": 59077499829,
+     "영업이익": 10805270045,
+     "당기순이익": 9914944511,
+     "자산총계": 96894091701,
+     "부채총계": 15661058635,
+     "자본총계": 81233033066
+    },
+    {
+     "year": 2023,
+     "매출액": 57683209925,
+     "영업이익": 9939605617,
+     "당기순이익": 7527782629,
+     "자산총계": 87281323817,
+     "부채총계": 12689515694,
+     "자본총계": 74591808123
+    }
+   ],
    "history": [
     {
      "id": "20240631518",
@@ -1142008,7 +1142595,7 @@
   {
    "bizno": "2158158684",
    "name": "주식회사 넥서스커뮤니티",
-   "ceo": "채준원",
+   "ceo": "목진원",
    "stats": {
     "bids": 1,
     "wins": 0,
@@ -1142016,9 +1142603,21 @@
     "partners": 0,
     "lastAt": "2024-07-04 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1991-09-04",
+    "region": "서울특별시 중구 저동2가",
+    "address": "서울특별시 중구 수표로 34 (저동2가) 씨티센터타워 10층",
+    "employees": 92,
+    "homepage": "http://www.nexus.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 85
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142067,9 +1142666,21 @@
     "partners": 0,
     "lastAt": "2024-07-03 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-04-01",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 강남대로94길 55-10 (역삼동)",
+    "employees": 30,
+    "homepage": "http://www.tk101global.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 29
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142108,9 +1142719,21 @@
     "partners": 1,
     "lastAt": "2024-07-03 15:01:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2005-10-10",
+    "region": "서울특별시 마포구",
+    "address": "서울특별시 마포구 양화로 59, 702호(서교동)",
+    "employees": 8,
+    "homepage": "http://www.anselm.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142150,9 +1142773,21 @@
     "partners": 0,
     "lastAt": "2024-07-02 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-10-11",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 영신로 166, 4층 404호, 405호(영등포동6가, 영등포반도아이비밸리)",
+    "employees": 35,
+    "homepage": "http://www.ck-net.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 27
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142201,10 +1142836,50 @@
     "partners": 0,
     "lastAt": "2024-07-01 13:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1998-05-01",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 대왕판교로 660,  유스페이스1 A동 905호",
+    "employees": 140,
+    "homepage": "http://www.eluon.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
-   "dart": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 81
+    }
+   ],
+   "dart": [
+    {
+     "year": 2025,
+     "매출액": 19567434707,
+     "영업이익": 1288527868,
+     "당기순이익": 1442716786,
+     "자산총계": 58976225028,
+     "부채총계": 14260328742,
+     "자본총계": 44715896286
+    },
+    {
+     "year": 2024,
+     "매출액": 24962892652,
+     "영업이익": 1014777543,
+     "당기순이익": 3841251317,
+     "자산총계": 57324576133,
+     "부채총계": 11845433539,
+     "자본총계": 45479142594
+    },
+    {
+     "year": 2023,
+     "매출액": 21172978861,
+     "영업이익": 1504332387,
+     "당기순이익": 2354375389,
+     "자산총계": 52551151766,
+     "부채총계": 11590534964,
+     "자본총계": 40960616802
+    }
+   ],
    "history": [
     {
      "id": "20240625478",
@@ -1142242,9 +1142917,21 @@
     "partners": 0,
     "lastAt": "2024-06-28 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2006-02-13",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 테헤란로113길 7, 별관 4층(삼성동, 백암아트센터)",
+    "employees": 12,
+    "homepage": "www.eksys.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 11
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142275,7 +1142962,7 @@
   {
    "bizno": "3458701413",
    "name": "주식회사 플랜파트너스",
-   "ceo": "정금석",
+   "ceo": "이상민",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1142283,9 +1142970,21 @@
     "partners": 0,
     "lastAt": "2024-06-28 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-07-16",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 문지로 282-10 (문지동)",
+    "employees": 1,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 17
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142318,9 +1143017,21 @@
     "partners": 0,
     "lastAt": "2024-06-27 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-04-03",
+    "region": "경기도 시흥시",
+    "address": "경기도 시흥시 은계중앙로306번길 25-0 (대야동) 상경타워 204호",
+    "employees": 10,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 8
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142359,9 +1143070,21 @@
     "partners": 0,
     "lastAt": "2024-06-25 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-07-25",
+    "region": "서울특별시 성동구",
+    "address": "서울특별시 성동구 아차산로17길 48, 1317호(성수동2가, 성수 SK V1 CENTER)",
+    "employees": 10,
+    "homepage": "www.arotec-inc.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142405,9 +1143128,21 @@
     "partners": 1,
     "lastAt": "2024-06-25 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2006-05-03",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산동 60-5 갑을 그레이트밸리 B동 1303,4호",
+    "employees": 10,
+    "homepage": "www.wooritns.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 9
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142446,7 +1143181,14 @@
     "partners": 0,
     "lastAt": "2024-06-25 10:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-04-20",
+    "region": "서울특별시 마포구",
+    "address": "서울특별시 마포구 연희로1길 29, 4층(동교동)",
+    "employees": 4,
+    "homepage": "www.gisutd.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1142492,9 +1143234,21 @@
     "partners": 0,
     "lastAt": "2024-06-24 14:01:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1991-11-20",
+    "region": "서울특별시 강서구",
+    "address": "서울특별시 강서구 마곡중앙8로1길 50 (마곡동)",
+    "employees": 56,
+    "homepage": "www.yht.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 76
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142527,9 +1143281,21 @@
     "partners": 0,
     "lastAt": "2024-06-24 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2008-12-01",
+    "region": "서울특별시 용산구",
+    "address": "서울특별시 용산구 한강대로48길 7 영구빌딩 5층",
+    "employees": 10,
+    "homepage": "www.iiam.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142653,9 +1143419,21 @@
     "partners": 0,
     "lastAt": "2024-06-24 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-12-29",
+    "region": "서울특별시 구로구",
+    "address": "서울특별시 구로구 디지털로26길 61, 402호(구로동, 에이스하이엔드타워2차)",
+    "employees": 4,
+    "homepage": "https://www.mainstreams.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142779,9 +1143557,21 @@
     "partners": 0,
     "lastAt": "2024-06-24 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-09-13",
+    "region": "부산광역시 연제구",
+    "address": "부산광역시 연제구 중앙대로1056번길 2, 4층(연산동, 그린빌딩)",
+    "employees": 14,
+    "homepage": "https://upchain.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202609",
+     "cnt": 0
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142835,9 +1143625,21 @@
     "partners": 0,
     "lastAt": "2024-06-21 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-01-04",
+    "region": "서울특별시 성북구 하월곡동",
+    "address": "서울특별시 성북구 화랑로14길 5 (하월곡동) V1동 1층 105호(하월곡동, KIST)",
+    "employees": 5,
+    "homepage": "",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142901,9 +1143703,21 @@
     "partners": 0,
     "lastAt": "2024-06-21 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2023-03-03",
+    "region": "서울특별시 강남구 신사동",
+    "address": "서울특별시 강남구 논현로152길 15 (신사동) 504호",
+    "employees": 5,
+    "homepage": "https://datawise.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1142967,9 +1143781,21 @@
     "partners": 0,
     "lastAt": "2024-06-21 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2024-04-01",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 논현로30길 51-0, 2층(도곡동)",
+    "employees": 10,
+    "homepage": "creativecode.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1143018,9 +1143844,21 @@
     "partners": 0,
     "lastAt": "2024-06-20 15:01:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2004-04-16",
+    "region": "경기도 안양시 동안구",
+    "address": "경기도 안양시 동안구 벌말로 66-0, B-F908 (관양동, 평촌역 하이필드)",
+    "employees": 14,
+    "homepage": "www.lodev.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 15
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1143053,7 +1143891,14 @@
     "partners": 0,
     "lastAt": "2024-06-18 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2004-08-27",
+    "region": "서울특별시 도봉구",
+    "address": "서울특별시 도봉구 우이천로39길 11-3, 2층(쌍문동)",
+    "employees": 1,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1143094,9 +1143939,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 13:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-06-11",
+    "region": "경상남도 함안군",
+    "address": "경상남도 함안군 군북면 대암길 60-45",
+    "employees": 6,
+    "homepage": "http://sabangit.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 13
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1143129,9 +1143986,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:01:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-10-12",
+    "region": "충청남도 홍성군",
+    "address": "충청남도 홍성군 홍성읍 대학길 25-0 청운대학교 창업보육센터 313호",
+    "employees": 2,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1143164,9 +1144033,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2003-06-25",
+    "region": "경상남도 진주시 상평동",
+    "address": "경상남도 진주시 돗골로 3 (상평동) 두산빌딩 4층",
+    "employees": 8,
+    "homepage": "www.neo-bit.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 9
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1143300,7 +1144181,14 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-06-12",
+    "region": "전북특별자치도 전주시 완산구",
+    "address": "전북특별자치도 전주시 완산구 효자로 305-0 (중화산동2가) 401호",
+    "employees": 2,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1143436,9 +1144324,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2024-03-22",
+    "region": "전남광주통합특별시 광산구",
+    "address": "전남광주통합특별시 광산구 하남산단6번로 57, 에이동512호 (오선동,케이비아이지식산업센터)",
+    "employees": 3,
+    "homepage": "ujkimph@naver.com",
+    "kinds": "일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1143572,9 +1144472,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-01-02",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 동서대로 125-0 (덕명동) (한밭인큐베이터타운 501호)",
+    "employees": 4,
+    "homepage": "www.saeoll.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1143708,7 +1144620,14 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-08-01",
+    "region": "전북특별자치도 김제시 명덕동",
+    "address": "전북특별자치도 김제시 월촌공단길 81 (명덕동)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1143844,7 +1144763,14 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-07-24",
+    "region": "경기도 화성시",
+    "address": "경기도 화성시 동탄첨단산업1로 27-0 (영천동) 에이동 25층 31호",
+    "employees": 0,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1143980,9 +1144906,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-10-30",
+    "region": "세종특별자치시",
+    "address": "세종특별자치시  대평3길 18, 604호(대평동, 해피라움블루)",
+    "employees": 6,
+    "homepage": "www.naraeict.net",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 8
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144116,9 +1145054,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-11-03",
+    "region": "대전광역시 서구 정림동",
+    "address": "대전광역시 서구 정림동로7번길 28-12, 서구창업허브센터 2호 창업실 (정림동)",
+    "employees": 10,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202606",
+     "cnt": 0
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144252,9 +1145202,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2007-07-01",
+    "region": "대구광역시 동구",
+    "address": "대구광역시 동구 반야월북로27길 21 (각산동)",
+    "employees": 8,
+    "homepage": "www.ciec.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144293,9 +1145255,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-02-25",
+    "region": "충청남도 부여군",
+    "address": "충청남도 부여군 홍산면 홍산로 72, 3층",
+    "employees": 12,
+    "homepage": "",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 10
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144339,9 +1145313,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-04-02",
+    "region": "서울특별시 강서구",
+    "address": "서울특별시 강서구 마곡중앙로 161-8  에이동 916호(마곡동, 더랜드파크)",
+    "employees": 22,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 17
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144385,9 +1145371,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-02-22",
+    "region": "서울특별시 강남구 역삼동",
+    "address": "서울특별시 강남구 테헤란로30길 19 (역삼동)",
+    "employees": 26,
+    "homepage": "www.infocz.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 49
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144423,7 +1145421,7 @@
   {
    "bizno": "8528801728",
    "name": "주식회사 이랩",
-   "ceo": "이혜선",
+   "ceo": "황예지",
    "stats": {
     "bids": 1,
     "wins": 0,
@@ -1144431,9 +1145429,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-07-16",
+    "region": "충청남도 천안시 서북구 성정동",
+    "address": "충청남도 천안시 서북구 성정공원5로 35, 601호(성정동,메트로죤2)",
+    "employees": 3,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202608",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144497,9 +1145507,21 @@
     "partners": 0,
     "lastAt": "2024-06-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2011-11-01",
+    "region": "충청북도 청주시 흥덕구",
+    "address": "충청북도 청주시 흥덕구 공단로 134 (송정동), 1401호",
+    "employees": 12,
+    "homepage": "www.softss.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202602",
+     "cnt": 0
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144530,7 +1145552,7 @@
   {
    "bizno": "4348601278",
    "name": "주식회사 코뷰랩",
-   "ceo": "조정호",
+   "ceo": "이태경",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1144538,9 +1145560,21 @@
     "partners": 0,
     "lastAt": "2024-06-14 14:10:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-03-19",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 은구비남로7번길 48-19 (지족동) 3층 302호",
+    "employees": 4,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144573,9 +1145607,21 @@
     "partners": 0,
     "lastAt": "2024-06-14 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2012-06-12",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 대왕판교로 670, 에이동 8층(삼평동, 유스페이스2)",
+    "employees": 366,
+    "homepage": "http://www.hivelab.co.kr",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 345
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144616,7 +1145662,7 @@
   {
    "bizno": "2208873406",
    "name": "주식회사 엔비로맵핑",
-   "ceo": "김대영",
+   "ceo": "최규리",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1144624,9 +1145670,21 @@
     "partners": 0,
     "lastAt": "2024-06-12 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-02-10",
+    "region": "서울특별시 강서구",
+    "address": "서울특별시 강서구 양천로 551-17, 1409호 (가양동, 한화비즈메트로1차)",
+    "employees": 21,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 15
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144659,10 +1145717,50 @@
     "partners": 0,
     "lastAt": "2024-06-12 14:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2000-02-23",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 테헤란로 131, 16층 (역삼동, 한국지식재산센터)",
+    "employees": 151,
+    "homepage": "http://www.inzisoft.com/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
-   "dart": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 121
+    }
+   ],
+   "dart": [
+    {
+     "year": 2025,
+     "매출액": 18922277464,
+     "영업이익": 2363998472,
+     "당기순이익": 21387278077,
+     "자산총계": 83267689205,
+     "부채총계": 13734378262,
+     "자본총계": 69533310943
+    },
+    {
+     "year": 2024,
+     "매출액": 18889773419,
+     "영업이익": 1181279838,
+     "당기순이익": 1930449721,
+     "자산총계": 62135752500,
+     "부채총계": 9785853292,
+     "자본총계": 52349899208
+    },
+    {
+     "year": 2023,
+     "매출액": 24205105067,
+     "영업이익": 3930645842,
+     "당기순이익": 5564790927,
+     "자산총계": 64058306117,
+     "부채총계": 10073751657,
+     "자본총계": 53984554460
+    }
+   ],
    "history": [
     {
      "id": "20240540176",
@@ -1144705,9 +1145803,21 @@
     "partners": 0,
     "lastAt": "2024-06-12 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-10-15",
+    "region": "경기도 과천시 갈현동",
+    "address": "경기도 과천시 과천대로7나길 60 (갈현동) 과천어반허브 b동203호",
+    "employees": 23,
+    "homepage": "www.hygino.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 20
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144756,9 +1145866,21 @@
     "partners": 0,
     "lastAt": "2024-06-11 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2000-12-08",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 판교로255번길 58 씨즈타워 401호",
+    "employees": 50,
+    "homepage": "http://www.tisquare.com/",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 29
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144783,7 +1145905,7 @@
   {
    "bizno": "4788100556",
    "name": "키엔컴주식회사",
-   "ceo": "서동미",
+   "ceo": "오동수",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1144791,9 +1145913,21 @@
     "partners": 0,
     "lastAt": "2024-06-11 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-04-07",
+    "region": "경기도 과천시",
+    "address": "경기도 과천시 과천대로7길 85, 2층 211호(갈현동, 과천플랫폼)",
+    "employees": 5,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144832,9 +1145966,21 @@
     "partners": 0,
     "lastAt": "2024-06-11 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2009-11-02",
+    "region": "서울특별시 서초구",
+    "address": "서울특별시 서초구 방배천로8길 15-0 (방배동)",
+    "employees": 5,
+    "homepage": "http://www.utopia-it.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144873,9 +1146019,21 @@
     "partners": 0,
     "lastAt": "2024-06-11 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-11-15",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 벚꽃로36길 30, 427호(가산동, 가산KS타워 427~428)",
+    "employees": 35,
+    "homepage": "www.exciform.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144914,9 +1146072,21 @@
     "partners": 0,
     "lastAt": "2024-06-11 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2012-08-24",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 운중로 129, 601호 (운중동, 마크시티옐로우)",
+    "employees": 16,
+    "homepage": "www.tobeware.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 18
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1144960,9 +1146130,21 @@
     "partners": 0,
     "lastAt": "2024-06-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-03-01",
+    "region": "경기도 하남시",
+    "address": "경기도 하남시 미사강변중앙로7번안길 25 하남미사유테크밸리 D동 710호(풍산동)",
+    "employees": 21,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 34
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145001,9 +1146183,21 @@
     "partners": 0,
     "lastAt": "2024-06-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-08-18",
+    "region": "서울특별시 구로구",
+    "address": "서울특별시 구로구 디지털로33길 12 ,801호",
+    "employees": 15,
+    "homepage": "www.unext.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 17
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145042,9 +1146236,21 @@
     "partners": 0,
     "lastAt": "2024-06-07 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2011-07-20",
+    "region": "경기도 안양시 동안구",
+    "address": "경기도 안양시 동안구 엘에스로 142, 622,623호(호계동)",
+    "employees": 33,
+    "homepage": "www.geoplan.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 16
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145088,7 +1146294,14 @@
     "partners": 0,
     "lastAt": "2024-06-07 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2006-07-20",
+    "region": "서울특별시 중구",
+    "address": "서울특별시 중구 퇴계로 131 (충무로2가) 5층 500호 외 5실",
+    "employees": 98,
+    "homepage": "www.openobject.net",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1145134,9 +1146347,21 @@
     "partners": 0,
     "lastAt": "2024-06-05 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2008-11-01",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산디지털1로 186-0 (가산동) 제이플라츠 806호",
+    "employees": 91,
+    "homepage": "www.nshc.net",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 85
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145195,7 +1146420,14 @@
     "partners": 0,
     "lastAt": "2024-06-04 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-01-20",
+    "region": "서울특별시 서대문구 북가좌동",
+    "address": "서울특별시 서대문구 수색로10길 12-5, 1층(북가좌동)",
+    "employees": 6,
+    "homepage": "www.ainwith.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1145236,7 +1146468,14 @@
     "partners": 0,
     "lastAt": "2024-06-03 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-12-01",
+    "region": "서울특별시 성동구 성수동1가",
+    "address": "서울특별시 성동구 왕십리로10길 6 (성수동1가)",
+    "employees": 0,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1145302,9 +1146541,21 @@
     "partners": 0,
     "lastAt": "2024-05-31 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-04-05",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 판교역로10번길 6-0 (백현동) 1동 지하1층 브이03호",
+    "employees": 3,
+    "homepage": "www.sgatelab.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145335,7 +1146586,7 @@
   {
    "bizno": "2318110834",
    "name": "주식회사 씨앤에이아이",
-   "ceo": "양동민",
+   "ceo": "장광호",
    "stats": {
     "bids": 1,
     "wins": 0,
@@ -1145343,9 +1146594,21 @@
     "partners": 0,
     "lastAt": "2024-05-29 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-10-21",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 반석로 7-0 (반석동) 애니빌프라자 404호",
+    "employees": 30,
+    "homepage": "www.cnai.ai",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 35
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145424,9 +1146687,21 @@
     "partners": 0,
     "lastAt": "2024-05-29 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-01-05",
+    "region": "경기도 구리시",
+    "address": "경기도 구리시 안골로 43-7 (교문동) 201호",
+    "employees": 16,
+    "homepage": "",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 11
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145465,7 +1146740,14 @@
     "partners": 0,
     "lastAt": "2024-05-29 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-02-01",
+    "region": "서울특별시 양천구",
+    "address": "서울특별시 양천구 신월로 389, B1층 101호(신정동, 남부빌딩)",
+    "employees": 1,
+    "homepage": "www.dexa.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1145506,9 +1146788,21 @@
     "partners": 0,
     "lastAt": "2024-05-28 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2023-12-01",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산디지털1로 168, 제비-지1층 제비112호(가산동, 우림라이온스밸리)",
+    "employees": 4,
+    "homepage": "https://sungah.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145547,7 +1146841,14 @@
     "partners": 0,
     "lastAt": "2024-05-28 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2023-06-16",
+    "region": "충청북도 충주시",
+    "address": "충청북도 충주시 중앙탑면 원앙9길 15, 109동 303호 (e편한세상 충주)",
+    "employees": 1,
+    "homepage": "salimcontents.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1145623,9 +1146924,21 @@
     "partners": 0,
     "lastAt": "2024-05-28 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-06-02",
+    "region": "서울특별시 송파구 문정동",
+    "address": "서울특별시 송파구 법원로 128 (문정동) 문정역 SK V1 B동 1014호",
+    "employees": 23,
+    "homepage": "www.namowebiz.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 12
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145689,7 +1147002,14 @@
     "partners": 0,
     "lastAt": "2024-05-28 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-04-22",
+    "region": "대전광역시 서구",
+    "address": "대전광역시 서구 대덕대로234번길 46, 603,4호(둔산동, 1309빌딩)",
+    "employees": 30,
+    "homepage": "www.itband.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1145732,7 +1147052,7 @@
   {
    "bizno": "5978802631",
    "name": "주식회사 리나솔루션",
-   "ceo": "유형민",
+   "ceo": "이시맥",
    "stats": {
     "bids": 1,
     "wins": 0,
@@ -1145740,9 +1147060,21 @@
     "partners": 0,
     "lastAt": "2024-05-23 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-08-17",
+    "region": "충청남도 천안시 동남구",
+    "address": "충청남도 천안시 동남구 병천면 충절로 1600-0, 한국기술교육대학교 창업보육관 306호",
+    "employees": 4,
+    "homepage": "https://rinasolution.com/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1145876,9 +1147208,21 @@
     "partners": 0,
     "lastAt": "2024-05-23 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-03-17",
+    "region": "전남광주통합특별시 광산구",
+    "address": "전남광주통합특별시 광산구 단전둘레길 18-0 (하남동) 3층",
+    "employees": 40,
+    "homepage": "http://www.diam.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 24
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146012,7 +1147356,14 @@
     "partners": 0,
     "lastAt": "2024-05-23 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-10-20",
+    "region": "부산광역시 강서구",
+    "address": "부산광역시 강서구 과학산단1로60번길 31-0 (지사동) 13동 608동",
+    "employees": 5,
+    "homepage": "",
+    "kinds": "일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1146148,9 +1147499,21 @@
     "partners": 0,
     "lastAt": "2024-05-22 18:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-10-26",
+    "region": "경기도 용인시 수지구",
+    "address": "경기도 용인시 수지구 포은대로59번길 37, 913호(상현동, 시그니처광교지식산업센터)",
+    "employees": 18,
+    "homepage": "www.hutrion.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 36
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146204,9 +1147567,21 @@
     "partners": 0,
     "lastAt": "2024-05-22 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-05-21",
+    "region": "서울특별시 서초구",
+    "address": "서울특별시 서초구 강남대로 315, 2층(서초동, 파이낸셜뉴스빌딩)",
+    "employees": 44,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 8
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146250,9 +1147625,21 @@
     "partners": 0,
     "lastAt": "2024-05-21 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2009-01-05",
+    "region": "서울특별시 강남구 논현동",
+    "address": "서울특별시 강남구 봉은사로21길 57-18 (논현동)",
+    "employees": 8,
+    "homepage": "www.aiaracorp.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 8
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146311,9 +1147698,21 @@
     "partners": 0,
     "lastAt": "2024-05-21 14:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-11-09",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 봉은사로 516 (삼성동, 미켈란147), 202호",
+    "employees": 14,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202601",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146352,9 +1147751,21 @@
     "partners": 0,
     "lastAt": "2024-05-21 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-07-05",
+    "region": "경상북도 김천시",
+    "address": "경상북도 김천시 혁신1로 81, 212호(율곡동, 한신휴시티)",
+    "employees": 5,
+    "homepage": "",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146387,9 +1147798,21 @@
     "partners": 0,
     "lastAt": "2024-05-21 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-02-11",
+    "region": "서울특별시 성동구",
+    "address": "서울특별시 성동구 아차산로 126, 1204호(성수동2가, 더리브 세종타워)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146428,9 +1147851,21 @@
     "partners": 0,
     "lastAt": "2024-05-20 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-02-26",
+    "region": "부산광역시 금정구",
+    "address": "부산광역시 금정구 금샘로 423,  2층(구서동, 이화빌딩)",
+    "employees": 18,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202609",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146474,9 +1147909,21 @@
     "partners": 0,
     "lastAt": "2024-05-17 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2008-10-29",
+    "region": "경기도 의왕시",
+    "address": "경기도 의왕시 이미로 40 인덕원 IT밸리 C동 302호",
+    "employees": 35,
+    "homepage": "www.tsway.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146570,9 +1148017,21 @@
     "partners": 0,
     "lastAt": "2024-05-17 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-10-29",
+    "region": "경기도 성남시 분당구 삼평동",
+    "address": "경기도 성남시 분당구 판교로289번길 20 (삼평동) 스타트업캠퍼스 2동 5층",
+    "employees": 3,
+    "homepage": "wwww.gngmeta.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146656,9 +1148115,21 @@
     "partners": 0,
     "lastAt": "2024-05-17 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2006-12-02",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산디지털1로 145, 에이스하이엔드타워 3차 313호 (가산동)",
+    "employees": 8,
+    "homepage": "www.yoondisk.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 10
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146697,7 +1148168,14 @@
     "partners": 0,
     "lastAt": "2024-05-17 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2001-04-25",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 논현로79길 47, 6층(역삼동)",
+    "employees": 49,
+    "homepage": "www.vinetech.co.kr",
+    "kinds": "물품,외자,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1146743,9 +1148221,21 @@
     "partners": 0,
     "lastAt": "2024-05-17 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-04-01",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 영등포로 150, 에이동 1010호(당산동1가)",
+    "employees": 7,
+    "homepage": "www.ratel21.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202601",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146784,9 +1148274,21 @@
     "partners": 0,
     "lastAt": "2024-05-16 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2012-10-26",
+    "region": "서울특별시 송파구",
+    "address": "서울특별시 송파구 법원로11길 25 에이치비즈니스파크 B509,510호",
+    "employees": 27,
+    "homepage": "www.jdinscorp.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 19
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146835,9 +1148337,21 @@
     "partners": 0,
     "lastAt": "2024-05-14 18:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-01-20",
+    "region": "인천광역시 연수구",
+    "address": "인천광역시 연수구 송도미래로 30, 이동 609-610호(송도동)",
+    "employees": 8,
+    "homepage": "www.wizwing.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 12
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146876,9 +1148390,21 @@
     "partners": 0,
     "lastAt": "2024-05-14 18:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-08-21",
+    "region": "경기도 하남시",
+    "address": "경기도 하남시 하남대로 947 (풍산동) C-1202",
+    "employees": 10,
+    "homepage": "www.sundori.net",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146909,7 +1148435,7 @@
   {
    "bizno": "1248158831",
    "name": "빛샘전자(주)",
-   "ceo": "강명구",
+   "ceo": "강만준",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1146917,10 +1148443,50 @@
     "partners": 0,
     "lastAt": "2024-05-14 12:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1998-11-03",
+    "region": "경기도 용인시 기흥구",
+    "address": "경기도 용인시 기흥구 언동로 53-11 (청덕동)",
+    "employees": 93,
+    "homepage": "www.vissem.com",
+    "kinds": "물품,외자,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
-   "dart": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 66
+    }
+   ],
+   "dart": [
+    {
+     "year": 2025,
+     "매출액": 39156621416,
+     "영업이익": 3630924482,
+     "당기순이익": 3748859219,
+     "자산총계": 103547145082,
+     "부채총계": 26127983789,
+     "자본총계": 77419161293
+    },
+    {
+     "year": 2024,
+     "매출액": 25122985114,
+     "영업이익": 2199338737,
+     "당기순이익": 2979372964,
+     "자산총계": 78602377175,
+     "부채총계": 7416794109,
+     "자본총계": 71185583066
+    },
+    {
+     "year": 2023,
+     "매출액": 29080942574,
+     "영업이익": 2193847776,
+     "당기순이익": 3140249657,
+     "자산총계": 75531029298,
+     "부채총계": 6319808118,
+     "자본총계": 69211221180
+    }
+   ],
    "history": [
     {
      "id": "20240511941",
@@ -1146952,9 +1148518,21 @@
     "partners": 0,
     "lastAt": "2024-05-14 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-09-20",
+    "region": "전남광주통합특별시 북구",
+    "address": "전남광주통합특별시 북구 추암로 249, 테크노파크2단지 3디융합상용화지원센터 502호(월출동)",
+    "employees": 19,
+    "homepage": "www.connectedai.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 19
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1146993,9 +1148571,21 @@
     "partners": 0,
     "lastAt": "2024-05-14 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-04-19",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 경인로 775, 2동 1603호(문래동3가,에이스하이테크시티)",
+    "employees": 41,
+    "homepage": "www.smartix.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 40
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1147059,9 +1148649,21 @@
     "partners": 0,
     "lastAt": "2024-05-14 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-03-24",
+    "region": "전남광주통합특별시 남구",
+    "address": "전남광주통합특별시 남구 송암로24번가길 46-0 (송하동)광주실감콘텐츠큐브 603호",
+    "employees": 17,
+    "homepage": "www.indigo-inc.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 26
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1147115,7 +1148717,14 @@
     "partners": 0,
     "lastAt": "2024-05-14 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-05-19",
+    "region": "경기도 안양시 동안구",
+    "address": "경기도 안양시 동안구 시민대로109번길 29, 에이스하이테크시티범계 512호 706호(호계동)",
+    "employees": 14,
+    "homepage": "www.4d-gate.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1147171,7 +1148780,14 @@
     "partners": 0,
     "lastAt": "2024-05-13 13:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-01-02",
+    "region": "대전광역시 서구",
+    "address": "대전광역시 서구 대덕대로 325, 4층 434호 (월평동, 스타게이트)",
+    "employees": 0,
+    "homepage": "www.ufsoft.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1147206,7 +1148822,14 @@
     "partners": 1,
     "lastAt": "2024-05-10 14:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-01-27",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 테헤란로13길 8-5 (역삼동), 블루비 빌딩 6층",
+    "employees": 11,
+    "homepage": "http://www.faidems8.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1147247,7 +1148870,14 @@
     "partners": 0,
     "lastAt": "2024-05-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-05-24",
+    "region": "경기도 광명시",
+    "address": "경기도 광명시 오리로651번길 8, 621호, 622호(하안동, 광명 현대테라타워)",
+    "employees": 13,
+    "homepage": "www.divisys.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1147383,9 +1149013,21 @@
     "partners": 0,
     "lastAt": "2024-05-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-11-02",
+    "region": "경기도 김포시 양촌읍 학운리",
+    "address": "경기도 김포시 양촌읍 황금로 117 , 나동 450호(메카존)",
+    "employees": 16,
+    "homepage": "http://www.ekm.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1147519,9 +1149161,21 @@
     "partners": 0,
     "lastAt": "2024-05-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2012-06-13",
+    "region": "경기도 고양시 덕양구 동산동",
+    "address": "경기도 고양시 덕양구 동축로 70 (동산동) 지축현대프리미어 A동 216호",
+    "employees": 9,
+    "homepage": "www.ecommtech.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 13
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1147655,9 +1149309,21 @@
     "partners": 0,
     "lastAt": "2024-05-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2006-03-25",
+    "region": "서울특별시 성북구",
+    "address": "서울특별시 성북구 화랑로19길 77-8 2층 (장위동)",
+    "employees": 7,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202608",
+     "cnt": 0
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1147791,9 +1149457,21 @@
     "partners": 0,
     "lastAt": "2024-05-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-12-20",
+    "region": "전남광주통합특별시 화순군",
+    "address": "전남광주통합특별시 화순군 화순읍 칠충로 85-1, 2층 202호",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 11
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1147927,9 +1149605,21 @@
     "partners": 0,
     "lastAt": "2024-05-10 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-07-06",
+    "region": "경상남도 진주시",
+    "address": "경상남도 진주시 돗골로 20번길 15(상평동)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148063,9 +1149753,21 @@
     "partners": 0,
     "lastAt": "2024-05-09 13:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2019-01-18",
+    "region": "경기도 파주시 금촌동",
+    "address": "경기도 파주시 금빛로 44-1, 503-s27호(금촌동,힘찬프라자)",
+    "employees": 5,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202602",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148104,9 +1149806,21 @@
     "partners": 0,
     "lastAt": "2024-05-09 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-11-01",
+    "region": "서울특별시 송파구 문정동",
+    "address": "서울특별시 송파구 동남로6길 25-27, 1층(4호), 지하1층(문정동)",
+    "employees": 8,
+    "homepage": "http://rf-refresh.co.kr/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 10
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148155,9 +1149869,21 @@
     "partners": 0,
     "lastAt": "2024-05-09 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2003-04-15",
+    "region": "경기도 안양시 동안구",
+    "address": "경기도 안양시 동안구 흥안대로 457-27, 2층 206호 (관양동)",
+    "employees": 16,
+    "homepage": "http://www.readn.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 22
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148206,9 +1149932,21 @@
     "partners": 0,
     "lastAt": "2024-05-08 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2002-11-25",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 수통골로55번길 33 (덕명동)",
+    "employees": 18,
+    "homepage": "www.mediaib.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 14
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148233,7 +1149971,7 @@
   {
    "bizno": "2148867025",
    "name": "주식회사 헤르메시스",
-   "ceo": "원영진",
+   "ceo": "김순연",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1148241,9 +1149979,21 @@
     "partners": 1,
     "lastAt": "2024-05-08 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-10-15",
+    "region": "경기도 의정부시",
+    "address": "경기도 의정부시 문화로 10-0 (고산동) 듀클래스 C동 903호",
+    "employees": 9,
+    "homepage": "www.hermesys.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 8
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148283,9 +1150033,21 @@
     "partners": 0,
     "lastAt": "2024-05-08 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-07-17",
+    "region": "인천광역시 서구",
+    "address": "인천광역시 서구 북항로120번길 13-32 (원창동)",
+    "employees": 15,
+    "homepage": "www.sst-kiosk.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 48
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148339,9 +1150101,21 @@
     "partners": 0,
     "lastAt": "2024-05-08 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2007-09-27",
+    "region": "서울특별시 서초구",
+    "address": "서울특별시 서초구 서초대로 396-0 15층 1501호 강남빌딩(서초동)",
+    "employees": 29,
+    "homepage": "www.eicn.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 40
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148390,7 +1150164,14 @@
     "partners": 1,
     "lastAt": "2024-05-07 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-11-27",
+    "region": "서울특별시 서초구",
+    "address": "서울특별시 서초구 강남대로6길 28-11, 201호(양재동)",
+    "employees": 2,
+    "homepage": "",
+    "kinds": "물품,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1148432,9 +1150213,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 15:01:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1986-01-06",
+    "region": "서울특별시 송파구",
+    "address": "서울특별시 송파구 석촌호수로 166 (삼전동)",
+    "employees": 397,
+    "homepage": "www.nfcf.or.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 114
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148467,9 +1150260,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 13:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2007-10-02",
+    "region": "서울특별시 종로구 계동",
+    "address": "서울특별시 종로구 율곡로 75 (계동), 11층",
+    "employees": 93,
+    "homepage": "www.joynbiz.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 105
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148502,9 +1150307,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-02-23",
+    "region": "충청남도 보령시",
+    "address": "충청남도 보령시 청소면 충서로 3647-55",
+    "employees": 10,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 8
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148638,9 +1150455,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2000-01-03",
+    "region": "부산광역시 수영구",
+    "address": "부산광역시 수영구 장대골로31번길 16-1 (광안동)",
+    "employees": 5,
+    "homepage": "www.autotek.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148774,9 +1150603,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-07-01",
+    "region": "경기도 고양시 일산서구",
+    "address": "경기도 고양시 일산서구 법곳길 658-0 (구산동)",
+    "employees": 14,
+    "homepage": "www.yoohantech.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 9
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1148910,7 +1150751,14 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1996-11-30",
+    "region": "전남광주통합특별시 북구",
+    "address": "전남광주통합특별시 북구 서암대로 268, 204호 (중흥동, 광주역 다사로움 근린생활시설)",
+    "employees": 8,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1149046,9 +1150894,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2000-03-18",
+    "region": "인천광역시 부평구",
+    "address": "인천광역시 부평구 부평대로 337, 745호(청천동, 부평 제이타워3차 지식산업센터)",
+    "employees": 8,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 13
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1149182,9 +1151042,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-03-25",
+    "region": "대구광역시 북구 복현동",
+    "address": "대구광역시 북구 경대로17길 47, 6층 606호(복현동, 아이티융합산업빌딩)(복현동)",
+    "employees": 4,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1149318,9 +1151190,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2012-12-12",
+    "region": "경상북도 경산시",
+    "address": "경상북도 경산시 원효로26길 17  3층 (계양동)",
+    "employees": 8,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1149454,7 +1151338,14 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1997-04-01",
+    "region": "부산광역시 동구",
+    "address": "부산광역시 동구 조방로 48,  자유시장 502 (범일동)",
+    "employees": 5,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1149590,7 +1151481,14 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-02-09",
+    "region": "경상남도 창원시 마산회원구",
+    "address": "경상남도 창원시 마산회원구 내서읍 광려천남로 59 (재)경남로봇랜드재단 714호",
+    "employees": 18,
+    "homepage": "www.wifect.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1149726,9 +1151624,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2022-03-17",
+    "region": "충청남도 보령시",
+    "address": "충청남도 보령시 청소면 충서로 3647-55",
+    "employees": 9,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1149862,9 +1151772,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-08-24",
+    "region": "경기도 부천시",
+    "address": "경기도 부천시 평천로 655, 401동 1405호(약대동,부천테크노파크4단지)",
+    "employees": 9,
+    "homepage": "http://www.smmakers.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1149998,9 +1151920,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2008-04-21",
+    "region": "경상남도 창원시 의창구",
+    "address": "경상남도 창원시 의창구 평산로 23-0 (팔용동) 신화테크노밸리 502호",
+    "employees": 25,
+    "homepage": "www.among.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 21
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1150134,9 +1152068,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-05-10",
+    "region": "경기도 고양시 일산서구",
+    "address": "경기도 고양시 일산서구 킨텍스로 240, 201동 4005호 (대화동, 킨텍스꿈에그린오피스텔)",
+    "employees": 5,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1150270,7 +1152216,14 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-03-05",
+    "region": "인천광역시 서해구 가좌동",
+    "address": "인천광역시 서해구 가석로 30, 7층 703호(가좌동, 광양프런티어밸리3차)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1150406,9 +1152359,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-12-06",
+    "region": "전남광주통합특별시 광산구",
+    "address": "전남광주통합특별시 광산구 진곡산단3번로 41-8 (진곡동)",
+    "employees": 4,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202601",
+     "cnt": 10
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1150542,9 +1152507,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2010-06-24",
+    "region": "강원특별자치도 춘천시",
+    "address": "강원특별자치도 춘천시 퇴계공단2길 50-0 (퇴계동)",
+    "employees": 10,
+    "homepage": "http://www.vinfotech.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1150678,9 +1152655,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2000-10-10",
+    "region": "충청남도 천안시 서북구",
+    "address": "충청남도 천안시 서북구 직산읍 4산단7로 44-13",
+    "employees": 11,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 5
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1150814,9 +1152803,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-01-28",
+    "region": "강원특별자치도 춘천시 동면 감정리",
+    "address": "강원특별자치도 춘천시 동면 구룡당길 43 ",
+    "employees": 3,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1150950,9 +1152951,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2011-10-14",
+    "region": "전북특별자치도 고창군",
+    "address": "전북특별자치도 고창군 아산면 아산농공단지길 25-14",
+    "employees": 11,
+    "homepage": "https://deailhightech.modoo.at/",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 7
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151086,9 +1153099,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-01-02",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 유성대로1184번길 20-0 (신성동) 103호",
+    "employees": 3,
+    "homepage": "www.panaxsystem.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151132,9 +1153157,21 @@
     "partners": 0,
     "lastAt": "2024-05-02 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2011-07-20",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 테크노1로 20, 7동302호 (관평동)",
+    "employees": 2,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151178,9 +1153215,21 @@
     "partners": 0,
     "lastAt": "2024-04-30 14:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2012-03-08",
+    "region": "울산광역시 남구",
+    "address": "울산광역시 남구 테크노산업로81번길 14-0 (두왕동) 1층",
+    "employees": 19,
+    "homepage": "www.ubimicro.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 20
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151314,9 +1153363,21 @@
     "partners": 0,
     "lastAt": "2024-04-30 14:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2006-01-18",
+    "region": "경기도 파주시 탄현면 법흥리",
+    "address": "경기도 파주시 탄현면 헤이리마을길 21-8 , 2층",
+    "employees": 18,
+    "homepage": "www.trinion.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151355,7 +1153416,14 @@
     "partners": 0,
     "lastAt": "2024-04-30 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2011-01-01",
+    "region": "제주특별자치도 제주시",
+    "address": "제주특별자치도 제주시 구남로7길 13 101호 (이도이동)",
+    "employees": 6,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1151396,7 +1153464,14 @@
     "partners": 0,
     "lastAt": "2024-04-30 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-01-23",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 죽동로297번길 38-0 (죽동, 동일빌딩) 4층",
+    "employees": 32,
+    "homepage": "www.vinea.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1151437,9 +1153512,21 @@
     "partners": 0,
     "lastAt": "2024-04-29 17:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-07-27",
+    "region": "서울특별시 강남구",
+    "address": "서울특별시 강남구 역삼로1길 8-0 (역삼동) 평익빌딩",
+    "employees": 193,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 252
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151488,7 +1153575,14 @@
     "partners": 0,
     "lastAt": "2024-04-29 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-06-09",
+    "region": "충청북도 청주시 흥덕구 가경동",
+    "address": "충청북도 청주시 흥덕구 가경로 8-1 (가경동) 5층 529호 태경빌딩",
+    "employees": 0,
+    "homepage": "http://smallbighz.com/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1151534,7 +1153628,14 @@
     "partners": 0,
     "lastAt": "2024-04-29 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2018-05-31",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 매화로 44, 조일빌딩 5층(야탑동)",
+    "employees": 3,
+    "homepage": "www.letzdev.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1151580,9 +1153681,21 @@
     "partners": 0,
     "lastAt": "2024-04-29 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2017-09-01",
+    "region": "서울특별시 양천구",
+    "address": "서울특별시 양천구 목동동로 293 (목동) 제7층 712-2호",
+    "employees": 3,
+    "homepage": "www.makistx.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202602",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151621,9 +1153734,21 @@
     "partners": 0,
     "lastAt": "2024-04-24 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "1999-11-02",
+    "region": "서울특별시 송파구",
+    "address": "서울특별시 송파구 정의로8길 7-0 (문정동) 한스빌딩 6층",
+    "employees": 975,
+    "homepage": "www.igloo.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 1148
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151662,9 +1153787,21 @@
     "partners": 0,
     "lastAt": "2024-04-24 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-03-06",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 영신로 220-0, 1306호(영등포동8가, 케이앤케이디지털타워)",
+    "employees": 42,
+    "homepage": "www.nurlab.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 37
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151703,9 +1153840,21 @@
     "partners": 0,
     "lastAt": "2024-04-23 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2016-08-11",
+    "region": "경기도 안양시 동안구 호계동",
+    "address": "경기도 안양시 동안구 엘에스로 142, 319호(호계동, 호계금정역 SKV1 center)",
+    "employees": 35,
+    "homepage": "sizl@co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 33
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151746,7 +1153895,7 @@
   {
    "bizno": "8108102122",
    "name": "유피에스데이터 주식회사",
-   "ceo": "김기태",
+   "ceo": "예혜자",
    "stats": {
     "bids": 1,
     "wins": 1,
@@ -1151754,9 +1153903,21 @@
     "partners": 0,
     "lastAt": "2024-04-23 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-01-07",
+    "region": "서울특별시 은평구 갈현동",
+    "address": "서울특별시 은평구 연서로29길 25 (갈현동), 2층",
+    "employees": 7,
+    "homepage": "",
+    "kinds": "일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 11
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151795,9 +1153956,21 @@
     "partners": 0,
     "lastAt": "2024-04-23 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2012-11-01",
+    "region": "경기도 광명시",
+    "address": "경기도 광명시 일직로 43 (일직동) GIDC B동 2105~6호",
+    "employees": 21,
+    "homepage": "http://www.wizilearn.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 24
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151836,9 +1154009,21 @@
     "partners": 0,
     "lastAt": "2024-04-22 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2015-04-06",
+    "region": "강원특별자치도 춘천시",
+    "address": "강원특별자치도 춘천시 서면 박사로 882",
+    "employees": 11,
+    "homepage": "www.giantdrone.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 6
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151892,9 +1154077,21 @@
     "partners": 0,
     "lastAt": "2024-04-22 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-02-01",
+    "region": "경상북도 경주시 건천읍 용명리",
+    "address": "경상북도 경주시 건천읍 하늘마루길 18-71 , 1,2층",
+    "employees": 11,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 18
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151948,9 +1154145,21 @@
     "partners": 0,
     "lastAt": "2024-04-18 16:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-06-21",
+    "region": "서울특별시 영등포구",
+    "address": "서울특별시 영등포구 양평로 24, 516호(당산동6가, 수정빌딩)",
+    "employees": 1,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202609",
+     "cnt": 3
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1151989,7 +1154198,14 @@
     "partners": 1,
     "lastAt": "2024-04-18 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2020-08-28",
+    "region": "서울특별시 구로구",
+    "address": "서울특별시 구로구 경인로53가길 10-0 (구로동) 12층 1214호",
+    "employees": 5,
+    "homepage": "https://www.m47rix.com/",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
@@ -1152031,9 +1154247,21 @@
     "partners": 0,
     "lastAt": "2024-04-16 15:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2014-10-22",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 가산디지털1로 225, 717호, 718호(가산동,에이스가산포휴)",
+    "employees": 25,
+    "homepage": "www.da-rum.com",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 29
+    }
+   ],
    "dart": [],
    "history": [
     {
@@ -1152122,7 +1154350,14 @@
     "partners": 0,
     "lastAt": "2024-04-16 11:00:00"
    },
-   "basic": null,
+   "basic": {
+    "opened": "2021-03-04",
+    "region": "전남광주통합특별시 함평군",
+    "address": "전남광주통합특별시 함평군 함평읍 들샘길 25, 104호",
+    "employees": 17,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
    "industries": [],
    "nps": [],
    "dart": [],
