@@ -1,10 +1,34 @@
+// 지분이 0으로 들어온 계약은 실제 업체별 계약액을 확인할 수 없다.
+export function companyWinSource(entry) {
+  if (Number.isFinite(entry.contractAmount) && entry.contractAmount > 0) return 'contract';
+  if (entry.rank === 1 && Number.isFinite(entry.bidAmount) && entry.bidAmount > 0) return 'firstBid';
+  return 'unknown';
+}
+
 export function companyHistoryStats(history) {
-  let wins = 0;
-  let wonAmount = 0;
+  const stats = {
+    bids: history.length,
+    wins: 0,
+    // 기존 관계도와 업체 색인이 사용하는 wonAmount는 확인된 계약 지분액만 합산한다.
+    wonAmount: 0,
+    contractCount: 0,
+    firstBidAmount: 0,
+    firstBidCount: 0,
+    unpricedCount: 0,
+  };
   for (const entry of history) {
     if (!entry.won) continue;
-    wins++;
-    wonAmount += entry.contractAmount ?? (entry.rank === 1 ? entry.bidAmount : 0) ?? 0;
+    stats.wins++;
+    const source = companyWinSource(entry);
+    if (source === 'contract') {
+      stats.contractCount++;
+      stats.wonAmount += entry.contractAmount;
+    } else if (source === 'firstBid') {
+      stats.firstBidCount++;
+      stats.firstBidAmount += entry.bidAmount;
+    } else {
+      stats.unpricedCount++;
+    }
   }
-  return { bids: history.length, wins, wonAmount };
+  return stats;
 }

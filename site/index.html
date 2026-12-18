@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공공사업 공고 모음</title>
+<title>입찰노트 · 공공사업 공고</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
@@ -113,26 +113,7 @@
   .stat.red .value { color: var(--red); }
   .stat.orange .value { color: var(--orange); }
 
-  /* 마감 달력: 앞으로 2주 동안 날마다 몇 건이 마감되는지 */
-  .cal { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 16px 16px 12px; margin-top: 12px; }
-  .cal-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 4px 10px; }
-  .cal-h b { font-size: 15px; }
-  .cal-h span { font-size: 13px; color: var(--muted); }
-  .cal-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(46px, 1fr); gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  .cal-days::-webkit-scrollbar { display: none; }
-  .day { border: 0; background: var(--field); border-radius: 13px; padding: 8px 0 7px; display: grid; justify-items: center; gap: 1px; cursor: pointer; transition: background .15s, color .15s; }
-  .day:hover:not([disabled]) { background: var(--blue-weak); }
-  .day[disabled] { background: none; cursor: default; }
-  .day[disabled] b { color: var(--faint); font-weight: 600; }
-  .day .wd { font-size: 11px; font-weight: 600; color: var(--muted); }
-  .day.sun .wd { color: var(--red); } .day.sat .wd { color: var(--blue); }
-  .day b { font-size: 15px; font-variant-numeric: tabular-nums; }
-  .day em { font-style: normal; font-size: 11px; font-weight: 800; min-width: 22px; height: 18px; line-height: 18px; padding: 0 6px; border-radius: 999px; background: var(--blue); color: #fff; margin-top: 3px; }
-  .day em.soon { background: var(--red); }
-  .day[disabled] em { background: none; color: var(--faint); }
-  .day.today { box-shadow: inset 0 0 0 1.5px var(--faint); }
-  .day[aria-pressed="true"] { background: var(--text); color: var(--card); }
-  .day[aria-pressed="true"] .wd { color: inherit; opacity: .7; }
+
   /* 분야 */
   .kinds { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .kinds::-webkit-scrollbar { display: none; }
@@ -966,9 +947,8 @@
   .board-page-head h1 { font-size: clamp(26px, 3vw, 32px); font-weight: 800; letter-spacing: -.035em; }
   .board-page-head p { margin: 8px 0 0; color: var(--sub); font-size: 15px; }
 
-  /* 통계·달력(늘 펼쳐 둔다) */
+  /* 통계·달력 */
   .board-workspace > .overview { margin: 0 0 16px; }
-  .board-workspace > .overview > summary, .overview.board-overview > summary { display: none; }
   .board-split .overview { margin: 0 0 16px; }
   .board-overview-content { margin: 0; padding: 0; border: 0; background: none; display: grid; gap: 12px; }
   .board-overview-content .stats, .board-overview-content .cal { box-shadow: var(--shadow); margin: 0; }
@@ -1250,18 +1230,6 @@
   /* 고른 조건은 색으로 드러낸다 */
   .board-toolbar .filter-fields select:has(option:checked:not([value=""]):not([value="deadline"])) { background-color: var(--blue-weak); color: var(--blue-text); }
 
-  /* 2주 달력: 화면이 아주 넓지 않으면 일주일씩 두 줄로 */
-  .cal-days { grid-auto-columns: minmax(38px, 1fr); }
-  @media (max-width: 1439px) {
-    .cal-days { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; }
-    .day { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; align-content: center; gap: 1px 4px; padding: 6px 0 7px; min-width: 0; }
-    .day .wd { flex: 0 0 100%; text-align: center; }
-    .day b { font-size: 14px; }
-    .day em { margin-top: 0; min-width: 20px; padding: 0 5px; }
-    .day[disabled] em { display: none; }
-    .day.today b { font-size: 13px; letter-spacing: -.04em; }
-  }
-  @media (max-width: 779px) { .day b { flex: 0 0 100%; text-align: center; } }
 
   /* 상세를 내려 읽을 때 위에 남는 제목줄 */
   .pane-stick { position: sticky; top: 0; z-index: 8; height: 0; }
@@ -1507,6 +1475,10 @@
     .fit-prompt { flex-direction: column; align-items: stretch; }
   }
 </style>
+<link rel="stylesheet" href="workspace.css?v=20261218-calendar">
+<link rel="stylesheet" href="criteria.css?v=20261218-review">
+<link rel="stylesheet" href="result-evidence.css?v=20261218-review">
+<link rel="stylesheet" href="company-performance.css?v=20261218-calendar">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
   try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
@@ -1515,12 +1487,13 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></i>공고 모음</a>
+    <a class="brand" href="#"><svg width="29" height="29" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 6.5 16.5 1v21L2 27z" fill="var(--blue)"/><path d="m12 8 14-5v20l-14 4z" fill="currentColor"/><path d="m8 14 4 4 9-10" stroke="var(--card)" stroke-width="2.6" stroke-linejoin="round"/></svg>입찰노트</a>
     <nav class="tabs" aria-label="메뉴">
-      <a href="#" data-tab="open">진행 중</a>
-      <a href="#forecast" data-tab="forecast">예측</a>
-      <a href="#results" data-tab="results">마감·결과</a>
-      <a href="#companies" data-tab="companies">업체</a>
+      <a href="#" data-tab="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h.5M11 8h6M7 12h.5M11 12h6M7 16h.5M11 16h4"/></svg>진행 중</a>
+      <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 15 9l7 .8-5.2 4.8L18.1 22 12 18.4 5.9 22l1.3-7.4L2 9.8 9 9Z"/></svg>관심 공고 <span id="savedCount" hidden></span></a>
+      <a href="#results" data-tab="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 12l3 3 5-6"/></svg>마감·결과</a>
+      <a href="#companies" data-tab="companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18m0-13h5v13M9 7h2M9 11h2M9 15h2"/></svg>업체</a>
+      <a href="#forecast" data-tab="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M3 14l6-6 4 4 7-7M14 5h6v6"/></svg>발주 예측</a>
       <a href="#galaxy" data-tab="galaxy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M10.2 10.4 6.2 7M13.9 10.6 17.8 7.9M13.2 14 16.2 17.7"/></svg>관계도</a>
     </nav>
     <div class="updated" id="updated">불러오는 중</div>
@@ -1536,24 +1509,13 @@
   <div class="board-workspace">
     <div class="split board-split" id="openSplit">
       <section class="col-list" aria-labelledby="openListTitle">
-    <div class="board-page-head"><h1>진행 중 공고</h1><p>공간정보 · 데이터 · AI 분야 나라장터 용역 공고를 모았어요.</p></div>
-            <details class="overview board-overview" id="openOverview" open>
-              <summary>공고 통계·마감 달력</summary>
-              <div class="board-overview-content">
-                <section class="stats" aria-label="진행 중 공고 통계">
-                  <button class="stat" disabled><div class="label">진행 중</div><div class="value" id="sOpen">-</div></button>
-                  <button class="stat" disabled><div class="label">추정가격 합계</div><div class="value" id="sSum">-</div></button>
-                  <button class="stat red" data-only="soon" aria-pressed="false"><div class="label">3일 안에 마감</div><div class="value" id="sSoon">-</div></button>
-                  <button class="stat orange" data-only="re" aria-pressed="false"><div class="label">재공고</div><div class="value" id="sRe">-</div></button>
-                </section>
-                <section class="cal" id="cal" aria-label="마감 달력"></section>
-              </div>
-            </details>
+    <div class="board-page-head"><h1>진행 중 공고</h1><span id="openListCount" aria-live="polite"></span></div>
+
     <div class="toolbar board-toolbar" id="openToolbar">
       <div class="board-filters">
           <div class="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="q" placeholder="사업명·발주기관·공고번호 검색" aria-label="공고 검색">
+            <input type="search" id="q" placeholder="공고명·기관·번호·면허 검색" aria-label="공고 검색" title="공고명, 발주기관, 공고번호, 면허, 직접생산 품목 또는 코드로 검색">
             <kbd aria-hidden="true">/</kbd>
           </div>
           <div class="filter-fields board-primary-filters">
@@ -1573,16 +1535,35 @@
                 <label>정렬 <select id="openSort"><option value="deadline">입찰 마감 빠른 순</option><option value="registration">참가등록 마감 빠른 순</option><option value="amount">금액 높은 순</option></select></label>
               </div>
             </details>
-            <button type="button" class="quick-pill" id="openSavedOnly" aria-pressed="false" hidden>★ 관심</button>
-            <button type="button" class="quick-pill" id="openFitOnly" aria-pressed="false" hidden>적합만</button>
+            <button type="button" class="quick-pill" id="openFitOnly" aria-pressed="false" hidden>입력 조건 일치</button>
             <label class="toggle">마감 전만 <input type="checkbox" id="open" checked></label>
       </div>
     </div>
-<div class="list-card">
+            <details class="overview board-overview" id="openOverview">
+              <summary><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2M14 15h2"/></svg>마감 달력·통계</summary>
+              <div class="board-overview-content">
+                <section class="stats" aria-label="진행 중 공고 통계">
+                  <button class="stat" disabled><div class="label">추정가격 합계</div><div class="value" id="sSum">-</div></button>
+                  <button class="stat" data-only="re" aria-pressed="false"><div class="label">재공고</div><div class="value" id="sRe">-</div></button>
+                  <button class="stat red" data-only="soon" aria-pressed="false"><div class="label">입찰 3일 이내</div><div class="value" id="sSoon">-</div></button>
+                  <button class="stat orange" data-quick="reg" aria-pressed="false"><div class="label">등록 3일 이내</div><div class="value" id="sReg">-</div></button>
+                  <button class="stat" data-quick="past" aria-pressed="false"><div class="label">등록 종료</div><div class="value" id="sPast">-</div></button>
+                </section>
+                <section class="cal" id="cal" aria-label="마감 달력"></section>
+              </div>
+              <details class="source-note"><summary>자료 기준</summary><footer>
+    금액은 추정가격(부가세 제외)이에요. 참가자격과 마감 시각은 나라장터 원문에서 꼭 확인하세요.<br>
+    <span id="source"></span><br>
+    파일 보기: <a href="https://github.com/edwardkim/rhwp" target="_blank" rel="noopener">rhwp</a>(한글, MIT) ·
+    <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a>(PDF, Apache-2.0)
+              </footer></details>
+            </details>
+      <div class="list-card">
         <div class="board-list-head">
           <h2 id="openListTitle">공고 목록</h2>
-          <span id="openListCount" aria-live="polite"></span>
           <div class="board-list-actions">
+            <button type="button" class="mini-act" id="openSavedOnly" aria-pressed="false" hidden>관심만</button>
+            <button type="button" class="mini-act" id="openLibrary">검색 저장</button>
             <button type="button" class="mini-act" id="exportCsvBtn" title="현재 목록 CSV(엑셀)로 내려받기">CSV</button>
             <button type="button" class="mini-act" id="exportIcsBtn" title="현재 목록 마감일 캘린더(.ics) 내려받기">일정 .ics</button>
           </div>
@@ -1591,12 +1572,6 @@
         <div class="count" id="count"></div>
         <div id="list" class="rows" tabindex="0" role="region" aria-label="진행 중 공고 목록"></div>
       </div>
-  <footer>
-    금액은 추정가격(부가세 제외)이에요. 참가자격과 마감 시각은 나라장터 원문에서 꼭 확인하세요.<br>
-    <span id="source"></span><br>
-    파일 보기: <a href="https://github.com/edwardkim/rhwp" target="_blank" rel="noopener">rhwp</a>(한글, MIT) ·
-    <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a>(PDF, Apache-2.0)
-  </footer>
       </section>
       <aside class="pane board-detail" id="pane" aria-label="고른 공고"></aside>
     </div>
@@ -1604,16 +1579,34 @@
 
 </main>
 
-<main class="wrap" id="view-forecast" aria-label="곧 뜰 공고 예측" hidden></main>
+<main class="wrap" id="view-saved" aria-label="관심 공고" hidden>
+  <div class="saved-heading">
+    <div><h1>관심 공고</h1><p>이 브라우저에 저장한 공고와 검토 메모입니다.</p></div>
+    <button class="mini-act" id="savedCsv" disabled>목록·메모 CSV</button>
+  </div>
+  <section class="saved-work" aria-label="관심 공고 관리">
+    <div class="saved-tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="savedQuery" type="search" placeholder="공고명, 기관, 메모 검색" aria-label="관심 공고 검색">
+      </div>
+      <select id="savedPeriod" aria-label="마감 상태"><option value="">전체 기간</option><option value="open">마감 전</option><option value="soon">3일 이내 등록·입찰 마감</option><option value="closed">마감·결과</option></select>
+    </div>
+    <div id="savedStages" role="group" aria-label="검토 단계"></div>
+    <div id="savedRows" class="saved-rows" role="region" aria-label="저장한 공고"></div>
+  </section>
+</main>
+<main class="wrap" id="view-forecast" aria-label="발주 예측" hidden></main>
 <main class="wrap" id="view-results" aria-label="마감·결과" hidden></main>
 <main class="wrap" id="view-companies" hidden></main>
 <main id="view-galaxy" hidden></main>
 
 <script type="module" src="viewer.js"></script>
-<script type="module" src="strategy-ui.js?v=20261218"></script>
-<script type="module" src="insights.js?v=20261218"></script>
+<div id="boardNotice" role="status" aria-live="polite" hidden></div>
+<script type="module" src="strategy-ui.js?v=20261218-calendar"></script>
+<script type="module" src="insights.js?v=20261218-calendar"></script>
 <script>
-const state = { items: [], only: null, day: null, savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
+const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
 const WIDE = matchMedia('(min-width: 780px)');
 const wide = () => WIDE.matches;
@@ -1654,7 +1647,9 @@ function parseDeadline(s) {
 }
 function won(n) {
   if (n == null) return '-';
-  const eok = Math.floor(n / 1e8), man = Math.round((n % 1e8) / 1e4);
+  if (n < 1e4) return n.toLocaleString('ko-KR') + '원';
+  const tenThousands = Math.round(n / 1e4);
+  const eok = Math.floor(tenThousands / 10000), man = tenThousands % 10000;
   return ((eok ? eok + '억 ' : '') + (man ? man.toLocaleString('ko-KR') + '만 ' : '')).trim() + '원';
 }
 function esc(s) {
@@ -1706,24 +1701,6 @@ const isSoon = (x, now) => imminent(x._bidDeadline, now);
 const isRe = (x) => !!(x.detail && x.detail.reNotice);
 const dayKey = (t) => { const d = kst(t); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
 
-// 입찰 마감시각이 있는 공고를 달력에 표시한다.
-function renderGlance() {
-  const now = Date.now();
-  const open = state.items.filter((x) => isOpen(x, now));
-  const by = new Map();
-  for (const x of open) if (x._bidDeadline !== null) by.set(dayKey(x._bidDeadline), (by.get(dayKey(x._bidDeadline)) || 0) + 1);
-  const WD = ['일', '월', '화', '수', '목', '금', '토'];
-  let inRange = 0;
-  const cells = Array.from({ length: 14 }, (_, i) => {
-    const t = now + i * DAY, d = kst(t), key = dayKey(t), n = by.get(key) || 0, wd = d.getUTCDay();
-    inRange += n;
-    const date = d.getUTCDate() === 1 || i === 0 ? (d.getUTCMonth() + 1) + '/' + d.getUTCDate() : d.getUTCDate();
-    return `<button class="day ${i === 0 ? 'today' : ''} ${wd === 0 ? 'sun' : wd === 6 ? 'sat' : ''}" data-day="${key}" aria-pressed="${state.day === key}" ${n ? '' : 'disabled'}
-      aria-label="${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 마감 ${n}건"><span class="wd">${i === 0 ? '오늘' : WD[wd]}</span><b>${date}</b><em class="${n && i <= 3 ? 'soon' : ''}">${n || '·'}</em></button>`;
-  }).join('');
-  const later = open.filter((x) => x._bidDeadline !== null).length - inRange;
-  $('cal').innerHTML = `<div class="cal-h"><b>마감 달력</b><span>앞으로 2주 ${inRange}건${later > 0 ? ` · 그 뒤 ${later}건` : ''}</span></div><div class="cal-days">${cells}</div>`;
-}
 
 function populateOpenFilters() {
   const items = state.items;
@@ -1737,19 +1714,19 @@ function populateOpenFilters() {
   ]);
 }
 
-function renderStats() {
-  const now = Date.now();
-  const open = state.items.filter((x) => isOpen(x, now));
+function renderStats(open, now) {
   const sum = open.reduce((a, x) => a + (x.amount || 0), 0);
   const sumEok = Math.round(sum / 1e8);
   const soonN = open.filter((x) => isSoon(x, now)).length;
   const reN = open.filter(isRe).length;
-  $('sOpen').innerHTML = open.length + '<small>건</small>';
+  $('sReg').innerHTML = countText(open.filter(x => imminent(x._regDeadline, now)).length) + '<small>건</small>';
+  $('sPast').innerHTML = countText(open.filter(x => x._regDeadline != null && x._regDeadline < now).length) + '<small>건</small>';
+  $('sReg').closest('button').setAttribute('aria-pressed', $('openRegistration').value === 'soon');
+  $('sPast').closest('button').setAttribute('aria-pressed', $('openRegistration').value === 'past');
   $('sSum').innerHTML = (sumEok >= 10000 ? `${Math.floor(sumEok / 10000)}<small>조</small> ${(sumEok % 10000).toLocaleString('ko-KR')}` : sumEok.toLocaleString('ko-KR')) + '<small>억</small>';
   $('sSoon').innerHTML = soonN + '<small>건</small>';
   $('sRe').innerHTML = reN + '<small>건</small>';
   // 스크린리더가 천 단위 쉼표·단위를 끊어 읽지 않도록 전체 문장을 aria-label로 명시한다.
-  $('sOpen').closest('.stat')?.setAttribute('aria-label', `진행 중 공고 ${countText(open.length)}건`);
   $('sSum').closest('.stat')?.setAttribute('aria-label', `추정가격 합계 ${countText(sumEok)}억 원`);
   $('sSoon').closest('.stat')?.setAttribute('aria-label', `3일 안에 마감 ${countText(soonN)}건`);
   $('sRe').closest('.stat')?.setAttribute('aria-label', `재공고 ${countText(reN)}건`);
@@ -1775,16 +1752,13 @@ function render() {
   const method = $('openMethod').value, award = $('openAward').value, region = $('openRegion').value;
   const registration = $('openRegistration').value, min = Number($('openMin').value), sort = $('openSort').value;
   const list = $('list');
-  const criteria = JSON.stringify([terms, openOnly, kind, category, method, award, region, registration, min, sort, state.only, state.day, state.savedOnly, state.fitOnly]);
+  const criteria = JSON.stringify([terms, openOnly, kind, category, method, award, region, registration, min, sort, state.only, state.day, state.calendarBasis, state.savedOnly, state.fitOnly]);
   if (list.dataset.criteria !== criteria) {
     list.dataset.criteria = criteria;
+    if (wide()) state.sel = null;
     list.scrollTop = 0;
-    // 왼쪽 칸이 따로 스크롤될 때: 목록을 내려 보다 조건을 바꾸면 목록 맨 위로 돌아간다.
-    const col = list.closest('.col-list'), ov = $('openOverview');
-    if (col.scrollHeight > col.clientHeight + 1) {
-      const top = ov.getBoundingClientRect().bottom - col.getBoundingClientRect().top + col.scrollTop;
-      if (col.scrollTop > top) col.scrollTop = top;
-    }
+    const col = list.closest('.col-list');
+    if (!$('openMore').open && !$('openOverview').open) col.scrollTop = 0;
   }
 
   document.querySelectorAll('[data-only]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.only === state.only));
@@ -1794,20 +1768,18 @@ function render() {
   if (!savedN) state.savedOnly = false;
   if (!hasProf) state.fitOnly = false;
   $('openSavedOnly').hidden = !savedN;
-  $('openSavedOnly').textContent = `★ 관심 (${savedN})`;
   $('openSavedOnly').setAttribute('aria-pressed', String(state.savedOnly));
   $('openFitOnly').hidden = !hasProf;
   $('openFitOnly').setAttribute('aria-pressed', String(state.fitOnly));
 
-  const rows = state.items.filter((x) => {
+  const matched = state.items.filter((x) => {
     if (terms.length && !terms.every((term) => x._search.includes(term))) return false;
     if (min && (x.amount ?? 0) < min) return false;
     if (openOnly && !isOpen(x, now)) return false;
     if (state.only === 'soon' && !isSoon(x, now)) return false;
     if (state.only === 're' && !isRe(x)) return false;
     if (state.savedOnly && !bs?.getSaved?.(x.id)) return false;
-    if (state.fitOnly && bs?.evaluateFit?.(x)?.status === 'no') return false;
-    if (state.day && (x._bidDeadline === null || dayKey(x._bidDeadline) !== state.day)) return false;
+    if (state.fitOnly && bs?.evaluateFit?.(x, now)?.status !== 'fit') return false;
     if (kind && kindOf(x) !== kind || category && categoryOf(x) !== category) return false;
     if (method && x.method !== method || award && awardOf(x) !== award) return false;
     const regions = regionsOfBid(x);
@@ -1820,6 +1792,15 @@ function render() {
     if (registration === 'unknown' && x._regDeadline !== null) return false;
     return true;
   });
+  const byReg = state.calendarBasis === 'registration';
+  const getTime = byReg ? x => x._regDeadline : x => x._bidDeadline;
+  const upcoming = openOnly ? matched : matched.filter(x => isOpen(x, now));
+  window.dispatchEvent(new CustomEvent('bidcalendar:update', { detail: { timestamps: upcoming.map(getTime), now, byReg } }));
+  const rows = state.day ? upcoming.filter(x => {
+    const t = getTime(x);
+    return t != null && t >= now && dayKey(t) === state.day;
+  }) : matched;
+  renderStats(state.day ? rows : upcoming, now);
   rows.sort((a, b) => {
     const [av, bv, dir] = sort === 'amount' ? [a.amount, b.amount, -1]
       : sort === 'registration' ? [a._regDeadline, b._regDeadline, 1] : [a._bidDeadline, b._bidDeadline, 1];
@@ -1829,30 +1810,35 @@ function render() {
     return (av - bv) * dir;
   });
 
-  document.querySelectorAll('[data-day]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.day === state.day));
   const label = [
+    ...[...$('openMore').querySelectorAll('select')].filter(s => s.selectedIndex > 0)
+      .map(s => (s.id === 'openRegistration' ? '등록 ' : '') + s.selectedOptions[0].text),
     state.only === 'soon' ? '3일 안에 마감' : state.only === 're' ? '재공고' : '',
     state.savedOnly ? '관심 공고' : '',
-    state.fitOnly ? '내 회사 적합' : '',
-    state.day ? Number(state.day.slice(5, 7)) + '월 ' + Number(state.day.slice(8)) + '일 마감' : '',
+    state.fitOnly ? '입력 조건 일치' : '',
+    state.day ? Number(state.day.slice(5, 7)) + '월 ' + Number(state.day.slice(8)) + (byReg ? '일 참가등록 마감' : '일 입찰 마감') : '',
+    !openOnly ? '마감 포함' : '',
   ].filter(Boolean).join(' · ');
   const moreCount = [method, award, region, registration, min, sort !== 'deadline'].filter(Boolean).length;
   $('openMore').querySelector('summary').textContent = moreCount ? `상세 조건 (${moreCount})` : '상세 조건';
   $('openListCount').textContent = `${countText(rows.length)}건`;
-  $('openSummary').innerHTML = listOverview('', [
-    ['입찰 3일 이내', `${countText(rows.filter((x) => isSoon(x, now)).length)}건`],
-    ['등록 3일 이내', `${countText(rows.filter((x) => imminent(x._regDeadline, now)).length)}건`],
-    ['등록 마감 지남', `${countText(rows.filter((x) => x._regDeadline !== null && x._regDeadline < now).length)}건`],
-  ]);
+  const shortcuts = [
+    ['soon', '입찰 3일 이내', rows.filter(x => isSoon(x, now)).length, state.only === 'soon'],
+    ['reg', '등록 3일 이내', rows.filter(x => imminent(x._regDeadline, now)).length, registration === 'soon'],
+    ['past', '등록 종료', rows.filter(x => x._regDeadline !== null && x._regDeadline < now).length, registration === 'past'],
+  ];
+  $('openSummary').innerHTML = '<div class="list-metrics">' + shortcuts.map(([key, name, n, selected]) =>
+    `<button type="button" data-quick="${key}" class="${n ? '' : 'no-matches'}" aria-pressed="${selected}"><span>${name}</span><strong>${countText(n)}건</strong></button>`
+  ).join('') + '</div>';
   const active = label || kind || category || moreCount || terms.length || !openOnly || state.savedOnly || state.fitOnly;
   $('count').hidden = !active;
-  $('count').innerHTML = `<span>${esc(label)}</span>` +
+  $('count').innerHTML = `<span>${esc(label || (active ? '검색 결과 ' + countText(rows.length) + '건' : ''))}</span>` +
     (active ? '<button class="chip" id="clearOnly" style="height:28px;font-size:13px">검색 조건 초기화</button>' : '');
 
   const W = wide();
   state.rows = rows;
   if (!rows.length) {
-    $('list').innerHTML = '<div class="empty"><b>조건에 맞는 공고가 없어요</b>검색어나 필터를 바꿔 보세요.</div>';
+    $('list').innerHTML = '<div class="empty"><b>조건에 맞는 공고가 없습니다.</b>검색어나 필터를 바꿔 보세요.</div>';
     $('pane').innerHTML = '';
     $('pane').dataset.id = '';
     return;
@@ -1864,12 +1850,19 @@ function render() {
 
 function showPane(cur, now) {
   const pane = $('pane');
-  const rev = `${!!past}:${state.stratRev}`;
+  const rev = `${!!past}:${state.stratRev}:${!!window.shareButton}:${Math.floor(now / 60000)}`;
   if (pane.dataset.id === (cur ? cur.id : '') && pane.dataset.past === rev) return;
   const keepScroll = pane.dataset.id === (cur ? cur.id : '') ? pane.scrollTop : 0;
+  const editing = pane.querySelector('.save-memo:focus');
+  const selection = editing && [editing.selectionStart, editing.selectionEnd];
   pane.innerHTML = cur ? paneHtml(cur, now) : '';
   pane.dataset.id = cur ? cur.id : '';
   pane.dataset.past = rev;
+  if (editing && editing.dataset.saveMemo === cur?.id) {
+    const input = pane.querySelector('.save-memo');
+    input?.focus({ preventScroll: true });
+    input?.setSelectionRange(...selection);
+  }
   pane.scrollTop = keepScroll;
   pane.classList.toggle('scrolled', keepScroll > 110);
 }
@@ -1902,9 +1895,11 @@ function registrationSchedule(x, now) {
   return { tone, label };
 }
 
-function registrationText(x, now) {
-  const { tone, label } = registrationSchedule(x, now);
-  return `<span class="reg-time ${tone}">참가등록 마감 ${label}</span>`;
+function starButton(x) {
+  const marked = !!window.BidStrategy?.getSaved(x.id);
+  const label = marked ? '관심 해제' : '관심 저장';
+  return `<button class="row-star" type="button" data-toggle-save="${esc(x.id)}" aria-label="${label} · ${esc(x.title)}" aria-pressed="${marked}" title="${label}">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="${marked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m12 2 3 6.3 7 .9-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-.9z"/></svg></button>`;
 }
 
 function rowHtml(x, now, W) {
@@ -1924,9 +1919,11 @@ function rowHtml(x, now, W) {
   const reg = registrationSchedule(x, now);
   const flags = [];
   if (!closed && reg.tone === 'soon') flags.push(`<span class="flag warn">참가등록 ${shortDate(x._regDeadline)}까지</span>`);
-  if (!closed && reg.tone === 'past') flags.push('<span class="flag bad">참가등록 마감 지남</span>');
+  if (!closed && reg.tone === 'past') flags.push('<span class="flag bad">참가등록 종료</span>');
+  if (!closed && !reg.tone && x._regDeadline !== null) flags.push(`<span class="flag reg">등록 ${shortDate(x._regDeadline)}</span>`);
   if (isRe(x)) flags.push('<span class="flag re">재공고</span>');
-  if (x.regions && x.regions.length) flags.push(`<span class="flag rg">${esc(x.regions.join('·'))}만</span>`);
+  const regions = regionsOfBid(x);
+  if (regions.length) flags.push(`<span class="flag rg">${esc(regions.join('·'))} 제한</span>`);
   const extraFlags = window.BidStrategy?.renderRowBadges?.(x) || '';
   return `<article class="item ${on ? (W ? 'sel' : 'open') : ''} ${closed ? 'closed' : ''}">
     <button class="row" data-id="${esc(x.id)}" ${W ? `aria-current="${on}"` : `aria-expanded="${on}"`}>
@@ -1938,6 +1935,7 @@ function rowHtml(x, now, W) {
       </span>
       <span class="rside"><b>${eokS(x.amount)}</b><small>추정가격</small></span>
     </button>
+    ${starButton(x)}
     ${!W && on ? detailHtml(x, now) : ''}
   </article>`;
 }
@@ -1945,31 +1943,15 @@ function rowHtml(x, now, W) {
 // 오른쪽 상세의 머리
 function paneHtml(x, now) {
   const kind = kindOf(x);
-  const registration = registrationSchedule(x, now);
-  let dday = '';
-  if (x._dl !== null) {
-    const n = daysLeft(x._dl, now);
-    dday = x._dl < now ? '<span class="dday">마감</span>' : n === 0 ? `<span class="dday today">오늘 ${x._dlWord}</span>` : `<span class="dday ${x._dl - now <= 3 * DAY ? 'soon' : ''}">D-${n}</span>`;
-  }
+  const meta = [x.org, x.id].filter(Boolean).join(' · ');
   return `<div class="pane-h">
       <div class="pane-tags"><span class="badge"><i class="kd k-${kind}"></i>${KINDS[kind]}</span>${tagsHtml(x)}</div>
       <h2>${esc(x.title)}</h2>
-      <div class="pane-org">${esc(x.org)} · ${esc(x.id)}</div>
+      <div class="pane-org">${esc(meta)}</div>
     </div>${detailHtml(x, now)}`;
 }
 
-// 들어갈 수 있는지 먼저 따져 볼 것들
-function checksHtml(x) {
-  const d = x.detail || {}, doc = x.doc || {}, out = [];
-  const add = (k, v, cls = '') => out.push(`<div class="check ${cls}"><small>${k}</small><b>${v}</b></div>`);
-  const req = [...(x.regions || []), ...(doc.regionReq || [])];
-  if (x.regions) add('참가 지역', req.length ? esc([...new Set(req)].join('·')) + ' 업체만' : '제한 없음', req.length ? 'warn' : 'good');
-  if (d.techRate != null && d.priceRate != null) add('평가', `기술 ${d.techRate} : 가격 ${d.priceRate}`);
-  if (d.joint) { const j = d.joint.replace(/^\((전자|없음)\)/, ''); add('공동수급', esc(j), /불허|불가/.test(j) ? '' : 'good'); }
-  if (d.reNotice) add('재공고', '앞선 공고 유찰', 'warn');
-  if (doc.regionDuty) add('지역업체 공동수급', '의무', 'warn');
-  return out.length ? `<div class="checks">${out.join('')}</div>` : '';
-}
+
 
 // 같은 기관이 전에 낸 공고가 어떻게 끝났는지
 function orgHistoryHtml(x) {
@@ -1989,7 +1971,7 @@ function orgHistoryBody(org, year) {
   const h = all.years?.[year] || all;
   const list = h.recent.map((r) => {
     const [st, cls] = r.lead ? ['낙찰', 'ok'] : r.failed ? ['유찰', 'bad'] : ['대기', ''];
-    const who = r.lead ? r.lead.name + (r.lead.others ? ` 외 ${r.lead.others}곳` : '') : r.failed ? '응찰 업체 없음 또는 부적격' : '결과 대기';
+    const who = r.lead ? r.lead.name + (r.lead.others ? ` 외 ${r.lead.others}곳` : '') : r.failed ? '유찰 사유 보기' : '결과 대기';
     return `<a href="#results" data-goto="${esc(r.id)}"><span class="hs ${cls}">${st}</span><span class="ht"><b>${esc(r.title)}</b><small>${r.date ? esc(r.date) + ' · ' : ''}${esc(who)}${r.participants ? ` · ${r.participants}곳 참여` : ''}</small></span><span class="ha">${eokS(r.amount)}</span></a>`;
   }).join('');
   return `<div class="checks">
@@ -2001,10 +1983,7 @@ function orgHistoryBody(org, year) {
     <div class="note"><a href="#results?org=${encodeURIComponent(org)}${year ? `&amp;year=${encodeURIComponent(year)}` : ''}">이 기관의 결과 전체 보기</a></div>`;
 }
 
-function when(s) {
-  const t = parseDeadline(s);
-  return t === null ? '' : dueLabel(t);
-}
+
 
 // API 가 주는 항목을 조합해 만든 요약. 공고문 본문을 읽고 쓴 것은 아니다.
 function summaryHtml(x) {
@@ -2014,48 +1993,21 @@ function summaryHtml(x) {
   const award = (d.award || '').replace(/^협상에의한계약-/, '');
   const how = [x.method, award].filter(Boolean).map(esc).join(', ');
   if (how) s += ` ${how} 방식으로 업체를 정해요.`;
-  if (d.reNotice) s += ' 앞선 공고가 유찰돼 <b>다시 나온 재공고</b>예요.';
+  if (d.reNotice) s += ' <b>재공고</b>입니다.';
   return s;
 }
 
-function qualificationHtml(x) {
-  const doc = x.doc || {};
-  const tag = (name, code) => `<span class="lic">${esc(name)}${code ? ` <small>${esc(code)}</small>` : ''}</span>`;
-  const licenses = (x.licenses || []).map(({ name }) => {
-    const [, label, code] = name.match(/^(.*?)\s*\/\s*(\d+)$/) || [null, name, ''];
-    return tag(label, code);
-  }).join('');
-  const products = (doc.direct || []).map((p) => tag(p.name, p.code)).join('');
-  const row = (label, value) => `<div class="cond"><div class="ck">${label}</div><div class="lics">${value}</div></div>`;
-  const bodyRegion = doc.regionReq?.length ? row('본문 지역 조건', tag(doc.regionReq.join('·') + ' 소재 업체')) : '';
-  return `<section class="qualification">
-    <h3>참가 조건</h3>
-    ${row('면허·업종', licenses || tag('등록 정보 없음'))}
-    ${row('직접생산확인', products || tag('공고문 확인'))}
-    ${bodyRegion}
-    <div class="note">최종 참가자격은 나라장터 원문에서 확인하세요.</div>
-  </section>`;
-}
+
 
 function detailHtml(x, now) {
-  const d = x.detail;
-  const cta = `<a class="cta" href="${esc(x.url)}" target="_blank" rel="noopener">나라장터에서 원문 보기 ${svg(OUT)}</a>`;
-  const qualification = qualificationHtml(x);
-  if (!d) return `<div class="detail">${qualification}<p class="summary">상세 정보는 다음 갱신 때 채워져요.</p>${cta}</div>`;
-
+  const d = x.detail || {};
   const doc = x.doc || {};
-  const tiles = [];
-  const tile = (k, v, wide) => { if (v) tiles.push(`<div class="tile ${wide ? 'wide' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`); };
-  tile('사업기간', esc(doc.period), true);
-  tile('추정가격', won(x.amount));
-  tile('배정예산 (부가세 포함)', d.budget != null ? won(d.budget) : '');
-  tile('분류', esc((d.category || []).join(' › ')), true);
 
   // 일정
   const steps = [
     ['참가등록 마감', parseDeadline(d.regDeadline)],
     ['입찰 시작', parseDeadline(d.bidBegin)],
-    [x._dlWord === '개찰' ? '입찰 마감' : '입찰 마감', parseDeadline(x.deadline)],
+    ['입찰 마감', parseDeadline(x.deadline)],
     ['개찰', parseDeadline(d.opening)],
   ].filter(([, t]) => t !== null).sort((a, b) => a[1] - b[1]);
   const nextIdx = steps.findIndex(([, t]) => t >= now);
@@ -2103,7 +2055,7 @@ function detailHtml(x, now) {
   const ddayOf = (t) => {
     if (t === null) return ['미등록', '', ''];
     const n = daysLeft(t, now);
-    if (t < now) return ['지남', shortDate(t), 'past'];
+    if (t < now) return ['마감', shortDate(t), 'past'];
     if (n === 0) return ['오늘', shortDate(t), 'today'];
     return [`D-${n}`, shortDate(t), t - now <= 3 * DAY ? 'soon' : ''];
   };
@@ -2112,24 +2064,26 @@ function detailHtml(x, now) {
   const rfpIdx = (d.files || []).findIndex((f) => (/제안\s*요청|과업|규격/.test(f.kind || '') || /제안\s*요청|과업\s*(지시|내용)|규격서/.test(f.name)) && /\.(pdf|hwpx?|zip)$/i.test(f.name));
   const keyrow = `<div class="keyrow">
       <div class="kf kf-amt"><small>추정가격</small><b>${won(x.amount)}</b>${d.budget != null ? `<span>배정예산 ${eokS(d.budget)}</span>` : ''}</div>
-      <div class="kf ${bidTone}"><small>${x._dlWord === '개찰' ? '개찰' : '입찰 마감'}</small><b>${bidD}</b><span>${bidAt}</span></div>
-      <div class="kf ${regTone}"><small>참가등록 마감</small><b>${regD}</b><span>${regAt}</span></div>
+      <div class="kf ${regTone}"><small>참가등록 마감</small><b>${regAt || '일시 미확인'}</b><span>${regAt ? regD : ''}</span></div>
+      <div class="kf ${bidTone}"><small>${x._dlWord === '개찰' ? '개찰 예정' : '입찰 마감'}</small><b>${bidAt || '일시 미확인'}</b><span>${bidAt ? bidD : ''}</span></div>
     </div>
-    <div class="pane-actions">
+    <div class="bid-tools"><div class="pane-actions">
       ${rfpIdx >= 0 ? `<button class="cta" data-view="${esc(x.id)}:${rfpIdx}">제안요청서 보기</button>` : ''}
       <a class="cta ${rfpIdx >= 0 ? 'ghost' : ''}" href="${esc(x.url)}" target="_blank" rel="noopener">나라장터 원문 ${svg(OUT)}</a>
+      ${window.shareButton?.(x.id) || ''}
     </div>`;
 
   // ② 들어갈 수 있나요: 참가 조건을 한 목록으로. ✓ 문제없음 · ! 확인 필요 · 회색 정보
   const elig = [];
   const addE = (k, v, tone = '') => elig.push(`<div class="elig ${tone}"><span class="ei" aria-hidden="true"></span><span class="ek">${k}</span><span class="ev">${v}</span></div>`);
   const req = [...new Set([...(x.regions || []), ...(doc.regionReq || [])])];
-  if (x.regions || doc.regionReq?.length) addE('참가 지역', req.length ? esc(req.join('·')) + ' 업체만' : '제한 없음', req.length && !req.includes('서울') ? 'warn' : 'ok');
+  addE('참가 지역', req.length ? esc(req.join('·')) + ' 업체만' : Array.isArray(x.regions) ? '등록된 제한 없음' : '지역 정보 미확인', req.length ? 'warn' : '');
   const lic = (x.licenses || []).map(({ name }) => { const [, l, c] = name.match(/^(.*?)\s*\/\s*(\d+)$/) || [null, name, '']; return `<span class="lic">${esc(l)}${c ? ` <small>${esc(c)}</small>` : ''}</span>`; }).join('');
   addE('면허·업종', lic ? `<span class="lics">${lic}</span>` : '등록 정보 없음');
   const prods = (doc.direct || []).map((p) => `<span class="lic">${esc(p.name)}${p.code ? ` <small>${esc(p.code)}</small>` : ''}</span>`).join('');
   addE('직접생산확인', prods ? `<span class="lics">${prods}</span>` : '공고문에서 확인', prods ? 'warn' : '');
   if (d.joint) { const j = d.joint.replace(/^\((전자|없음)\)/, ''); addE('공동수급', esc(j), /불허|불가/.test(j) ? '' : 'ok'); }
+  if (doc.checks?.smeOnly) addE('기업 규모', esc(doc.checks.smeOnly));
   if (doc.regionDuty) addE('지역업체 공동수급', '의무', 'warn');
 
   // ③ 무슨 사업인가요 ④ 평가·계약
@@ -2151,26 +2105,39 @@ function detailHtml(x, now) {
 
   return `<div class="detail">
     ${keyrow}
-    ${saveBar}
-    <h3 class="psec">들어갈 수 있나요</h3>
+    ${saveBar}</div>
+    <nav class="detail-jumps" aria-label="공고 상세 바로가기">
+      <button type="button" data-jump="eligibility">참가 조건</button>
+      ${stratSection ? '<button type="button" data-jump="evidence">유사 사업</button>' : ''}
+      <button type="button" data-jump="scope">사업 내용</button>
+      <button type="button" data-jump="evaluation">평가·계약</button>
+      ${files ? '<button type="button" data-jump="files">첨부파일</button>' : ''}
+    </nav>
+    <h3 class="psec" data-section="eligibility">참가 조건</h3>
     ${fitBanner}
     <div class="elig-list">${elig.join('')}</div>
-    <div class="note">최종 참가자격은 나라장터 원문에서 꼭 확인하세요.</div>
-    ${stratSection}
-    <h3 class="psec">무슨 사업인가요</h3>
+    <div class="note">면허와 직접생산 조건은 나라장터 공고 원문에서 최종 확인하세요.</div>
+    ${stratSection ? `<section data-section="evidence">${stratSection}</section>` : ''}
+    <h3 class="psec" data-section="scope">사업 내용</h3>
     <p class="summary">${summaryHtml(x)}${doc.period ? `<br><span class="period">사업기간 <b>${esc(doc.period)}</b></span>` : ''}</p>
     ${scopeHtml.replace('<div class="section-title">사업 내용</div>', '')}
     ${rfpDeepSection}
-    <h3 class="psec">평가·계약</h3>
+    <h3 class="psec" data-section="evaluation">평가·계약</h3>
     ${ratio}
     <div class="tiles">${facts.join('')}</div>
     ${timeline.replace('<div class="section-title">일정</div>', '<h3 class="psec">일정</h3>')}
-    ${files ? `<h3 class="psec">첨부파일</h3><div class="files">${files}</div>` : ''}
+    ${files ? `<h3 class="psec" data-section="files">첨부파일</h3><div class="files">${files}</div>` : ''}
     ${orgHistoryHtml(x)}
   </div>`;
 }
 
 $('openSplit').addEventListener('click', (e) => {
+  const jump = e.target.closest('[data-jump]');
+  if (jump) {
+    const target = jump.closest('.detail').querySelector(`[data-section="${jump.dataset.jump}"]`);
+    target?.scrollIntoView({ block: 'start' });
+    return;
+  }
   const v = e.target.closest('[data-view]');
   if (v) {
     const [id, i] = v.dataset.view.split(':');
@@ -2194,7 +2161,7 @@ $('openSplit').addEventListener('change', (e) => {
 });
 // 넓은 화면: 위·아래 화살표(또는 j·k)로 공고를 넘겨 본다
 document.addEventListener('keydown', (e) => {
-  if (!wide() || $('view-open').hidden || e.target.closest('input, textarea, select') || document.querySelector('.viewer.show')) return;
+  if (!wide() || $('view-open').hidden || e.target.closest('input, textarea, select') || document.querySelector('.viewer.show, .pmodal.show')) return;
   const step = e.key === 'ArrowDown' || e.key === 'j' ? 1 : e.key === 'ArrowUp' || e.key === 'k' ? -1 : 0;
   if (!step || !state.rows?.length || e.metaKey || e.ctrlKey || e.altKey) return;
   const i = state.rows.findIndex((x) => x.id === state.sel), next = state.rows[Math.max(0, Math.min(state.rows.length - 1, i + step))];
@@ -2205,8 +2172,8 @@ document.addEventListener('keydown', (e) => {
 });
 // "/" 로 지금 화면의 검색 칸으로 간다
 document.addEventListener('keydown', (e) => {
-  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('.viewer.show')) return;
-  const input = document.querySelector('main:not([hidden]) input[type="search"]');
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('.viewer.show, .pmodal.show')) return;
+  const input = [...document.querySelectorAll('main:not([hidden]) input[type="search"]')].find(el => el.getClientRects().length);
   if (!input) return;
   e.preventDefault();
   input.focus({ preventScroll: true });
@@ -2232,7 +2199,7 @@ document.addEventListener('click', (e) => {
   if (top) return top.closest('.pane').scrollTo({ top: 0, behavior: 'smooth' });
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || document.querySelector('.viewer.show, .pmodal.show')) return;
   for (const d of document.querySelectorAll('.board-split .filter-more[open]')) d.open = false;
 });
 $('themeBtn').addEventListener('click', () => {
@@ -2250,16 +2217,52 @@ document.querySelector('.stats').addEventListener('click', (e) => {
   state.only = state.only === b.dataset.only ? null : b.dataset.only;
   render();
 });
-$('count').addEventListener('click', (e) => {
-  if (e.target.id !== 'clearOnly') return;
+function resetOpenFilters() {
   state.only = null;
   state.day = null;
+  state.calendarBasis = 'bid';
   state.savedOnly = false;
   state.fitOnly = false;
   $('q').value = '';
   $('open').checked = true;
   for (const select of openFilters) select.selectedIndex = 0;
+  $('openMore').open = false;
+}
+let openLinkedBid = '';
+function showOpenRoute() {
+  if (!state.items.length) return;
+  const id = new URLSearchParams(location.hash.split('?')[1] || '').get('bid');
+  if (id) {
+    const x = state.items.find(bid => bid.id === id);
+    if (!x) {
+      location.replace('#results?bid=' + encodeURIComponent(id));
+      return;
+    }
+    resetOpenFilters();
+    $('open').checked = isOpen(x, Date.now());
+    $('q').value = id;
+    state.sel = id;
+    state.open = new Set([id]);
+  } else if (openLinkedBid && $('q').value === openLinkedBid) {
+    resetOpenFilters();
+  }
+  openLinkedBid = id || '';
+  render();
+}
+$('count').addEventListener('click', (e) => {
+  if (e.target.id !== 'clearOnly') return;
+  resetOpenFilters();
+  history.replaceState(null, '', location.pathname + location.search);
   $('q').focus();
+  render();
+});
+$('openSplit').addEventListener('click', (e) => {
+  const button = e.target.closest('[data-quick]');
+  if (!button) return;
+  const filter = button.dataset.quick;
+  const active = button.getAttribute('aria-pressed') === 'true';
+  if (filter === 'soon') state.only = active ? null : 'soon';
+  else $('openRegistration').value = active ? '' : filter === 'reg' ? 'soon' : 'past';
   render();
 });
 $('openSavedOnly').addEventListener('click', () => { state.savedOnly = !state.savedOnly; render(); });
@@ -2278,12 +2281,36 @@ window.addEventListener('bidstrategy:update', () => {
 });
 Object.assign(window, { state, eokS, KINDS, countText, wide });
 $('cal').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-day]');
+  const b = e.target.closest('button');
   if (!b || b.disabled) return;
-  state.day = state.day === b.dataset.day ? null : b.dataset.day;
+  if (b.dataset.basis) {
+    if (state.calendarBasis === b.dataset.basis) return;
+    state.calendarBasis = b.dataset.basis;
+    state.day = null;
+  } else {
+    state.day = b.dataset.day && state.day !== b.dataset.day ? b.dataset.day : null;
+  }
   render();
 });
 ['q', 'open'].forEach((id) => $(id).addEventListener('input', render));
+
+// 화면을 켜 둔 사이에 등록·입찰 마감, 72시간 전 또는 한국 날짜가 바뀌면 갱신한다.
+let lastDeadlineCheck = Date.now();
+function refreshDeadlines() {
+  if (document.hidden || !state.items.length || document.activeElement?.matches('[data-save-memo], [data-save-stage]')) return;
+  const now = Date.now();
+  const crossed = time => time != null && (
+    (lastDeadlineCheck <= time && time < now) ||
+    (lastDeadlineCheck < time - 3 * DAY && time - 3 * DAY <= now));
+  if (dayKey(now) !== dayKey(lastDeadlineCheck) || state.items.some(x => crossed(x._dl) || crossed(x._regDeadline))) {
+    state.stratRev++;
+    if (!$('view-open').hidden) render();
+    window.dispatchEvent(new Event('bids:ready'));
+  }
+  lastDeadlineCheck = now;
+}
+setInterval(refreshDeadlines, 30000);
+document.addEventListener('visibilitychange', refreshDeadlines);
 
 fetch('data/bids.json', { cache: 'no-store' })
   .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -2293,22 +2320,29 @@ fetch('data/bids.json', { cache: 'no-store' })
       const dl = parseDeadline(x.deadline);
       const op = dl === null && x.detail ? parseDeadline(x.detail.opening) : null;
       const search = [x.title, x.org, x.id, `${x.id}-${x.ord}`, x.method, ...(x.keywords || []),
-        ...(x.detail?.category || []), ...(x.licenses || []).map((l) => l.name), ...(x.doc?.direct || []).flatMap((p) => [p.name, p.code])];
+        ...(x.detail?.category || []), ...(x.licenses || []).flatMap((l) => [l.name, l.code]), ...(x.doc?.direct || []).flatMap((p) => [p.name, p.code])];
       return { ...x, _dl: dl ?? op, _bidDeadline: dl, _dlWord: dl === null && op !== null ? '개찰' : '마감',
         _regDeadline: parseDeadline(x.detail?.regDeadline), _search: searchKey(search.join(' ')) };
     });
+    state.loaded = true;
     const u = new Date(data.updatedAt);
-    $('updated').textContent = Number.isNaN(u.getTime()) ? '-' :
+    $('updated').title = '진행 중 공고 수집 시각 (한국시간)';
+    $('updated').textContent = Number.isNaN(u.getTime()) ? '수집 시각 미확인' :
       u.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' 갱신';
     $('source').textContent = '출처: ' + (data.source || '-');
     populateOpenFilters();
-    renderStats();
-    renderGlance();
-    render();
+    if (!$('view-open').hidden) showOpenRoute();
+    window.dispatchEvent(new Event('bids:ready'));
     loadOrgHistory();
     window.BidStrategy?.ensureOpenData?.();
   })
-  .catch((err) => { $('count').textContent = '데이터를 불러오지 못했어요: ' + err.message; });
+  .catch(() => {
+    state.loadFailed = true;
+    window.dispatchEvent(new Event('bids:ready'));
+    $('list').innerHTML = '<div class="empty"><b>공고를 불러오지 못했습니다.</b><button class="mini-act" id="retryBids">다시 불러오기</button></div>';
+    $('retryBids').addEventListener('click', () => location.reload());
+    $('updated').textContent = '공고 수집본 미확인';
+  });
 </script>
 </body>
 </html>

@@ -1,10 +1,19 @@
-// 입찰 전략(승률 공식), 제안요청서 심층 분석, 우리 회사 프로필·컨소시엄 추천, 북마크·내보내기, 연례 공고 예측 UI 모듈.
+// 과거 입찰 분석, 제안요청서, 회사별 조건 대조, 관심 공고·내보내기, 연례 공고 예측.
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 
 const REGIONS = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
+
+const INDUSTRIES = [
+  ['1468', '컴퓨터관련서비스사업'],
+  ['0036', '정보통신공사업'],
+  ['1426', '패키지SW개발·공급사업'],
+  ['1469', '디지털콘텐츠개발서비스사업'],
+  ['1470', '데이터베이스제작·검색서비스사업'],
+  ['1169', '학술·연구용역'],
+];
 
 const DIRECT_PRODUCTS = [
   ['8111159901', '정보시스템개발'],
@@ -14,7 +23,12 @@ const DIRECT_PRODUCTS = [
   ['8111229901', 'SW유지및지원'],
   ['8111159801', '패키지SW개발·도입'],
   ['8111219901', '인터넷지원개발'],
+  ['8111181101', '운영위탁'],
+  ['8111179901', '정보인프라구축'],
+  ['8111200201', '데이터처리'],
 ];
+
+const COMPANY_SIZES = { small: '소기업·소상공인', medium: '중기업', midsize: '중견기업', large: '대기업' };
 
 const STAGES = {
   review: { label: '검토 중', cls: 'st-review' },
@@ -33,7 +47,6 @@ const REQ_LABELS = {
 
 const ICON_STAR = '<path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6 6.2 20.7l1.1-6.5-4.7-4.6 6.5-.9z"/>';
 const ICON_CAL = '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>';
-const ICON_DL = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
 const ICON_BLDG = '<path d="M3 21h18M6 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16M15 9h3a1 1 0 0 1 1 1v11M9 8h2M9 12h2M9 16h2"/>';
 const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 
@@ -44,15 +57,22 @@ const pct1 = (v) => (v == null ? '-' : `${Number(v).toFixed(1).replace(/\.0$/, '
 const pct2 = (v) => (v == null ? '-' : `${Number(v).toFixed(2).replace(/\.?0+$/, '')}%`);
 const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
 
+function emptyProfile() {
+  return { bizno: '', name: '', region: '', size: '', industries: [], directCodes: [], minAmount: 0, maxAmount: 0, kinds: [] };
+}
+
 const store = {
   strategy: null,
   companyIndex: null,
   coByBiz: new Map(),
   forecast: null,
   pending: {},
-  profile: loadJson(PROFILE_KEY, { bizno: '', name: '', region: '서울', directCodes: [], minAmount: 0, maxAmount: 0, kinds: [], isLarge: false }),
+  errors: new Set(),
+  profile: loadJson(PROFILE_KEY, emptyProfile()),
   saved: loadJson(SAVED_KEY, {}),
 };
+// 기존 버전에서 대기업 체크를 하지 않은 경우 실제 기업 규모는 알 수 없다.
+if (store.profile.isLarge) store.profile.size = 'large';
 
 function loadJson(key, fallback) {
   try {
@@ -64,7 +84,12 @@ function loadJson(key, fallback) {
 }
 
 function saveStorage(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function notify(reason = 'change') {
@@ -72,9 +97,27 @@ function notify(reason = 'change') {
   window.dispatchEvent(new CustomEvent('bidstrategy:update', { detail: { reason } }));
 }
 
+// 같은 브라우저에서 다른 공고를 새 탭으로 열어도 저장 상태를 일치시킨다.
+const refreshSaved = () => notify('saved');
+window.addEventListener('storage', event => {
+  if (event.key === PROFILE_KEY || event.key === null) {
+    store.profile = loadJson(PROFILE_KEY, emptyProfile());
+    if (store.profile.isLarge) store.profile.size = 'large';
+    notify('profile');
+  }
+  if (event.key === SAVED_KEY || event.key === null) {
+    store.saved = loadJson(SAVED_KEY, {});
+    const memo = document.activeElement;
+    if (memo?.matches('[data-save-memo]')) {
+      memo.addEventListener('blur', refreshSaved, { once: true });
+    } else notify('saved');
+  }
+});
+
 // ---------- 데이터 지연 로드 ----------
 async function fetchJson(key, path) {
   if (store[key]) return store[key];
+  store.errors.delete(key);
   store.pending[key] ??= fetch(path, { cache: 'no-store' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((data) => {
@@ -85,101 +128,118 @@ async function fetchJson(key, path) {
       notify(key);
       return data;
     })
-    .catch(() => null)
-    .finally(() => { delete store.pending[key]; });
+    .catch(() => {
+      store.errors.add(key);
+      notify(key);
+      return null;
+    })
+    .finally(() => {
+      delete store.pending[key];
+      if (key === 'companyIndex' && profileModal?.classList.contains('show')) renderCompanySuggest($('pmCoSearch').value);
+    });
   return store.pending[key];
 }
 
 function ensureOpenData() {
+  const bids = window.state?.items;
+  if (bids?.length) {
+    let changed = false;
+    for (const bid of bids) {
+      const entry = store.saved[bid.id];
+      if (!entry || entry.title) continue;
+      Object.assign(entry, bidSnapshot(bid));
+      changed = true;
+    }
+    if (changed) saveStorage(SAVED_KEY, store.saved);
+  }
   fetchJson('strategy', 'data/strategy.json');
   fetchJson('companyIndex', 'data/company-index.json');
 }
 
 // ---------- 우리 회사 프로필 · 적합도 판정 ----------
-function hasProfile() {
-  const p = store.profile;
-  return !!(p.bizno || p.name || p.region || p.directCodes?.length || p.minAmount || p.maxAmount || p.kinds?.length || p.isLarge);
+function profileConfiguredByUser(p = store.profile) {
+  return !!(p.bizno || p.name || p.region || p.size || p.industries.length || p.directCodes.length || p.minAmount || p.maxAmount || p.kinds.length);
 }
 
-function profileConfiguredByUser() {
-  try { return !!localStorage.getItem(PROFILE_KEY); } catch { return false; }
-}
-
-function evaluateFit(bid) {
+function evaluateFit(bid, now = Date.now()) {
   const p = store.profile;
-  const active = profileConfiguredByUser();
-  if (!active) return { active: false, status: 'neutral', reasons: [], missingRegions: [], missingDirect: [] };
+  if (!profileConfiguredByUser()) return { active: false, status: 'neutral', reasons: [], missingRegions: [], missingDirect: [] };
 
   const reasons = [];
-  let blocker = false;
-  let caution = false;
+  const add = (tone, label, text) => reasons.push({ tone, label, text });
+  const end = bid._bidDeadline ?? window.parseDeadline(bid.deadline);
+  const registration = bid._regDeadline ?? window.parseDeadline(bid.detail?.regDeadline);
+  if (end != null && end < now) add('bad', '입찰 마감', '입찰서 제출 기한이 지났습니다.');
+  else if (end == null) add('warn', '입찰 마감', '입찰서 제출 기한을 원문에서 확인');
+  if (registration != null && registration < now) add('warn', '등록 마감', '신규 참가등록 종료 · 기존 등록 여부 확인');
+  else if (registration == null) add('warn', '참가등록', '등록 기한을 원문에서 확인');
 
-  // 1) 지역 제한
   const reqRegions = [...new Set([...(bid.regions || []), ...(bid.doc?.regionReq || [])])];
   const missingRegions = [];
-  if (reqRegions.length && p.region && !reqRegions.includes(p.region)) {
-    const jointAllowed = !/불허|불가/.test(bid.detail?.joint || '');
-    missingRegions.push(...reqRegions);
-    if (bid.doc?.regionDuty || jointAllowed) {
-      caution = true;
-      reasons.push({ tone: 'warn', text: `지역 제한(${reqRegions.join('·')}) — 지역 파트너 공동수급 필요` });
-    } else {
-      blocker = true;
-      reasons.push({ tone: 'bad', text: `지역 제한(${reqRegions.join('·')}) · 우리 회사(${p.region}) 단독 불가` });
-    }
-  } else if (reqRegions.length && p.region && reqRegions.includes(p.region)) {
-    reasons.push({ tone: 'ok', text: `지역 조건(${p.region}) 충족` });
-  }
+  if (reqRegions.length) {
+    const allowed = reqRegions.join('·');
+    if (!p.region) add('warn', '지역', allowed + ' 제한 · 본점 소재지 미입력');
+    else if (!reqRegions.includes(p.region)) {
+      missingRegions.push(...reqRegions);
+      const joint = bid.detail?.joint || '';
+      const definite = /불허|불가/.test(joint) && bid.regions?.length;
+      add(definite ? 'bad' : 'warn', '지역', allowed + ' 제한 · 본점 ' + p.region + (definite ? ' · 공동수급 불허' : ' · 공동수급 조건 확인'));
+    } else if ([bid.regions, bid.doc?.regionReq].some(regions => regions?.length && !regions.includes(p.region))) {
+      add('warn', '지역', '지역 정보가 다릅니다. 공고문에서 본점 소재지 조건 확인');
+    } else add('ok', '지역', p.region + ' 소재');
+  } else if (!bid.regions) add('warn', '지역', '지역 제한 정보 미수집');
+  if (bid.doc?.regionDuty) add('warn', '공동수급', '지역 업체 의무 참여 범위 확인');
 
-  // 2) 직접생산확인 품목
-  const directReqs = (bid.doc?.direct || []).filter((d) => d.code);
-  const missingDirect = [];
-  if (directReqs.length && p.directCodes?.length) {
-    for (const d of directReqs) {
-      if (!p.directCodes.includes(d.code)) missingDirect.push(d);
-    }
-    if (missingDirect.length) {
-      caution = true;
-      reasons.push({ tone: 'warn', text: `직접생산 미보유: ${missingDirect.map((d) => d.name).join(', ')}` });
-    } else {
-      reasons.push({ tone: 'ok', text: `직접생산확인(${directReqs.length}건) 보유` });
+  // 제한 그룹에는 선택 가능한 업종도 있다. 일부 코드가 없을 때는 미충족으로 단정하지 않는다.
+  const licenses = bid.licenses || [];
+  const required = [...new Set(licenses.map(l => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]))];
+  const unlisted = required.filter(code => !p.industries.includes(code));
+  if (!licenses.length) add('warn', '등록 업종', '업종 코드 원문 확인');
+  else if (unlisted.length) {
+    const codes = unlisted.filter(Boolean).join(' · ');
+    add('warn', '등록 업종', (codes ? codes + ' ' : '') + (p.industries.length ? '추가 확인' : '보유 정보 미입력'));
+  } else add('ok', '등록 업종', required.join(' · ') + ' 일치');
+
+  const directReqs = bid.doc?.direct || [];
+  const missingDirect = directReqs.filter(d => !d.code || !p.directCodes.includes(d.code));
+  if (missingDirect.length) {
+    const excerpt = missingDirect.map(d => d.code ? d.name || d.code : '품목 번호 원문 확인').join(', ');
+    add('warn', '직접생산', excerpt + (missingDirect.some(d => d.code) ? ' · 보유 여부 확인' : ''));
+  } else if (directReqs.length) {
+    add('ok', '직접생산', directReqs.map(d => d.name || d.code).join(', ') + ' 일치');
+  }
+  if (!bid.doc) add('warn', '첨부 문서', '자격 조건을 추출하지 못했습니다. 공고문 확인');
+  else if (bid.doc.skipped?.some(name => /공고|제안요청|참가자격/.test(name))) add('warn', '첨부 문서', '분석하지 못한 공고문 또는 첨부 조건 확인');
+
+  const { smeOnly, noLarge } = bid.doc?.checks || {};
+  if (smeOnly || noLarge) {
+    const restriction = smeOnly || '대기업 참여 제한';
+    if (!p.size) add('warn', '기업 규모', restriction + ' · 규모 미입력');
+    else {
+      const size = COMPANY_SIZES[p.size];
+      const mismatch = p.size === 'large' || (smeOnly && (p.size === 'midsize' || (p.size === 'medium' && smeOnly.startsWith('소기업'))));
+      if (mismatch) add('bad', '기업 규모', restriction + ' · 우리 회사 ' + size);
+      else if (p.size === 'midsize') add('warn', '기업 규모', '중견기업 참여 조건 원문 확인');
+      else add('ok', '기업 규모', size + ' 일치');
     }
   }
+  if (bid.doc?.eval?.briefingMandatory) add('warn', '설명회', '참석 의무와 일시 확인');
 
-  // 3) 대기업 제한 / 중소기업 제한
-  if (p.isLarge && (bid.doc?.checks?.noLarge || bid.doc?.checks?.smeOnly)) {
-    blocker = true;
-    reasons.push({ tone: 'bad', text: bid.doc?.checks?.smeOnly ? `${bid.doc.checks.smeOnly} 제한 공고` : '대기업 참여 제한 공고' });
-  }
+  if (bid.amount == null && (p.minAmount || p.maxAmount)) add('info', '관심 금액', '추정가격 미확인');
+  else if (p.minAmount && bid.amount < p.minAmount) add('info', '관심 금액', '최소 ' + eokF(p.minAmount) + ' 미만');
+  else if (p.maxAmount && bid.amount > p.maxAmount) add('info', '관심 금액', '최대 ' + eokF(p.maxAmount) + ' 초과');
+  const kind = window.kindOf(bid);
+  if (p.kinds.length && !p.kinds.includes(kind)) add('info', '관심 분야', window.KINDS[kind] + ' · 설정한 분야 외');
 
-  // 4) 금액 범위
-  const amt = bid.amount;
-  if (amt != null) {
-    if (p.minAmount && amt < p.minAmount) {
-      caution = true;
-      reasons.push({ tone: 'warn', text: `목표 최소금액(${eokF(p.minAmount)}) 미만` });
-    }
-    if (p.maxAmount && amt > p.maxAmount) {
-      caution = true;
-      reasons.push({ tone: 'warn', text: `목표 최대금액(${eokF(p.maxAmount)}) 초과` });
-    }
-  }
-
-  // 5) 관심 분야
-  const kind = window.kindOf ? window.kindOf(bid) : 'etc';
-  if (p.kinds?.length && !p.kinds.includes(kind)) {
-    caution = true;
-    reasons.push({ tone: 'info', text: `관심 분야 외(${window.KINDS?.[kind] || kind})` });
-  }
-
-  const status = blocker ? 'no' : caution ? 'check' : 'fit';
-  return { active: true, status, reasons, missingRegions, missingDirect };
+  const issue = reasons.find(r => r.tone === 'bad') || reasons.find(r => r.tone === 'warn') || reasons.find(r => r.tone === 'info');
+  const status = !issue ? 'fit' : issue.tone === 'bad' ? 'no' : 'check';
+  return { active: true, status, reasons, missingRegions, missingDirect, issue };
 }
 
-// ---------- 컨소시엄 파트너 자동 추천 ----------
+// ---------- 공동수급 후보 ----------
 function recommendPartners(bid) {
   const jointStr = bid.detail?.joint || '';
-  if (/불허|불가/.test(jointStr)) return { allowed: false, items: [] };
+  if (!jointStr || /불허|불가/.test(jointStr)) return { allowed: false, items: [] };
   const idx = store.companyIndex?.items;
   if (!idx?.length) return { allowed: true, loading: true, items: [] };
 
@@ -188,46 +248,41 @@ function recommendPartners(bid) {
   const myCo = myBiz ? store.coByBiz.get(myBiz) : null;
   const myPartners = new Set(myCo?.p || []);
   const reqRegions = [...new Set([...(bid.regions || []), ...(bid.doc?.regionReq || [])])];
-  const needRegions = reqRegions.length
-    ? reqRegions.filter((r) => !p.region || r !== p.region)
-    : bid.doc?.regionDuty
-      ? [shortRegionFromOrg(bid.org)].filter((r) => r && r !== p.region)
-      : [];
+  const needRegions = reqRegions.includes(p.region) ? [] : reqRegions;
   const bidKind = window.kindOf ? window.kindOf(bid) : 'it';
   const strat = store.strategy?.byBid?.[bid.id];
-  const incumbentBiz = strat?.incumbent?.bizno || '';
+  const incumbentBiz = strat?.incumbent?.type === 'prev' ? strat.incumbent.bizno : '';
 
   const scored = [];
   for (const c of idx) {
     if (c.b === myBiz) continue;
+    if (needRegions.length && !needRegions.includes(c.r)) continue;
     if (!c.w && !c.j && !myPartners.has(c.b)) continue;
 
     let score = 0;
     const tags = [];
 
-    const matchesNeedRegion = needRegions.length > 0 && needRegions.includes(c.r);
-    if (matchesNeedRegion) { score += 35; tags.push(`${c.r} 소재 충족`); }
-    else if (reqRegions.length && reqRegions.includes(c.r)) { score += 18; tags.push(`${c.r} 소재`); }
+    if (reqRegions.includes(c.r)) {
+      score += needRegions.length ? 35 : 18;
+      tags.push(`${c.r} 소재`);
+    }
 
     const hasOrg = (c.o || []).includes(bid.org);
-    if (hasOrg) { score += 26; tags.push('이 기관 실적'); }
+    if (hasOrg) { score += 26; tags.push('이 기관 참여'); }
 
     const isDirectPartner = myPartners.has(c.b) || (myBiz && (c.p || []).includes(myBiz));
     if (isDirectPartner) { score += 24; tags.push('기존 협업 파트너'); }
 
     if (c.j > 0) { score += Math.min(18, 6 + c.j * 2); tags.push(`공동수급 ${c.j}건`); }
-    if ((c.k || []).includes(bidKind)) { score += 10; tags.push(`${window.KINDS?.[bidKind] || bidKind} 강점`); }
-    if (c.b === incumbentBiz) { score += 8; tags.push('직전 수행사'); }
+    if ((c.k || []).includes(bidKind)) { score += 10; tags.push(`${window.KINDS?.[bidKind] || bidKind} 참여`); }
+    if (c.b === incumbentBiz) { score += 8; tags.push('유사 사업 수주'); }
 
     if (score < 22) continue;
     score += Math.min(10, Math.log10((c.w || 0) + 1) * 6);
     scored.push({
       bizno: c.b,
       name: c.n,
-      region: c.r,
       wins: c.w,
-      bids: c.t,
-      emp: c.e ?? null,
       tags: tags.slice(0, 3),
       score,
     });
@@ -237,19 +292,7 @@ function recommendPartners(bid) {
   return { allowed: true, needRegions, items: scored.slice(0, 5) };
 }
 
-function shortRegionFromOrg(org) {
-  const s = String(org || '');
-  const map = [
-    ['서울', /서울/], ['부산', /부산/], ['대구', /대구/], ['인천', /인천/], ['광주', /광주/],
-    ['대전', /대전/], ['울산', /울산/], ['세종', /세종/], ['경기', /경기/], ['강원', /강원/],
-    ['충북', /충청북|충북/], ['충남', /충청남|충남/], ['전북', /전라북|전북/], ['전남', /전라남|전남/],
-    ['경북', /경상북|경북/], ['경남', /경상남|경남/], ['제주', /제주/],
-  ];
-  for (const [n, re] of map) if (re.test(s)) return n;
-  return '';
-}
-
-// ---------- 관심 공고(북마크 · 파이프라인) ----------
+// ---------- 관심 공고 ----------
 function getSaved(id) {
   return store.saved[id] || null;
 }
@@ -258,26 +301,50 @@ function savedCount() {
   return Object.keys(store.saved).length;
 }
 
+function bidSnapshot(bid) {
+  return { title: bid.title, org: bid.org, deadline: bid.deadline, regDeadline: bid.detail?.regDeadline, amount: bid.amount };
+}
+
+// 다른 탭에서 쓴 메모와 진행 단계를 보존하고, 최신 목록에서 사라져도 공고를 식별할 수 있게 한다.
+function writeSaved(id, changes) {
+  const latest = loadJson(SAVED_KEY, {});
+  const previous = latest[id];
+  if (changes) {
+    const bid = window.state?.items.find(x => x.id === id);
+    latest[id] = {
+      stage: 'review', memo: '', savedAt: new Date().toISOString(),
+      ...previous, ...(bid ? bidSnapshot(bid) : {}), ...changes,
+    };
+  } else {
+    if (previous?.memo?.trim() && !window.confirm('관심 공고에서 해제하면 작성한 메모도 삭제됩니다. 해제할까요?')) return false;
+    delete latest[id];
+  }
+  if (!saveStorage(SAVED_KEY, latest)) {
+    if (!store.errors.has('saved')) window.alert('관심 공고를 저장하지 못했습니다. 브라우저 저장 공간과 권한을 확인해 주세요.');
+    store.errors.add('saved');
+    return false;
+  }
+  store.errors.delete('saved');
+  store.saved = latest;
+  return true;
+}
+
 function toggleSave(id, stage = 'review') {
-  if (store.saved[id]) delete store.saved[id];
-  else store.saved[id] = { stage, memo: '', savedAt: new Date().toISOString() };
-  saveStorage(SAVED_KEY, store.saved);
-  notify('saved');
+  return setSaveStage(id, getSaved(id) ? '' : stage);
 }
 
 function setSaveStage(id, stage) {
-  if (!stage) { delete store.saved[id]; }
-  else {
-    store.saved[id] = { ...(store.saved[id] || { memo: '', savedAt: new Date().toISOString() }), stage };
-  }
-  saveStorage(SAVED_KEY, store.saved);
+  if (stage && !Object.hasOwn(STAGES, stage)) return false;
+  if (!writeSaved(id, stage ? { stage } : null)) return false;
   notify('saved');
+  return true;
 }
 
 function setSaveMemo(id, memo) {
-  if (!store.saved[id]) store.saved[id] = { stage: 'review', memo: '', savedAt: new Date().toISOString() };
-  store.saved[id].memo = String(memo || '').slice(0, 200);
-  saveStorage(SAVED_KEY, store.saved);
+  const text = String(memo ?? '').slice(0, 200);
+  if (!writeSaved(id, { memo: text })) return false;
+  window.dispatchEvent(new CustomEvent('bidmemo:update', { detail: { id, memo: text } }));
+  return true;
 }
 
 // ---------- CSV / ICS 내보내기 ----------
@@ -294,9 +361,9 @@ function downloadBlob(filename, content, mime) {
 }
 
 function exportCsv(rows, filename = 'public-bids.csv') {
-  const headers = ['공고번호', '사업명', '발주기관', '분야', '추정가격(원)', '참가등록마감', '입찰마감', '계약방법', '낙찰방법', '지역제한', '관심상태', '메모', '안방경보', '추천투찰률(중앙값)', '나라장터URL'];
+  const headers = ['공고번호', '사업명', '발주기관', '분야', '추정가격(원)', '참가등록마감', '입찰마감', '계약방법', '낙찰방법', '지역제한', '관심상태', '메모', '과거 수주사', '과거 낙찰자 투찰률 중앙값', '투찰률 집계 범위', '투찰률 표본 수', '나라장터URL'];
   const escCsv = (v) => {
-    const s = String(v ?? '').replace(/\r?\n/g, ' ');
+    const s = String(v ?? '').replace(/[\r\n]+/g, ' ').replace(/^([\s]*[=+@-])/, "'$1");
     return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const lines = [headers.map(escCsv).join(',')];
@@ -308,10 +375,11 @@ function exportCsv(rows, filename = 'public-bids.csv') {
     lines.push([
       x.id, x.title, x.org, kind, x.amount ?? '',
       x.detail?.regDeadline || '', x.deadline || '', x.method || '',
-      x.detail?.award || '', regions || '제한없음',
+      x.detail?.award || '', regions || (x.regions ? '제한 정보 없음' : '미수집'),
       sv ? (STAGES[sv.stage]?.label || sv.stage) : '', sv?.memo || '',
-      st?.incumbent ? `${st.incumbent.name} (${st.incumbent.reason})` : '',
+      st?.incumbent ? `${st.incumbent.name} (${st.incumbent.type === 'prev' ? '유사 사업' : '동일 기관'})` : '',
       st?.pricing?.median != null ? `${st.pricing.median}%` : '',
+      st?.pricing?.scope || '', st?.pricing?.n ?? '',
       x.url || '',
     ].map(escCsv).join(','));
   }
@@ -351,11 +419,14 @@ function exportIcs(rows, filename = 'public-bids-deadlines.ics') {
     const regMs = x._regDeadline ?? window.parseDeadline?.(x.detail?.regDeadline);
     const desc = `${x.org} · 추정가격 ${window.won ? window.won(x.amount) : ''} · ${x.url || ''}`;
     if (bidMs) pushEv(`${x.id}-bid`, `[입찰마감] ${x.title}`, bidMs, desc, x.url);
-    if (regMs && (!bidMs || Math.abs(bidMs - regMs) > 3600000)) {
+    if (regMs) {
       pushEv(`${x.id}-reg`, `[참가등록마감] ${x.title}`, regMs, desc, x.url);
     }
   }
-  if (!events.length) return;
+  if (!events.length) {
+    window.alert('선택한 공고에 확인된 입찰·참가등록 마감 시각이 없습니다.');
+    return;
+  }
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//public-bid-board//KO', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\r\n');
   downloadBlob(filename, ics, 'text/calendar;charset=utf-8');
 }
@@ -364,7 +435,7 @@ function exportForecastIcs(item) {
   const ms = Date.parse(item.expectedDate + 'T09:00:00+09:00');
   if (Number.isNaN(ms)) return;
   const nowStamp = fmtIcsUtc(Date.now());
-  const desc = `${item.org} · 예상 규모 ${eokF(item.avgAmount)}${item.incumbent ? ` · 직전 수행사: ${item.incumbent.name}` : ''}`;
+  const desc = `${item.org} · 과거 평균 규모 ${eokF(item.avgAmount)}${item.incumbent ? ` · 최근 수주사 ${item.incumbent.name}` : ''}`;
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//public-bid-board//KO', 'BEGIN:VEVENT',
     `UID:fc-${item.id}@public-bid-board`,
@@ -388,18 +459,18 @@ function renderRowBadges(bid) {
     out.push(`<span class="flag saved ${st.cls}">★ ${st.label}</span>`);
   }
   const fit = evaluateFit(bid);
-  if (fit.active) {
-    if (fit.status === 'fit') out.push('<span class="flag fit-ok">내 회사 적합</span>');
-    else if (fit.status === 'check') out.push('<span class="flag fit-check">조건 확인</span>');
-    else out.push('<span class="flag bad">자격 미달</span>');
+  if (fit.status === 'fit') out.push('<span class="flag fit-ok">입력 조건 일치</span>');
+  else if (fit.issue && !['등록 마감', '입찰 마감'].includes(fit.issue.label)) {
+    const message = fit.issue.tone === 'info' ? '관심 조건 외' : fit.issue.label + ' 확인';
+    out.push(`<span class="flag ${fit.status === 'no' ? 'bad' : 'fit-check'}">${escH(message)}</span>`);
   }
   const inc = store.strategy?.byBid?.[bid.id]?.incumbent;
-  if (inc?.type === 'prev') out.push(`<span class="flag inc" title="전작 수행사: ${escH(inc.name)}">안방 ${escH(shortCo(inc.name))}</span>`);
-  if (bid.doc?.eval?.briefingMandatory) out.push('<span class="flag bad">설명회 필수</span>');
+  if (inc?.type === 'prev') out.push(`<span class="flag inc" title="유사 사업 수주사 ${escH(inc.name)}">유사 수주 ${escH(shortCo(inc.name))}</span>`);
+  if (bid.doc?.eval?.briefingMandatory && fit.issue?.label !== '설명회') out.push('<span class="flag bad">설명회 확인</span>');
   return out.join('');
 }
 
-// ---------- UI 렌더링: 공고 상세 — 관심 저장 / 파이프라인 바 ----------
+// ---------- 공고별 관심 저장과 검토 단계 ----------
 function renderSaveBar(bid) {
   const sv = getSaved(bid.id);
   const stageOpts = Object.entries(STAGES).map(([k, v]) => `<option value="${k}" ${sv?.stage === k ? 'selected' : ''}>${v.label}</option>`).join('');
@@ -409,39 +480,43 @@ function renderSaveBar(bid) {
       <span>${sv ? '관심 저장됨' : '관심 공고 저장'}</span>
     </button>
     ${sv ? `<select class="save-stage" data-save-stage="${escH(bid.id)}" aria-label="진행 단계">${stageOpts}</select>` : ''}
-    <button type="button" class="save-ics" data-export-one-ics="${escH(bid.id)}" title="입찰·등록 마감일 캘린더 파일(.ics) 저장">
+    <button type="button" class="save-ics" data-export-one-ics="${escH(bid.id)}" title="입찰·등록 마감일 캘린더 파일(.ics) 저장" ${bid.deadline || bid.detail?.regDeadline ? '' : 'disabled'}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON_CAL}</svg>
       <span>일정(.ics)</span>
     </button>
   </div>
-  ${sv ? `<div class="save-memo-wrap"><input type="text" class="save-memo" data-save-memo="${escH(bid.id)}" value="${escH(sv.memo || '')}" placeholder="내부 검토 메모 (예: A사와 공동수급 타진, PM 확인 필요)" aria-label="공고 메모"></div>` : ''}`;
+  ${sv ? `<div class="save-memo-wrap"><input type="text" class="save-memo" maxlength="200" data-save-memo="${escH(bid.id)}" value="${escH(sv.memo || '')}" placeholder="검토 메모 · 이 브라우저에 자동 저장" aria-label="공고 메모"></div>` : ''}`;
 }
 
 // ---------- UI 렌더링: 공고 상세 — 내 회사 적합도 요약 ----------
 function renderFitBanner(bid) {
   const fit = evaluateFit(bid);
   if (!fit.active) {
-    return `<div class="fit-prompt"><span>우리 회사 조건을 저장하면 공고별 참가 가능 여부와 컨소시엄 파트너를 자동으로 짚어드려요.</span><button type="button" data-open-profile>내 회사 설정</button></div>`;
+    return `<div class="fit-prompt"><span>우리 회사의 참가 조건을 비교해 보세요.</span><button type="button" data-open-profile>내 회사 설정</button></div>`;
   }
-  const titleMap = { fit: '우리 회사 조건에 잘 맞는 공고예요', check: '일부 조건을 확인해 보세요', no: '현재 회사 조건으로는 단독 참가가 어려워요' };
-  const rows = fit.reasons.map((r) => `<li class="fit-r ${r.tone}">${escH(r.text)}</li>`).join('');
+  const count = fit.reasons.filter(r => r.tone === 'warn' || r.tone === 'bad').length;
+  const title = count ? `확인할 조건 ${count}개` : fit.status === 'fit' ? '입력한 조건과 일치' : '관심 조건 외';
+  const rows = fit.reasons.map((r) => `<li class="fit-r ${r.tone}"><span>${escH(r.label)}</span><b>${escH(r.text)}</b></li>`).join('');
   return `<div class="fit-box ${fit.status}">
-    <div class="fit-head"><b>${titleMap[fit.status]}</b><button type="button" data-open-profile>${escH(shortCo(store.profile.name) || store.profile.region || '프로필')} 수정</button></div>
+    <div class="fit-head"><b>${title}</b><button type="button" data-open-profile>보유 자격 수정</button></div>
     ${rows ? `<ul class="fit-reasons">${rows}</ul>` : ''}
   </div>`;
 }
 
-// ---------- UI 렌더링: Upgrade A — 승률 공식 · 입찰 전략 패널 ----------
+// ---------- 같은 기관과 유사 사업의 과거 결과 ----------
 function renderStrategySection(bid) {
   if (!store.strategy) {
-    return '<h3 class="psec">승률 공식 · 입찰 전략</h3><div class="note">입찰 전략 데이터를 불러오는 중이에요…</div>';
+    const message = store.errors.has('strategy')
+      ? '과거 입찰 자료를 불러오지 못했습니다. <button class="chip" type="button" data-retry-analysis>다시 시도</button>'
+      : '과거 입찰 자료를 불러오고 있습니다.';
+    return `<h3 class="psec">과거 입찰 분석</h3><div class="note">${message}</div>`;
   }
   const st = store.strategy.byBid?.[bid.id];
-  if (!st) return '';
+  if (!st) return '<h3 class="psec">과거 입찰 분석</h3><div class="note">이 공고의 분석 자료가 아직 없습니다.</div>';
 
   const blocks = [];
 
-  // 1) 안방 업체(기득권) 경보
+  // 유사도 순위가 가장 높은 사업은 시간상 직전 사업과 다를 수 있다.
   if (st.incumbent) {
     const inc = st.incumbent;
     const isPrev = inc.type === 'prev';
@@ -452,50 +527,48 @@ function renderStrategySection(bid) {
       inc.orgTotal ? `이 기관 ${inc.orgTotal}건 중 ${inc.orgWins}건 수주` : '',
     ].filter(Boolean).join(' · ');
     blocks.push(`<div class="strat-alert ${isPrev ? 'warn' : 'info'}">
-      <div class="strat-alert-k">${isPrev ? '안방 업체 경보 · 직전 유사 사업 수행사' : '발주기관 단골 수주사'}</div>
+      <div class="strat-alert-k">${isPrev ? '같은 기관의 유사 사업 수주사' : '이 기관에서 여러 번 수주한 업체'}</div>
       <div class="strat-alert-v">
         <a class="co" href="#company/${escH(inc.bizno)}">${escH(inc.name)}</a>
-        ${inc.prevId ? `<a class="strat-link" href="#results" data-goto="${escH(inc.prevId)}">전작 결과 보기 →</a>` : ''}
+        ${inc.prevId ? `<a class="strat-link" href="#results" data-goto="${escH(inc.prevId)}">개찰 결과 보기 →</a>` : ''}
       </div>
       ${inc.prevTitle ? `<div class="strat-alert-sub">${escH(inc.prevTitle)}</div>` : ''}
       ${meta ? `<div class="strat-alert-meta">${escH(meta)}</div>` : ''}
     </div>`);
   }
 
-  // 2) 투찰률 공식 & 경쟁 강도
+  // 투찰률과 참여·유찰 집계가 서로 다른 표본을 쓸 수 있으므로 두 범위를 따로 표시한다.
   if (st.pricing) {
     const pr = st.pricing;
     const hasRates = pr.n > 0 && pr.median != null;
-    // 시각 막대는 75% ~ 100% 구간을 기준으로 그린다.
-    const pos = (v) => Math.max(0, Math.min(100, ((v - 75) / 25) * 100));
+    const low = Math.min(75, Math.floor(pr.min ?? pr.p25));
+    const high = Math.max(100, Math.ceil(pr.max ?? pr.p75));
+    const pos = (v) => Math.max(0, Math.min(100, ((v - low) / (high - low)) * 100));
     const bandBar = hasRates ? `<div class="rate-band">
       <div class="rate-band-head">
-        <span>권장 투찰률 밴드 <small>(${escH(pr.scope)} · ${pr.n}건)</small></span>
+        <span>과거 낙찰자 투찰률 <small>(${escH(pr.scope)} · ${pr.n}건)</small></span>
         <b>중앙값 ${pct2(pr.median)}</b>
       </div>
       <div class="rate-track" role="img" aria-label="투찰률 사분위 ${pct2(pr.p25)}에서 ${pct2(pr.p75)}, 중앙값 ${pct2(pr.median)}">
-        ${pr.swFloor80 ? `<i class="rate-floor" style="left:${pos(80)}%" title="SW사업 가격점수 80% 하한선"></i>` : ''}
-        <span class="rate-iqr" style="left:${pos(pr.p25)}%;width:${Math.max(3, pos(pr.p75) - pos(pr.p25))}%"></span>
+        <span class="rate-iqr" style="left:${pos(pr.p25)}%;width:${pos(pr.p75) - pos(pr.p25)}%"></span>
         <i class="rate-med" style="left:${pos(pr.median)}%"></i>
       </div>
       <div class="rate-scale">
-        <span>75%</span>
-        ${pr.swFloor80 ? '<span class="floor-lbl">80% 하한</span>' : ''}
-        <span>하위 25%: <b>${pct2(pr.p25)}</b></span>
-        <span>상위 25%: <b>${pct2(pr.p75)}</b></span>
-        <span>100%</span>
+        <span>${low}%</span>
+        <span>가운데 50% 구간 <b>${pct2(pr.p25)} ~ ${pct2(pr.p75)}</b></span>
+        <span>${high}%</span>
       </div>
     </div>` : '';
 
-    const kpis = `<div class="checks strat-kpis">
-      <div class="check"><small>예상 경쟁률</small><b>${pr.avgParticipants != null ? `평균 ${pr.avgParticipants}곳` : '-'}</b></div>
-      <div class="check ${pr.failRate >= 30 ? 'warn' : ''}"><small>유찰률 (${escH(pr.compScope)})</small><b>${pr.failRate != null ? pct1(pr.failRate) : '-'}</b></div>
-      <div class="check ${pr.swFloor80 ? 'good' : ''}"><small>가격 하한선</small><b>${pr.swFloor80 ? '80% (SW사업)' : '일반 기준'}</b></div>
-    </div>`;
+    const kpis = pr.compN ? `<div class="strat-sub">참여·유찰 현황 <small>${escH(pr.compScope)} · ${window.countText(pr.compN)}건</small></div>
+      <div class="checks strat-kpis">
+        <div class="check"><small>평균 참여 업체 수 · 1곳 이상</small><b>${pr.avgParticipants != null ? `${pr.avgParticipants}곳` : '미확인'}</b></div>
+        <div class="check"><small>유찰 비율</small><b>${pct1(pr.failRate)}</b></div>
+      </div>` : '';
     blocks.push(bandBar + kpis);
   }
 
-  // 3) 유사 · 전작 사업 목록
+  // 유사 사업 목록
   if (st.similar?.length) {
     const simRows = st.similar.map((r) => {
       const cls = r.status === '낙찰' ? 'ok' : r.status === '유찰' ? 'bad' : '';
@@ -506,14 +579,15 @@ function renderStrategySection(bid) {
         <span class="ha">${eokF(r.amount)}</span>
       </a>`;
     }).join('');
-    blocks.push(`<div class="strat-sub">유사 · 전작 공고 <small>(같은 발주기관)</small></div><div class="orghist">${simRows}</div>`);
+    blocks.push(`<div class="strat-sub">같은 기관의 유사 공고 <small>계약액 · 미확인 시 낙찰액 또는 추정가격</small></div><div class="orghist">${simRows}</div>`);
   }
 
-  // 4) 예상 경쟁사 TOP 5
-  if (st.rivals?.length) {
-    const rivalRows = st.rivals.map((r) => {
+  // 현재 회사는 과거 참여 업체 후보에서 제외한다.
+  const rivals = (st.rivals || []).filter(r => r.bizno !== store.profile.bizno);
+  if (rivals.length) {
+    const rivalRows = rivals.map((r) => {
       const detail = [
-        r.orgBids ? `이 기관 ${r.orgWins}승/${r.orgBids}참여` : r.catWins ? `동종 분야 ${r.catWins}승` : '',
+        r.orgBids ? `이 기관 참여 ${r.orgBids}건 · 수주 ${r.orgWins}건` : r.catWins ? `같은 분야 수주 ${r.catWins}건` : '',
         r.winRate != null ? `전체 수주율 ${r.winRate}%` : '',
         r.region || '',
       ].filter(Boolean).join(' · ');
@@ -522,30 +596,31 @@ function renderStrategySection(bid) {
         <span class="strat-co-go">상세 →</span>
       </a>`;
     }).join('');
-    blocks.push(`<div class="strat-sub">예상 경쟁사 TOP ${st.rivals.length}</div><div class="strat-cos">${rivalRows}</div>`);
+    blocks.push(`<div class="strat-sub">경쟁사 후보 <small>같은 기관 참여·동종 분야 수주 이력 기준</small></div><div class="strat-cos">${rivalRows}</div>`);
   }
 
-  // 5) 추천 컨소시엄 파트너
   const partners = recommendPartners(bid);
   if (partners.allowed && partners.items?.length) {
     const pNote = partners.needRegions?.length
-      ? `${partners.needRegions.join('·')} 지역 조건 및 기관 실적 기준`
-      : '이 기관 실적 · 공동수급 경험 · 기존 협업 기준';
+      ? `${partners.needRegions.join('·')} 소재 · 업종과 보유 자격은 별도 확인`
+      : '참여·협력 이력 기준 · 보유 자격은 별도 확인';
     const pRows = partners.items.map((c) => `<a class="strat-co" href="#company/${escH(c.bizno)}">
       <span class="strat-co-n">
         <b>${escH(c.name)}</b>
         <span class="strat-ptags">${c.tags.map((t) => `<em>${escH(t)}</em>`).join('')}</span>
       </span>
-      <span class="strat-co-meta">${c.wins}승${c.emp ? ` · ${c.emp}명` : ''}</span>
+      <span class="strat-co-meta">수주 ${c.wins}건</span>
     </a>`).join('');
-    blocks.push(`<div class="strat-sub">추천 컨소시엄 파트너 <small>(${escH(pNote)})</small></div><div class="strat-cos">${pRows}</div>`);
+    blocks.push(`<div class="strat-sub">공동수급 후보 <small>${escH(pNote)}</small></div><div class="strat-cos">${pRows}</div>`);
+  } else if (partners.allowed && store.errors.has('companyIndex')) {
+    blocks.push('<div class="note">공동수급 후보를 불러오지 못했습니다. <button class="chip" type="button" data-retry-analysis>다시 시도</button></div>');
   }
 
   if (!blocks.length) return '';
-  return `<h3 class="psec">승률 공식 · 입찰 전략</h3><div class="strat-wrap">${blocks.join('')}</div>`;
+  return `<h3 class="psec">과거 입찰 분석</h3><div class="strat-wrap">${blocks.join('')}</div>`;
 }
 
-// ---------- UI 렌더링: Upgrade D — 제안요청서 심층 분석 ----------
+// ---------- 제안요청서 분석 ----------
 function renderRfpDeepSection(bid) {
   const doc = bid.doc;
   if (!doc) return '';
@@ -555,11 +630,11 @@ function renderRfpDeepSection(bid) {
   const tech = doc.tech || [];
 
   const pills = [];
-  if (ev.briefingMandatory) pills.push({ cls: 'bad', text: '제안·현장설명회 필수 (불참 0점/제외)' });
+  if (ev.briefingMandatory) pills.push({ cls: 'bad', text: '설명회 참석 의무 확인' });
   if (ev.quant != null && ev.qual != null) pills.push({ cls: 'blue', text: `기술 세부: 정량 ${ev.quant}점 · 정성 ${ev.qual}점` });
   else if (ev.quant != null) pills.push({ cls: 'blue', text: `정량평가 ${ev.quant}점` });
   if (ev.cutoff != null) pills.push({ cls: 'info', text: `협상적격 기술 ${ev.cutoff}% 이상` });
-  if (ev.priceFloor80) pills.push({ cls: 'blue', text: 'SW 가격점수 80% 하한 적용' });
+  if (ev.priceFloor80) pills.push({ cls: 'blue', text: '가격평가 80% 기준 확인' });
   if (ch.smeOnly) pills.push({ cls: 'warn', text: `${ch.smeOnly} 제한` });
   if (ch.noLarge) pills.push({ cls: 'warn', text: '대기업 참여 제한' });
   if (ch.subcontract) pills.push({ cls: ch.subcontract === '불가' ? 'bad' : 'info', text: `하도급 ${ch.subcontract}` });
@@ -587,23 +662,27 @@ function renderRfpDeepSection(bid) {
     ? `<div class="rfp-box"><div class="rfp-box-h"><b>감지된 기술 키워드</b><span>${tech.length}개</span></div><div class="tech-tags">${tech.map((t) => `<span class="tech-tag">${escH(t)}</span>`).join('')}</div></div>`
     : '';
 
-  return `<h3 class="psec">제안요청서 핵심 체크</h3><div class="rfp-deep">${pillsHtml}<div class="rfp-grid">${reqHtml}${techHtml}</div></div>`;
+  return `<h3 class="psec">제안요청서 분석</h3><div class="rfp-deep">${pillsHtml}<div class="rfp-grid">${reqHtml}${techHtml}</div></div>`;
 }
 
 // ---------- UI: 헤더 내 회사 버튼 & 프로필 모달 ----------
 let profileModal = null;
+let priorFocus = null;
+let priorOverflow = '';
 
 function updateHeaderProfileBtn() {
   const btn = $('profileBtn');
   if (!btn) return;
-  const svN = savedCount();
   const active = profileConfiguredByUser();
-  const label = active ? (shortCo(store.profile.name) || `${store.profile.region || '내 회사'}`) : '내 회사';
-  btn.classList.toggle('is-set', active || svN > 0);
-  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_BLDG}</svg><span>${escH(label)}</span>${svN ? `<em>★${svN}</em>` : ''}`;
+  const label = shortCo(store.profile.name) || '내 회사';
+  btn.classList.toggle('is-set', active);
+  btn.title = store.profile.name || '우리 회사 조건 설정';
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_BLDG}</svg><span>${escH(label)}</span>`;
 }
 
 function openProfileModal() {
+  priorFocus = document.activeElement;
+  priorOverflow = document.documentElement.style.overflow;
   ensureOpenData();
   if (!profileModal) {
     profileModal = document.createElement('div');
@@ -618,8 +697,12 @@ function openProfileModal() {
       if (pick) pickCompanyInModal(pick.dataset.pickCo);
       if (e.target.closest('#pmClearCo')) clearPickedCompany();
       if (e.target.closest('#pmReset')) {
-        try { localStorage.removeItem(PROFILE_KEY); } catch {}
-        store.profile = { bizno: '', name: '', region: '서울', directCodes: [], minAmount: 0, maxAmount: 0, kinds: [], isLarge: false };
+        if (profileConfiguredByUser() && !window.confirm('이 브라우저에 저장한 회사 설정을 지울까요?')) return;
+        try { localStorage.removeItem(PROFILE_KEY); } catch {
+          $('pmError').textContent = '회사 설정을 지우지 못했습니다. 브라우저 저장 권한을 확인해 주세요.';
+          return;
+        }
+        store.profile = emptyProfile();
         closeProfileModal();
         notify('profile');
       }
@@ -628,14 +711,30 @@ function openProfileModal() {
     profileModal.addEventListener('input', (e) => {
       if (e.target.id === 'pmCoSearch') renderCompanySuggest(e.target.value);
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && profileModal.classList.contains('show')) closeProfileModal();
+    profileModal.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        closeProfileModal();
+      }
+      if (e.key !== 'Tab') return;
+      const first = profileModal.querySelector('.pm-head button');
+      const last = $('pmSave');
+      if (e.shiftKey && e.target === first || !e.shiftKey && e.target === last) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     });
   }
 
   const p = store.profile;
-  const directHtml = DIRECT_PRODUCTS.map(([code, name]) =>
-    `<label class="pm-chk"><input type="checkbox" name="pmDirect" value="${code}" ${(p.directCodes || []).includes(code) ? 'checked' : ''}><span>${escH(name)} <small>${code}</small></span></label>`).join('');
+  function codeOptions(name, choices, selected, length) {
+    const codes = choices.map(([code, label]) =>
+      `<label class="pm-chk"><input type="checkbox" name="${name}" value="${code}" ${selected.includes(code) ? 'checked' : ''}><span>${escH(label)} <small>${code}</small></span></label>`).join('');
+    const other = selected.filter(code => !choices.some(([key]) => key === code));
+    const desc = name === 'pmIndustry' ? '기타 업종 코드' : '기타 세부품명번호';
+    return `<div class="pm-grid">${codes}</div>
+      <input class="pm-other" type="text" id="${name}Extra" value="${escH(other.join(', '))}" aria-label="${desc}" placeholder="${desc} ${length}자리 · 여러 개는 쉼표로 구분">`;
+  }
   const kindHtml = Object.entries(window.KINDS || { ai: 'AI', map: '공간정보', data: '데이터', city: '스마트도시', it: '정보시스템·SW' })
     .filter(([k]) => k !== 'etc')
     .map(([k, label]) => `<label class="pm-chk"><input type="checkbox" name="pmKind" value="${k}" ${(p.kinds || []).includes(k) ? 'checked' : ''}><span>${escH(label)}</span></label>`).join('');
@@ -647,15 +746,15 @@ function openProfileModal() {
         <button type="button" class="v-icon" data-pm-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="pm-body">
-        <p class="pm-desc">설정은 내 브라우저에만 저장돼요. 설정하면 공고별 참가 적합도와 컨소시엄 파트너 추천이 자동으로 맞춰집니다.</p>
+        <p class="pm-desc">이 브라우저에 저장한 자격을 공고와 비교합니다. 입력하지 않은 자격은 확인이 필요한 항목으로 표시합니다.</p>
         <div class="pm-field">
-          <label for="pmCoSearch">조달 등록 업체 연동 <small>(선택 · 5,737곳 검색)</small></label>
+          <label for="pmCoSearch">우리 회사 찾기 <small>선택 사항 · 소재지와 협력 이력 반영</small></label>
           <div class="pm-picked" id="pmPicked" ${p.bizno ? '' : 'hidden'}>
             <span><b id="pmPickedName">${escH(p.name)}</b> <small id="pmPickedBiz">${escH(p.bizno)}</small></span>
             <button type="button" id="pmClearCo">해제</button>
           </div>
           <div class="search pm-search">${SEARCH_SVG}<input type="search" id="pmCoSearch" placeholder="우리 회사 이름 또는 사업자번호 검색" autocomplete="off"></div>
-          <div class="pm-suggest" id="pmSuggest" hidden></div>
+          <div class="pm-suggest" id="pmSuggest" aria-live="polite" hidden></div>
         </div>
         <div class="pm-row2">
           <div class="pm-field">
@@ -663,9 +762,17 @@ function openProfileModal() {
             <select id="pmRegion"><option value="">선택 안 함</option>${REGIONS.map((r) => `<option value="${r}" ${p.region === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
           </div>
           <div class="pm-field">
-            <label>기업 규모</label>
-            <label class="pm-chk single"><input type="checkbox" id="pmLarge" ${p.isLarge ? 'checked' : ''}><span>대기업 (중소·대기업 제한 공고 제외)</span></label>
+            <label for="pmSize">기업 규모</label>
+            <select id="pmSize"><option value="">선택 안 함</option>${Object.entries(COMPANY_SIZES).map(([size, label]) => `<option value="${size}" ${size === p.size ? 'selected' : ''}>${label}</option>`).join('')}</select>
           </div>
+        </div>
+        <div class="pm-field" role="group" aria-label="보유 업종">
+          <label>등록 업종 <small>나라장터에 등록한 업종 선택</small></label>
+          ${codeOptions('pmIndustry', INDUSTRIES, p.industries, 4)}
+        </div>
+        <div class="pm-field" role="group" aria-label="직접생산확인 품목">
+          <label>직접생산확인 품목 <small>유효한 증명서를 보유한 품목 선택</small></label>
+          ${codeOptions('pmDirect', DIRECT_PRODUCTS, p.directCodes, 10)}
         </div>
         <div class="pm-row2">
           <div class="pm-field">
@@ -690,15 +797,12 @@ function openProfileModal() {
           </div>
         </div>
         <div class="pm-field">
-          <label>보유 직접생산확인 품목 <small>(선택 시 미보유 공고 경고)</small></label>
-          <div class="pm-grid">${directHtml}</div>
-        </div>
-        <div class="pm-field">
           <label>주력 관심 분야 <small>(비워두면 전체)</small></label>
           <div class="pm-grid compact">${kindHtml}</div>
         </div>
       </div>
       <div class="pm-foot">
+        <span role="alert" id="pmError"></span>
         <button type="button" class="pm-btn ghost" id="pmReset">초기화</button>
         <button type="button" class="pm-btn primary" id="pmSave">저장하고 적용</button>
       </div>
@@ -707,25 +811,34 @@ function openProfileModal() {
   profileModal.dataset.name = p.name || '';
   profileModal.classList.add('show');
   document.documentElement.style.overflow = 'hidden';
+  profileModal.querySelector('.pm-head button').focus({ preventScroll: true });
 }
 
 function closeProfileModal() {
   if (!profileModal) return;
   profileModal.classList.remove('show');
-  document.documentElement.style.overflow = '';
+  document.documentElement.style.overflow = priorOverflow;
+  priorFocus?.focus({ preventScroll: true });
 }
 
 function renderCompanySuggest(q) {
   const box = $('pmSuggest');
   if (!box) return;
-  const term = String(q || '').trim().toLowerCase().replace(/-/g, '');
+  const compact = (s) => String(s || '').toLowerCase().replace(/[-\s]/g, '');
+  const term = compact(q);
   if (term.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
   const items = store.companyIndex?.items || [];
-  if (!items.length) { box.hidden = false; box.innerHTML = '<div class="pm-sug-empty">업체 목록을 불러오는 중이에요…</div>'; return; }
-  const hits = items.filter((c) => c.n.toLowerCase().includes(term) || c.b.includes(term)).slice(0, 8);
+  if (!items.length) {
+    box.hidden = false;
+    box.innerHTML = store.errors.has('companyIndex')
+      ? '<div class="pm-sug-empty">업체 목록을 불러오지 못했습니다. <button type="button" class="chip" data-retry-analysis>다시 시도</button></div>'
+      : '<div class="pm-sug-empty">업체 목록을 불러오는 중입니다.</div>';
+    return;
+  }
+  const hits = items.filter((c) => compact(c.n).includes(term) || c.b.includes(term)).slice(0, 8);
   box.hidden = false;
   box.innerHTML = hits.length
-    ? hits.map((c) => `<button type="button" class="pm-sug-row" data-pick-co="${escH(c.b)}"><b>${escH(c.n)}</b><small>${[c.r, `수주 ${c.w}건`, c.b].filter(Boolean).join(' · ')}</small></button>`).join('')
+    ? hits.map((c) => `<button type="button" class="pm-sug-row" data-pick-co="${escH(c.b)}"><b>${escH(c.n)}</b><small>${escH([c.r, `수주 ${c.w}건`, c.b].filter(Boolean).join(' · '))}</small></button>`).join('')
     : '<div class="pm-sug-empty">일치하는 조달 업체가 없어요. 아래에서 조건만 직접 골라도 됩니다.</div>';
 }
 
@@ -737,9 +850,10 @@ function pickCompanyInModal(bizno) {
   $('pmPicked').hidden = false;
   $('pmPickedName').textContent = co.n;
   $('pmPickedBiz').textContent = co.b;
-  if (co.r) $('pmRegion').value = co.r;
+  $('pmRegion').value = co.r || '';
   $('pmCoSearch').value = '';
   $('pmSuggest').hidden = true;
+  $('pmRegion').focus({ preventScroll: true });
 }
 
 function clearPickedCompany() {
@@ -747,28 +861,41 @@ function clearPickedCompany() {
   profileModal.dataset.bizno = '';
   profileModal.dataset.name = '';
   $('pmPicked').hidden = true;
+  $('pmCoSearch').focus();
 }
 
 function saveProfileFromModal() {
-  const directCodes = [...profileModal.querySelectorAll('input[name="pmDirect"]:checked')].map((el) => el.value);
-  const kinds = [...profileModal.querySelectorAll('input[name="pmKind"]:checked')].map((el) => el.value);
-  store.profile = {
+  const checked = (name) => [...profileModal.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+  const extra = (name) => $(name + 'Extra').value.split(/[,\s]+/).filter(Boolean);
+  function invalid(id, message) {
+    $('pmError').textContent = message;
+    $(id).focus();
+  }
+  if ($('pmCoSearch').value.trim()) return invalid('pmCoSearch', '검색한 회사를 선택하거나 검색어를 지워 주세요.');
+  if (extra('pmIndustry').some(code => !/^\d{4}$/.test(code))) return invalid('pmIndustryExtra', '업종 코드는 4자리 숫자로 입력하세요.');
+  if (extra('pmDirect').some(code => !/^\d{10}$/.test(code))) return invalid('pmDirectExtra', '세부품명번호는 10자리 숫자로 입력하세요.');
+  const profile = {
     bizno: profileModal.dataset.bizno || '',
     name: profileModal.dataset.name || '',
     region: $('pmRegion').value || '',
-    directCodes,
+    industries: [...new Set([...checked('pmIndustry'), ...extra('pmIndustry')])],
+    directCodes: [...new Set([...checked('pmDirect'), ...extra('pmDirect')])],
     minAmount: Number($('pmMin').value) || 0,
     maxAmount: Number($('pmMax').value) || 0,
-    kinds,
-    isLarge: $('pmLarge').checked,
+    kinds: checked('pmKind'),
+    size: $('pmSize').value,
   };
-  saveStorage(PROFILE_KEY, store.profile);
+  if (profile.maxAmount && profile.minAmount > profile.maxAmount) return invalid('pmMax', '최대 금액이 최소 금액보다 작습니다.');
+  if (!profileConfiguredByUser(profile)) return invalid('pmRegion', '비교할 회사 조건을 한 가지 이상 선택하세요.');
+  if (!saveStorage(PROFILE_KEY, profile)) return invalid('pmSave', '저장 공간과 권한을 확인해 주세요.');
+  store.profile = profile;
   closeProfileModal();
   notify('profile');
 }
 
-// ---------- UI: Upgrade C — 곧 뜰 공고 예측 레이더 (#forecast) ----------
-const fsState = { sel: null, open: new Set(), rows: [] };
+// ---------- 반복 발주 이력 기반 예측 (#forecast) ----------
+const fsState = { sel: null, open: new Set(), rows: [], shown: 0 };
+const FC_BATCH = 80;
 
 async function renderForecastView() {
   const root = $('view-forecast');
@@ -780,22 +907,24 @@ async function renderForecastView() {
         <div class="split board-split" id="fcSplit">
           <section class="col-list" aria-labelledby="fcListTitle">
             <div class="board-page-head">
-              <h1>곧 뜰 공고 예측</h1>
-              <p>2023~2026년 반복 발주 패턴을 분석해 앞으로 6개월 안에 나올 가능성이 높은 사업을 미리 보여드려요.</p>
+              <h1>발주 예측</h1>
+              <p>과거 개찰 시기를 기준으로 다음 발주 시점을 추정합니다.</p>
             </div>
-            <details class="overview board-overview" id="fcOverview" open>
+            <details class="overview board-overview" id="fcOverview">
               <summary>예측 요약</summary>
               <div class="board-overview-content">
                 <section class="stats" id="fcStats" aria-label="예측 공고 통계"></section>
               </div>
+              <footer id="fcFoot">과거 발주 주기 기반 통계 예측이에요. 실제 발주 일정·예산은 발주기관 사정에 따라 달라질 수 있어요.</footer>
             </details>
             <div class="toolbar board-toolbar">
               <div class="board-filters">
-                <div class="search">${SEARCH_SVG}<input type="search" id="fcQ" placeholder="사업명·발주기관·직전 수행사 검색" aria-label="예측 공고 검색"><kbd aria-hidden="true">/</kbd></div>
+                <div class="search">${SEARCH_SVG}<input type="search" id="fcQ" placeholder="사업명·발주기관·최근 수주사 검색" aria-label="예측 공고 검색"><kbd aria-hidden="true">/</kbd></div>
                 <div class="filter-fields board-primary-filters">
                   <label>예상 시기 <select id="fcWindow">
-                    <option value="">전체 (6개월 이내)</option>
-                    <option value="30">발주 임박 · 30일 이내</option>
+                    <option value="">전체 시기</option>
+                    <option value="past">예상일 지남</option>
+                    <option value="30">30일 이내</option>
                     <option value="60" selected>60일 이내</option>
                     <option value="90">90일 이내</option>
                   </select></label>
@@ -804,11 +933,11 @@ async function renderForecastView() {
               </div>
               <div class="filter-foot board-options">
                 <details class="filter-more" id="fcMore"><summary>상세 조건</summary><div class="filter-fields">
-                  <label>신뢰도 <select id="fcConf"><option value="">전체</option><option value="high">높음 (2~3년 반복 확인)</option><option value="med">보통 이상 (2회+)</option></select></label>
+                  <label>반복 근거 <select id="fcConf"><option value="">전체</option><option value="high">높음</option><option value="med">2회 이상</option></select></label>
                   <label>예상 규모 <select id="fcMin"><option value="">전체 금액</option><option value="100000000">1억 이상</option><option value="300000000">3억 이상</option><option value="500000000">5억 이상</option></select></label>
                   <label>정렬 <select id="fcSort"><option value="soon">예상 시기 빠른 순</option><option value="amount">예상 규모 큰 순</option><option value="cycles">반복 횟수 많은 순</option></select></label>
                 </div></details>
-                <label class="toggle">높은 신뢰도만 <input type="checkbox" id="fcHighOnly"></label>
+                <label class="toggle">반복 근거 높음 <input type="checkbox" id="fcHighOnly"></label>
               </div>
             </div>
             <div class="list-card">
@@ -817,7 +946,6 @@ async function renderForecastView() {
               <div class="count" id="fcCount" hidden></div>
               <div id="fcList" class="rows" tabindex="0" role="region" aria-label="예상 공고 목록"></div>
             </div>
-            <footer id="fcFoot">과거 발주 주기 기반 통계 예측이에요. 실제 발주 일정·예산은 발주기관 사정에 따라 달라질 수 있어요.</footer>
           </section>
           <aside class="pane board-detail" id="fcPane" aria-label="고른 예상 공고"></aside>
         </div>
@@ -839,6 +967,8 @@ async function renderForecastView() {
       drawForecast();
     });
     $('fcSplit').addEventListener('click', (e) => {
+      if (e.target.closest('#fcMoreRows')) { appendForecast(); return; }
+      if (e.target.closest('[data-retry-forecast]')) { renderForecastView(); return; }
       const icsBtn = e.target.closest('[data-fc-ics]');
       if (icsBtn) {
         const it = store.forecast?.items?.find((x) => x.id === icsBtn.dataset.fcIcs);
@@ -851,7 +981,10 @@ async function renderForecastView() {
       if (window.wide?.()) selectForecast(id);
       else {
         if (fsState.open.has(id)) fsState.open.delete(id); else fsState.open.add(id);
-        drawForecast();
+        b.parentElement.classList.toggle('open', fsState.open.has(id));
+        b.setAttribute('aria-expanded', String(fsState.open.has(id)));
+        if (fsState.open.has(id)) b.insertAdjacentHTML('afterend', forecastDetailHtml(fsState.rows.find(x => x.id === id)));
+        else b.nextElementSibling?.remove();
       }
     });
     window.addEventListener('layoutchange', () => { if (!root.hidden) drawForecast(); });
@@ -859,16 +992,18 @@ async function renderForecastView() {
 
   const data = await fetchJson('forecast', 'data/forecast.json');
   if (!data) {
-    $('fcList').innerHTML = '<div class="empty"><b>예측 데이터를 불러오지 못했어요</b>잠시 후 다시 시도해 주세요.</div>';
+    $('fcList').innerHTML = '<div class="empty"><b>예측 데이터를 불러오지 못했습니다.</b><button class="chip" type="button" data-retry-forecast>다시 시도</button></div>';
     return;
   }
+  const scope = data.total > data.items.length ? ` · 후보 ${window.countText(data.total)}건 중 ${window.countText(data.items.length)}건 제공` : '';
+  $('fcFoot').textContent = `${data.asOf || ''} 기준${scope}. 과거 개찰 이력으로 추정한 일정과 규모입니다.`;
   drawForecast();
 }
 
 function drawForecast() {
   const all = store.forecast?.items || [];
   const q = String($('fcQ')?.value || '').trim().toLowerCase();
-  const win = Number($('fcWindow')?.value || 0);
+  const win = $('fcWindow').value;
   const kind = $('fcKind')?.value || '';
   const conf = $('fcConf')?.value || '';
   const minAmt = Number($('fcMin')?.value || 0);
@@ -876,18 +1011,19 @@ function drawForecast() {
   const highOnly = $('fcHighOnly')?.checked;
 
   // 상단 전체 통계
-  const within30 = all.filter((x) => x.daysUntil <= 30).length;
+  const within30 = all.filter((x) => x.daysUntil >= 0 && x.daysUntil <= 30).length;
   const highN = all.filter((x) => x.confidence === 'high').length;
   const sumAmt = all.reduce((s, x) => s + (x.avgAmount || 0), 0);
   $('fcStats').innerHTML = [
     ['예측 공고', `${window.countText(all.length)}<small>건</small>`],
-    ['30일 내 임박', `${window.countText(within30)}<small>건</small>`, 'red'],
-    ['반복 확인(높음)', `${window.countText(highN)}<small>건</small>`],
-    ['예상 규모 합계', `${Math.round(sumAmt / 1e8).toLocaleString('ko-KR')}<small>억</small>`],
+    ['30일 이내', `${window.countText(within30)}<small>건</small>`, 'red'],
+    ['반복 근거 높음', `${window.countText(highN)}<small>건</small>`],
+    ['과거 평균액 합계', `${Math.round(sumAmt / 1e8).toLocaleString('ko-KR')}<small>억</small>`],
   ].map(([k, v, cls = '']) => `<div class="stat ${cls}" role="presentation"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('');
 
   const rows = all.filter((x) => {
-    if (win && x.daysUntil > win) return false;
+    if (win === 'past' && x.daysUntil >= 0) return false;
+    if (Number(win) && (x.daysUntil < 0 || x.daysUntil > Number(win))) return false;
     if (kind && x.kind !== kind) return false;
     if (highOnly && x.confidence !== 'high') return false;
     if (conf === 'high' && x.confidence !== 'high') return false;
@@ -909,25 +1045,40 @@ function drawForecast() {
   $('fcMore').querySelector('summary').textContent = moreN ? `상세 조건 (${moreN})` : '상세 조건';
   $('fcListCount').textContent = `${window.countText(rows.length)}건`;
   $('fcSummary').innerHTML = window.listOverview('', [
-    ['신뢰도 높음', `${window.countText(rows.filter((x) => x.confidence === 'high').length)}건`],
+    ['반복 근거 높음', `${window.countText(rows.filter((x) => x.confidence === 'high').length)}건`],
     ['2회+ 반복', `${window.countText(rows.filter((x) => x.cycles >= 2).length)}건`],
-    ['연속 수주사 존재', `${window.countText(rows.filter((x) => (x.incumbent?.streak || 0) >= 2).length)}건`],
+    ['반복 수주', `${window.countText(rows.filter((x) => (x.incumbent?.streak || 0) >= 2).length)}건`],
   ]);
 
   const active = !!(q || win || kind || moreN || highOnly);
   $('fcCount').hidden = !active;
-  $('fcCount').innerHTML = `<span>${win ? `${win}일 이내 예상` : ''}</span>${active ? '<button class="chip" id="fcReset" style="height:28px;font-size:13px">조건 초기화</button>' : ''}`;
+  const period = win === 'past' ? '예상일 지남' : win ? `${win}일 이내 예상` : '';
+  $('fcCount').innerHTML = `<span>${period}</span>${active ? '<button class="chip" id="fcReset">조건 초기화</button>' : ''}`;
 
   const W = !!window.wide?.();
   if (!rows.length) {
-    $('fcList').innerHTML = '<div class="empty"><b>조건에 맞는 예상 공고가 없어요</b>시기나 신뢰도 필터를 넓혀 보세요.</div>';
+    $('fcList').innerHTML = '<div class="empty"><b>조건에 맞는 예상 공고가 없습니다.</b>시기나 반복 근거 필터를 넓혀 보세요.</div>';
     $('fcPane').innerHTML = '';
     $('fcPane').dataset.id = '';
     return;
   }
-  if (W && !rows.some((x) => x.id === fsState.sel)) fsState.sel = rows[0].id;
-  $('fcList').innerHTML = rows.slice(0, 150).map((x) => forecastRowHtml(x, W)).join('');
+  if (W && !rows.slice(0, FC_BATCH).some((x) => x.id === fsState.sel)) fsState.sel = rows[0].id;
+  $('fcList').replaceChildren();
+  $('fcList').scrollTop = 0;
+  fsState.shown = 0;
+  appendForecast();
   showForecastPane(W ? rows.find((x) => x.id === fsState.sel) : null);
+}
+
+function appendForecast() {
+  const list = $('fcList');
+  const chunk = fsState.rows.slice(fsState.shown, fsState.shown + FC_BATCH);
+  const wide = window.wide();
+  $('fcMoreRows')?.remove();
+  list.insertAdjacentHTML('beforeend', chunk.map(row => forecastRowHtml(row, wide)).join(''));
+  fsState.shown += chunk.length;
+  const remaining = fsState.rows.length - fsState.shown;
+  if (remaining) list.insertAdjacentHTML('beforeend', `<button type="button" class="more-btn" id="fcMoreRows">다음 ${Math.min(remaining, FC_BATCH)}건 보기 · ${window.countText(remaining)}건 남음</button>`);
 }
 
 const CONF_LABEL = { high: ['높음', 'good'], medium: ['보통', 'warn'], low: ['참고', ''] };
@@ -936,15 +1087,15 @@ function forecastRowHtml(x, W) {
   const on = W ? fsState.sel === x.id : fsState.open.has(x.id);
   const month = `${Number(x.expectedDate.slice(5, 7))}월`;
   const when = x.daysUntil <= 0
-    ? `<b>임박</b><small>${month} 예상</small>`
+    ? `<b>${x.daysUntil < 0 ? '지남' : '오늘'}</b><small>${month} 예상</small>`
     : x.daysUntil <= 30
       ? `<b>~D-${x.daysUntil}</b><small>${month} 예상</small>`
       : `<b>${month}</b><small>${x.expectedDate.slice(2, 4)}년</small>`;
   const whenCls = x.daysUntil <= 14 ? 'soon' : '';
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
-    `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}">${x.cycles >= 2 ? `${x.cycles}년 반복` : '작년 연례'} · ${cLbl}</span>`,
-    x.incumbent ? `<span class="flag inc">${escH(shortCo(x.incumbent.name))}${x.incumbent.streak >= 2 ? ` ${x.incumbent.streak}연속` : ''}</span>` : '',
+    `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}">${x.cycles}회 확인 · 근거 ${cLbl}</span>`,
+    x.incumbent ? `<span class="flag inc">${escH(shortCo(x.incumbent.name))}${x.incumbent.streak >= 2 ? ` ${x.incumbent.streak}회 수주` : ''}</span>` : '',
   ].filter(Boolean).join('');
   return `<article class="item ${on ? (W ? 'sel' : 'open') : ''}">
     <button class="row" data-id="${escH(x.id)}" ${W ? `aria-current="${on}"` : `aria-expanded="${on}"`}>
@@ -980,7 +1131,7 @@ function showForecastPane(cur) {
   pane.innerHTML = cur ? `<div class="pane-h">
       <div class="pane-tags">
         <span class="badge"><i class="kd k-${cur.kind}"></i>${window.KINDS?.[cur.kind] || '기타'}</span>
-        <span class="badge ${cur.confidence === 'high' ? 'st-ok' : 're'}">${cur.cycles >= 2 ? `${cur.cycles}회 반복 확인` : '작년 연례 사업'}</span>
+        <span class="badge ${cur.confidence === 'high' ? 'st-ok' : 're'}">발주 이력 ${cur.cycles}회</span>
       </div>
       <h2>${escH(cur.title)}</h2>
       <div class="pane-org">${escH(cur.org)}${cur.category ? ` · ${escH(cur.category)}` : ''}</div>
@@ -989,35 +1140,40 @@ function showForecastPane(cur) {
 }
 
 function forecastDetailHtml(x) {
-  const dueText = x.daysUntil <= 0 ? '발주 임박 (예년 시기 도래)' : `약 ${x.daysUntil}일 뒤 (${x.expectedDate.slice(0, 7)} 예상)`;
+  const dueText = x.daysUntil < 0 ? `예상일 ${Math.abs(x.daysUntil)}일 지남` : x.daysUntil ? `약 ${x.daysUntil}일 뒤` : '예상일 도래';
   const incBox = x.incumbent ? `<div class="strat-alert warn">
-      <div class="strat-alert-k">${x.incumbent.streak >= 2 ? `연속 수주사 경보 (${x.incumbent.streak}회 연속)` : '직전 수행사'}</div>
+      <div class="strat-alert-k">${x.incumbent.streak >= 2 ? `최근 확인된 수주 ${x.incumbent.streak}회` : '최근 수주사'}</div>
       <div class="strat-alert-v"><a class="co" href="#company/${escH(x.incumbent.bizno)}">${escH(x.incumbent.name)}</a></div>
-      <div class="strat-alert-meta">공고 4~6주 전에 유사 실적·컨소시엄 파트너를 미리 준비해 두면 경쟁력이 높아져요.</div>
     </div>` : '';
   const histRows = (x.history || []).map((h) => `<a href="#results" data-goto="${escH(h.id)}">
       <span class="hs ok">${escH(h.year)}</span>
-      <span class="ht"><b>${escH(h.date)} 개찰</b><small>${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
+      <span class="ht"><b>${escH(h.date)} 기준</b><small>${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
       <span class="ha">${eokF(h.amount)}</span>
     </a>`).join('');
   return `<div class="detail">
     <div class="keyrow">
-      <div class="kf kf-amt"><small>예상 발주 시기</small><b>${escH(x.expectedDate.slice(5, 7))}월경</b><span>${escH(dueText)}</span></div>
+      <div class="kf kf-amt"><small>예상 발주 시기</small><b>${escH(x.expectedDate.slice(0, 7).replace('-', '.'))}</b><span>${escH(dueText)}</span></div>
       <div class="kf"><small>평균 사업 규모</small><b>${eokF(x.avgAmount)}</b><span>${escH(x.method || '일반')}</span></div>
-      <div class="kf"><small>과거 평균 경쟁</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
+      <div class="kf"><small>평균 참여 업체</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
     </div>
     <div class="pane-actions">
-      <button type="button" class="cta" data-fc-ics="${escH(x.id)}">사전 영업 캘린더(.ics) 추가</button>
+      ${x.daysUntil >= 0 ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}">예상 일정 저장 (.ics)</button>` : ''}
       <a class="cta ghost" href="#results?org=${encodeURIComponent(x.org)}">이 기관 결과 보기</a>
     </div>
-    ${incBox ? `<h3 class="psec">사전 영업 포인트</h3>${incBox}` : ''}
-    <h3 class="psec">과거 반복 발주 이력</h3>
+    ${incBox ? `<h3 class="psec">수주 업체</h3>${incBox}` : ''}
+    <h3 class="psec">과거 발주 이력</h3>
     <div class="orghist">${histRows}</div>
+    <div class="note">과거 개찰 시기 기준 · 금액은 계약액, 미확인 시 낙찰액 또는 추정가격입니다.</div>
   </div>`;
 }
 
 // ---------- 전역 클릭/입력 위임 ----------
 document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-retry-analysis]')) {
+    ensureOpenData();
+    e.target.textContent = '다시 불러오는 중…';
+    return;
+  }
   if (e.target.closest('#profileBtn') || e.target.closest('[data-open-profile]')) {
     openProfileModal();
     return;
@@ -1049,6 +1205,10 @@ window.BidStrategy = {
   ensureOpenData,
   evaluateFit,
   getSaved,
+  getSavedEntries: () => Object.entries(store.saved),
+  toggleSave,
+  setSaveStage,
+  setSaveMemo,
   savedCount,
   hasProfile: profileConfiguredByUser,
   openProfileModal,

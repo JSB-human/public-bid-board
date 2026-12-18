@@ -39,9 +39,13 @@ function build(companies, results) {
     o.n++; o.amt += r.amount || 0; o.notices.push(r);
     orgs.set(r.org, o);
     const members = r.contract?.members?.length ? r.contract.members : r.winner ? [{ ...r.winner, share: 100 }] : [];
-    const total = r.contract?.amount || r.winner?.amount || 0;
+    const total = r.contract?.amount || 0;
     const winners = new Map();
-    for (const m of members) if (m.bizno) winners.set(m.bizno, (total * (m.share ?? 100)) / 100);
+    for (const m of members) {
+      if (!m.bizno) continue;
+      const share = m.share > 0 && m.share <= 100 ? m.share : 0;
+      winners.set(m.bizno, Math.round(total * share / 100));
+    }
     for (const b of new Set([...winners.keys(), ...(r.bidders || []).map((x) => x.bizno)])) {
       if (!byBiz.has(b)) continue;
       const k = r.org + '|' + b;
@@ -235,7 +239,7 @@ export async function openGalaxy(el, { companies, results }) {
     .nodeThreeObject(starObject)
     .nodeLabel((n) => (n.type === 'org'
       ? `<div class="gx-tip"><b>${esc(n.name)}</b><span>발주기관 · 공고 ${n.o.n}건 · ${eok(n.o.amt)}</span></div>`
-      : `<div class="gx-tip"><b>${esc(n.c.name)}</b><span>참여 ${n.c.stats.bids} · 수주 ${n.c.stats.wins}${n.c.stats.wonAmount ? ' · ' + eok(n.c.stats.wonAmount) : ''}</span></div>`))
+      : `<div class="gx-tip"><b>${esc(n.c.name)}</b><span>참여 ${n.c.stats.bids} · 수주 ${n.c.stats.wins}${n.c.stats.wonAmount ? ' · 계약 지분액 ' + eok(n.c.stats.wonAmount) : ''}</span></div>`))
     // 선·흐르는 빛은 아래에서 한 덩어리로 직접 그린다(선마다 따로 그리면 선 수만큼 그리기 호출이 생겨 느리다).
     .linkVisibility(false)
     .warmupTicks(90)
@@ -603,7 +607,7 @@ export async function openGalaxy(el, { companies, results }) {
       const wins = of('win').sort((a, b) => b.l.amt - a.l.amt), bids = of('bid').sort((a, b) => b.l.count - a.l.count);
       html = `<div class="gx-kind co">업체</div><h2>${esc(c.name)}</h2>
         <p>${esc([c.basic?.region, c.ceo && '대표 ' + c.ceo].filter(Boolean).join(' · ') || '조달 등록 정보 없음')}</p>
-        <div class="gx-tiles"><div><small>참여</small><b>${s.bids}건</b></div><div><small>수주</small><b>${s.wins}건</b></div><div><small>수주율</small><b>${rate}</b></div><div><small>수주액</small><b>${eok(s.wonAmount)}</b></div></div>
+        <div class="gx-tiles"><div><small>참여</small><b>${s.bids}건</b></div><div><small>수주</small><b>${s.wins}건</b></div><div><small>수주율</small><b>${rate}</b></div><div><small>계약 지분액</small><b>${eok(s.wonAmount)}</b></div></div>
         ${sect('일을 받은 기관', wins.map((x) => row(x.id, x.n.name, `${x.l.count}건${x.l.amt ? ' · ' + eok(x.l.amt) : ''}`, 'org')))}
         ${sect('함께한 회사 (컨소시엄)', of('partner').map((x) => row(x.id, x.n.name, `${x.l.count}건`, 'partner')))}
         ${sect('참여만 한 기관', bids.slice(0, 6).map((x) => row(x.id, x.n.name, `${x.l.count}번`, 'org')))}
@@ -665,7 +669,7 @@ export async function openGalaxy(el, { companies, results }) {
       return top.map((x, i) => `<button class="gx-rk" data-go="${esc(x.id)}"><b>${i + 1}</b><span>${esc(nodeMap.get(x.id).name)}</span><small>${x.amt ? eok(x.amt) + ' · ' : ''}${x.n}건</small><i class="${cls}" style="width:${Math.max(3, (x.amt / max) * 100)}%"></i></button>`).join('');
     };
     q('.gx-side').innerHTML = `
-      <p class="gx-sum"><b class="org">기관 ${orgAgg.size}곳</b>이 <b class="won">업체 ${wonCo.length}곳</b>에 일을 맡겼어요.${jointN ? ` 컨소시엄은 ${jointN}쌍.` : ''}<br>선은 기관 → 수주 업체. 별이 클수록 규모가 커요.</p>
+      <p class="gx-sum"><b class="org">기관 ${orgAgg.size}곳</b>이 <b class="won">업체 ${wonCo.length}곳</b>에 일을 맡겼어요.${jointN ? ` 컨소시엄은 ${jointN}쌍.` : ''}<br>선은 기관 → 수주 업체. 금액은 확인된 계약 지분액 기준입니다.</p>
       <h3>일을 많이 맡긴 기관</h3>${list([...orgAgg.values()], 'org')}
       <h3>일을 많이 받은 업체</h3>${list(wonCo, 'won')}`;
     q('.gx-side').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) focus(b.dataset.go); });
