@@ -269,6 +269,118 @@ function conditions(text) {
   return found;
 }
 
+// ---------- 제안요청서 심층 분석 (평가·주의사항·요구사항·기술스택) ----------
+
+const REQ_PREFIX_KNOWN = new Set([
+  'SFR', 'FNR', 'DAR', 'PER', 'INR', 'SIR', 'TER', 'TSR', 'SER', 'QUR', 'COR',
+  'PMR', 'PSR', 'MPR', 'MAR', 'MHR', 'OMR', 'OHR', 'SLR', 'ECR', 'UIR', 'EIR',
+  'BPR', 'DTR', 'AVR', 'IAR', 'CLR', 'AIR', 'GSR', 'OPR', 'MTR', 'CSR',
+]);
+
+const TECH_RULES = [
+  ['전자정부프레임워크', /전자정부\s*(?:표준)?\s*프레임워크|eGovFrame/i],
+  ['Java/Spring', /\b(?:Java|Spring\s*Boot|Spring\s*Framework|JSP|JPA)\b/i],
+  ['Python', /\bPython\b|파이썬|\bFastAPI\b|\bDjango\b|\bPyTorch\b/i],
+  ['React', /\bReact(?:\.js|JS)?\b|\bNext\.js\b/i],
+  ['Vue', /\bVue(?:\.js|JS)?\b|\bNuxt\b/i],
+  ['TypeScript', /\bTypeScript\b/i],
+  ['PostgreSQL', /\bPostgreSQL\b|\bPostgres\b/i],
+  ['PostGIS', /\bPostGIS\b/i],
+  ['Oracle', /\bOracle\b|오라클/i],
+  ['MySQL/MariaDB', /\b(?:MySQL|MariaDB)\b/i],
+  ['Docker/K8s', /\b(?:Docker|Kubernetes|K8s)\b|컨테이너\s*기반|쿠버네티스/i],
+  ['클라우드', /\b(?:AWS|NCP|KT\s*Cloud|Azure|GCP|CSP|CSAP)\b|클라우드\s*(?:네이티브|전환|구축|이관)/i],
+  ['LLM/생성형AI', /\b(?:LLM|sLLM|GPT|vLLM|LangChain)\b|생성형\s*AI|초거대\s*AI|거대언어모델/i],
+  ['RAG', /\bRAG\b|검색\s*증강\s*생성|벡터\s*(?:DB|데이터베이스)/i],
+  ['GIS/QGIS', /\b(?:QGIS|ArcGIS|GeoServer|OpenLayers|Leaflet)\b|공간정보\s*(?:엔진|DB)/i],
+  ['3D/디지털트윈', /\b(?:Cesium|Three\.js|Unreal|Unity|WebGL|3D\s*Tiles)\b|디지털\s*트윈/i],
+  ['드론/LiDAR', /\b(?:LiDAR|MMS)\b|드론\s*(?:촬영|영상)|항공\s*(?:사진|라이다)/i],
+];
+
+function deepAnalyze(text) {
+  const flat = clean(text).replace(/\n/g, ' ');
+  const lines = clean(text).split('\n').map((l) => l.trim()).filter(Boolean);
+
+  // 1) 평가 배점 구조 (정량·정성, 협상적격 하한, SW 80% 가격하한, 제안설명회 필수)
+  let quant = null, qual = null, cutoff = null;
+  for (const l of lines) {
+    if (l.length > 130) continue;
+    if (quant == null) {
+      const m = l.match(/정량(?:적)?\s*(?:평가|지표|제안서)?(?:\s*기준)?\s*[:：((\[]?\s*(\d{1,2})\s*점?/);
+      if (m) { const v = Number(m[1]); if (v >= 5 && v <= 40) quant = v; }
+    }
+    if (qual == null) {
+      const m = l.match(/정성(?:적)?\s*(?:평가|지표|제안서)?(?:\s*기준)?\s*[:：((\[]?\s*(\d{1,2})\s*점?/);
+      if (m) { const v = Number(m[1]); if (v >= 40 && v <= 90) qual = v; }
+    }
+    if (cutoff == null) {
+      const m = l.match(/(?:기술능력\s*평가\s*점수|배점\s*한도)[^.\n]{0,25}?(\d{2})\s*%\s*(?:이상|미만)/);
+      if (m) { const v = Number(m[1]); if (v >= 70 && v <= 95) cutoff = v; }
+    }
+  }
+  const priceFloor80 = /(?:100분의\s*80\s*미만|(?:예정가격|사업금액|추정가격)의?\s*80\s*%\s*미만)/.test(flat);
+  const briefingMandatory = /(?:제안|현장|사업)\s*설명회[^.。]{0,55}?(?:불참[^.。]{0,40}?(?:0점|제외|불가|제한|무효)|필수\s*참석|반드시\s*참석)/.test(flat);
+
+  // 2) 실무 체크 · 주의 조건
+  const checks = {};
+  if (/(?<!중)소기업\s*[ㆍ·및,]\s*소상공인\s*확인서|(?<!중)소기업\s*또는\s*소상공인/.test(flat)) checks.smeOnly = '소기업·소상공인';
+  else if (/중소기업\s*[ㆍ·및,]\s*소상공인\s*확인서|중소기업자\s*간\s*경쟁|중소기업기본법[^.。]{0,40}?중소기업자/.test(flat)) checks.smeOnly = '중소기업·소상공인';
+  if (/대기업(?:인\s*소프트웨어사업자)?[^.。]{0,50}?(?:참여\s*(?:제한|불가|제외)|사업금액의\s*하한)/.test(flat)) checks.noLarge = true;
+  if (/하도급[^.。]{0,30}?(?:불가|불허|금지|허용하지\s*않)/.test(flat)) checks.subcontract = '불가';
+  else if (/하도급[^.。]{0,30}?(?:사전\s*승인|승인을\s*받|승인\s*후)/.test(flat)) checks.subcontract = '사전승인';
+  const war = flat.match(/하자\s*(?:보수|담보|책임)\s*(?:기간)?[^.。]{0,24}?(\d{1,2})\s*(년|개월)/);
+  if (war) {
+    const n = Number(war[1]);
+    if ((war[2] === '년' && n >= 1 && n <= 5) || (war[2] === '개월' && n >= 3 && n <= 60)) checks.warranty = `${n}${war[2]}`;
+  }
+  if (/(?:상주\s*(?:인력|근무|수행|운영)|전담\s*상주|현장\s*상주|상주\s*투입)/.test(flat)) checks.onsite = true;
+  const jointParts = [];
+  const jm = flat.match(/공동수급체[^.。]{0,35}?(\d)\s*개사\s*이내/);
+  if (jm && Number(jm[1]) >= 2 && Number(jm[1]) <= 10) jointParts.push(`${jm[1]}개사 이내`);
+  const jmin = flat.match(/최소\s*지분율[^.。]{0,16}?(\d{1,2})\s*%/);
+  if (jmin && Number(jmin[1]) >= 5 && Number(jmin[1]) <= 50) jointParts.push(`최소 ${jmin[1]}%`);
+  if (jointParts.length) checks.jointLimit = jointParts.join(' · ');
+
+  // 3) 요구사항 코드 집계 (SFR-001, SER-001 등 공공 SW 표준 코드)
+  const seenReq = new Set();
+  const counts = new Map();
+  for (const m of text.matchAll(/\b([A-Z]{2,4})-(\d{3})\b/g)) {
+    const prefix = m[1];
+    if (!REQ_PREFIX_KNOWN.has(prefix) && !/^[A-Z]{2,3}R$/.test(prefix)) continue;
+    const id = `${prefix}-${m[2]}`;
+    if (seenReq.has(id)) continue;
+    seenReq.add(id);
+    counts.set(prefix, (counts.get(prefix) || 0) + 1);
+  }
+  const reqGroups = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const reqs = seenReq.size ? { total: seenReq.size, groups: reqGroups } : null;
+
+  // 4) 기술 스택 감지 (RFP 본문 우선)
+  const rfpPart = text.split(/<<<RFP:/)[1] || text;
+  const tech = [];
+  for (const [label, re] of TECH_RULES) {
+    if (re.test(rfpPart)) tech.push(label);
+    if (tech.length >= 10) break;
+  }
+
+  const evalInfo = (quant != null || qual != null || cutoff != null || priceFloor80 || briefingMandatory)
+    ? {
+        ...(quant != null ? { quant } : {}),
+        ...(qual != null ? { qual } : {}),
+        ...(cutoff != null ? { cutoff } : {}),
+        ...(priceFloor80 ? { priceFloor80: true } : {}),
+        ...(briefingMandatory ? { briefingMandatory: true } : {}),
+      }
+    : null;
+
+  return {
+    ...(evalInfo ? { eval: evalInfo } : {}),
+    ...(Object.keys(checks).length ? { checks } : {}),
+    ...(reqs ? { reqs } : {}),
+    ...(tech.length ? { tech } : {}),
+  };
+}
+
 // 요구사항 번호(SFR-001 등) 표로 된 범위는 이름만 모은다.
 function requirementList(lines) {
   const ID = /\b[A-Z]{2,4}-\d{3}\b/;
@@ -311,10 +423,10 @@ function parse(text) {
     const m = clean(text).replace(/\n/g, ' ').match(/(?:용역|과업|사업)\s*(?:내용|개요)\s*[:：]\s*([^:：]{6,200}?)(?=\s+(?:[다라마바사아]\s*[.)]|※|기초|추정|배정|용역기간|사업기간|$))/);
     if (m && !/제안\s*요청서\s*(참조|참고)|과업\s*지시서\s*(참조|참고)/.test(m[1])) scope = [m[1].trim()];
   }
-  return { scope, background, ...conditions(text) };
+  return { scope, background, ...conditions(text), ...deepAnalyze(text) };
 }
 
-export { parse, conditions, hwpxText, hwpText, hwpParaText, blocksToText };
+export { parse, conditions, deepAnalyze, hwpxText, hwpText, hwpParaText, blocksToText };
 
 // ---------- 실행 ----------
 // 다른 스크립트(시험 등)에서 불러올 때는 실행하지 않는다.
@@ -337,7 +449,7 @@ for (const item of data.items) {
   if (raw && (raw.v || 1) < TEXT_VERSION) raw = null;
   // 읽을 파일이 바뀌었으면(나중에 제안요청서가 붙은 경우 등) 다시 읽는다.
   if (raw && raw.src !== undefined && raw.src !== sourceKey(item)) raw = null;
-  if (!raw && item.detail?.files?.length) {
+  if (!raw && item.detail?.files?.length && !process.argv.includes('--cache-only')) {
     try {
       raw = { v: TEXT_VERSION, ...(await textOf(item, work)) };
       await writeFile(textFile, JSON.stringify(raw));

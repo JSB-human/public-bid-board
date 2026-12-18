@@ -1,0 +1,648 @@
+// 기존 공고·결과·업체 데이터를 바탕으로 입찰 전략(승률 공식), 연례 공고 예측, 경량 업체 색인을 만든다.
+// 외부 API 호출 없이 로컬 JSON 만 읽어 site/data/strategy.json, forecast.json, company-index.json 을 생성한다.
+//
+//   node scripts/strategy.mjs
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = path.join(ROOT, 'site', 'data');
+const DAY = 86400000;
+
+const STOP_WORDS = new Set([
+  '용역', '사업', '구축', '운영', '유지관리', '유지보수', '고도화', '시스템', '통합',
+  '및', '등', '위한', '기반', '서비스', '위탁', '관리', '지원', '개발', '개선',
+  '기능개선', '통합유지관리', '통합유지보수', '정보시스템', '위탁운영', '긴급', '재공고',
+]);
+
+export function normTitle(t) {
+  return String(t || '')
+    .replace(/\b20\d{2}\s*[-~∼～]\s*(?:20)?\d{2}\s*년?(?:도)?/g, ' ')
+    .replace(/\b20\d{2}\s*년?(?:도)?/g, ' ')
+    .replace(/['’]\d{2}\s*[-~∼～]\s*['’]?\d{2}\s*년?/g, ' ')
+    .replace(/['’]\d{2}\s*년?/g, ' ')
+    .replace(/\b\d{2}\s*[-~∼～]\s*\d{2}\s*년/g, ' ')
+    .replace(/[(\[【「][^)\]】」]{0,20}(?:재공고|긴급|정정|장기계속|협상|수의|수의시담|단가|\d차|연차)[^)\]】」]{0,12}[)\]】」]/g, ' ')
+    .replace(/\b\d+차\b|\(\d+차\)|제\s*\d+\s*차/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function titleTokens(s) {
+  return normTitle(s).split(/\s+/).filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
+}
+
+function titleBigrams(s) {
+  const clean = normTitle(s).replace(/\s+/g, '');
+  const set = new Set();
+  for (let i = 0; i < clean.length - 1; i++) set.add(clean.slice(i, i + 2));
+  return set;
+}
+
+export function titleSim(a, b) {
+  const na = normTitle(a), nb = normTitle(b);
+  if (!na || !nb) return 0;
+  if (na === nb) return 1;
+  const ba = titleBigrams(na), bb = titleBigrams(nb);
+  if (!ba.size || !bb.size) return 0;
+  let inter = 0;
+  for (const x of ba) if (bb.has(x)) inter++;
+  const dice = (2 * inter) / (ba.size + bb.size);
+  const ta = new Set(titleTokens(na)), tb = new Set(titleTokens(nb));
+  let tInter = 0;
+  for (const x of ta) if (tb.has(x)) tInter++;
+  const tok = ta.size && tb.size ? (2 * tInter) / (ta.size + tb.size) : dice;
+  return dice * 0.65 + tok * 0.35;
+}
+
+export function percentile(sorted, p) {
+  if (!sorted.length) return null;
+  if (sorted.length === 1) return sorted[0];
+  const idx = (sorted.length - 1) * p;
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+
+const round1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+const round2 = (v) => (v == null ? null : Math.round(v * 100) / 100);
+
+export function amountBand(amount) {
+  if (amount == null || amount <= 0) return 'mid';
+  if (amount < 1e8) return 'u1';
+  if (amount < 5e8) return '1to5';
+  if (amount < 15e8) return '5to15';
+  return '15p';
+}
+const BAND_LABEL = { u1: '1억 미만', '1to5': '1~5억', '5to15': '5~15억', '15p': '15억 이상', mid: '전체 금액' };
+
+export function awardKeyOf(x) {
+  const a = String(x.detail?.award || x.award || '').split('-')[0].trim();
+  if (/협상/.test(a)) return '협상에의한계약';
+  if (/적격/.test(a)) return '적격심사';
+  if (/수의/.test(a) || /수의/.test(x.method || '')) return '수의계약';
+  if (/최저가/.test(a)) return '최저가';
+  return a || x.method || '기타';
+}
+
+export function categoryOf(x) {
+  return (x.detail?.category || x.category || [])[0]?.trim() || '';
+}
+
+export function kindOf(x) {
+  const s = (x.keywords || []).join(' ') + ' ' + (x.title || '');
+  if (/\bAI\b|인공지능|생성형/i.test(s)) return 'ai';
+  if (/스마트도시|스마트시티|드론/.test(s)) return 'city';
+  if (/공간정보|GIS|도시계획|3차원|디지털\s?트윈|지도/.test(s)) return 'map';
+  if (/빅데이터|데이터/.test(s)) return 'data';
+  if (/시스템|플랫폼|정보화|소프트웨어|전산|홈페이지|\bSW\b|\bIT\b/i.test(s)) return 'it';
+  return 'etc';
+}
+
+const REGION_MAP = [
+  ['서울', /서울/], ['부산', /부산/], ['대구', /대구/], ['인천', /인천/], ['광주', /광주/],
+  ['대전', /대전/], ['울산', /울산/], ['세종', /세종/], ['경기', /경기/], ['강원', /강원/],
+  ['충북', /충청북|충북/], ['충남', /충청남|충남/], ['전북', /전라북|전북/], ['전남', /전라남|전남/],
+  ['경북', /경상북|경북/], ['경남', /경상남|경남/], ['제주', /제주/],
+];
+export function shortRegion(s) {
+  const t = String(s || '');
+  for (const [name, re] of REGION_MAP) if (re.test(t)) return name;
+  return '';
+}
+
+function parseKstDate(s) {
+  if (!s) return null;
+  const clean = String(s).trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) return null;
+  const t = Date.parse(clean + 'T09:00:00+09:00');
+  return Number.isNaN(t) ? null : t;
+}
+
+function fmtKstDate(ms) {
+  const d = new Date(ms + 9 * 3600000);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+}
+
+function dayOfYear(ms) {
+  const d = new Date(ms + 9 * 3600000);
+  const start = Date.UTC(d.getUTCFullYear(), 0, 1);
+  return Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - start) / DAY);
+}
+
+// 연말(12월)·연초(1월)를 걸쳐 반복되는 공고도 자연스럽게 평균 날짜를 잡기 위해 원형 평균(circular mean)을 쓴다.
+export function circularMeanDoy(doys) {
+  if (!doys.length) return 0;
+  let sinSum = 0, cosSum = 0;
+  for (const d of doys) {
+    const rad = (d / 365) * 2 * Math.PI;
+    sinSum += Math.sin(rad);
+    cosSum += Math.cos(rad);
+  }
+  let ang = Math.atan2(sinSum / doys.length, cosSum / doys.length);
+  if (ang < 0) ang += 2 * Math.PI;
+  return Math.round((ang / (2 * Math.PI)) * 365) % 365;
+}
+
+export function circularDoySpread(doys) {
+  if (doys.length < 2) return 0;
+  const mean = circularMeanDoy(doys);
+  let maxDist = 0;
+  for (const d of doys) {
+    const raw = Math.abs(d - mean);
+    maxDist = Math.max(maxDist, Math.min(raw, 365 - raw));
+  }
+  return maxDist;
+}
+
+function leadOf(r) {
+  const members = r.contract?.members;
+  if (members?.length) return { bizno: members[0].bizno || '', name: members[0].name || '', others: Math.max(0, members.length - 1) };
+  if (r.winner?.name) return { bizno: r.winner.bizno || '', name: r.winner.name, others: 0 };
+  return null;
+}
+
+function winnerRateOf(r) {
+  const rate = r.winner?.rate;
+  if (Number.isFinite(rate) && rate >= 50 && rate <= 105) return rate;
+  const lead = leadOf(r);
+  if (lead?.bizno && r.bidders?.length) {
+    const m = r.bidders.find((b) => b.bizno === lead.bizno && Number.isFinite(b.rate) && b.rate >= 50 && b.rate <= 105);
+    if (m) return m.rate;
+  }
+  return null;
+}
+
+// ---------- 1. 투찰률 · 경쟁강도 코호트 집계 ----------
+function buildPricingBuckets(results) {
+  const buckets = new Map();
+  const add = (key, r) => {
+    let b = buckets.get(key);
+    if (!b) buckets.set(key, (b = { rates: [], parts: [], total: 0, failed: 0 }));
+    b.total++;
+    if (r.status === '유찰') b.failed++;
+    if (Number.isFinite(r.participants) && r.participants > 0) b.parts.push(r.participants);
+    const rate = winnerRateOf(r);
+    if (rate != null) b.rates.push(rate);
+  };
+  for (const r of results) {
+    const aw = awardKeyOf(r), cat = categoryOf(r), band = amountBand(r.amount);
+    add(`org:${r.org}|${aw}`, r);
+    add(`org:${r.org}`, r);
+    if (cat) {
+      add(`cat:${cat}|${aw}|${band}`, r);
+      add(`cat:${cat}|${aw}`, r);
+      add(`cat:${cat}`, r);
+    }
+    add(`aw:${aw}|${band}`, r);
+    add(`aw:${aw}`, r);
+    add('all', r);
+  }
+  for (const b of buckets.values()) b.rates.sort((a, c) => a - c);
+  return buckets;
+}
+
+function summarizePricing(bid, buckets) {
+  const aw = awardKeyOf(bid), cat = categoryOf(bid), band = amountBand(bid.amount);
+  const candidates = [
+    [`org:${bid.org}|${aw}`, `${bid.org} · ${aw}`, 3],
+    cat ? [`cat:${cat}|${aw}|${band}`, `${cat} · ${aw} (${BAND_LABEL[band]})`, 8] : null,
+    cat ? [`cat:${cat}|${aw}`, `${cat} · ${aw}`, 5] : null,
+    [`aw:${aw}|${band}`, `${aw} (${BAND_LABEL[band]})`, 5],
+    [`aw:${aw}`, `${aw} 전체`, 3],
+    ['all', '전체 공고 기준', 1],
+  ].filter(Boolean);
+
+  let rateBucket = null, scope = '';
+  for (const [key, label, minN] of candidates) {
+    const b = buckets.get(key);
+    if (b && b.rates.length >= minN) { rateBucket = b; scope = label; break; }
+  }
+  // 참여업체 수·유찰률은 해당 기관 이력이 충분하면 기관 기준을 우선 쓴다.
+  const orgB = buckets.get(`org:${bid.org}`);
+  const compB = orgB && orgB.total >= 3 ? orgB : rateBucket || buckets.get('all');
+  const compScope = orgB && orgB.total >= 3 ? `${bid.org} 이력` : scope || '유사 공고';
+
+  if (!rateBucket && !compB) return null;
+  const rs = rateBucket?.rates || [];
+  const avgP = compB?.parts?.length ? compB.parts.reduce((s, v) => s + v, 0) / compB.parts.length : null;
+  const failRate = compB?.total ? (compB.failed / compB.total) * 100 : null;
+  return {
+    scope,
+    n: rs.length,
+    p25: rs.length ? round2(percentile(rs, 0.25)) : null,
+    median: rs.length ? round2(percentile(rs, 0.5)) : null,
+    p75: rs.length ? round2(percentile(rs, 0.75)) : null,
+    min: rs.length ? round2(rs[0]) : null,
+    max: rs.length ? round2(rs[rs.length - 1]) : null,
+    compScope,
+    compN: compB?.total || 0,
+    avgParticipants: round1(avgP),
+    failRate: round1(failRate),
+    swFloor80: !!bid.doc?.eval?.priceFloor80 || (/협상/.test(aw) && (bid.detail?.techRate ?? 0) >= 80),
+  };
+}
+
+// ---------- 2. 진행 중 공고별 전략 (전작 매칭 · 안방 경보 · 예상 경쟁사 · 파트너 후보) ----------
+export function buildStrategy(bids, results, companies) {
+  const byOrg = new Map();
+  const byCatCompany = new Map(); // cat -> Map(bizno -> { wins, bids, bandWins })
+  const orgCompany = new Map();   // org -> Map(bizno -> { wins, bids, name })
+  const coByBiz = new Map(companies.map((c) => [c.bizno, c]));
+
+  for (const r of results) {
+    if (!byOrg.has(r.org)) byOrg.set(r.org, []);
+    byOrg.get(r.org).push(r);
+
+    const cat = categoryOf(r);
+    const band = amountBand(r.amount);
+    const winners = new Set();
+    if (r.winner?.bizno) winners.add(r.winner.bizno);
+    for (const m of r.contract?.members || []) if (m.bizno) winners.add(m.bizno);
+
+    const participants = new Map();
+    for (const b of r.bidders || []) if (b.bizno) participants.set(b.bizno, b.name);
+    for (const m of r.contract?.members || []) if (m.bizno) participants.set(m.bizno, m.name);
+    if (r.winner?.bizno) participants.set(r.winner.bizno, r.winner.name);
+
+    let om = orgCompany.get(r.org);
+    if (!om) orgCompany.set(r.org, (om = new Map()));
+    let cm = cat ? byCatCompany.get(cat) : null;
+    if (cat && !cm) byCatCompany.set(cat, (cm = new Map()));
+
+    for (const [bizno, name] of participants) {
+      const won = winners.has(bizno);
+      const oe = om.get(bizno) || { bizno, name, wins: 0, bids: 0 };
+      oe.bids++;
+      if (won) oe.wins++;
+      om.set(bizno, oe);
+
+      if (cm) {
+        const ce = cm.get(bizno) || { bizno, name, wins: 0, bids: 0, bands: new Map() };
+        ce.bids++;
+        if (won) {
+          ce.wins++;
+          ce.bands.set(band, (ce.bands.get(band) || 0) + 1);
+        }
+        cm.set(bizno, ce);
+      }
+    }
+  }
+
+  const buckets = buildPricingBuckets(results);
+  const byBid = {};
+
+  for (const bid of bids) {
+    const orgHist = byOrg.get(bid.org) || [];
+    const cat = categoryOf(bid);
+    const band = amountBand(bid.amount);
+
+    // 2-1. 같은 기관 내 유사·전작 사업 찾기
+    const sims = [];
+    for (const r of orgHist) {
+      if (r.id === bid.id) continue;
+      const sim = titleSim(bid.title, r.title);
+      if (sim < 0.42) continue;
+      const dt = (r.openedAt || r.deadline || '').slice(0, 10);
+      const lead = leadOf(r);
+      sims.push({
+        id: r.id,
+        title: r.title,
+        date: dt,
+        amount: r.contract?.amount || r.winner?.amount || r.amount || null,
+        participants: r.participants ?? null,
+        rate: winnerRateOf(r),
+        status: lead ? '낙찰' : r.status === '유찰' ? '유찰' : '대기',
+        lead,
+        sim: round2(sim),
+      });
+    }
+    // 낙찰된 유사 사업 우선 + 유사도 높은 순 + 최신 순, 동일 제목·연도 중복 유찰은 정리
+    sims.sort((a, b) => ((b.lead ? 1 : 0) - (a.lead ? 1 : 0)) || (b.sim - a.sim) || b.date.localeCompare(a.date));
+    const similar = [];
+    const seenSimKey = new Set();
+    for (const s of sims) {
+      const k = `${s.date.slice(0, 4)}:${normTitle(s.title)}:${s.status}`;
+      if (seenSimKey.has(k)) continue;
+      seenSimKey.add(k);
+      similar.push(s);
+      if (similar.length >= 3) break;
+    }
+
+    // 2-2. 안방 업체(기득권) 경보
+    const om = orgCompany.get(bid.org) || new Map();
+    const orgWonTotal = orgHist.filter((r) => r.winner || r.contract).length;
+    let incumbent = null;
+    const bestPrev = similar.find((s) => s.lead?.bizno && s.sim >= 0.55);
+    if (bestPrev) {
+      const oe = om.get(bestPrev.lead.bizno);
+      incumbent = {
+        type: 'prev',
+        bizno: bestPrev.lead.bizno,
+        name: bestPrev.lead.name,
+        reason: '직전 유사 사업 수행사',
+        prevId: bestPrev.id,
+        prevTitle: bestPrev.title,
+        prevDate: bestPrev.date,
+        prevRate: bestPrev.rate,
+        prevParticipants: bestPrev.participants,
+        orgWins: oe?.wins || 1,
+        orgTotal: orgWonTotal,
+        sim: bestPrev.sim,
+      };
+    } else if (orgWonTotal >= 3) {
+      const topRegular = [...om.values()]
+        .filter((e) => e.wins >= 2 && e.wins / orgWonTotal >= 0.4)
+        .sort((a, b) => b.wins - a.wins)[0];
+      if (topRegular) {
+        incumbent = {
+          type: 'regular',
+          bizno: topRegular.bizno,
+          name: topRegular.name,
+          reason: `이 기관 단골 수주사 (${orgWonTotal}건 중 ${topRegular.wins}건)`,
+          orgWins: topRegular.wins,
+          orgTotal: orgWonTotal,
+        };
+      }
+    }
+
+    // 2-3. 예상 경쟁사 TOP 5 (해당 발주기관 실적을 최우선, 동종 분야·금액대 상위사로 보강)
+    const rivalScores = new Map();
+    for (const [bizno, oe] of om) {
+      rivalScores.set(bizno, {
+        bizno,
+        name: coByBiz.get(bizno)?.name || oe.name,
+        orgWins: oe.wins,
+        orgBids: oe.bids,
+        catWins: 0,
+        score: oe.wins * 14 + oe.bids * 5 + (incumbent?.bizno === bizno ? 20 : 0),
+      });
+    }
+    const cm = cat ? byCatCompany.get(cat) : null;
+    if (cm) {
+      // 동일 분야 상위 수주사 보강 (기관 이력이 적을 때 유용하되, 해당 기관 실적 업체를 덮지 않도록 상한을 둔다)
+      const topCat = [...cm.values()].filter((e) => e.wins >= 2).sort((a, b) => b.wins - a.wins).slice(0, 25);
+      for (const ce of topCat) {
+        const bandWins = ce.bands.get(band) || 0;
+        const cur = rivalScores.get(ce.bizno) || {
+          bizno: ce.bizno,
+          name: coByBiz.get(ce.bizno)?.name || ce.name,
+          orgWins: 0,
+          orgBids: 0,
+          catWins: 0,
+          score: 0,
+        };
+        cur.catWins = ce.wins;
+        cur.score += Math.min(14, Math.sqrt(ce.wins) * 1.8 + Math.sqrt(bandWins) * 1.4);
+        rivalScores.set(ce.bizno, cur);
+      }
+    }
+    const rivals = [...rivalScores.values()]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5)
+      .map((r) => {
+        const co = coByBiz.get(r.bizno);
+        const winRate = co?.stats?.bids ? Math.round((co.stats.wins / co.stats.bids) * 100) : null;
+        return {
+          bizno: r.bizno,
+          name: r.name,
+          region: shortRegion(co?.basic?.region),
+          orgWins: r.orgWins,
+          orgBids: r.orgBids,
+          catWins: r.catWins,
+          winRate,
+        };
+      });
+
+    const pricing = summarizePricing(bid, buckets);
+    byBid[bid.id] = {
+      ...(incumbent ? { incumbent } : {}),
+      ...(similar.length ? { similar } : {}),
+      ...(pricing ? { pricing } : {}),
+      ...(rivals.length ? { rivals } : {}),
+    };
+  }
+
+  return { updatedAt: new Date().toISOString(), byBid };
+}
+
+// ---------- 3. 연례·반복 공고 예측 레이더 ----------
+const RECURRING_RE = /유지\s*(?:관리|보수)|위탁\s*운영|통합\s*운영|연간|임대|운영\s*및\s*유지/;
+
+export function buildForecast(bids, results, nowMs = Date.now()) {
+  // 현재 진행 중(마감 전) 공고 목록 — 이미 뜬 사업은 예측에서 제외한다.
+  const openByOrg = new Map();
+  for (const b of bids) {
+    const dl = b.deadline ? Date.parse(b.deadline.replace(' ', 'T') + '+09:00') : null;
+    if (dl != null && dl < nowMs - 7 * DAY) continue;
+    if (!openByOrg.has(b.org)) openByOrg.set(b.org, []);
+    openByOrg.get(b.org).push(b);
+  }
+
+  // (기관 + 정규화 제목) 기준 1차 클러스터링
+  const groups = new Map();
+  for (const r of results) {
+    const dtStr = (r.openedAt || r.deadline || '').slice(0, 10);
+    const ms = parseKstDate(dtStr);
+    if (!ms) continue;
+    const norm = normTitle(r.title);
+    if (norm.length < 4) continue;
+    const key = `${r.org}||${norm}`;
+    if (!groups.has(key)) groups.set(key, { org: r.org, norm, rows: [] });
+    groups.get(key).rows.push({ r, ms, dt: dtStr });
+  }
+
+  const items = [];
+  for (const g of groups.values()) {
+    g.rows.sort((a, b) => a.ms - b.ms);
+    // 75일 이내 재공고·개찰은 같은 연간 사이클로 묶는다.
+    const cycles = [];
+    for (const row of g.rows) {
+      const prev = cycles[cycles.length - 1];
+      if (prev && row.ms - prev.firstMs <= 75 * DAY) {
+        prev.rows.push(row);
+        prev.lastMs = row.ms;
+      } else {
+        cycles.push({ firstMs: row.ms, lastMs: row.ms, rows: [row] });
+      }
+    }
+
+    const latestCycle = cycles[cycles.length - 1];
+    const latestSample = latestCycle.rows[latestCycle.rows.length - 1].r;
+    const isRecurringKeyword = RECURRING_RE.test(latestSample.title || '');
+
+    // 2회 이상 반복되었거나, 작년에 낙찰된 연례 유지보수/운영 사업만 대상
+    const hasWinnerEver = cycles.some((c) => c.rows.some((x) => leadOf(x.r)));
+    if (cycles.length < 2 && !(isRecurringKeyword && hasWinnerEver)) continue;
+
+    // 최근 90일 내에 이미 결과가 난 공고면 다음 주기는 내년으로 넘어가므로 자연스럽게 계산됨
+    const doys = cycles.map((c) => dayOfYear(c.firstMs));
+    const targetDoy = circularMeanDoy(doys);
+    const spread = circularDoySpread(doys);
+
+    // 가장 최근 사이클 이후 최소 240일 뒤의 가장 가까운 targetDoy 날짜를 예측일로 잡는다.
+    const minNextMs = latestCycle.firstMs + 240 * DAY;
+    const minYear = new Date(minNextMs + 9 * 3600000).getUTCFullYear();
+    let expectedMs = Date.UTC(minYear, 0, 1) + targetDoy * DAY;
+    if (expectedMs < minNextMs - 30 * DAY) expectedMs = Date.UTC(minYear + 1, 0, 1) + targetDoy * DAY;
+
+    const daysUntil = Math.round((expectedMs - nowMs) / DAY);
+    // 앞으로 180일 이내 + 최근 21일 이내(발주 임박/약간 지연) 항목만 추린다.
+    if (daysUntil < -21 || daysUntil > 180) continue;
+
+    // 이미 진행 중 공고에 떴는지 확인
+    const activeSameOrg = openByOrg.get(g.org) || [];
+    if (activeSameOrg.some((b) => titleSim(b.title, latestSample.title) >= 0.65)) continue;
+
+    // 사이클별 대표(낙찰 우선) 기록 정리
+    const history = cycles.map((c) => {
+      const wonRow = [...c.rows].reverse().find((x) => leadOf(x.r)) || c.rows[c.rows.length - 1];
+      const lead = leadOf(wonRow.r);
+      const firstDate = fmtKstDate(c.firstMs);
+      return {
+        year: firstDate.slice(0, 4),
+        id: wonRow.r.id,
+        date: firstDate,
+        amount: wonRow.r.contract?.amount || wonRow.r.winner?.amount || wonRow.r.amount || null,
+        winner: lead?.name || '',
+        bizno: lead?.bizno || '',
+        participants: wonRow.r.participants ?? null,
+        rate: winnerRateOf(wonRow.r),
+      };
+    }).reverse();
+
+    const amounts = history.map((h) => h.amount).filter((v) => Number.isFinite(v) && v > 0);
+    const parts = history.map((h) => h.participants).filter((v) => Number.isFinite(v) && v > 0);
+    const rates = history.map((h) => h.rate).filter((v) => Number.isFinite(v));
+
+    // 직전 낙찰사 및 연속 수주 횟수
+    const lastWon = history.find((h) => h.bizno);
+    let incumbent = null;
+    if (lastWon) {
+      let streak = 0;
+      for (const h of history) {
+        if (!h.bizno) continue;
+        if (h.bizno === lastWon.bizno) streak++;
+        else break;
+      }
+      incumbent = { bizno: lastWon.bizno, name: lastWon.winner, streak };
+    }
+
+    const confidence = cycles.length >= 3 || (cycles.length === 2 && spread <= 40)
+      ? 'high'
+      : cycles.length >= 2
+        ? 'medium'
+        : 'low';
+
+    // 예상 사업명: 연말(10~12월) 공고는 보통 다음 연도 사업이므로 사업연도를 자연스럽게 맞춘다.
+    const expectedDate = fmtKstDate(expectedMs);
+    const expYear = Number(expectedDate.slice(0, 4));
+    const expMonth = Number(expectedDate.slice(5, 7));
+    const origYearM = latestSample.title.match(/^\s*(20\d{2})\s*년/);
+    const origDateYear = Number(history[0].year);
+    const yearOffset = origYearM && origDateYear ? Math.max(0, Math.min(1, Number(origYearM[1]) - origDateYear)) : (expMonth >= 11 ? 1 : 0);
+    const titleYear = expYear + yearOffset;
+    const cleanBaseTitle = latestSample.title.replace(/^\s*(?:20\d{2})\s*(?:[-~]\s*(?:20)?\d{2})?\s*년(?:도)?\s*/, '').trim();
+    const predictedTitle = `${titleYear}년 ${cleanBaseTitle || latestSample.title}`;
+    const region = shortRegion((latestSample.regions || [])[0] || g.org);
+
+    items.push({
+      id: history[0].id,
+      org: g.org,
+      title: predictedTitle,
+      baseTitle: latestSample.title,
+      kind: kindOf(latestSample),
+      category: categoryOf(latestSample),
+      method: latestSample.method || '',
+      expectedDate,
+      expectedMonth: expectedDate.slice(0, 7),
+      daysUntil,
+      confidence,
+      cycles: cycles.length,
+      avgAmount: amounts.length ? Math.round(amounts.reduce((s, v) => s + v, 0) / amounts.length) : null,
+      avgParticipants: parts.length ? round1(parts.reduce((s, v) => s + v, 0) / parts.length) : null,
+      avgRate: rates.length ? round2(rates.reduce((s, v) => s + v, 0) / rates.length) : null,
+      region,
+      ...(incumbent ? { incumbent } : {}),
+      history: history.slice(0, 4),
+    });
+  }
+
+  // 신뢰도 높은 + 임박한 순 정렬, 최대 700건
+  const confRank = { high: 0, medium: 1, low: 2 };
+  items.sort((a, b) => (Math.max(-5, a.daysUntil) - Math.max(-5, b.daysUntil)) || (confRank[a.confidence] - confRank[b.confidence]) || ((b.avgAmount || 0) - (a.avgAmount || 0)));
+
+  return {
+    updatedAt: new Date().toISOString(),
+    asOf: fmtKstDate(nowMs),
+    total: items.length,
+    items: items.slice(0, 700),
+  };
+}
+
+// ---------- 4. 경량 업체 색인 (내 회사 검색 + 컨소시엄 추천용) ----------
+export function buildCompanyIndex(companies) {
+  const items = companies.map((c) => {
+    const kindCounts = new Map();
+    const orgCounts = new Map();
+    let jointWins = 0;
+    for (const h of c.history || []) {
+      const k = kindOf(h);
+      kindCounts.set(k, (kindCounts.get(k) || 0) + (h.won ? 2 : 1));
+      if (h.org) {
+        const prev = orgCounts.get(h.org) || 0;
+        orgCounts.set(h.org, prev + (h.won ? 3 : 1));
+      }
+      if (h.won && h.share != null && h.share < 100) jointWins++;
+    }
+    const topKinds = [...kindCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
+    const topOrgs = [...orgCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([o]) => o);
+    const topPartners = (c.partners || []).slice(0, 8).map((p) => p.bizno);
+    const emp = c.nps?.length ? c.nps[c.nps.length - 1].cnt : c.basic?.employees ?? null;
+    return {
+      b: c.bizno,
+      n: c.name,
+      r: shortRegion(c.basic?.region),
+      w: c.stats?.wins || 0,
+      t: c.stats?.bids || 0,
+      a: c.stats?.wonAmount || 0,
+      j: jointWins,
+      ...(emp != null ? { e: emp } : {}),
+      ...(topKinds.length ? { k: topKinds } : {}),
+      ...(topPartners.length ? { p: topPartners } : {}),
+      ...(topOrgs.length ? { o: topOrgs } : {}),
+    };
+  });
+  return { updatedAt: new Date().toISOString(), items };
+}
+
+// ---------- 실행 ----------
+async function main() {
+  const read = async (name) => JSON.parse(await readFile(path.join(DATA, name), 'utf8'));
+  const [bids, results, companies] = await Promise.all([
+    read('bids.json'),
+    read('results.json'),
+    read('companies.json'),
+  ]);
+
+  const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
+  const forecast = buildForecast(bids.items || [], results.items || []);
+  const companyIndex = buildCompanyIndex(companies.items || []);
+
+  await Promise.all([
+    writeFile(path.join(DATA, 'strategy.json'), JSON.stringify(strategy) + '\n'),
+    writeFile(path.join(DATA, 'forecast.json'), JSON.stringify(forecast) + '\n'),
+    writeFile(path.join(DATA, 'company-index.json'), JSON.stringify(companyIndex) + '\n'),
+  ]);
+
+  const bidEntries = Object.values(strategy.byBid);
+  const incCount = bidEntries.filter((x) => x.incumbent).length;
+  const simCount = bidEntries.filter((x) => x.similar?.length).length;
+  console.log(`전략 분석 완료: 공고 ${bidEntries.length}건 (안방경보 ${incCount}건, 유사전작 ${simCount}건)`);
+  console.log(`연례 공고 예측: ${forecast.items.length}건 (높음 ${forecast.items.filter((x) => x.confidence === 'high').length}건)`);
+  console.log(`경량 업체 색인: ${companyIndex.items.length}곳`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

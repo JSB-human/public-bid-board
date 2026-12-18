@@ -745,11 +745,11 @@
   .gx-search input:focus { border-color: #5aa9ff; }
   .gx-sug { position: absolute; top: 48px; left: 0; right: 0; border-radius: 13px; padding: 5px; display: grid; background: rgba(18, 22, 36, .96); }
   .gx-sug[hidden] { display: none; }
-  .gx-sug button, .gx-row { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none; color: #e8ecf4; text-align: left; text-decoration: none;
+  .gx-sug button, .gx-row { display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0; border: 0; background: none; color: #e8ecf4; text-align: left; text-decoration: none;
     padding: 8px 9px; border-radius: 9px; cursor: pointer; font-size: 14px; font-weight: 600; }
   .gx-sug button:hover, .gx-row:hover { background: rgba(255, 255, 255, .08); }
   .gx-sug span, .gx-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .gx-sug small, .gx-row small { flex: none; color: #8a94a8; font-size: 12px; font-weight: 500; }
+  .gx-sug small, .gx-row small { flex: none; color: #8a94a8; font-size: 12px; font-weight: 500; white-space: nowrap; }
   .gx-none { padding: 10px; color: #8a94a8; }
   .gx-tools { display: flex; gap: 6px; flex-wrap: wrap; }
   .gx-seg { display: inline-flex; border-radius: 13px; padding: 3px; }
@@ -784,7 +784,7 @@
   .gx-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
   .gx-tiles div { background: rgba(255, 255, 255, .06); border-radius: 12px; padding: 9px 11px; display: grid; }
   .gx-tiles small { font-size: 12px; color: #8a94a8; } .gx-tiles b { font-size: 17px; font-variant-numeric: tabular-nums; }
-  .gx-rows { display: grid; margin: 0 -9px; }
+  .gx-rows { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 -9px; }
   .gx-cta { display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 18px; border-radius: 12px; background: #2b6ff0; color: #fff; text-decoration: none; font-weight: 700; padding: 0 16px; }
   .gx-cta:hover { filter: brightness(1.1); }
   .gx-state { height: 100%; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; color: #9aa5ba; padding: 24px; }
@@ -985,9 +985,9 @@
   .board-primary-filters { gap: 8px; }
   .board-primary-filters label, .board-options .filter-fields label { color: var(--muted); font-size: 13px; font-weight: 600; }
   .board-primary-filters label { gap: 8px; }
-  .board-toolbar .filter-fields select { height: 50px; min-height: 50px; padding: 0 36px 0 14px; border: 0; border-radius: 16px; background-color: var(--card);
+  .board-toolbar .filter-fields select { height: 50px; min-height: 50px; padding: 0 38px 0 14px; border: 0; border-radius: 16px; background-color: var(--card);
     box-shadow: var(--shadow); font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer;
-    appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; }
   .board-toolbar .filter-fields select:focus-visible { outline: 0; box-shadow: 0 0 0 2px var(--blue); }
   .board-primary-filters select { width: clamp(130px, 14vw, 180px); }
@@ -1198,8 +1198,8 @@
 
   /* ---------- 넓은 화면: 페이지는 고정, 왼쪽(요약·검색·목록)과 오른쪽(상세)이 따로 스크롤 ---------- */
   @media (min-width: 1024px) and (min-height: 640px) {
-    body:has(#view-open:not([hidden])), body:has(#view-results:not([hidden])) { height: 100svh; overflow: hidden; }
-    #view-open, #view-results, body:has(#view-open:not([hidden])) > header .wrap, body:has(#view-results:not([hidden])) > header .wrap { max-width: 1480px; }
+    body:has(#view-open:not([hidden])), body:has(#view-results:not([hidden])), body:has(#view-forecast:not([hidden])) { height: 100svh; overflow: hidden; }
+    #view-open, #view-results, #view-forecast, body:has(#view-open:not([hidden])) > header .wrap, body:has(#view-results:not([hidden])) > header .wrap, body:has(#view-forecast:not([hidden])) > header .wrap { max-width: 1480px; }
     .board-split .board-filters { grid-template-columns: minmax(0, 1fr); }
     .board-split .board-primary-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .board-split .board-primary-filters label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
@@ -1264,10 +1264,10 @@
   @media (max-width: 779px) { .day b { flex: 0 0 100%; text-align: center; } }
 
   /* 상세를 내려 읽을 때 위에 남는 제목줄 */
-  .pane-stick { position: sticky; top: 0; z-index: 3; height: 0; }
+  .pane-stick { position: sticky; top: 0; z-index: 8; height: 0; }
   .pane-stick button { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 0 20px 0 24px; border: 0; cursor: pointer; text-align: left;
-    background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
-    box-shadow: 0 1px 0 color-mix(in srgb, var(--faint) 35%, transparent); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .18s, transform .18s; }
+    background: var(--card);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--faint) 35%, transparent), 0 6px 14px color-mix(in srgb, var(--bg) 45%, transparent); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .18s, transform .18s; }
   .pane.scrolled .pane-stick button { opacity: 1; transform: none; pointer-events: auto; }
   .pane-stick b { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pane-stick span { flex: none; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -1290,14 +1290,14 @@
     .board-split :is(.board-filters, .board-primary-filters, .board-options) { display: contents; }
     .board-split .board-toolbar .search { flex: 1 0 100%; }
     .board-split .board-toolbar .search input { height: 46px; border-radius: 14px; }
-    .board-split .board-primary-filters label { display: block; flex: 1 1 96px; max-width: 190px; min-width: 0; font-size: 0; }
-    .board-split .board-toolbar .board-primary-filters select { width: 100%; text-overflow: ellipsis; height: 38px; min-height: 38px; padding: 0 32px 0 14px; border-radius: 999px; font-size: 14px; background-position: right 10px center; }
+    .board-split .board-primary-filters label { display: block; flex: 1 1 136px; max-width: 210px; min-width: 130px; font-size: 0; }
+    .board-split .board-toolbar .board-primary-filters select { width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; height: 38px; min-height: 38px; padding: 0 38px 0 14px; border-radius: 999px; font-size: 14px; background-position: right 12px center; }
     .board-split .filter-more { flex: none; margin: 0; }
     .board-split .filter-more > summary { height: 38px; cursor: pointer; }
     .board-split .board-options .toggle { margin: 0 4px 0 auto; padding: 0; }
-    .board-split .board-options .filter-more[open] { flex: none; }
-    .board-split .board-options .filter-more[open] > .filter-fields { position: absolute; left: 2px; right: 6px; top: calc(100% - 4px); z-index: 2; margin: 0; padding: 16px; gap: 12px 10px;
-      grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; background: var(--card); box-shadow: var(--shadow-up), 0 0 0 1px color-mix(in srgb, var(--faint) 25%, transparent); animation: fade .16s ease; }
+    .board-split .board-options .filter-more[open] { flex: 1 0 100%; }
+    .board-split .board-options .filter-more[open] > .filter-fields { position: static; margin: 8px 0 2px; padding: 14px; gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 16px; background: var(--card); box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--faint) 22%, transparent); animation: fade .16s ease; }
     .board-split .board-options .filter-fields select { box-shadow: none; background-color: var(--field); }
     .board-split .col-list { scroll-padding-top: 120px; }
     .board-page-head { margin-bottom: 14px; }
@@ -1344,6 +1344,168 @@
     .board-split .hb-bar { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* ---------- 고도화: 내 회사 · 승률 공식 · RFP 분석 · 관심 공고 · 예측 ---------- */
+  .profile-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: 999px;
+    background: var(--field); color: var(--sub); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+  .profile-btn:hover { background: var(--line); color: var(--text); }
+  .profile-btn.is-set { background: var(--blue-weak); color: var(--blue-text); }
+  .profile-btn svg { width: 15px; height: 15px; }
+  .profile-btn em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--orange); }
+  body.space .profile-btn { background: rgba(255,255,255,.12); color: #d8e2f0; }
+
+  .board-list-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .mini-act { border: 0; background: var(--field); color: var(--sub); height: 28px; padding: 0 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+  .mini-act:hover { background: var(--blue-weak); color: var(--blue-text); }
+  .mini-act[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .quick-pill { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 13px; border: 0; border-radius: 999px;
+    background: var(--card); color: var(--sub); box-shadow: var(--shadow); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+  .quick-pill:hover { color: var(--text); }
+  .quick-pill[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .quick-pill[hidden] { display: none; }
+
+  /* 목록 행 추가 뱃지 */
+  .flag.saved { background: var(--purple-weak); color: var(--purple); }
+  .flag.saved.st-writing { background: var(--blue-weak); color: var(--blue-text); }
+  .flag.saved.st-submitted { background: var(--green-weak); color: var(--green); }
+  .flag.saved.st-hold { background: var(--field); color: var(--muted); }
+  .flag.fit-ok { background: var(--green-weak); color: var(--green); }
+  .flag.fit-check { background: var(--orange-weak); color: light-dark(#b25f00, var(--orange)); }
+  .flag.inc { background: var(--red-weak); color: var(--red); }
+
+  /* 상세: 관심 공고 저장 바 & 메모 */
+  .save-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .save-btn, .save-ics { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 13px; border: 0; border-radius: 12px;
+    background: var(--field); color: var(--sub); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+  .save-btn:hover, .save-ics:hover { background: var(--line); color: var(--text); }
+  .save-btn.on { background: var(--purple-weak); color: var(--purple); }
+  .save-btn svg, .save-ics svg { width: 15px; height: 15px; }
+  .save-stage { height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .save-ics { margin-left: auto; }
+  .save-memo-wrap { margin-top: 8px; }
+  .save-memo { width: 100%; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--text); font: inherit; font-size: 13px; outline: none; }
+  .save-memo:focus { border-color: var(--blue); background: var(--card); }
+
+  /* 상세: 내 회사 적합도 박스 */
+  .fit-prompt { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 11px 14px; border-radius: 14px; background: var(--field); font-size: 13px; color: var(--sub); }
+  .fit-prompt button { flex: none; border: 0; height: 32px; padding: 0 12px; border-radius: 10px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .fit-box { margin-bottom: 10px; padding: 12px 14px; border-radius: 14px; background: var(--green-weak); }
+  .fit-box.check { background: var(--orange-weak); }
+  .fit-box.no { background: var(--red-weak); }
+  .fit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fit-head b { font-size: 14px; color: var(--green); }
+  .fit-box.check .fit-head b { color: light-dark(#9a5200, var(--orange)); }
+  .fit-box.no .fit-head b { color: var(--red); }
+  .fit-head button { border: 0; background: color-mix(in srgb, var(--card) 75%, transparent); color: var(--sub); height: 28px; padding: 0 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .fit-reasons { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13px; color: var(--text); }
+  .fit-r::before { content: "• "; font-weight: 800; }
+  .fit-r.ok::before { content: "✓ "; color: var(--green); }
+  .fit-r.warn::before { content: "! "; color: var(--orange); }
+  .fit-r.bad::before { content: "× "; color: var(--red); }
+
+  /* 상세: 승률 공식 · 입찰 전략 */
+  .strat-wrap { display: grid; gap: 12px; }
+  .strat-alert { padding: 14px 16px; border-radius: 16px; background: var(--orange-weak); border-left: 3.5px solid var(--orange); }
+  .strat-alert.info { background: var(--blue-weak); border-left-color: var(--blue); }
+  .strat-alert-k { font-size: 12px; font-weight: 800; color: light-dark(#a15500, var(--orange)); }
+  .strat-alert.info .strat-alert-k { color: var(--blue-text); }
+  .strat-alert-v { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .strat-alert-v a.co { font-size: 16px; font-weight: 800; color: var(--text); }
+  .strat-alert-v a.co:hover { color: var(--blue); }
+  .strat-link { font-size: 13px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
+  .strat-link:hover { text-decoration: underline; }
+  .strat-alert-sub { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--sub); }
+  .strat-alert-meta { margin-top: 3px; font-size: 12px; color: var(--muted); }
+
+  .rate-band { padding: 14px 16px; border-radius: 16px; background: var(--field); }
+  .rate-band-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--sub); }
+  .rate-band-head small { color: var(--muted); font-weight: 500; }
+  .rate-band-head b { font-size: 16px; font-weight: 800; color: var(--blue-text); font-variant-numeric: tabular-nums; }
+  .rate-track { position: relative; height: 12px; margin: 12px 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--faint) 32%, transparent); }
+  .rate-iqr { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--blue) 45%, transparent); }
+  .rate-med { position: absolute; top: -3px; bottom: -3px; width: 4px; margin-left: -2px; border-radius: 999px; background: var(--blue); }
+  .rate-floor { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--red); opacity: .75; }
+  .rate-scale { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rate-scale b { color: var(--text); }
+  .rate-scale .floor-lbl { color: var(--red); font-weight: 700; }
+  .strat-kpis { margin-bottom: 0; }
+  .strat-sub { font-size: 13px; font-weight: 700; color: var(--sub); margin-top: 4px; }
+  .strat-sub small { font-weight: 500; color: var(--muted); }
+  .strat-cos { display: grid; gap: 6px; }
+  .strat-co { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--field); text-decoration: none; color: var(--text); transition: background .15s; }
+  .strat-co:hover { background: var(--line); }
+  .strat-co-n { min-width: 0; display: grid; gap: 3px; }
+  .strat-co-n b { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .strat-co-n small { font-size: 12px; color: var(--muted); }
+  .strat-co-go { flex: none; font-size: 12px; font-weight: 700; color: var(--blue-text); }
+  .strat-co-meta { flex: none; font-size: 12px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+  .strat-ptags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .strat-ptags em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 6px; background: var(--blue-weak); color: var(--blue-text); }
+
+  /* 상세: 제안요청서 심층 분석 */
+  .rfp-deep { display: grid; gap: 10px; }
+  .rfp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rfp-pill { font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--field); color: var(--sub); }
+  .rfp-pill.blue { background: var(--blue-weak); color: var(--blue-text); }
+  .rfp-pill.warn { background: var(--orange-weak); color: light-dark(#9a5200, var(--orange)); }
+  .rfp-pill.bad { background: var(--red-weak); color: var(--red); }
+  .rfp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .rfp-box { padding: 13px 14px; border-radius: 16px; background: var(--field); }
+  .rfp-box-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 13px; }
+  .rfp-box-h b { color: var(--text); font-weight: 700; }
+  .rfp-box-h span { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .req-list { display: grid; gap: 5px; }
+  .req-row { display: grid; grid-template-columns: minmax(0, 118px) 1fr 28px; align-items: center; gap: 8px; font-size: 12.5px; }
+  .req-k { color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .req-bar { height: 7px; border-radius: 999px; background: var(--card); overflow: hidden; }
+  .req-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
+  .req-row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-tag { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: var(--card); color: var(--text); }
+
+  /* 내 회사 프로필 모달 */
+  .pmodal { position: fixed; inset: 0; z-index: 60; display: none; }
+  .pmodal.show { display: block; }
+  .pm-back { position: absolute; inset: 0; background: rgba(0,0,0,.48); animation: vfade .18s ease; }
+  .pm-sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: 88vh;
+    background: var(--card); border-radius: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.28); display: flex; flex-direction: column; overflow: hidden; }
+  .pm-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 12px 22px; border-bottom: 1px solid var(--line); }
+  .pm-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+  .pm-body { flex: 1; overflow: auto; padding: 18px 22px; display: grid; gap: 16px; }
+  .pm-desc { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.55; }
+  .pm-field { display: grid; gap: 6px; }
+  .pm-field > label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .pm-field > label small { font-weight: 500; color: var(--muted); }
+  .pm-field select { height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--text); font: inherit; font-size: 14px; }
+  .pm-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pm-search input { height: 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); box-shadow: none; font-size: 14px; }
+  .pm-search svg { width: 16px; height: 16px; left: 13px; }
+  .pm-search input { padding-left: 38px; }
+  .pm-picked { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 12px; background: var(--blue-weak); color: var(--blue-text); font-size: 13.5px; }
+  .pm-picked[hidden], .pm-suggest[hidden] { display: none; }
+  .pm-picked small { margin-left: 6px; opacity: .75; }
+  .pm-picked button { border: 0; background: none; color: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+  .pm-suggest { display: grid; gap: 2px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); max-height: 200px; overflow: auto; }
+  .pm-sug-row { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; display: grid; gap: 2px; }
+  .pm-sug-row:hover { background: var(--hover); }
+  .pm-sug-row b { font-size: 13.5px; }
+  .pm-sug-row small { font-size: 12px; color: var(--muted); }
+  .pm-sug-empty { padding: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+  .pm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .pm-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pm-chk { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px; background: var(--field); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .pm-chk.single { min-height: 42px; }
+  .pm-chk input { accent-color: var(--blue); width: 16px; height: 16px; flex: none; }
+  .pm-chk small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+  .pm-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid var(--line); }
+  .pm-btn { height: 42px; padding: 0 18px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .pm-btn.ghost { background: var(--field); color: var(--sub); }
+  .pm-btn.primary { background: var(--blue); color: #fff; }
+  @media (max-width: 640px) {
+    .pm-row2, .pm-grid, .pm-grid.compact { grid-template-columns: 1fr; }
+    .profile-btn span { max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fit-prompt { flex-direction: column; align-items: stretch; }
+  }
 </style>
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
@@ -1356,11 +1518,13 @@
     <a class="brand" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></i>공고 모음</a>
     <nav class="tabs" aria-label="메뉴">
       <a href="#" data-tab="open">진행 중</a>
+      <a href="#forecast" data-tab="forecast">예측</a>
       <a href="#results" data-tab="results">마감·결과</a>
       <a href="#companies" data-tab="companies">업체</a>
       <a href="#galaxy" data-tab="galaxy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M10.2 10.4 6.2 7M13.9 10.6 17.8 7.9M13.2 14 16.2 17.7"/></svg>관계도</a>
     </nav>
     <div class="updated" id="updated">불러오는 중</div>
+    <button class="profile-btn" id="profileBtn" type="button" aria-label="우리 회사 조건 설정" title="우리 회사 조건 설정">내 회사</button>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="밝게·어둡게 바꾸기" title="밝게·어둡게 바꾸기">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
@@ -1409,11 +1573,20 @@
                 <label>정렬 <select id="openSort"><option value="deadline">입찰 마감 빠른 순</option><option value="registration">참가등록 마감 빠른 순</option><option value="amount">금액 높은 순</option></select></label>
               </div>
             </details>
+            <button type="button" class="quick-pill" id="openSavedOnly" aria-pressed="false" hidden>★ 관심</button>
+            <button type="button" class="quick-pill" id="openFitOnly" aria-pressed="false" hidden>적합만</button>
             <label class="toggle">마감 전만 <input type="checkbox" id="open" checked></label>
       </div>
     </div>
 <div class="list-card">
-        <div class="board-list-head"><h2 id="openListTitle">공고 목록</h2><span id="openListCount" aria-live="polite"></span></div>
+        <div class="board-list-head">
+          <h2 id="openListTitle">공고 목록</h2>
+          <span id="openListCount" aria-live="polite"></span>
+          <div class="board-list-actions">
+            <button type="button" class="mini-act" id="exportCsvBtn" title="현재 목록 CSV(엑셀)로 내려받기">CSV</button>
+            <button type="button" class="mini-act" id="exportIcsBtn" title="현재 목록 마감일 캘린더(.ics) 내려받기">일정 .ics</button>
+          </div>
+        </div>
         <div class="list-overview" id="openSummary"></div>
         <div class="count" id="count"></div>
         <div id="list" class="rows" tabindex="0" role="region" aria-label="진행 중 공고 목록"></div>
@@ -1431,14 +1604,16 @@
 
 </main>
 
+<main class="wrap" id="view-forecast" aria-label="곧 뜰 공고 예측" hidden></main>
 <main class="wrap" id="view-results" aria-label="마감·결과" hidden></main>
 <main class="wrap" id="view-companies" hidden></main>
 <main id="view-galaxy" hidden></main>
 
 <script type="module" src="viewer.js"></script>
-<script type="module" src="insights.js?v=20261123-polish2"></script>
+<script type="module" src="strategy-ui.js?v=20261218"></script>
+<script type="module" src="insights.js?v=20261218"></script>
 <script>
-const state = { items: [], only: null, day: null, open: new Set(), sel: null, orgYears: new Map() };
+const state = { items: [], only: null, day: null, savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
 const WIDE = matchMedia('(min-width: 780px)');
 const wide = () => WIDE.matches;
@@ -1566,10 +1741,18 @@ function renderStats() {
   const now = Date.now();
   const open = state.items.filter((x) => isOpen(x, now));
   const sum = open.reduce((a, x) => a + (x.amount || 0), 0);
+  const sumEok = Math.round(sum / 1e8);
+  const soonN = open.filter((x) => isSoon(x, now)).length;
+  const reN = open.filter(isRe).length;
   $('sOpen').innerHTML = open.length + '<small>건</small>';
-  $('sSum').innerHTML = Math.round(sum / 1e8).toLocaleString('ko-KR') + '<small>억</small>';
-  $('sSoon').innerHTML = open.filter((x) => isSoon(x, now)).length + '<small>건</small>';
-  $('sRe').innerHTML = open.filter(isRe).length + '<small>건</small>';
+  $('sSum').innerHTML = (sumEok >= 10000 ? `${Math.floor(sumEok / 10000)}<small>조</small> ${(sumEok % 10000).toLocaleString('ko-KR')}` : sumEok.toLocaleString('ko-KR')) + '<small>억</small>';
+  $('sSoon').innerHTML = soonN + '<small>건</small>';
+  $('sRe').innerHTML = reN + '<small>건</small>';
+  // 스크린리더가 천 단위 쉼표·단위를 끊어 읽지 않도록 전체 문장을 aria-label로 명시한다.
+  $('sOpen').closest('.stat')?.setAttribute('aria-label', `진행 중 공고 ${countText(open.length)}건`);
+  $('sSum').closest('.stat')?.setAttribute('aria-label', `추정가격 합계 ${countText(sumEok)}억 원`);
+  $('sSoon').closest('.stat')?.setAttribute('aria-label', `3일 안에 마감 ${countText(soonN)}건`);
+  $('sRe').closest('.stat')?.setAttribute('aria-label', `재공고 ${countText(reN)}건`);
 }
 
 function loadOrgHistory() {
@@ -1592,7 +1775,7 @@ function render() {
   const method = $('openMethod').value, award = $('openAward').value, region = $('openRegion').value;
   const registration = $('openRegistration').value, min = Number($('openMin').value), sort = $('openSort').value;
   const list = $('list');
-  const criteria = JSON.stringify([terms, openOnly, kind, category, method, award, region, registration, min, sort, state.only, state.day]);
+  const criteria = JSON.stringify([terms, openOnly, kind, category, method, award, region, registration, min, sort, state.only, state.day, state.savedOnly, state.fitOnly]);
   if (list.dataset.criteria !== criteria) {
     list.dataset.criteria = criteria;
     list.scrollTop = 0;
@@ -1605,6 +1788,16 @@ function render() {
   }
 
   document.querySelectorAll('[data-only]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.only === state.only));
+  const bs = window.BidStrategy;
+  const savedN = bs?.savedCount?.() || 0;
+  const hasProf = !!bs?.hasProfile?.();
+  if (!savedN) state.savedOnly = false;
+  if (!hasProf) state.fitOnly = false;
+  $('openSavedOnly').hidden = !savedN;
+  $('openSavedOnly').textContent = `★ 관심 (${savedN})`;
+  $('openSavedOnly').setAttribute('aria-pressed', String(state.savedOnly));
+  $('openFitOnly').hidden = !hasProf;
+  $('openFitOnly').setAttribute('aria-pressed', String(state.fitOnly));
 
   const rows = state.items.filter((x) => {
     if (terms.length && !terms.every((term) => x._search.includes(term))) return false;
@@ -1612,6 +1805,8 @@ function render() {
     if (openOnly && !isOpen(x, now)) return false;
     if (state.only === 'soon' && !isSoon(x, now)) return false;
     if (state.only === 're' && !isRe(x)) return false;
+    if (state.savedOnly && !bs?.getSaved?.(x.id)) return false;
+    if (state.fitOnly && bs?.evaluateFit?.(x)?.status === 'no') return false;
     if (state.day && (x._bidDeadline === null || dayKey(x._bidDeadline) !== state.day)) return false;
     if (kind && kindOf(x) !== kind || category && categoryOf(x) !== category) return false;
     if (method && x.method !== method || award && awardOf(x) !== award) return false;
@@ -1637,6 +1832,8 @@ function render() {
   document.querySelectorAll('[data-day]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.day === state.day));
   const label = [
     state.only === 'soon' ? '3일 안에 마감' : state.only === 're' ? '재공고' : '',
+    state.savedOnly ? '관심 공고' : '',
+    state.fitOnly ? '내 회사 적합' : '',
     state.day ? Number(state.day.slice(5, 7)) + '월 ' + Number(state.day.slice(8)) + '일 마감' : '',
   ].filter(Boolean).join(' · ');
   const moreCount = [method, award, region, registration, min, sort !== 'deadline'].filter(Boolean).length;
@@ -1647,7 +1844,7 @@ function render() {
     ['등록 3일 이내', `${countText(rows.filter((x) => imminent(x._regDeadline, now)).length)}건`],
     ['등록 마감 지남', `${countText(rows.filter((x) => x._regDeadline !== null && x._regDeadline < now).length)}건`],
   ]);
-  const active = label || kind || category || moreCount || terms.length || !openOnly;
+  const active = label || kind || category || moreCount || terms.length || !openOnly || state.savedOnly || state.fitOnly;
   $('count').hidden = !active;
   $('count').innerHTML = `<span>${esc(label)}</span>` +
     (active ? '<button class="chip" id="clearOnly" style="height:28px;font-size:13px">검색 조건 초기화</button>' : '');
@@ -1667,12 +1864,14 @@ function render() {
 
 function showPane(cur, now) {
   const pane = $('pane');
-  if (pane.dataset.id === (cur ? cur.id : '') && pane.dataset.past === String(!!past)) return;
+  const rev = `${!!past}:${state.stratRev}`;
+  if (pane.dataset.id === (cur ? cur.id : '') && pane.dataset.past === rev) return;
+  const keepScroll = pane.dataset.id === (cur ? cur.id : '') ? pane.scrollTop : 0;
   pane.innerHTML = cur ? paneHtml(cur, now) : '';
   pane.dataset.id = cur ? cur.id : '';
-  pane.dataset.past = String(!!past);
-  pane.scrollTop = 0;
-  pane.classList.remove('scrolled');
+  pane.dataset.past = rev;
+  pane.scrollTop = keepScroll;
+  pane.classList.toggle('scrolled', keepScroll > 110);
 }
 
 // 넓은 화면에서 공고를 고를 때: 목록은 그대로 두고 표시와 오른쪽 상세만 바꾼다.
@@ -1728,13 +1927,14 @@ function rowHtml(x, now, W) {
   if (!closed && reg.tone === 'past') flags.push('<span class="flag bad">참가등록 마감 지남</span>');
   if (isRe(x)) flags.push('<span class="flag re">재공고</span>');
   if (x.regions && x.regions.length) flags.push(`<span class="flag rg">${esc(x.regions.join('·'))}만</span>`);
+  const extraFlags = window.BidStrategy?.renderRowBadges?.(x) || '';
   return `<article class="item ${on ? (W ? 'sel' : 'open') : ''} ${closed ? 'closed' : ''}">
     <button class="row" data-id="${esc(x.id)}" ${W ? `aria-current="${on}"` : `aria-expanded="${on}"`}>
       <span class="when ${whenCls}">${when}</span>
       <span class="rbody">
         <span class="rtitle">${esc(x.title)}</span>
         <span class="rmeta"><span>${esc(x.org)}</span><span class="rkind"><i class="kd k-${kind}"></i>${KINDS[kind]}</span></span>
-        ${flags.length ? `<span class="rflags">${flags.join('')}</span>` : ''}
+        ${flags.length || extraFlags ? `<span class="rflags">${flags.join('')}${extraFlags}</span>` : ''}
       </span>
       <span class="rside"><b>${eokS(x.amount)}</b><small>추정가격</small></span>
     </button>
@@ -1943,14 +2143,24 @@ function detailHtml(x, now) {
     ? `<div class="ratio-wrap"><div class="ratio-legend"><span>기술 <b>${d.techRate}</b></span><span>가격 <b>${d.priceRate}</b></span></div>
         <div class="ratio"><span style="flex:${d.techRate}"></span><span style="flex:${d.priceRate}"></span></div></div>` : '';
 
+  const bs = window.BidStrategy;
+  const saveBar = bs?.renderSaveBar?.(x) || '';
+  const fitBanner = bs?.renderFitBanner?.(x) || '';
+  const stratSection = bs?.renderStrategySection?.(x) || '';
+  const rfpDeepSection = bs?.renderRfpDeepSection?.(x) || '';
+
   return `<div class="detail">
     ${keyrow}
+    ${saveBar}
     <h3 class="psec">들어갈 수 있나요</h3>
+    ${fitBanner}
     <div class="elig-list">${elig.join('')}</div>
     <div class="note">최종 참가자격은 나라장터 원문에서 꼭 확인하세요.</div>
+    ${stratSection}
     <h3 class="psec">무슨 사업인가요</h3>
     <p class="summary">${summaryHtml(x)}${doc.period ? `<br><span class="period">사업기간 <b>${esc(doc.period)}</b></span>` : ''}</p>
     ${scopeHtml.replace('<div class="section-title">사업 내용</div>', '')}
+    ${rfpDeepSection}
     <h3 class="psec">평가·계약</h3>
     ${ratio}
     <div class="tiles">${facts.join('')}</div>
@@ -2020,9 +2230,6 @@ document.addEventListener('scroll', (e) => {
 document.addEventListener('click', (e) => {
   const top = e.target.closest('.pane-stick button');
   if (top) return top.closest('.pane').scrollTo({ top: 0, behavior: 'smooth' });
-  // 떠 있는 "상세 조건" 칸은 바깥을 누르면 닫는다
-  if (matchMedia('(min-width: 1024px) and (min-height: 640px)').matches)
-    for (const d of document.querySelectorAll('.board-split .filter-more[open]')) if (!d.contains(e.target)) d.open = false;
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
@@ -2047,12 +2254,29 @@ $('count').addEventListener('click', (e) => {
   if (e.target.id !== 'clearOnly') return;
   state.only = null;
   state.day = null;
+  state.savedOnly = false;
+  state.fitOnly = false;
   $('q').value = '';
   $('open').checked = true;
   for (const select of openFilters) select.selectedIndex = 0;
   $('q').focus();
   render();
 });
+$('openSavedOnly').addEventListener('click', () => { state.savedOnly = !state.savedOnly; render(); });
+$('openFitOnly').addEventListener('click', () => { state.fitOnly = !state.fitOnly; render(); });
+$('exportCsvBtn').addEventListener('click', () => {
+  const rows = state.rows || [];
+  if (rows.length) window.BidStrategy?.exportCsv?.(rows);
+});
+$('exportIcsBtn').addEventListener('click', () => {
+  const rows = state.rows || [];
+  if (rows.length) window.BidStrategy?.exportIcs?.(rows);
+});
+window.addEventListener('bidstrategy:update', () => {
+  state.stratRev++;
+  if (state.items.length && !$('view-open').hidden) render();
+});
+Object.assign(window, { state, eokS, KINDS, countText, wide });
 $('cal').addEventListener('click', (e) => {
   const b = e.target.closest('[data-day]');
   if (!b || b.disabled) return;
@@ -2082,6 +2306,7 @@ fetch('data/bids.json', { cache: 'no-store' })
     renderGlance();
     render();
     loadOrgHistory();
+    window.BidStrategy?.ensureOpenData?.();
   })
   .catch((err) => { $('count').textContent = '데이터를 불러오지 못했어요: ' + err.message; });
 </script>

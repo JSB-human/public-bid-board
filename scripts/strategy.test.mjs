@@ -1,0 +1,62 @@
+// 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
+import assert from 'node:assert/strict';
+import { normTitle, titleSim, percentile, circularMeanDoy, buildStrategy, buildForecast, buildCompanyIndex } from './strategy.mjs';
+
+// 1. 제목 정규화 및 유사도
+assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
+assert.ok(titleSim('2027년 공간정보 통합플랫폼 유지관리사업', '2026년 공간정보 통합플랫폼 유지관리 사업') > 0.9);
+assert.ok(titleSim('2027년 AI 챗봇 구축', '2026년 상수도 관망 GIS 고도화') < 0.25);
+
+// 2. 분위수 & 원형 평균(12월 말 + 1월 초)
+assert.equal(percentile([80, 85, 90, 95, 100], 0.5), 90);
+assert.equal(percentile([80, 85, 90, 95, 100], 0.25), 85);
+const decJanMean = circularMeanDoy([360, 4]);
+assert.ok(decJanMean >= 360 || decJanMean <= 5, `expected near year boundary, got ${decJanMean}`);
+
+// 3. 전략 분석: 전작 수주사(안방 경보), 투찰률 밴드, 예상 경쟁사
+const bids = [{
+  id: 'B-2027', title: '2027년 스마트도시 데이터허브 유지관리 용역', org: '테스트시',
+  amount: 300000000, deadline: '2026-12-28 10:00:00', method: '제한경쟁',
+  detail: { award: '협상에의한계약-SW사업', category: ['운영 및 유지관리'], techRate: 90, priceRate: 10 },
+}];
+const results = [
+  { id: 'R-2026', title: '2026년 스마트도시 데이터허브 유지관리 용역', org: '테스트시', amount: 290000000, openedAt: '2025-12-20 11:00:00', award: '협상에의한계약', category: ['운영 및 유지관리'], status: '개찰완료', participants: 4, winner: { bizno: '1111111111', name: '에이아이(주)', amount: 260000000, rate: 89.5 }, bidders: [{ bizno: '1111111111', name: '에이아이(주)', rate: 89.5 }, { bizno: '2222222222', name: '비데이터(주)', rate: 91.2 }] },
+  { id: 'R-2025', title: '2025년 스마트도시 데이터허브 유지관리 용역', org: '테스트시', amount: 280000000, openedAt: '2024-12-18 11:00:00', award: '협상에의한계약', category: ['운영 및 유지관리'], status: '개찰완료', participants: 3, winner: { bizno: '1111111111', name: '에이아이(주)', amount: 250000000, rate: 88.0 }, bidders: [{ bizno: '1111111111', name: '에이아이(주)', rate: 88.0 }] },
+  { id: 'R-2024', title: '2024년 교통정보 고도화 용역', org: '테스트시', amount: 310000000, openedAt: '2024-06-10 11:00:00', award: '협상에의한계약', category: ['운영 및 유지관리'], status: '개찰완료', participants: 5, winner: { bizno: '2222222222', name: '비데이터(주)', amount: 285000000, rate: 92.0 }, bidders: [{ bizno: '2222222222', name: '비데이터(주)', rate: 92.0 }] },
+];
+const companies = [
+  { bizno: '1111111111', name: '에이아이(주)', basic: { region: '서울특별시 강남구', employees: 42 }, stats: { bids: 10, wins: 6, wonAmount: 1500000000 }, partners: [{ bizno: '2222222222', count: 1 }], history: [{ title: 'AI 데이터허브', org: '테스트시', won: true, share: 60 }] },
+  { bizno: '2222222222', name: '비데이터(주)', basic: { region: '경기도 성남시', employees: 25 }, stats: { bids: 8, wins: 3, wonAmount: 800000000 }, partners: [], history: [{ title: '교통정보 고도화', org: '테스트시', won: true, share: 100 }] },
+];
+
+const strat = buildStrategy(bids, results, companies);
+const s = strat.byBid['B-2027'];
+assert.equal(s.incumbent.bizno, '1111111111');
+assert.equal(s.incumbent.type, 'prev');
+assert.equal(s.pricing.n, 3);
+assert.equal(s.pricing.median, 89.5);
+assert.equal(s.pricing.swFloor80, true);
+assert.equal(s.rivals[0].bizno, '1111111111');
+
+// 4. 연례 공고 예측: 이미 진행 중인 사업은 제외하고, 2년 반복된 다른 사업은 예측
+const resultsForForecast = [
+  ...results,
+  { id: 'F-2024', title: '2024년 도시계획정보시스템 유지관리 용역', org: '예측시', amount: 400000000, openedAt: '2024-02-10 11:00:00', status: '개찰완료', participants: 3, winner: { bizno: '1111111111', name: '에이아이(주)', rate: 90.1 } },
+  { id: 'F-2025', title: '2025년 도시계획정보시스템 유지관리 용역', org: '예측시', amount: 420000000, openedAt: '2025-02-12 11:00:00', status: '개찰완료', participants: 4, winner: { bizno: '1111111111', name: '에이아이(주)', rate: 89.8 } },
+  { id: 'F-2026', title: '2026년 도시계획정보시스템 유지관리 용역', org: '예측시', amount: 430000000, openedAt: '2026-02-11 11:00:00', status: '개찰완료', participants: 2, winner: { bizno: '1111111111', name: '에이아이(주)', rate: 91.0 } },
+];
+const fc = buildForecast(bids, resultsForForecast, Date.parse('2026-12-18T09:00:00+09:00'));
+assert.equal(fc.items.length, 1);
+assert.equal(fc.items[0].org, '예측시');
+assert.equal(fc.items[0].confidence, 'high');
+assert.equal(fc.items[0].incumbent.streak, 3);
+assert.ok(fc.items[0].expectedDate.startsWith('2027-02-'));
+
+// 5. 경량 업체 색인
+const idx = buildCompanyIndex(companies);
+assert.equal(idx.items.length, 2);
+assert.equal(idx.items[0].r, '서울');
+assert.equal(idx.items[0].j, 1);
+assert.deepEqual(idx.items[0].p, ['2222222222']);
+
+console.log('전략·예측 시험 통과');

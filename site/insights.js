@@ -201,15 +201,19 @@ function dashboard(items, year) {
   for (const r of items) { const e = org.get(r.org) || { name: r.org, n: 0, amt: 0 }; e.n++; e.amt += r.amount || 0; org.set(r.org, e); }
   const topOrg = [...org.values()].sort((a, b) => b.n - a.n || b.amt - a.amt).slice(0, 6);
   const maxOrg = Math.max(1, ...topOrg.map((x) => x.n));
-  const hbar = (list, val, max, label, link) => list.map((x, i) => `<${link ? `a href="#company/${esc(x.bizno)}"` : 'div'} class="hb">
+  const hbar = (list, val, max, label, hrefOf) => list.map((x, i) => {
+    const href = hrefOf ? hrefOf(x) : '';
+    const title = `${x.name} · ${label(x)}`;
+    return `<${href ? `a href="${href}"` : 'div'} class="hb" title="${esc(title)}">
       <span class="hb-i">${i + 1}</span><span class="hb-n">${esc(short(x.name))}</span>
-      <span class="hb-bar"><i style="width:${(val(x) / max) * 100}%"></i></span><span class="hb-v">${label(x)}</span></${link ? 'a' : 'div'}>`).join('');
+      <span class="hb-bar"><i style="width:${(val(x) / max) * 100}%"></i></span><span class="hb-v">${label(x)}</span></${href ? 'a' : 'div'}>`;
+  }).join('');
   return `
     <div class="dash-card wide"><div class="dash-h"><b>${year ? `${esc(year)}년 월별 결과` : '연도별 결과'}</b></div>
       <table class="period-table"><thead><tr><th>기간</th><th>공고</th><th><i class="lgd o"></i>낙찰·계약</th><th><i class="lgd f"></i>유찰</th><th><i class="lgd w"></i>대기</th><th class="pt-bar" aria-label="결과 비율"></th></tr></thead><tbody>${periodRows}</tbody></table>
       <div class="note">개찰일 기준이며 개찰일이 없으면 입찰 마감일을 사용해요.</div></div>
-    <div class="dash-card"><div class="dash-h"><b>많이 따 간 회사</b><span>지분 기준 금액</span></div>${hbar(topCo, (x) => x.amt, maxCo, (x) => `${eok(x.amt)} · ${x.n}건`, true) || '<div class="note">아직 없어요.</div>'}</div>
-    <div class="dash-card"><div class="dash-h"><b>많이 발주한 기관</b><span>건수</span></div>${hbar(topOrg, (x) => x.n, maxOrg, (x) => `${x.n}건`, false)}</div>`;
+    <div class="dash-card"><div class="dash-h"><b>많이 따 간 회사</b><span>지분 기준 금액</span></div>${hbar(topCo, (x) => x.amt, maxCo, (x) => `${eok(x.amt)} · ${x.n}건`, (x) => `#company/${esc(x.bizno)}`) || '<div class="note">아직 없어요.</div>'}</div>
+    <div class="dash-card"><div class="dash-h"><b>많이 발주한 기관</b><span>건수 · 누르면 필터</span></div>${hbar(topOrg, (x) => x.n, maxOrg, (x) => `${x.n}건`, (x) => `#results?org=${encodeURIComponent(x.name)}`)}</div>`;
 }
 
 function drawResults() {
@@ -243,7 +247,8 @@ function drawResults() {
   ]);
   const active = !!(terms.length || year || status || moreCount || rs.org);
   $('rCount').hidden = !active;
-  $('rCount').innerHTML = `<span>${esc(rs.org)}</span>${active ? '<button class="chip" id="rReset" style="height:28px;font-size:13px">검색 조건 초기화</button>' : ''}`;
+  const orgBadge = rs.org ? `<span><b>${esc(rs.org)}</b> · <a class="co" href="#galaxy/o:${encodeURIComponent(rs.org)}">관계도 보기</a></span>` : '<span></span>';
+  $('rCount').innerHTML = `${orgBadge}${active ? '<button class="chip" id="rReset" style="height:28px;font-size:13px">검색 조건 초기화</button>' : ''}`;
   $('rList').scrollTop = 0;
   if (!rows.length) {
     $('rList').innerHTML = emptyState('조건에 맞는 결과가 없어요', '검색어나 필터를 바꿔 보세요.');
@@ -751,14 +756,15 @@ async function renderGalaxy() {
 
 function route() {
   const h = location.hash;
-  const tab = /^#results/.test(h) ? 'results' : /^#compan/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
-  for (const t of ['open', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
+  const tab = /^#forecast/.test(h) ? 'forecast' : /^#results/.test(h) ? 'results' : /^#compan/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
+  for (const t of ['open', 'forecast', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
   document.body.classList.toggle('space', tab === 'galaxy');
   if (tab === 'galaxy') renderGalaxy(); else galaxy?.then((g) => g.pause()).catch(() => {});
   document.querySelectorAll('.tabs [data-tab]').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (tab === 'forecast') window.BidStrategy?.renderForecastView?.();
   if (tab === 'results') renderResults();
   if (tab === 'companies') renderCompanies();
-  if (tab === 'open') loadOrgHistory();
+  if (tab === 'open') { loadOrgHistory(); window.BidStrategy?.ensureOpenData?.(); }
 }
 // 업체 이력에서 공고를 누르면 결과 화면에서 그 공고를 펼친다.
 document.addEventListener('click', (e) => {

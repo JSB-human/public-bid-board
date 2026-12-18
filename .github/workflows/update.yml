@@ -90,6 +90,12 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: node scripts/companies.mjs
 
+      - name: 입찰 전략 · 연례 공고 예측 · 경량 업체 색인 생성
+        continue-on-error: true
+        run: |
+          node scripts/strategy.test.mjs
+          node scripts/strategy.mjs
+
       - name: 데이터 변경분 커밋
         run: |
           if [ -n "$(git status --porcelain site/data cache)" ]; then

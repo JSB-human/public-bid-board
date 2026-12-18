@@ -611,13 +611,22 @@ export async function openGalaxy(el, { companies, results }) {
         <a class="gx-cta" href="#company/${esc(c.bizno)}">회사 상세 보기</a>`;
     } else {
       const o = n.o, wins = of('win').sort((a, b) => b.l.amt - a.l.amt), bids = of('bid').sort((a, b) => b.l.count - a.l.count);
-      const notices = [...o.notices].sort((a, b) => String(b.openedAt || b.deadline || '').localeCompare(String(a.openedAt || a.deadline || '')));
+      const seenIds = new Set();
+      const notices = [...o.notices]
+        .sort((a, b) => String(b.openedAt || b.deadline || '').localeCompare(String(a.openedAt || a.deadline || '')))
+        .filter((r) => { const k = `${r.id}:${r.ord || ''}`; if (seenIds.has(k)) return false; seenIds.add(k); return true; });
+      const noticeMeta = (r) => {
+        const dt = String(r.openedAt || r.deadline || '').slice(2, 7).replace('-', '.');
+        const st = r.contract || r.winner ? '낙찰' : r.status === '유찰' ? '유찰' : '대기';
+        return [dt, st, eok(r.amount)].filter(Boolean).join(' · ');
+      };
       html = `<div class="gx-kind org">발주기관</div><h2>${esc(o.name)}</h2>
         <p>이 목록 조건에 맞는 공고를 낸 기관이에요.</p>
         <div class="gx-tiles"><div><small>공고</small><b>${o.n}건</b></div><div><small>추정가 합계</small><b>${eok(o.amt)}</b></div><div><small>수주 업체</small><b>${wins.length}곳</b></div><div><small>참여 업체</small><b>${near.length}곳</b></div></div>
         ${sect('일을 가져간 회사', wins.map((x) => row(x.id, x.n.name, `${x.l.count}건${x.l.amt ? ' · ' + eok(x.l.amt) : ''}`, 'won')))}
         ${sect('참여만 한 회사', bids.slice(0, 8).map((x) => row(x.id, x.n.name, `${x.l.count}번`, x.n.won ? 'won' : '')))}
-        ${sect('공고', notices.slice(0, 6).map((r) => `<a class="gx-row" href="#results" data-goto="${esc(r.id)}"><span>${esc(r.title)}</span><small>${eok(r.amount)}</small></a>`))}`;
+        ${sect('공고', notices.slice(0, 6).map((r) => `<a class="gx-row" href="#results" data-goto="${esc(r.id)}"><span>${esc(r.title)}</span><small>${esc(noticeMeta(r))}</small></a>`))}
+        <a class="gx-cta" href="#results?org=${encodeURIComponent(o.name)}">이 기관 공고 전체 보기</a>`;
     }
     panel.innerHTML = `<button class="gx-close" aria-label="닫기">×</button>${html}`;
     panel.scrollTop = 0;

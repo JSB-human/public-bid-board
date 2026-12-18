@@ -1,6 +1,6 @@
 // 발췌 규칙 시험.  node scripts/docs.test.mjs
 import assert from 'node:assert/strict';
-import { conditions, parse, hwpParaText, blocksToText } from './docs.mjs';
+import { conditions, parse, deepAnalyze, hwpParaText, blocksToText } from './docs.mjs';
 
 // kordoc 블록 → 줄: 번호 상자 제목은 한 줄로, 칸 안 목록은 줄마다, 마크다운 표시는 걷어 낸다
 const cell = (text) => ({ text, colSpan: 1, rowSpan: 1 });
@@ -61,5 +61,28 @@ assert.equal(period('나. 사업기간 : 2027. 1. 1. ~ 2027. 12. 31. 다. 사업
 assert.equal(period('사업기간 : 2027. 1. 1. ~ 2028. 12. 31.(장기계속계약, 2년) 다. 사업예산'), '2027. 1. 1. ~ 2028. 12. 31.(장기계속계약, 2년)');
 assert.equal(period('사업 기간 : 계약일 ~ 2027. 12. 31. 사업 예산'), '계약일 ~ 2027. 12. 31.');
 assert.equal(period('나. 용역기간 : 착수일로부터 120일 다. 과업내용'), '착수일로부터 120일');
+
+// 제안요청서 심층 분석 (배점·주의조건·요구사항·기술스택)
+const deep = deepAnalyze([
+  '<<<RFP:test.hwpx>>>',
+  '- 기술능력 평가 : 90점(정량적 평가 20점, 정성적 평가 70점)',
+  '* 기술능력평가점수가 배점한도의 85%미만인 응찰자는 협상대상에서 제외',
+  '본 입찰은 SW사업으로 입찰가격이 예정가격의 100분의 80미만인 경우 가격점수 배점한도의 30% 적용',
+  '- 제안설명회 불참업체는 정성적 평가항목을 0점 처리함.',
+  '대기업인 소프트웨어사업자가 참여할 수 있는 사업금액의 하한 적용 대기업 사업자는 참여 불가',
+  '중소기업·소상공인 확인서를 소지한 자. 하도급 사전승인. 하자보수기간은 검수일로부터 1년.',
+  '공동수급체는 5개사 이내, 구성원별 최소지분율은 10% 이상으로 하며 상주 인력을 배치해야 함.',
+  'SFR-001 지도 시각화 SFR-002 검색 SFR-001 중복 SER-001 암호화 DAR-001 적재 SHA-256 무시',
+  '전자정부표준프레임워크, React, PostGIS, PostgreSQL, LLM 기반 RAG 적용',
+].join('\n'));
+assert.deepEqual(deep.eval, { quant: 20, qual: 70, cutoff: 85, priceFloor80: true, briefingMandatory: true });
+assert.equal(deep.checks.smeOnly, '중소기업·소상공인');
+assert.equal(deep.checks.noLarge, true);
+assert.equal(deep.checks.subcontract, '사전승인');
+assert.equal(deep.checks.warranty, '1년');
+assert.equal(deep.checks.onsite, true);
+assert.equal(deep.checks.jointLimit, '5개사 이내 · 최소 10%');
+assert.deepEqual(deep.reqs, { total: 4, groups: [['SFR', 2], ['SER', 1], ['DAR', 1]] });
+assert.ok(deep.tech.includes('전자정부프레임워크') && deep.tech.includes('React') && deep.tech.includes('PostGIS') && deep.tech.includes('RAG'));
 
 console.log('모든 시험 통과');

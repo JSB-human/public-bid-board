@@ -20,8 +20,10 @@ function size(n) {
   return n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
 }
 
-let root = null, lastFocus = null, token = 0;
+let root = null, lastFocus = null, token = 0, lastFile = null, lastDl = null;
 const stack = []; // ZIP 안으로 들어갔을 때 돌아갈 곳
+const FETCH_TIMEOUT_MS = 12000;
+const CHUNK_TIMEOUT_MS = 15000;
 
 function ensureRoot() {
   if (root) return root;
@@ -45,6 +47,7 @@ function ensureRoot() {
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
     else if (e.target.closest('.v-back')) back();
+    else if (e.target.closest('[data-retry]') && lastFile) show(lastFile, lastDl);
     const entry = e.target.closest('[data-entry]');
     if (entry) openEntry(Number(entry.dataset.entry));
   });
@@ -91,33 +94,49 @@ function close() {
 const objectUrls = [];
 const blobUrl = (data, type) => { const u = URL.createObjectURL(new Blob([data], { type })); objectUrls.push(u); return u; };
 
-// 진행률을 보여 주며 받기
+// 진행률을 보여 주며 받기 (나라장터 응답 지연 시 무한 대기를 막기 위해 타임아웃을 둔다)
 async function download(url, my) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const total = Number(res.headers.get('content-length')) || 0;
-  if (total > MAX_BYTES) throw new Error(`파일이 너무 커요(${size(total)})`);
-  const reader = res.body.getReader();
-  const chunks = [];
-  let got = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (my !== token) { reader.cancel(); throw new Error('cancelled'); }
-    chunks.push(value);
-    got += value.length;
-    const p = root.querySelector('.v-progress');
-    if (p) p.textContent = total ? `${Math.round((got / total) * 100)}% · ${size(got)} / ${size(total)}` : size(got);
+  const ctrl = new AbortController();
+  let timer = setTimeout(() => ctrl.abort('timeout'), FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = Number(res.headers.get('content-length')) || 0;
+    if (total > MAX_BYTES) throw new Error(`파일이 너무 커요(${size(total)})`);
+    const reader = res.body.getReader();
+    const chunks = [];
+    let got = 0;
+    for (;;) {
+      timer = setTimeout(() => ctrl.abort('timeout'), CHUNK_TIMEOUT_MS);
+      const { done, value } = await reader.read();
+      clearTimeout(timer);
+      if (done) break;
+      if (my !== token) { reader.cancel(); throw new Error('cancelled'); }
+      chunks.push(value);
+      got += value.length;
+      const p = root.querySelector('.v-progress');
+      if (p) p.textContent = total ? `${Math.round((got / total) * 100)}% · ${size(got)} / ${size(total)}` : size(got);
+    }
+    const out = new Uint8Array(got);
+    let o = 0;
+    for (const c of chunks) { out.set(c, o); o += c.length; }
+    return out;
+  } catch (e) {
+    clearTimeout(timer);
+    if (ctrl.signal.aborted && ctrl.signal.reason === 'timeout') {
+      throw new Error('나라장터 파일 서버 응답이 12초 이상 지연돼 미리보기를 열지 못했어요. 직접 내려받거나 잠시 후 다시 시도해 주세요.');
+    }
+    throw e;
   }
-  const out = new Uint8Array(got);
-  let o = 0;
-  for (const c of chunks) { out.set(c, o); o += c.length; }
-  return out;
 }
 
 const loading = (msg) => `<div class="v-state"><div class="v-spin"></div><b>${esc(msg)}</b><span class="v-progress"></span></div>`;
-const failed = (msg, href) => `<div class="v-state"><b>파일을 보여 주지 못했어요</b><span>${esc(msg)}</span>
-  ${href ? `<a class="v-btn" href="${esc(href)}" rel="noopener">${svg(ICON.down)} 내려받아 열기</a>` : ''}</div>`;
+const failed = (msg, href, canRetry = false) => `<div class="v-state"><b>파일을 보여 주지 못했어요</b><span>${esc(msg)}</span>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+    ${canRetry ? '<button type="button" class="v-btn" style="background:var(--field);color:var(--text);border:0;cursor:pointer" data-retry>다시 시도</button>' : ''}
+    ${href ? `<a class="v-btn" href="${esc(href)}" target="_blank" rel="noopener">${svg(ICON.down)} 내려받아 열기</a>` : ''}
+  </div></div>`;
 
 export async function openViewer(file) {
   ensureRoot();
@@ -133,6 +152,8 @@ let current = null; // 지금 보고 있는 ZIP 의 항목들
 
 async function show(file, dl, data) {
   const my = ++token;
+  lastFile = file;
+  lastDl = dl;
   setHead(file, dl);
   const ext = extOf(file.name);
   if (!['pdf', 'hwp', 'hwpx', 'zip'].includes(ext)) {
@@ -148,7 +169,7 @@ async function show(file, dl, data) {
     else showZip(file, data);
   } catch (e) {
     if (my !== token || e.message === 'cancelled') return;
-    body(failed(e.message === 'Failed to fetch' ? '나라장터에서 파일을 받지 못했어요.' : e.message, dl.href));
+    body(failed(e.message === 'Failed to fetch' ? '나라장터에서 파일을 받지 못했어요. 아래 버튼으로 직접 내려받아 확인해 주세요.' : e.message, dl.href, !!file.url));
   }
 }
 
