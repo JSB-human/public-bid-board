@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T12:50:46.430Z",
+ "updatedAt": "2026-12-18T17:59:50.651Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -280642,8 +280642,8 @@
      "bidAmount": 137800000,
      "rate": 99.927,
      "won": true,
-     "role": "입찰",
-     "share": null,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -302599,9 +302599,9 @@
    "ceo": "홍상의",
    "stats": {
     "bids": 20,
-    "wins": 2,
-    "wonAmount": 0,
-    "contractCount": 0,
+    "wins": 3,
+    "wonAmount": 78308000,
+    "contractCount": 1,
     "firstBidAmount": 493410980,
     "firstBidCount": 2,
     "unpricedCount": 0,
@@ -302683,10 +302683,10 @@
      "rank": 2,
      "bidAmount": 78308000,
      "rate": 88.947,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 78308000
     },
     {
      "id": "R26BK01879616",
@@ -827766,6 +827766,30 @@
    },
    "industries": [],
    "nps": [
+    {
+     "ym": "202511",
+     "cnt": 28
+    },
+    {
+     "ym": "202512",
+     "cnt": 29
+    },
+    {
+     "ym": "202601",
+     "cnt": 29
+    },
+    {
+     "ym": "202602",
+     "cnt": 27
+    },
+    {
+     "ym": "202603",
+     "cnt": 26
+    },
+    {
+     "ym": "202604",
+     "cnt": 27
+    },
     {
      "ym": "202605",
      "cnt": 27
