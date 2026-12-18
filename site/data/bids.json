@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T20:50:47.352Z",
+ "updatedAt": "2026-12-18T00:37:53.668Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -31061,15 +31061,15 @@
    }
   },
   {
-   "id": "R26BK01854853",
+   "id": "R26BK01910767",
    "ord": "000",
    "title": "2027년 통합홍수예보시스템 유지보수 용역",
    "org": "기후에너지환경부 한강홍수통제소",
    "amount": 685400000,
-   "deadline": "2026-12-09 10:00:00",
-   "posted": "2026-11-25 11:15:37",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854853&bidPbancOrd=000",
+   "deadline": "2026-12-21 12:00:00",
+   "posted": "2026-12-18 07:29:52",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01910767&bidPbancOrd=000",
    "keywords": [
     "시스템"
    ],
@@ -31081,31 +31081,17 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 759979940,
-    "regDeadline": "2026-12-08 18:00",
-    "bidBegin": "2026-12-07 10:00:00",
-    "opening": "2026-12-09 11:00:00",
+    "regDeadline": "2026-12-20 18:00",
+    "bidBegin": "2026-12-21 11:00:00",
+    "opening": "2026-12-21 13:00:00",
     "refNo": "",
-    "files": [
-     {
-      "name": "261109 제안요청서_2027년 통합홍수예보시스템 유지보수 용역(수정).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065639&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "R26BK01854853-000 재공고서(국가+1468+0036+중기간+공동+수평+유지관리).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01854853&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "R26BK01854853-000 재공고서(국가+1468+0036+중기간+공동+수평+유지관리).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01854853&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
+    "files": []
    },
    "regions": [],
    "licenses": [
@@ -31117,26 +31103,7 @@
      "group": "1",
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
-   ],
-   "doc": {
-    "scope": [],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "",
-    "files": [
-     "R26BK01854853-000 재공고서(국가+1468+0036+중기간+공동+수평+유지관리).pdf",
-     "261109 제안요청서_2027년 통합홍수예보시스템 유지보수 용역(수정).hwpx"
-    ],
-    "skipped": []
-   }
+   ]
   },
   {
    "id": "R26BK01855290",
@@ -86239,6 +86206,263 @@
     "files": [
      "공고문_2027년 어장관측정보 관리시스템 유지보수 용역.pdf",
      "제안요청서(해양수산과학원 2027년 어장관측정보 관리시스템 유지보수 용역)_V1.hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01913358",
+   "ord": "000",
+   "title": "2027년도 화성시 통합주차정보시스템 및 통합주차포탈 유지관리 연간용역",
+   "org": "화성도시공사",
+   "amount": 152070000,
+   "deadline": "2026-12-24 10:00:00",
+   "posted": "2026-12-18 08:02:10",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913358&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "소프트웨어유지및지원서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "화성도시공사",
+    "award": "적격심사제-관리규정외 수기심사(총점입력)",
+    "bidMethod": "전자입찰",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 167277000,
+    "regDeadline": "2026-12-23 18:00",
+    "bidBegin": "2026-12-18 10:00:00",
+    "opening": "2026-12-24 11:00:00",
+    "refNo": "화성도시공사 공고 제2026-467호",
+    "files": [
+     {
+      "name": "공고문.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01913358&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "과업지시서.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01913358&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [],
+    "background": [],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     },
+     {
+      "name": "소프트웨어유지및지원서비스",
+      "code": "8111229901"
+     }
+    ],
+    "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "files": [
+     "공고문.pdf",
+     "과업지시서.pdf"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01911569",
+   "ord": "000",
+   "title": "2027년 BIM 시스템 관리 운영 용역",
+   "org": "가덕도신공항건설공단",
+   "amount": 560602727,
+   "deadline": "2026-12-30 10:00:00",
+   "posted": "2026-12-18 09:16:37",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01911569&bidPbancOrd=000",
+   "keywords": [
+    "시스템"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "가덕도신공항건설공단",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(없음)공동수급불허",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 616663000,
+    "regDeadline": "2026-12-29 18:00",
+    "bidBegin": "2026-12-28 10:00:00",
+    "opening": "2026-12-30 11:00:00",
+    "refNo": "재무관리처-2510",
+    "files": [
+     {
+      "name": "입찰공고문(국가_sw용역_협상_고시이상_20억미만_중기간_공동x).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911569&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "입찰공고문(국가_sw용역_협상_고시이상_20억미만_중기간_공동x).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911569&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "(붙임 2) 제안요청서(BIM).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911569&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     },
+     {
+      "name": "(붙임 6) 긴급입찰 사유서.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911569&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "가. BIM 운영관리 총괄",
+     "나. 상주 운영인력을 통한 사용자 지원 및 장애 대응",
+     "다. 응용시스템, DB, 서버, 네트워크, 보안 등 기반환경 운영지원",
+     "라. BIM 데이터, 문서·도면 연계 데이터 관리 지원",
+     "마. 사용자 계정, 권한, 조직개편·인사이동에 따른 운영지원",
+     "바. 범정부 정보시스템 예방점검체계 구축·적용 및 운영",
+     "사. 백업·복구, 재해복구 대응, 인수인계 및 차년도 운영전환 지원",
+     "아. 기타 소규모 기능개선 수행 등"
+    ],
+    "background": [
+     "가. 대형·복합 사업관리 특성상 공정, 설계, 시공, 품질, 안전, 문서, 협업정보를 통합적으로 관리할 수 있는 BIM의 안정적 운영",
+     "나. BIM 모델, 설계·시공 데이터, 공정·사업비·문서정보 등 핵심 건설정보의 연속성 확보와 체계적 관리 강화를 위해 전문 운영인력 및 기술지원 체계 마련",
+     "다. BIM 및 연계시스템의 장애 예방, 성능 유지, 사용자 지원, 데이터품질관리, 보안통제를 통해 시스템 운영 안정성과 업무 효율성을 제고",
+     "라. 공공기관 정보보안, 개인정보보호, 기록관리, 정보화사업 관리 기준에 부합하는 운영·유지관리 체계 확립 필요"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "소프트웨어유지및지원서비스",
+      "code": "8111229901"
+     },
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "files": [
+     "입찰공고문(국가_sw용역_협상_고시이상_20억미만_중기간_공동x).pdf",
+     "(붙임 2) 제안요청서(BIM).hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01913372",
+   "ord": "000",
+   "title": "MICS 서버 운영체제 및 데이터베이스 업그레이드 용역",
+   "org": "한국건강관리협회",
+   "amount": 1090909091,
+   "posted": "2026-12-18 08:30:11",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913372&bidPbancOrd=000",
+   "keywords": [
+    "데이터"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "소프트웨어유지및지원서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "한국건강관리협회",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "직찰",
+    "joint": "(없음)공동수급불허",
+    "techRate": 80,
+    "priceRate": 20,
+    "budget": 1200000000,
+    "regDeadline": null,
+    "bidBegin": null,
+    "opening": "2027-02-03 10:00:00",
+    "refNo": "Z003996",
+    "files": [
+     {
+      "name": "입찰공고_통합의료정보시스템(MICS) 서버 운영체제 및 데이터베이스 업그레이드.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01913372&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "서버 운영체제 및 데이터베이스 업그레이드 제안요청서.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01913372&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [
+    "서울",
+    "경기"
+   ],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "순번 사업 내용 세부 내역 수량 비 고 1 소프트웨어 라이선스 구매 SUN OS 5.11.4 34 부산서부 제외 Oracle Standard Edition 19c 36 2 서버 운영체제 업그레이드 서버별 사전 점검, 백업, 업그레이드 설치 34 부산서부 제외 3 데이터베이스 업그레이드 현행 환경 분석 데이터베이스 백업 및 복원 업그레이드 설치 18 4 MICS 대응 개발 및 전환 지원 전환 후 오류 조치 성능 개선 및 운영 안정화 전환 실패 시 원복 절차 마련 18 5 서버 교체 기존 서버 교체 및 3 본부서버3 MICS 환경 구성",
+     "4. 구축 장소 NO 지부 설치장소(각 지부 서버실) 비고 1 본부 서울시 강서구 화곡로 350 2 서울서부지부 서울시 강서구 화곡로 335 3 서울동부지부 서울시 동대문구 왕산로 78 4 서울강남지부 서울시 송파구 올림픽로 269 5 부산동부지부 부산시 동래구 충렬대로 145 6 부산서부지부 부산시 사상구 학감대로 230 7 대구지부 대구시 동구 장등로 16 8 인천지부 인천광역시 남동구 인주대로 556 9 울산지부 울산시 중구 번영로 360 10 경기지부 경기도 수원시 장안구 경수대로 857 11 강원지부 강원도 춘천시 남춘로 50 12 충북지부 충청북도 청주시 흥덕구 직지대로 631 13 충남지부 대전시 서구 계룡로 611 14 전북지부 전라북도 전주시 덕진구 사평로 40 15 전남지부 광주시 서구 대남대로 432 16 경북지부 대구시 북구 팔달로 23 17 경남지부 창원시 마산회원구 3·15대로 606 18 제주지부 제주시 연북로 111",
+     "5. 대금 지급 및 검수",
+     "○ 검수는 규격서에 따른 소프트웨어 라이선스 공급, WAS 서버 납품, 서버 운영체제 및 데이터베이스 업그레이드, MICS 대응 개발 및 안정화 수행 여부와 시스템의 정상 동작 여부를 대상으로 하며, 전체 사업 범위에 대하여 통합 실시",
+     "- 검수는 정보화혁신본부 정보보호과장이 실시",
+     "○ 대금은 계약금액의 30%를 선수금으로, 70%를 잔금으로 구분하여 본부에서 지급",
+     "- 선수금: 계약 체결 후 계약상대자의 청구에 따라 계약금액의 30%를 지급",
+     "- 잔금: 검수 완료 후 계약상대자의 청구에 따라 계약금액의 70%를 지급",
+     "○ 대금 청구 시 세금계산서 및 거래명세서 등 관련 서류를 제출",
+     "6. 납품조건",
+     "○ 사업은 본부 및 지부별 운영환경과 업무 일정을 고려하여 단계적으로 수행하며, 세부 작업 일정과 서비스 중단 시간은 정보화혁신본부 및 해당 지부와 사전에 협의하여 확정하여야 함",
+     "○ 계약상대자가 공급하는 소프트웨어는 세부규격에서 정한 버전·기능 및 라이선스 조건을 충족하는 정품이어야 하며, 대상 서버의 구성과 사용 규모에 적합한 사용 권한을 확보하고 관련 증빙을 제출하여야 함"
+    ],
+    "background": [
+     "○ 한국건강관리협회에서 운용중인 통합의료정보시스템(MICS)의 서버 운영체제 및 데이터베이스를 상위 버전으로 업그레이드하여 보안성과 운영 안정성을 강화하고, 정보보호 관리체계(ISMS) 인증 기준에 부합하는 시스템 운영환경을 조성한다.",
+     "○ 업그레이드에 필요한 정품 소프트웨어 라이선스를 확보하고, 대상 서버의 설치·구성 및 전환 작업을 수행하여 안정적인 서비스 운영 기반을 마련한다.",
+     "○ 데이터베이스 업그레이드에 따른 MICS 응용프로그램의 호환성을 확보하기 위해 영향도 분석, 대응 개발, 통합시험 및 성능 검증을 수행하여 업무서비스의 연속성과 안정성을 확보한다."
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [],
+    "period": "계약일로부터 1년",
+    "files": [
+     "입찰공고_통합의료정보시스템(MICS) 서버 운영체제 및 데이터베이스 업그레이드.pdf",
+     "서버 운영체제 및 데이터베이스 업그레이드 제안요청서.hwpx"
     ],
     "skipped": []
    }
