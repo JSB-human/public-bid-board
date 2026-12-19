@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T01:22:51.842Z",
+ "updatedAt": "2026-12-19T06:31:35.242Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -52853,7 +52853,7 @@
    "name": "주식회사튠시스템",
    "ceo": "이승민",
    "stats": {
-    "bids": 91,
+    "bids": 92,
     "wins": 80,
     "wonAmount": 9398850150,
     "contractCount": 16,
@@ -52986,6 +52986,21 @@
      "won": true,
      "role": "주계약업체",
      "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01865448",
+     "title": "2027년 행정정보시스템 통합유지관리 용역(긴급)",
+     "org": "경기도 가평군",
+     "amount": 110976091,
+     "openedAt": "2026-12-14 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
      "contractAmount": null
     },
     {
@@ -166152,6 +166167,792 @@
    ]
   },
   {
+   "bizno": "5158150035",
+   "name": "주식회사 더원테크",
+   "ceo": "김욱현",
+   "stats": {
+    "bids": 38,
+    "wins": 16,
+    "wonAmount": 934668150,
+    "contractCount": 5,
+    "firstBidAmount": 2176304600,
+    "firstBidCount": 10,
+    "unpricedCount": 1,
+    "partners": 5,
+    "lastAt": "2026-12-15 18:00:00"
+   },
+   "basic": {
+    "opened": "2013-11-11",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 서현로210번길 1, 4층 405호(서현동)",
+    "employees": 10,
+    "homepage": "http://www.theonetech.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 29
+    },
+    {
+     "ym": "202511",
+     "cnt": 29
+    },
+    {
+     "ym": "202512",
+     "cnt": 22
+    },
+    {
+     "ym": "202601",
+     "cnt": 23
+    },
+    {
+     "ym": "202602",
+     "cnt": 22
+    },
+    {
+     "ym": "202603",
+     "cnt": 21
+    },
+    {
+     "ym": "202604",
+     "cnt": 19
+    },
+    {
+     "ym": "202605",
+     "cnt": 19
+    },
+    {
+     "ym": "202606",
+     "cnt": 19
+    },
+    {
+     "ym": "202607",
+     "cnt": 19
+    },
+    {
+     "ym": "202608",
+     "cnt": 17
+    },
+    {
+     "ym": "202609",
+     "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 20
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01872446",
+     "title": "2027년 충청남도 민간데이터 구매 사업",
+     "org": "충청남도",
+     "amount": 1000000000,
+     "openedAt": "2026-12-15 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01578497",
+     "title": "2026년 용산구 데이터 분석 용역",
+     "org": "서울특별시 용산구",
+     "amount": 136363636,
+     "openedAt": "2026-06-23 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 135000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01510791",
+     "title": "도정 현안 정책지원 빅데이터 분석",
+     "org": "충청북도",
+     "amount": 132727273,
+     "openedAt": "2026-05-22 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 145900000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01460216",
+     "title": "2026년 데이터 분석사업",
+     "org": "부산광역시",
+     "amount": 363636364,
+     "openedAt": "2026-04-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 399700000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 64,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01452200",
+     "title": "2026년 경상북도 민간데이터 도-시군 활용 용역",
+     "org": "경상북도",
+     "amount": 385216364,
+     "openedAt": "2026-04-20 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 423500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 423500000
+    },
+    {
+     "id": "R26BK01422225",
+     "title": "2026년 서울시 시정 핵심사업 데이터 분석 컨설팅 용역",
+     "org": "서울특별시",
+     "amount": 625250909,
+     "openedAt": "2026-04-09 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 687707000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 45,
+     "contractAmount": 309468150
+    },
+    {
+     "id": "R26BK01378059",
+     "title": "2026년 평택시 빅데이터 분석 사업 용역",
+     "org": "경기도 평택시",
+     "amount": 109090909,
+     "openedAt": "2026-04-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 96000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01373622",
+     "title": "민간데이터 구매 및 활용(장기1차)",
+     "org": "부산광역시",
+     "amount": 1263636364,
+     "openedAt": "2026-03-25 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 1112000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01311139",
+     "title": "2026년 경기도 데이터 분석 사업",
+     "org": "경기도",
+     "amount": 406363636,
+     "openedAt": "2026-02-13 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 357600000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01200857",
+     "title": "2026년 충청남도 민간데이터 구매 사업",
+     "org": "충청남도",
+     "amount": 1000000000,
+     "openedAt": "2025-12-24 17:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1089000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01030253",
+     "title": "2025년 용산구 데이터 분석 용역",
+     "org": "서울특별시 용산구",
+     "amount": 109090909,
+     "openedAt": "2025-09-10 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 102000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00966105",
+     "title": "도정 현안 정책지원 빅데이터 분석 용역",
+     "org": "충청북도",
+     "amount": 132727273,
+     "openedAt": "2025-07-31 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 145850000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00949006",
+     "title": "여수시 민간 빅데이터 유지관리",
+     "org": "전남광주통합특별시 여수시",
+     "amount": 45454546,
+     "openedAt": "2025-07-14 14:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 46500000,
+     "rate": 93.226,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00934651",
+     "title": "여수시 민간 빅데이터 유지관리",
+     "org": "전남광주통합특별시 여수시",
+     "amount": 45454546,
+     "openedAt": "2025-07-04 14:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 46500000,
+     "rate": 93.119,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00892887",
+     "title": "2025년 공공빅데이터 표준분석모델 정립 및 확산",
+     "org": "한국지역정보개발원",
+     "amount": 654205455,
+     "openedAt": "2025-06-27 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 10,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00857848",
+     "title": "2025년 통계데이터센터 민간데이터 구매",
+     "org": "국가데이터처",
+     "amount": 745454545,
+     "openedAt": "2025-06-17 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 819180000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00860887",
+     "title": "2025년 양산시 주요현안 빅데이터 분석 사업",
+     "org": "경상남도 양산시",
+     "amount": 90909091,
+     "openedAt": "2025-06-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 85000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 85000000
+    },
+    {
+     "id": "R25BK00838848",
+     "title": "2025년 민간데이터 구매 및 활용",
+     "org": "부산광역시",
+     "amount": 627272727,
+     "openedAt": "2025-05-29 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 600300000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00814604",
+     "title": "2025년 공주시 공공데이터 및 데이터기반행정 활성화 사업 용역[긴급](협상)",
+     "org": "충청남도 공주시",
+     "amount": 136363636,
+     "openedAt": "2025-05-09 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 35,
+     "contractAmount": 42000000
+    },
+    {
+     "id": "R25BK00757908",
+     "title": "2025년 보령시 데이터 분석 용역",
+     "org": "충청남도 보령시",
+     "amount": 90909090,
+     "openedAt": "2025-04-14 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00738873",
+     "title": "2025년 강서구 빅데이터 분석 사업 용역",
+     "org": "서울특별시 강서구",
+     "amount": 81818180,
+     "openedAt": "2025-04-04 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 74700000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 74700000
+    },
+    {
+     "id": "R25BK00736104",
+     "title": "2025년 금천구 공공데이터 제공 및 데이터기반행정 활성화 지원 용역(긴급)",
+     "org": "서울특별시 금천구",
+     "amount": 59090909,
+     "openedAt": "2025-04-04 18:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 55000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00654438",
+     "title": "2025년 경기도 데이터 분석 사업",
+     "org": "경기도",
+     "amount": 451818182,
+     "openedAt": "2025-03-11 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 496700000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00638163",
+     "title": "민간데이터를 활용한 빅데이터 분석",
+     "org": "경기도 과천시",
+     "amount": 81573636,
+     "openedAt": "2025-02-24 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 72500000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00589249",
+     "title": "2025년 경기도 시군 민간데이터 공동 구매 및 활용 사업",
+     "org": "경기도",
+     "amount": 1995315455,
+     "openedAt": "2025-01-31 18:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 1821700000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241231297",
+     "title": "2025년 용산구 빅데이터 플랫폼 유지관리 및 데이터 현행화 용역 계약(긴급)",
+     "org": "서울특별시 용산구",
+     "amount": 102470000,
+     "openedAt": "2025-01-09 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 107000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241005013",
+     "title": "2024년 통계데이터센터 민간데이터 구매",
+     "org": "국가데이터처",
+     "amount": 627272727,
+     "openedAt": "2024-10-31 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 689300000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240830243",
+     "title": "2024년 용산구 데이터 분석 용역 계약",
+     "org": "서울특별시 용산구",
+     "amount": 100000000,
+     "openedAt": "2024-09-10 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 99000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240734359",
+     "title": "[공간데이터] 빅데이터 플랫폼 기반 분석서비스",
+     "org": "한국지능정보사회진흥원",
+     "amount": 716179748,
+     "openedAt": "2024-08-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 700194600,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240713466",
+     "title": "지자체 맞춤형 지역데이터 분석",
+     "org": "한국지역정보개발원",
+     "amount": 272000000,
+     "openedAt": "2024-07-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 296200000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240706091",
+     "title": "2024년 강서구 빅데이터 분석 사업 용역",
+     "org": "서울특별시 강서구",
+     "amount": 81818180,
+     "openedAt": "2024-07-15 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 78300000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240615084",
+     "title": "2024년 빅데이터 트렌드 분석을 통한 정책활용 용역",
+     "org": "서울특별시 성동구",
+     "amount": 90000000,
+     "openedAt": "2024-06-25 10:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 89000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240610331",
+     "title": "KSPO 정책현안 데이터분석 및 데이터기반행정 활성화 컨설팅",
+     "org": "서울올림픽기념국민체육진흥공단",
+     "amount": 131818182,
+     "openedAt": "2024-06-21 12:00:00",
+     "status": "개찰완료",
+     "rank": 7,
+     "bidAmount": 144565000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240535659",
+     "title": "충청남도 고립은둔 청년 데이터 분석",
+     "org": "충청남도",
+     "amount": 170090909,
+     "openedAt": "2024-06-10 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 149680000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240519827",
+     "title": "도정 현안 정책지원 빅데이터 분석 용역",
+     "org": "충청북도",
+     "amount": 136363636,
+     "openedAt": "2024-05-28 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 120000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240333691",
+     "title": "2024년 산림빅데이터 플랫폼 데이터 기반 분석과제 수행",
+     "org": "한국임업진흥원",
+     "amount": 272727273,
+     "openedAt": "2024-04-18 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 240000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240310267",
+     "title": "2024년 평택시 빅데이터 분석사업 용역",
+     "org": "경기도 평택시",
+     "amount": 143363636,
+     "openedAt": "2024-03-29 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 126160000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240114076",
+     "title": "2024년 경기도 데이터 분석 사업",
+     "org": "경기도",
+     "amount": 486363636,
+     "openedAt": "2024-02-05 18:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 428000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1168150463",
+     "name": "에쓰오씨소프트 주식회사",
+     "count": 2,
+     "share": 44
+    },
+    {
+     "bizno": "8318101057",
+     "name": "주식회사 신나는세상",
+     "count": 2,
+     "share": 28
+    },
+    {
+     "bizno": "6058626809",
+     "name": "주식회사 단비",
+     "count": 1,
+     "share": 26
+    },
+    {
+     "bizno": "7548800411",
+     "name": "주식회사 제로투원파트너스",
+     "count": 1,
+     "share": 10
+    },
+    {
+     "bizno": "1058636092",
+     "name": "(주)오픈메이트",
+     "count": 1,
+     "share": 65
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1168150463",
+     "name": "에쓰오씨소프트 주식회사",
+     "count": 10
+    },
+    {
+     "bizno": "1058636092",
+     "name": "(주)오픈메이트",
+     "count": 10
+    },
+    {
+     "bizno": "2698101043",
+     "name": "바탕에비뉴 주식회사",
+     "count": 9
+    },
+    {
+     "bizno": "1198682412",
+     "name": "주식회사 선도소프트",
+     "count": 8
+    },
+    {
+     "bizno": "8318101057",
+     "name": "주식회사 신나는세상",
+     "count": 8
+    },
+    {
+     "bizno": "1058786298",
+     "name": "주식회사씨에스리",
+     "count": 8
+    },
+    {
+     "bizno": "8988700198",
+     "name": "주식회사 에스피파트너스",
+     "count": 7
+    },
+    {
+     "bizno": "7548800411",
+     "name": "주식회사 제로투원파트너스",
+     "count": 5
+    },
+    {
+     "bizno": "2118698485",
+     "name": "(주)와이즈넛",
+     "count": 5
+    },
+    {
+     "bizno": "3778801154",
+     "name": "(주)알라딘시스템",
+     "count": 4
+    },
+    {
+     "bizno": "5028172988",
+     "name": "주식회사 더아이엠씨",
+     "count": 4
+    },
+    {
+     "bizno": "3068112489",
+     "name": "대신네트웍스 주식회사",
+     "count": 3
+    },
+    {
+     "bizno": "7958700977",
+     "name": "주식회사 하이퍼로직",
+     "count": 3
+    },
+    {
+     "bizno": "1148686878",
+     "name": "주식회사 이노포스트",
+     "count": 3
+    },
+    {
+     "bizno": "5518101016",
+     "name": "주식회사 로다아이티",
+     "count": 3
+    },
+    {
+     "bizno": "8568700160",
+     "name": "주식회사 핀인사이트",
+     "count": 3
+    },
+    {
+     "bizno": "2158649123",
+     "name": "주식회사 와이디엔에스",
+     "count": 3
+    },
+    {
+     "bizno": "2208729316",
+     "name": "넥스엔정보기술 주식회사",
+     "count": 3
+    },
+    {
+     "bizno": "1048188364",
+     "name": "(주)웨슬리퀘스트",
+     "count": 3
+    },
+    {
+     "bizno": "5348800350",
+     "name": "주식회사 피타그래프",
+     "count": 2
+    }
+   ]
+  },
+  {
    "bizno": "6118700363",
    "name": "주식회사 서경산업",
    "ceo": "이대규",
@@ -175016,777 +175817,6 @@
      "bizno": "2627600321",
      "name": "랭프랜",
      "count": 5
-    }
-   ]
-  },
-  {
-   "bizno": "5158150035",
-   "name": "주식회사 더원테크",
-   "ceo": "김욱현",
-   "stats": {
-    "bids": 37,
-    "wins": 16,
-    "wonAmount": 934668150,
-    "contractCount": 5,
-    "firstBidAmount": 2176304600,
-    "firstBidCount": 10,
-    "unpricedCount": 1,
-    "partners": 5,
-    "lastAt": "2026-06-23 18:00:00"
-   },
-   "basic": {
-    "opened": "2013-11-11",
-    "region": "경기도 성남시 분당구",
-    "address": "경기도 성남시 분당구 서현로210번길 1, 4층 405호(서현동)",
-    "employees": 10,
-    "homepage": "http://www.theonetech.co.kr",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 29
-    },
-    {
-     "ym": "202511",
-     "cnt": 29
-    },
-    {
-     "ym": "202512",
-     "cnt": 22
-    },
-    {
-     "ym": "202601",
-     "cnt": 23
-    },
-    {
-     "ym": "202602",
-     "cnt": 22
-    },
-    {
-     "ym": "202603",
-     "cnt": 21
-    },
-    {
-     "ym": "202604",
-     "cnt": 19
-    },
-    {
-     "ym": "202605",
-     "cnt": 19
-    },
-    {
-     "ym": "202606",
-     "cnt": 19
-    },
-    {
-     "ym": "202607",
-     "cnt": 19
-    },
-    {
-     "ym": "202608",
-     "cnt": 17
-    },
-    {
-     "ym": "202609",
-     "cnt": 18
-    },
-    {
-     "ym": "202610",
-     "cnt": 20
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01578497",
-     "title": "2026년 용산구 데이터 분석 용역",
-     "org": "서울특별시 용산구",
-     "amount": 136363636,
-     "openedAt": "2026-06-23 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 135000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01510791",
-     "title": "도정 현안 정책지원 빅데이터 분석",
-     "org": "충청북도",
-     "amount": 132727273,
-     "openedAt": "2026-05-22 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 145900000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01460216",
-     "title": "2026년 데이터 분석사업",
-     "org": "부산광역시",
-     "amount": 363636364,
-     "openedAt": "2026-04-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 399700000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 64,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01452200",
-     "title": "2026년 경상북도 민간데이터 도-시군 활용 용역",
-     "org": "경상북도",
-     "amount": 385216364,
-     "openedAt": "2026-04-20 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 423500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 423500000
-    },
-    {
-     "id": "R26BK01422225",
-     "title": "2026년 서울시 시정 핵심사업 데이터 분석 컨설팅 용역",
-     "org": "서울특별시",
-     "amount": 625250909,
-     "openedAt": "2026-04-09 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 687707000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 45,
-     "contractAmount": 309468150
-    },
-    {
-     "id": "R26BK01378059",
-     "title": "2026년 평택시 빅데이터 분석 사업 용역",
-     "org": "경기도 평택시",
-     "amount": 109090909,
-     "openedAt": "2026-04-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 96000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01373622",
-     "title": "민간데이터 구매 및 활용(장기1차)",
-     "org": "부산광역시",
-     "amount": 1263636364,
-     "openedAt": "2026-03-25 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 1112000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01311139",
-     "title": "2026년 경기도 데이터 분석 사업",
-     "org": "경기도",
-     "amount": 406363636,
-     "openedAt": "2026-02-13 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 357600000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01200857",
-     "title": "2026년 충청남도 민간데이터 구매 사업",
-     "org": "충청남도",
-     "amount": 1000000000,
-     "openedAt": "2025-12-24 17:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1089000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01030253",
-     "title": "2025년 용산구 데이터 분석 용역",
-     "org": "서울특별시 용산구",
-     "amount": 109090909,
-     "openedAt": "2025-09-10 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 102000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00966105",
-     "title": "도정 현안 정책지원 빅데이터 분석 용역",
-     "org": "충청북도",
-     "amount": 132727273,
-     "openedAt": "2025-07-31 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 145850000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00949006",
-     "title": "여수시 민간 빅데이터 유지관리",
-     "org": "전남광주통합특별시 여수시",
-     "amount": 45454546,
-     "openedAt": "2025-07-14 14:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 46500000,
-     "rate": 93.226,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00934651",
-     "title": "여수시 민간 빅데이터 유지관리",
-     "org": "전남광주통합특별시 여수시",
-     "amount": 45454546,
-     "openedAt": "2025-07-04 14:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 46500000,
-     "rate": 93.119,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00892887",
-     "title": "2025년 공공빅데이터 표준분석모델 정립 및 확산",
-     "org": "한국지역정보개발원",
-     "amount": 654205455,
-     "openedAt": "2025-06-27 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 10,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00857848",
-     "title": "2025년 통계데이터센터 민간데이터 구매",
-     "org": "국가데이터처",
-     "amount": 745454545,
-     "openedAt": "2025-06-17 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 819180000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00860887",
-     "title": "2025년 양산시 주요현안 빅데이터 분석 사업",
-     "org": "경상남도 양산시",
-     "amount": 90909091,
-     "openedAt": "2025-06-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 85000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 85000000
-    },
-    {
-     "id": "R25BK00838848",
-     "title": "2025년 민간데이터 구매 및 활용",
-     "org": "부산광역시",
-     "amount": 627272727,
-     "openedAt": "2025-05-29 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 600300000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00814604",
-     "title": "2025년 공주시 공공데이터 및 데이터기반행정 활성화 사업 용역[긴급](협상)",
-     "org": "충청남도 공주시",
-     "amount": 136363636,
-     "openedAt": "2025-05-09 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 35,
-     "contractAmount": 42000000
-    },
-    {
-     "id": "R25BK00757908",
-     "title": "2025년 보령시 데이터 분석 용역",
-     "org": "충청남도 보령시",
-     "amount": 90909090,
-     "openedAt": "2025-04-14 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00738873",
-     "title": "2025년 강서구 빅데이터 분석 사업 용역",
-     "org": "서울특별시 강서구",
-     "amount": 81818180,
-     "openedAt": "2025-04-04 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 74700000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 74700000
-    },
-    {
-     "id": "R25BK00736104",
-     "title": "2025년 금천구 공공데이터 제공 및 데이터기반행정 활성화 지원 용역(긴급)",
-     "org": "서울특별시 금천구",
-     "amount": 59090909,
-     "openedAt": "2025-04-04 18:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 55000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00654438",
-     "title": "2025년 경기도 데이터 분석 사업",
-     "org": "경기도",
-     "amount": 451818182,
-     "openedAt": "2025-03-11 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 496700000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00638163",
-     "title": "민간데이터를 활용한 빅데이터 분석",
-     "org": "경기도 과천시",
-     "amount": 81573636,
-     "openedAt": "2025-02-24 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 72500000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00589249",
-     "title": "2025년 경기도 시군 민간데이터 공동 구매 및 활용 사업",
-     "org": "경기도",
-     "amount": 1995315455,
-     "openedAt": "2025-01-31 18:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 1821700000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241231297",
-     "title": "2025년 용산구 빅데이터 플랫폼 유지관리 및 데이터 현행화 용역 계약(긴급)",
-     "org": "서울특별시 용산구",
-     "amount": 102470000,
-     "openedAt": "2025-01-09 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 107000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241005013",
-     "title": "2024년 통계데이터센터 민간데이터 구매",
-     "org": "국가데이터처",
-     "amount": 627272727,
-     "openedAt": "2024-10-31 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 689300000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240830243",
-     "title": "2024년 용산구 데이터 분석 용역 계약",
-     "org": "서울특별시 용산구",
-     "amount": 100000000,
-     "openedAt": "2024-09-10 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 99000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240734359",
-     "title": "[공간데이터] 빅데이터 플랫폼 기반 분석서비스",
-     "org": "한국지능정보사회진흥원",
-     "amount": 716179748,
-     "openedAt": "2024-08-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 700194600,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240713466",
-     "title": "지자체 맞춤형 지역데이터 분석",
-     "org": "한국지역정보개발원",
-     "amount": 272000000,
-     "openedAt": "2024-07-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 296200000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240706091",
-     "title": "2024년 강서구 빅데이터 분석 사업 용역",
-     "org": "서울특별시 강서구",
-     "amount": 81818180,
-     "openedAt": "2024-07-15 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 78300000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240615084",
-     "title": "2024년 빅데이터 트렌드 분석을 통한 정책활용 용역",
-     "org": "서울특별시 성동구",
-     "amount": 90000000,
-     "openedAt": "2024-06-25 10:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 89000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240610331",
-     "title": "KSPO 정책현안 데이터분석 및 데이터기반행정 활성화 컨설팅",
-     "org": "서울올림픽기념국민체육진흥공단",
-     "amount": 131818182,
-     "openedAt": "2024-06-21 12:00:00",
-     "status": "개찰완료",
-     "rank": 7,
-     "bidAmount": 144565000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240535659",
-     "title": "충청남도 고립은둔 청년 데이터 분석",
-     "org": "충청남도",
-     "amount": 170090909,
-     "openedAt": "2024-06-10 18:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 149680000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240519827",
-     "title": "도정 현안 정책지원 빅데이터 분석 용역",
-     "org": "충청북도",
-     "amount": 136363636,
-     "openedAt": "2024-05-28 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 120000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240333691",
-     "title": "2024년 산림빅데이터 플랫폼 데이터 기반 분석과제 수행",
-     "org": "한국임업진흥원",
-     "amount": 272727273,
-     "openedAt": "2024-04-18 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 240000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240310267",
-     "title": "2024년 평택시 빅데이터 분석사업 용역",
-     "org": "경기도 평택시",
-     "amount": 143363636,
-     "openedAt": "2024-03-29 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 126160000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240114076",
-     "title": "2024년 경기도 데이터 분석 사업",
-     "org": "경기도",
-     "amount": 486363636,
-     "openedAt": "2024-02-05 18:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 428000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1168150463",
-     "name": "에쓰오씨소프트 주식회사",
-     "count": 2,
-     "share": 44
-    },
-    {
-     "bizno": "8318101057",
-     "name": "주식회사 신나는세상",
-     "count": 2,
-     "share": 28
-    },
-    {
-     "bizno": "6058626809",
-     "name": "주식회사 단비",
-     "count": 1,
-     "share": 26
-    },
-    {
-     "bizno": "7548800411",
-     "name": "주식회사 제로투원파트너스",
-     "count": 1,
-     "share": 10
-    },
-    {
-     "bizno": "1058636092",
-     "name": "(주)오픈메이트",
-     "count": 1,
-     "share": 65
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1168150463",
-     "name": "에쓰오씨소프트 주식회사",
-     "count": 10
-    },
-    {
-     "bizno": "1058636092",
-     "name": "(주)오픈메이트",
-     "count": 10
-    },
-    {
-     "bizno": "2698101043",
-     "name": "바탕에비뉴 주식회사",
-     "count": 9
-    },
-    {
-     "bizno": "1198682412",
-     "name": "주식회사 선도소프트",
-     "count": 8
-    },
-    {
-     "bizno": "8318101057",
-     "name": "주식회사 신나는세상",
-     "count": 8
-    },
-    {
-     "bizno": "1058786298",
-     "name": "주식회사씨에스리",
-     "count": 8
-    },
-    {
-     "bizno": "8988700198",
-     "name": "주식회사 에스피파트너스",
-     "count": 7
-    },
-    {
-     "bizno": "7548800411",
-     "name": "주식회사 제로투원파트너스",
-     "count": 5
-    },
-    {
-     "bizno": "2118698485",
-     "name": "(주)와이즈넛",
-     "count": 5
-    },
-    {
-     "bizno": "3778801154",
-     "name": "(주)알라딘시스템",
-     "count": 4
-    },
-    {
-     "bizno": "5028172988",
-     "name": "주식회사 더아이엠씨",
-     "count": 4
-    },
-    {
-     "bizno": "7958700977",
-     "name": "주식회사 하이퍼로직",
-     "count": 3
-    },
-    {
-     "bizno": "1148686878",
-     "name": "주식회사 이노포스트",
-     "count": 3
-    },
-    {
-     "bizno": "5518101016",
-     "name": "주식회사 로다아이티",
-     "count": 3
-    },
-    {
-     "bizno": "8568700160",
-     "name": "주식회사 핀인사이트",
-     "count": 3
-    },
-    {
-     "bizno": "2158649123",
-     "name": "주식회사 와이디엔에스",
-     "count": 3
-    },
-    {
-     "bizno": "2208729316",
-     "name": "넥스엔정보기술 주식회사",
-     "count": 3
-    },
-    {
-     "bizno": "1048188364",
-     "name": "(주)웨슬리퀘스트",
-     "count": 3
-    },
-    {
-     "bizno": "5348800350",
-     "name": "주식회사 피타그래프",
-     "count": 2
-    },
-    {
-     "bizno": "5758602791",
-     "name": "코데이터솔루션 주식회사",
-     "count": 2
     }
    ]
   },
@@ -209831,6 +209861,672 @@
    ]
   },
   {
+   "bizno": "3068112489",
+   "name": "대신네트웍스 주식회사",
+   "ceo": "황장성",
+   "stats": {
+    "bids": 30,
+    "wins": 15,
+    "wonAmount": 7098761720,
+    "contractCount": 12,
+    "firstBidAmount": 724814000,
+    "firstBidCount": 3,
+    "unpricedCount": 0,
+    "partners": 5,
+    "lastAt": "2026-12-15 18:00:00"
+   },
+   "basic": {
+    "opened": "1991-07-23",
+    "region": "대전광역시 서구",
+    "address": "대전광역시 서구 둔산대로117번길 83-0 4층 (만년동, 드림빌딩)",
+    "employees": 80,
+    "homepage": "www.dsnw.net",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 117
+    },
+    {
+     "ym": "202511",
+     "cnt": 117
+    },
+    {
+     "ym": "202512",
+     "cnt": 118
+    },
+    {
+     "ym": "202601",
+     "cnt": 116
+    },
+    {
+     "ym": "202602",
+     "cnt": 115
+    },
+    {
+     "ym": "202603",
+     "cnt": 115
+    },
+    {
+     "ym": "202604",
+     "cnt": 118
+    },
+    {
+     "ym": "202605",
+     "cnt": 116
+    },
+    {
+     "ym": "202606",
+     "cnt": 116
+    },
+    {
+     "ym": "202607",
+     "cnt": 117
+    },
+    {
+     "ym": "202608",
+     "cnt": 113
+    },
+    {
+     "ym": "202609",
+     "cnt": 117
+    },
+    {
+     "ym": "202610",
+     "cnt": 120
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01872446",
+     "title": "2027년 충청남도 민간데이터 구매 사업",
+     "org": "충청남도",
+     "amount": 1000000000,
+     "openedAt": "2026-12-15 18:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01666888",
+     "title": "인터넷 전화(IPT) 시스템 구축 용역",
+     "org": "한국조폐공사",
+     "amount": 625454545,
+     "openedAt": "2026-09-15 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 571040000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 571040000
+    },
+    {
+     "id": "R26BK01606534",
+     "title": "소량핵물질 계량관리시스템 유지관리 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 133636364,
+     "openedAt": "2026-07-22 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 142457700,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01544161",
+     "title": "2026년 충청남도 데이터 분석 사업",
+     "org": "충청남도",
+     "amount": 171000000,
+     "openedAt": "2026-06-08 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 169290000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 70,
+     "contractAmount": 118503000
+    },
+    {
+     "id": "R26BK01487003",
+     "title": "2026년도 민간데이터 적재 및 활용 용역",
+     "org": "대전광역시",
+     "amount": 454545455,
+     "openedAt": "2026-05-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 495000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 70,
+     "contractAmount": 346500000
+    },
+    {
+     "id": "R26BK01479663",
+     "title": "충남형 데이터 통합 시각화 대시보드 Insight 충남 구축 사업",
+     "org": "충청남도",
+     "amount": 255636364,
+     "openedAt": "2026-05-04 17:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 49,
+     "contractAmount": 136410120
+    },
+    {
+     "id": "R26BK01446770",
+     "title": "국가유산 방재정보 통합시스템 고도화",
+     "org": "국가유산청",
+     "amount": 309090909,
+     "openedAt": "2026-05-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 336600000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01373622",
+     "title": "민간데이터 구매 및 활용(장기1차)",
+     "org": "부산광역시",
+     "amount": 1263636364,
+     "openedAt": "2026-03-25 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 1153700000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01271910",
+     "title": "2026년 정보시스템 통합유지관리 용역",
+     "org": "대전광역시 시설관리공단",
+     "amount": 116956364,
+     "openedAt": "2026-02-03 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 117744000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01200857",
+     "title": "2026년 충청남도 민간데이터 구매 사업",
+     "org": "충청남도",
+     "amount": 1000000000,
+     "openedAt": "2025-12-24 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1078000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1078000000
+    },
+    {
+     "id": "R25BK01121408",
+     "title": "2026-2027년 정보시스템 통합유지보수 용역",
+     "org": "대전광역시 서구",
+     "amount": 481382727,
+     "openedAt": "2025-12-03 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 444797640,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 445239000
+    },
+    {
+     "id": "R25BK00976582",
+     "title": "참여자관리(모집)시스템 인프라 운영 및 유지관리",
+     "org": "재단법인한국보건의료정보원",
+     "amount": 347272727,
+     "openedAt": "2025-09-17 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 374360000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00776567",
+     "title": "25년-26년 가축위생방역지원본부 전산인프라 유지보수 사업",
+     "org": "가축위생방역지원본부",
+     "amount": 304704545,
+     "openedAt": "2025-05-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 328900000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00821823",
+     "title": "25년-26년 정보시스템 소프트웨어 유지보수 사업",
+     "org": "가축위생방역지원본부",
+     "amount": 276363636,
+     "openedAt": "2025-05-02 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 299288000,
+     "rate": 99.444,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 299288000
+    },
+    {
+     "id": "R25BK00790587",
+     "title": "한국조세재정연구원 정보시스템 통합유지관리 사업(긴급)",
+     "org": "한국조세재정연구원",
+     "amount": 800909091,
+     "openedAt": "2025-04-30 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 810520000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 810520000
+    },
+    {
+     "id": "R25BK00555106",
+     "title": "2025년~2026년 재난안전상황관리시스템 통합유지보수 용역",
+     "org": "세종특별자치시",
+     "amount": 677540909,
+     "openedAt": "2025-01-23 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 685670000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 622863000
+    },
+    {
+     "id": "20241120304",
+     "title": "2025년 천안시 빅데이터 플랫폼 유지관리 및 분석사업 용역",
+     "org": "충청남도 천안시",
+     "amount": 330000000,
+     "openedAt": "2024-12-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 344850000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241114708",
+     "title": "세종시 도서관 ICT 통합정보시스템 유지관리 용역",
+     "org": "세종특별자치시",
+     "amount": 788791818,
+     "openedAt": "2024-12-10 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 822899000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 822899000
+    },
+    {
+     "id": "20241209813",
+     "title": "2025년 세종시 빅데이터 플랫폼 통합운영관리 사업",
+     "org": "세종특별자치시",
+     "amount": 999981818,
+     "openedAt": "2024-12-10 15:10:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1078000000,
+     "rate": 99.492,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1078000000
+    },
+    {
+     "id": "20241108167",
+     "title": "2025~2026년 전라남도 정보시스템 통합유지관리 용역",
+     "org": "전남광주통합특별시 무안청사",
+     "amount": 1948352727,
+     "openedAt": "2024-12-10 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 40,
+     "contractAmount": 769499600
+    },
+    {
+     "id": "20240242319",
+     "title": "2024년 스마트시티 챌린지 시스템 유지보수 용역",
+     "org": "대전광역시",
+     "amount": 787900000,
+     "openedAt": "2024-04-02 16:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 842422680,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240313071",
+     "title": "2024년 전산인프라 운영·유지보수 사업",
+     "org": "가축위생방역지원본부",
+     "amount": 176363636,
+     "openedAt": "2024-04-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 183737400,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240227590",
+     "title": "정보시스템 통합 유지관리 용역",
+     "org": "대전교통공사",
+     "amount": 1013310909,
+     "openedAt": "2024-04-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1048870000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240117130",
+     "title": "24~25년 정보시스템 통합유지관리",
+     "org": "한국소비자원",
+     "amount": 1922883636,
+     "openedAt": "2024-02-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 2047486000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240204267",
+     "title": "2024년 숲길종합정보시스템 유지·관리 용역",
+     "org": "한국등산트레킹지원센터",
+     "amount": 90909091,
+     "openedAt": "2024-02-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 92100000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240130594",
+     "title": "2024년 통합행정시스템 유지보수 사업",
+     "org": "가축위생방역지원본부",
+     "amount": 85454545,
+     "openedAt": "2024-02-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 92070000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240107268",
+     "title": "2024년 천안시 빅데이터 플랫폼 유지관리 및 분석사업 용역",
+     "org": "충청남도 천안시",
+     "amount": 409090909,
+     "openedAt": "2024-01-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 427499600,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231224164",
+     "title": "2024~2025년 전산실 정보시스템 통합 유지관리용역",
+     "org": "충청남도 공주시",
+     "amount": 592727273,
+     "openedAt": "2024-01-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 576459280,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231234971",
+     "title": "2024년 세종시 빅데이터 플랫폼 통합운영관리 사업",
+     "org": "세종특별자치시",
+     "amount": 477127273,
+     "openedAt": "2023-12-20 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 515000000,
+     "rate": 98.125,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231207284",
+     "title": "2024년 국가유산 방재정보 통합시스템 운영 및 유지관리 용역",
+     "org": "문화재청",
+     "amount": 210909091,
+     "openedAt": "2023-12-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 223416000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "3778801154",
+     "name": "(주)알라딘시스템",
+     "count": 1,
+     "share": 30
+    },
+    {
+     "bizno": "3228702156",
+     "name": "디에스에스아이 주식회사",
+     "count": 1,
+     "share": 30
+    },
+    {
+     "bizno": "8988700198",
+     "name": "주식회사 에스피파트너스",
+     "count": 1,
+     "share": 51
+    },
+    {
+     "bizno": "4108122404",
+     "name": "(주)가민정보시스템",
+     "count": 1,
+     "share": 10
+    },
+    {
+     "bizno": "2288105280",
+     "name": "주식회사 유큐브",
+     "count": 1,
+     "share": 50
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "3148125419",
+     "name": "(주)연무기술",
+     "count": 5
+    },
+    {
+     "bizno": "5158150035",
+     "name": "주식회사 더원테크",
+     "count": 3
+    },
+    {
+     "bizno": "5758602791",
+     "name": "코데이터솔루션 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "4038147256",
+     "name": "근남정보기술 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "3058143806",
+     "name": "주식회사 세이정보기술",
+     "count": 2
+    },
+    {
+     "bizno": "6918100014",
+     "name": "에스큐앤티 주식회사(SQ&T Inc.)",
+     "count": 2
+    },
+    {
+     "bizno": "2148770450",
+     "name": "주식회사 아리시스",
+     "count": 1
+    },
+    {
+     "bizno": "1198656476",
+     "name": "주식회사 엠스텍",
+     "count": 1
+    },
+    {
+     "bizno": "8958602017",
+     "name": "주식회사 에이펙스플",
+     "count": 1
+    },
+    {
+     "bizno": "2748700392",
+     "name": "주식회사 코드빌",
+     "count": 1
+    },
+    {
+     "bizno": "1168170775",
+     "name": "주식회사 솔리데오",
+     "count": 1
+    },
+    {
+     "bizno": "5518101016",
+     "name": "주식회사 로다아이티",
+     "count": 1
+    },
+    {
+     "bizno": "3218802811",
+     "name": "임포트 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6178612287",
+     "name": "주식회사 비전아이티",
+     "count": 1
+    },
+    {
+     "bizno": "1198682412",
+     "name": "주식회사 선도소프트",
+     "count": 1
+    },
+    {
+     "bizno": "7548800411",
+     "name": "주식회사 제로투원파트너스",
+     "count": 1
+    },
+    {
+     "bizno": "2698101043",
+     "name": "바탕에비뉴 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1058636092",
+     "name": "(주)오픈메이트",
+     "count": 1
+    },
+    {
+     "bizno": "3148122746",
+     "name": "(주)두드림정보",
+     "count": 1
+    },
+    {
+     "bizno": "1208654987",
+     "name": "(주)버츄얼드림",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1348143368",
    "name": "주식회사 디피엔",
    "ceo": "유선영",
@@ -223365,657 +224061,6 @@
     {
      "bizno": "7638101040",
      "name": "주식회사 제논",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "3068112489",
-   "name": "대신네트웍스 주식회사",
-   "ceo": "황장성",
-   "stats": {
-    "bids": 29,
-    "wins": 15,
-    "wonAmount": 7098761720,
-    "contractCount": 12,
-    "firstBidAmount": 724814000,
-    "firstBidCount": 3,
-    "unpricedCount": 0,
-    "partners": 5,
-    "lastAt": "2026-09-15 11:00:00"
-   },
-   "basic": {
-    "opened": "1991-07-23",
-    "region": "대전광역시 서구",
-    "address": "대전광역시 서구 둔산대로117번길 83-0 4층 (만년동, 드림빌딩)",
-    "employees": 80,
-    "homepage": "www.dsnw.net",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 117
-    },
-    {
-     "ym": "202511",
-     "cnt": 117
-    },
-    {
-     "ym": "202512",
-     "cnt": 118
-    },
-    {
-     "ym": "202601",
-     "cnt": 116
-    },
-    {
-     "ym": "202602",
-     "cnt": 115
-    },
-    {
-     "ym": "202603",
-     "cnt": 115
-    },
-    {
-     "ym": "202604",
-     "cnt": 118
-    },
-    {
-     "ym": "202605",
-     "cnt": 116
-    },
-    {
-     "ym": "202606",
-     "cnt": 116
-    },
-    {
-     "ym": "202607",
-     "cnt": 117
-    },
-    {
-     "ym": "202608",
-     "cnt": 113
-    },
-    {
-     "ym": "202609",
-     "cnt": 117
-    },
-    {
-     "ym": "202610",
-     "cnt": 120
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01666888",
-     "title": "인터넷 전화(IPT) 시스템 구축 용역",
-     "org": "한국조폐공사",
-     "amount": 625454545,
-     "openedAt": "2026-09-15 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 571040000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 571040000
-    },
-    {
-     "id": "R26BK01606534",
-     "title": "소량핵물질 계량관리시스템 유지관리 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 133636364,
-     "openedAt": "2026-07-22 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 142457700,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01544161",
-     "title": "2026년 충청남도 데이터 분석 사업",
-     "org": "충청남도",
-     "amount": 171000000,
-     "openedAt": "2026-06-08 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 169290000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 70,
-     "contractAmount": 118503000
-    },
-    {
-     "id": "R26BK01487003",
-     "title": "2026년도 민간데이터 적재 및 활용 용역",
-     "org": "대전광역시",
-     "amount": 454545455,
-     "openedAt": "2026-05-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 495000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 70,
-     "contractAmount": 346500000
-    },
-    {
-     "id": "R26BK01479663",
-     "title": "충남형 데이터 통합 시각화 대시보드 Insight 충남 구축 사업",
-     "org": "충청남도",
-     "amount": 255636364,
-     "openedAt": "2026-05-04 17:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 49,
-     "contractAmount": 136410120
-    },
-    {
-     "id": "R26BK01446770",
-     "title": "국가유산 방재정보 통합시스템 고도화",
-     "org": "국가유산청",
-     "amount": 309090909,
-     "openedAt": "2026-05-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 336600000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01373622",
-     "title": "민간데이터 구매 및 활용(장기1차)",
-     "org": "부산광역시",
-     "amount": 1263636364,
-     "openedAt": "2026-03-25 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 1153700000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01271910",
-     "title": "2026년 정보시스템 통합유지관리 용역",
-     "org": "대전광역시 시설관리공단",
-     "amount": 116956364,
-     "openedAt": "2026-02-03 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 117744000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01200857",
-     "title": "2026년 충청남도 민간데이터 구매 사업",
-     "org": "충청남도",
-     "amount": 1000000000,
-     "openedAt": "2025-12-24 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1078000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1078000000
-    },
-    {
-     "id": "R25BK01121408",
-     "title": "2026-2027년 정보시스템 통합유지보수 용역",
-     "org": "대전광역시 서구",
-     "amount": 481382727,
-     "openedAt": "2025-12-03 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 444797640,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 445239000
-    },
-    {
-     "id": "R25BK00976582",
-     "title": "참여자관리(모집)시스템 인프라 운영 및 유지관리",
-     "org": "재단법인한국보건의료정보원",
-     "amount": 347272727,
-     "openedAt": "2025-09-17 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 374360000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00776567",
-     "title": "25년-26년 가축위생방역지원본부 전산인프라 유지보수 사업",
-     "org": "가축위생방역지원본부",
-     "amount": 304704545,
-     "openedAt": "2025-05-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 328900000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00821823",
-     "title": "25년-26년 정보시스템 소프트웨어 유지보수 사업",
-     "org": "가축위생방역지원본부",
-     "amount": 276363636,
-     "openedAt": "2025-05-02 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 299288000,
-     "rate": 99.444,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 299288000
-    },
-    {
-     "id": "R25BK00790587",
-     "title": "한국조세재정연구원 정보시스템 통합유지관리 사업(긴급)",
-     "org": "한국조세재정연구원",
-     "amount": 800909091,
-     "openedAt": "2025-04-30 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 810520000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 810520000
-    },
-    {
-     "id": "R25BK00555106",
-     "title": "2025년~2026년 재난안전상황관리시스템 통합유지보수 용역",
-     "org": "세종특별자치시",
-     "amount": 677540909,
-     "openedAt": "2025-01-23 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 685670000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 622863000
-    },
-    {
-     "id": "20241120304",
-     "title": "2025년 천안시 빅데이터 플랫폼 유지관리 및 분석사업 용역",
-     "org": "충청남도 천안시",
-     "amount": 330000000,
-     "openedAt": "2024-12-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 344850000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241114708",
-     "title": "세종시 도서관 ICT 통합정보시스템 유지관리 용역",
-     "org": "세종특별자치시",
-     "amount": 788791818,
-     "openedAt": "2024-12-10 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 822899000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 822899000
-    },
-    {
-     "id": "20241209813",
-     "title": "2025년 세종시 빅데이터 플랫폼 통합운영관리 사업",
-     "org": "세종특별자치시",
-     "amount": 999981818,
-     "openedAt": "2024-12-10 15:10:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1078000000,
-     "rate": 99.492,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1078000000
-    },
-    {
-     "id": "20241108167",
-     "title": "2025~2026년 전라남도 정보시스템 통합유지관리 용역",
-     "org": "전남광주통합특별시 무안청사",
-     "amount": 1948352727,
-     "openedAt": "2024-12-10 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 40,
-     "contractAmount": 769499600
-    },
-    {
-     "id": "20240242319",
-     "title": "2024년 스마트시티 챌린지 시스템 유지보수 용역",
-     "org": "대전광역시",
-     "amount": 787900000,
-     "openedAt": "2024-04-02 16:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 842422680,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240313071",
-     "title": "2024년 전산인프라 운영·유지보수 사업",
-     "org": "가축위생방역지원본부",
-     "amount": 176363636,
-     "openedAt": "2024-04-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 183737400,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240227590",
-     "title": "정보시스템 통합 유지관리 용역",
-     "org": "대전교통공사",
-     "amount": 1013310909,
-     "openedAt": "2024-04-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1048870000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240117130",
-     "title": "24~25년 정보시스템 통합유지관리",
-     "org": "한국소비자원",
-     "amount": 1922883636,
-     "openedAt": "2024-02-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 2047486000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240204267",
-     "title": "2024년 숲길종합정보시스템 유지·관리 용역",
-     "org": "한국등산트레킹지원센터",
-     "amount": 90909091,
-     "openedAt": "2024-02-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 92100000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240130594",
-     "title": "2024년 통합행정시스템 유지보수 사업",
-     "org": "가축위생방역지원본부",
-     "amount": 85454545,
-     "openedAt": "2024-02-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 92070000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240107268",
-     "title": "2024년 천안시 빅데이터 플랫폼 유지관리 및 분석사업 용역",
-     "org": "충청남도 천안시",
-     "amount": 409090909,
-     "openedAt": "2024-01-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 427499600,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231224164",
-     "title": "2024~2025년 전산실 정보시스템 통합 유지관리용역",
-     "org": "충청남도 공주시",
-     "amount": 592727273,
-     "openedAt": "2024-01-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 576459280,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231234971",
-     "title": "2024년 세종시 빅데이터 플랫폼 통합운영관리 사업",
-     "org": "세종특별자치시",
-     "amount": 477127273,
-     "openedAt": "2023-12-20 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 515000000,
-     "rate": 98.125,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231207284",
-     "title": "2024년 국가유산 방재정보 통합시스템 운영 및 유지관리 용역",
-     "org": "문화재청",
-     "amount": 210909091,
-     "openedAt": "2023-12-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 223416000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "3778801154",
-     "name": "(주)알라딘시스템",
-     "count": 1,
-     "share": 30
-    },
-    {
-     "bizno": "3228702156",
-     "name": "디에스에스아이 주식회사",
-     "count": 1,
-     "share": 30
-    },
-    {
-     "bizno": "8988700198",
-     "name": "주식회사 에스피파트너스",
-     "count": 1,
-     "share": 51
-    },
-    {
-     "bizno": "4108122404",
-     "name": "(주)가민정보시스템",
-     "count": 1,
-     "share": 10
-    },
-    {
-     "bizno": "2288105280",
-     "name": "주식회사 유큐브",
-     "count": 1,
-     "share": 50
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "3148125419",
-     "name": "(주)연무기술",
-     "count": 5
-    },
-    {
-     "bizno": "5758602791",
-     "name": "코데이터솔루션 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "4038147256",
-     "name": "근남정보기술 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "5158150035",
-     "name": "주식회사 더원테크",
-     "count": 2
-    },
-    {
-     "bizno": "3058143806",
-     "name": "주식회사 세이정보기술",
-     "count": 2
-    },
-    {
-     "bizno": "6918100014",
-     "name": "에스큐앤티 주식회사(SQ&T Inc.)",
-     "count": 2
-    },
-    {
-     "bizno": "2148770450",
-     "name": "주식회사 아리시스",
-     "count": 1
-    },
-    {
-     "bizno": "1198656476",
-     "name": "주식회사 엠스텍",
-     "count": 1
-    },
-    {
-     "bizno": "8958602017",
-     "name": "주식회사 에이펙스플",
-     "count": 1
-    },
-    {
-     "bizno": "2748700392",
-     "name": "주식회사 코드빌",
-     "count": 1
-    },
-    {
-     "bizno": "1168170775",
-     "name": "주식회사 솔리데오",
-     "count": 1
-    },
-    {
-     "bizno": "5518101016",
-     "name": "주식회사 로다아이티",
-     "count": 1
-    },
-    {
-     "bizno": "3218802811",
-     "name": "임포트 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6178612287",
-     "name": "주식회사 비전아이티",
-     "count": 1
-    },
-    {
-     "bizno": "1198682412",
-     "name": "주식회사 선도소프트",
-     "count": 1
-    },
-    {
-     "bizno": "7548800411",
-     "name": "주식회사 제로투원파트너스",
-     "count": 1
-    },
-    {
-     "bizno": "2698101043",
-     "name": "바탕에비뉴 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1058636092",
-     "name": "(주)오픈메이트",
-     "count": 1
-    },
-    {
-     "bizno": "3148122746",
-     "name": "(주)두드림정보",
-     "count": 1
-    },
-    {
-     "bizno": "1208654987",
-     "name": "(주)버츄얼드림",
      "count": 1
     }
    ]
@@ -843711,7 +843756,56 @@
     "kinds": "물품,일반용역,용역"
    },
    "industries": [],
-   "nps": [],
+   "nps": [
+    {
+     "ym": "202511",
+     "cnt": 47
+    },
+    {
+     "ym": "202512",
+     "cnt": 47
+    },
+    {
+     "ym": "202601",
+     "cnt": 43
+    },
+    {
+     "ym": "202602",
+     "cnt": 39
+    },
+    {
+     "ym": "202603",
+     "cnt": 30
+    },
+    {
+     "ym": "202604",
+     "cnt": 28
+    },
+    {
+     "ym": "202605",
+     "cnt": 30
+    },
+    {
+     "ym": "202606",
+     "cnt": 30
+    },
+    {
+     "ym": "202607",
+     "cnt": 29
+    },
+    {
+     "ym": "202608",
+     "cnt": 29
+    },
+    {
+     "ym": "202609",
+     "cnt": 29
+    },
+    {
+     "ym": "202610",
+     "cnt": 26
+    }
+   ],
    "dart": [],
    "history": [
     {
