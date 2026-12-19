@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T06:31:08.923Z",
+ "updatedAt": "2026-12-19T12:51:33.132Z",
  "source": "조달청 나라장터 낙찰정보·계약정보서비스",
  "items": [
   {
@@ -53,7 +53,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.459Z"
+   "checkedAt": "2026-12-19T12:51:31.971Z"
   },
   {
    "id": "R26BK01885976",
@@ -131,7 +131,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.511Z"
+   "checkedAt": "2026-12-19T12:51:31.987Z"
   },
   {
    "id": "R26BK01885596",
@@ -185,7 +185,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.666Z"
+   "checkedAt": "2026-12-19T12:51:32.113Z"
   },
   {
    "id": "R26BK01911021",
@@ -256,7 +256,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.307Z"
+   "checkedAt": "2026-12-19T12:51:31.866Z"
   },
   {
    "id": "R26BK01912820",
@@ -277,9 +277,53 @@
    ],
    "reNotice": false,
    "regions": [],
-   "status": "개찰 전",
-   "final": false,
-   "checkedAt": "2026-12-19T06:30:57.116Z"
+   "status": "개찰완료",
+   "final": true,
+   "checkedAt": "2026-12-19T12:51:32.001Z",
+   "openedAt": "2026-12-18 16:00:00",
+   "participants": 1,
+   "note": "",
+   "openingKey": "1/0/0",
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "한국토코넷(주)",
+     "bizno": "2038128023",
+     "ceo": "이준석",
+     "amount": 59000000,
+     "rate": 99.712,
+     "note": "정상"
+    }
+   ],
+   "winner": {
+    "name": "한국토코넷(주)",
+    "bizno": "2038128023",
+    "ceo": "이준석",
+    "amount": 59000000,
+    "rate": 99.712,
+    "date": "2026-12-19"
+   },
+   "contract": {
+    "no": "R26TE21141488",
+    "name": "2027년 국가수문자료 품질관리시스템 유지보수",
+    "date": null,
+    "amount": 59000000,
+    "thisYear": 59000000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "재공고입찰등과 수의계약",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02580162&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "한국토코넷(주)",
+      "ceo": "이준석",
+      "share": 100,
+      "bizno": "2038128023"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01909266",
@@ -372,7 +416,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:58.632Z"
+   "checkedAt": "2026-12-19T12:51:31.541Z"
   },
   {
    "id": "R26BK01902938",
@@ -487,7 +531,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:58.254Z"
+   "checkedAt": "2026-12-19T12:51:31.548Z"
   },
   {
    "id": "R26BK01884358",
@@ -947,7 +991,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:58.265Z"
+   "checkedAt": "2026-12-19T12:51:31.569Z"
   },
   {
    "id": "R26BK01903962",
@@ -976,7 +1020,7 @@
    ],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:58.466Z"
+   "checkedAt": "2026-12-19T12:51:31.703Z"
   },
   {
    "id": "R26BK01910539",
@@ -1038,7 +1082,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.721Z"
+   "checkedAt": "2026-12-19T12:51:32.169Z"
   },
   {
    "id": "R26BK01884413",
@@ -1062,7 +1106,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.865Z"
+   "checkedAt": "2026-12-19T12:51:32.300Z"
   },
   {
    "id": "R26BK01909570",
@@ -1568,7 +1612,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:57.328Z"
+   "checkedAt": "2026-12-19T12:51:31.548Z"
   },
   {
    "id": "R26BK01895184",
@@ -2032,7 +2076,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:58.836Z"
+   "checkedAt": "2026-12-19T12:51:31.690Z"
   },
   {
    "id": "R26BK01886389",
@@ -2055,7 +2099,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.253Z"
+   "checkedAt": "2026-12-19T12:51:31.831Z"
   },
   {
    "id": "R26BK01886348",
@@ -2078,7 +2122,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.260Z"
+   "checkedAt": "2026-12-19T12:51:31.832Z"
   },
   {
    "id": "R26BK01886216",
@@ -2103,7 +2147,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.293Z"
+   "checkedAt": "2026-12-19T12:51:31.844Z"
   },
   {
    "id": "R26BK01885905",
@@ -2126,7 +2170,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.464Z"
+   "checkedAt": "2026-12-19T12:51:31.970Z"
   },
   {
    "id": "R26BK01885491",
@@ -2149,7 +2193,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.512Z"
+   "checkedAt": "2026-12-19T12:51:32.028Z"
   },
   {
    "id": "R26BK01884324",
@@ -2172,7 +2216,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.871Z"
+   "checkedAt": "2026-12-19T12:51:32.279Z"
   },
   {
    "id": "R26BK01884210",
@@ -2195,7 +2239,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.873Z"
+   "checkedAt": "2026-12-19T12:51:32.281Z"
   },
   {
    "id": "R26BK01884082",
@@ -2219,7 +2263,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.926Z"
+   "checkedAt": "2026-12-19T12:51:32.307Z"
   },
   {
    "id": "R26BK01882865",
@@ -2243,7 +2287,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.078Z"
+   "checkedAt": "2026-12-19T12:51:32.418Z"
   },
   {
    "id": "R26BK01881450",
@@ -2267,7 +2311,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.131Z"
+   "checkedAt": "2026-12-19T12:51:32.484Z"
   },
   {
    "id": "R26BK01881427",
@@ -2292,7 +2336,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.142Z"
+   "checkedAt": "2026-12-19T12:51:32.483Z"
   },
   {
    "id": "R26BK01880109",
@@ -2316,7 +2360,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.555Z"
+   "checkedAt": "2026-12-19T12:51:32.842Z"
   },
   {
    "id": "R26BK01876874",
@@ -6807,7 +6851,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.496Z"
+   "checkedAt": "2026-12-19T12:51:32.703Z"
   },
   {
    "id": "R26BK01879596",
@@ -6832,7 +6876,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.703Z"
+   "checkedAt": "2026-12-19T12:51:32.865Z"
   },
   {
    "id": "R26BK01872104",
@@ -7809,7 +7853,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.897Z"
+   "checkedAt": "2026-12-19T12:51:32.986Z"
   },
   {
    "id": "R26BK01872786",
@@ -8001,7 +8045,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.292Z"
+   "checkedAt": "2026-12-19T12:51:32.562Z"
   },
   {
    "id": "R26BK01859608",
@@ -8079,7 +8123,7 @@
    ],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.695Z"
+   "checkedAt": "2026-12-19T12:51:32.844Z"
   },
   {
    "id": "R26BK01869441",
@@ -8796,7 +8840,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.080Z"
+   "checkedAt": "2026-12-19T12:51:32.420Z"
   },
   {
    "id": "R26BK01881040",
@@ -10907,7 +10951,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.346Z"
+   "checkedAt": "2026-12-19T12:51:32.687Z"
   },
   {
    "id": "R26BK01880339",
@@ -10930,7 +10974,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.490Z"
+   "checkedAt": "2026-12-19T12:51:32.725Z"
   },
   {
    "id": "R26BK01880191",
@@ -10953,7 +10997,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.550Z"
+   "checkedAt": "2026-12-19T12:51:32.843Z"
   },
   {
    "id": "R26BK01873985",
@@ -13355,7 +13399,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.919Z"
+   "checkedAt": "2026-12-19T12:51:32.986Z"
   },
   {
    "id": "R26BK01874913",
@@ -15118,7 +15162,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:58.471Z"
+   "checkedAt": "2026-12-19T12:51:31.691Z"
   },
   {
    "id": "R26BK01888815",
@@ -19022,7 +19066,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.339Z"
+   "checkedAt": "2026-12-19T12:51:32.666Z"
   },
   {
    "id": "R26BK01872333",
@@ -988561,7 +988605,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.766Z"
+   "checkedAt": "2026-12-19T12:51:33.004Z"
   },
   {
    "id": "R26BK01873476",
@@ -988605,7 +988649,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.079Z"
+   "checkedAt": "2026-12-19T12:51:32.464Z"
   },
   {
    "id": "R26BK01881337",
@@ -988629,7 +988673,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.284Z"
+   "checkedAt": "2026-12-19T12:51:32.666Z"
   },
   {
    "id": "R26BK01842910",
@@ -988698,7 +988742,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.283Z"
+   "checkedAt": "2026-12-19T12:51:32.562Z"
   },
   {
    "id": "R26BK01885475",
@@ -988720,7 +988764,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.659Z"
+   "checkedAt": "2026-12-19T12:51:32.133Z"
   },
   {
    "id": "R26BK01886487",
@@ -988743,7 +988787,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.046Z"
+   "checkedAt": "2026-12-19T12:51:31.706Z"
   },
   {
    "id": "R26BK01884985",
@@ -988766,7 +988810,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.670Z"
+   "checkedAt": "2026-12-19T12:51:32.124Z"
   },
   {
    "id": "R26BK01884750",
@@ -988788,7 +988832,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.719Z"
+   "checkedAt": "2026-12-19T12:51:32.142Z"
   },
   {
    "id": "R26BK01883777",
@@ -988812,7 +988856,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:30:59.929Z"
+   "checkedAt": "2026-12-19T12:51:32.308Z"
   },
   {
    "id": "R26BK01879214",
@@ -988835,7 +988879,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-19T06:31:00.756Z"
+   "checkedAt": "2026-12-19T12:51:32.865Z"
   }
  ]
 }

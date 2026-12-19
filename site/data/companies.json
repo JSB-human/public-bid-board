@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T06:31:35.242Z",
+ "updatedAt": "2026-12-19T12:51:47.860Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -252572,6 +252572,574 @@
    ]
   },
   {
+   "bizno": "2038128023",
+   "name": "한국토코넷(주)",
+   "ceo": "이준석",
+   "stats": {
+    "bids": 25,
+    "wins": 24,
+    "wonAmount": 1847021000,
+    "contractCount": 10,
+    "firstBidAmount": 5115835000,
+    "firstBidCount": 12,
+    "unpricedCount": 2,
+    "partners": 7,
+    "lastAt": "2026-12-18 16:00:00"
+   },
+   "basic": {
+    "opened": "1999-01-25",
+    "region": "서울특별시 중구",
+    "address": "서울특별시 중구 동호로18길 9 (신당동, 지산타운 1층 101호)",
+    "employees": 30,
+    "homepage": "",
+    "kinds": "물품,외자,일반용역,용역,공사"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 4
+    },
+    {
+     "ym": "202511",
+     "cnt": 4
+    },
+    {
+     "ym": "202512",
+     "cnt": 4
+    },
+    {
+     "ym": "202601",
+     "cnt": 4
+    },
+    {
+     "ym": "202602",
+     "cnt": 4
+    },
+    {
+     "ym": "202603",
+     "cnt": 4
+    },
+    {
+     "ym": "202604",
+     "cnt": 4
+    },
+    {
+     "ym": "202605",
+     "cnt": 4
+    },
+    {
+     "ym": "202606",
+     "cnt": 4
+    },
+    {
+     "ym": "202607",
+     "cnt": 4
+    },
+    {
+     "ym": "202608",
+     "cnt": 3
+    },
+    {
+     "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01912820",
+     "title": "2027년 국가수문자료 품질관리시스템 유지보수",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 55454545,
+     "openedAt": "2026-12-18 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 59000000,
+     "rate": 99.712,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 59000000
+    },
+    {
+     "id": "R26BK01875652",
+     "title": "2027년 AI홍수예보시스템 유지보수",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 636363636,
+     "openedAt": "2026-12-07 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 686000000,
+     "rate": 99.492,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01847760",
+     "title": "2027년 한강권역 자동통보시스템 유지보수",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 30000000,
+     "openedAt": "2026-12-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01643007",
+     "title": "AI 및 물리 기반 홍수예측모형 고도화(전산)",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 409090909,
+     "openedAt": "2026-09-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 445000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 77.78,
+     "contractAmount": 346121000
+    },
+    {
+     "id": "R26BK01691048",
+     "title": "2026년 통합홍수예보시스템 고도화 사업",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 1007716000,
+     "openedAt": "2026-08-24 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1086300000,
+     "rate": 99.998,
+     "won": true,
+     "role": "주계약업체",
+     "share": 36.5,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01505366",
+     "title": "금강홍수통제소 홈페이지 개선 사업",
+     "org": "기후에너지환경부 금강홍수통제소",
+     "amount": 136363636,
+     "openedAt": "2026-05-27 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 145000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01254110",
+     "title": "2026년 홍수정보시스템 유지보수",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 218181818,
+     "openedAt": "2026-01-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 238000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 77.08,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01214978",
+     "title": "2026년 AI홍수예보시스템 유지보수 용역",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 636363636,
+     "openedAt": "2026-01-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 670000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01252494",
+     "title": "2026년 국가수문자료 품질관리시스템 유지보수",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 60000000,
+     "openedAt": "2025-12-30 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 64600000,
+     "rate": 99.845,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 64600000
+    },
+    {
+     "id": "R25BK01238192",
+     "title": "2026년 정보시스템 유지관리 용역",
+     "org": "기후에너지환경부 금강홍수통제소",
+     "amount": 222700000,
+     "openedAt": "2025-12-18 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 242520000,
+     "rate": 98.999,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 240000000
+    },
+    {
+     "id": "R25BK01234208",
+     "title": "2026년 자동통보시스템 유지관리 용역",
+     "org": "기후에너지환경부 금강홍수통제소",
+     "amount": 26240000,
+     "openedAt": "2025-12-18 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 27800000,
+     "rate": 96.313,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 27800000
+    },
+    {
+     "id": "R25BK01167504",
+     "title": "2026년 전산시스템 유지관리 용역",
+     "org": "기후에너지환경부 영산강홍수통제소",
+     "amount": 238080000,
+     "openedAt": "2025-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 46.07,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01181936",
+     "title": "영산강권역 AI 홍수예보 이중화 운영체계 구축",
+     "org": "기후에너지환경부 영산강홍수통제소",
+     "amount": 181363636,
+     "openedAt": "2025-11-27 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 196500000,
+     "rate": 99.996,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 196500000
+    },
+    {
+     "id": "R25BK01175872",
+     "title": "금강권역 AI홍수예보 이중화 운영체계 구축",
+     "org": "기후에너지환경부 금강홍수통제소",
+     "amount": 181363636,
+     "openedAt": "2025-11-25 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 196000000,
+     "rate": 99.74,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 196000000
+    },
+    {
+     "id": "R25BK01089815",
+     "title": "낙동강권역 AI홍수예보 이중화 운영체계 구축",
+     "org": "기후에너지환경부 낙동강홍수통제소",
+     "amount": 181363636,
+     "openedAt": "2025-10-17 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 196000000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 196000000
+    },
+    {
+     "id": "20241221667",
+     "title": "2025년도 물관리 정보시스템 유지관리 용역",
+     "org": "기후에너지환경부 낙동강홍수통제소",
+     "amount": 185700000,
+     "openedAt": "2024-12-17 13:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 30,
+     "contractAmount": null
+    },
+    {
+     "id": "20241227696",
+     "title": "2025년 정보시스템 유지관리용역",
+     "org": "기후에너지환경부 금강홍수통제소",
+     "amount": 133070000,
+     "openedAt": "2024-12-17 12:10:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 143400000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 130000000
+    },
+    {
+     "id": "20241206278",
+     "title": "AI 홍수예보 확대를 위한 전산체계 개발",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 363636364,
+     "openedAt": "2024-12-09 16:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 391000000,
+     "rate": 99.85,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 391000000
+    },
+    {
+     "id": "20241203198",
+     "title": "2025년 통합홍수예보시스템 유지보수 용역",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 607020000,
+     "openedAt": "2024-12-05 16:05:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 657700000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20240616341",
+     "title": "AI 홍수예보를 위한 홍수특보 발령 및 전파체계 개선",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 529454545,
+     "openedAt": "2024-06-17 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 573000000,
+     "rate": 99.883,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240335981",
+     "title": "2024년 통합홍수예보시스템(추가분) 유지보수 용역",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 185909091,
+     "openedAt": "2024-03-26 15:10:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 200410000,
+     "rate": 99.508,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231234321",
+     "title": "2024년 정보시스템 유지관리용역",
+     "org": "기후에너지환경부 금강홍수통제소",
+     "amount": 112890000,
+     "openedAt": "2023-12-20 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 121600000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231231582",
+     "title": "2024년 전산시스템 유지관리용역",
+     "org": "기후에너지환경부 영산강홍수통제소",
+     "amount": 121830000,
+     "openedAt": "2023-12-20 11:05:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 132000000,
+     "rate": 99.997,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231213819",
+     "title": "2024년 통합홍수예보시스템 유지보수 용역",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 429740000,
+     "openedAt": "2023-12-19 11:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 463000000,
+     "rate": 99.946,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231205922",
+     "title": "2024년 물관리정보유통시스템 유지보수",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 131818182,
+     "openedAt": "2023-12-11 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 142825000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1138611016",
+     "name": "티쓰리큐 주식회사",
+     "count": 1,
+     "share": 22
+    },
+    {
+     "bizno": "2158180361",
+     "name": "유정정보시스템(주)",
+     "count": 1,
+     "share": 21
+    },
+    {
+     "bizno": "5078114095",
+     "name": "주식회사 이코어",
+     "count": 1,
+     "share": 43
+    },
+    {
+     "bizno": "6988802496",
+     "name": "주식회사 와이즈플러스",
+     "count": 1,
+     "share": 23
+    },
+    {
+     "bizno": "1978101414",
+     "name": "주식회사 굿퍼스트정보기술",
+     "count": 1,
+     "share": 54
+    },
+    {
+     "bizno": "6098193120",
+     "name": "주식회사 아이웍스",
+     "count": 1,
+     "share": 40
+    },
+    {
+     "bizno": "7568700633",
+     "name": "주식회사 컴윌",
+     "count": 1,
+     "share": 30
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "5168103461",
+     "name": "주식회사 지넥스",
+     "count": 1
+    },
+    {
+     "bizno": "4638101723",
+     "name": "주식회사 데이타트렌드",
+     "count": 1
+    },
+    {
+     "bizno": "3358100429",
+     "name": "(주)지오넷",
+     "count": 1
+    },
+    {
+     "bizno": "3148182273",
+     "name": "주식회사 메이아이",
+     "count": 1
+    },
+    {
+     "bizno": "1148686878",
+     "name": "주식회사 이노포스트",
+     "count": 1
+    },
+    {
+     "bizno": "2498101729",
+     "name": "주식회사 푸투라소프트",
+     "count": 1
+    },
+    {
+     "bizno": "1058759753",
+     "name": "주식회사 디바이언스",
+     "count": 1
+    },
+    {
+     "bizno": "4098626273",
+     "name": "주식회사 이즈소프트",
+     "count": 1
+    },
+    {
+     "bizno": "8698802443",
+     "name": "주식회사 코리아커넥트",
+     "count": 1
+    },
+    {
+     "bizno": "2978801315",
+     "name": "주식회사 아이디알소프트",
+     "count": 1
+    },
+    {
+     "bizno": "3118126651",
+     "name": "주식회사 세이소프트",
+     "count": 1
+    },
+    {
+     "bizno": "4228101080",
+     "name": "옵소프트 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "4668601047",
+     "name": "주식회사 엔플럭스",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1238195245",
    "name": "주식회사 지오투정보기술",
    "ceo": "오정환",
@@ -267244,559 +267812,6 @@
      "bizno": "3108130526",
      "name": "주식회사에스마루",
      "count": 11
-    }
-   ]
-  },
-  {
-   "bizno": "2038128023",
-   "name": "한국토코넷(주)",
-   "ceo": "이준석",
-   "stats": {
-    "bids": 24,
-    "wins": 23,
-    "wonAmount": 1788021000,
-    "contractCount": 9,
-    "firstBidAmount": 5115835000,
-    "firstBidCount": 12,
-    "unpricedCount": 2,
-    "partners": 7,
-    "lastAt": "2026-12-07 15:01:00"
-   },
-   "basic": {
-    "opened": "1999-01-25",
-    "region": "서울특별시 중구",
-    "address": "서울특별시 중구 동호로18길 9 (신당동, 지산타운 1층 101호)",
-    "employees": 30,
-    "homepage": "",
-    "kinds": "물품,외자,일반용역,용역,공사"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 4
-    },
-    {
-     "ym": "202511",
-     "cnt": 4
-    },
-    {
-     "ym": "202512",
-     "cnt": 4
-    },
-    {
-     "ym": "202601",
-     "cnt": 4
-    },
-    {
-     "ym": "202602",
-     "cnt": 4
-    },
-    {
-     "ym": "202603",
-     "cnt": 4
-    },
-    {
-     "ym": "202604",
-     "cnt": 4
-    },
-    {
-     "ym": "202605",
-     "cnt": 4
-    },
-    {
-     "ym": "202606",
-     "cnt": 4
-    },
-    {
-     "ym": "202607",
-     "cnt": 4
-    },
-    {
-     "ym": "202608",
-     "cnt": 3
-    },
-    {
-     "ym": "202609",
-     "cnt": 4
-    },
-    {
-     "ym": "202610",
-     "cnt": 4
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01875652",
-     "title": "2027년 AI홍수예보시스템 유지보수",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 636363636,
-     "openedAt": "2026-12-07 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 686000000,
-     "rate": 99.492,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01847760",
-     "title": "2027년 한강권역 자동통보시스템 유지보수",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 30000000,
-     "openedAt": "2026-12-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01643007",
-     "title": "AI 및 물리 기반 홍수예측모형 고도화(전산)",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 409090909,
-     "openedAt": "2026-09-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 445000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 77.78,
-     "contractAmount": 346121000
-    },
-    {
-     "id": "R26BK01691048",
-     "title": "2026년 통합홍수예보시스템 고도화 사업",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 1007716000,
-     "openedAt": "2026-08-24 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1086300000,
-     "rate": 99.998,
-     "won": true,
-     "role": "주계약업체",
-     "share": 36.5,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01505366",
-     "title": "금강홍수통제소 홈페이지 개선 사업",
-     "org": "기후에너지환경부 금강홍수통제소",
-     "amount": 136363636,
-     "openedAt": "2026-05-27 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 145000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01254110",
-     "title": "2026년 홍수정보시스템 유지보수",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 218181818,
-     "openedAt": "2026-01-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 238000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 77.08,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01214978",
-     "title": "2026년 AI홍수예보시스템 유지보수 용역",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 636363636,
-     "openedAt": "2026-01-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 670000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01252494",
-     "title": "2026년 국가수문자료 품질관리시스템 유지보수",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 60000000,
-     "openedAt": "2025-12-30 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 64600000,
-     "rate": 99.845,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 64600000
-    },
-    {
-     "id": "R25BK01238192",
-     "title": "2026년 정보시스템 유지관리 용역",
-     "org": "기후에너지환경부 금강홍수통제소",
-     "amount": 222700000,
-     "openedAt": "2025-12-18 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 242520000,
-     "rate": 98.999,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 240000000
-    },
-    {
-     "id": "R25BK01234208",
-     "title": "2026년 자동통보시스템 유지관리 용역",
-     "org": "기후에너지환경부 금강홍수통제소",
-     "amount": 26240000,
-     "openedAt": "2025-12-18 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 27800000,
-     "rate": 96.313,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 27800000
-    },
-    {
-     "id": "R25BK01167504",
-     "title": "2026년 전산시스템 유지관리 용역",
-     "org": "기후에너지환경부 영산강홍수통제소",
-     "amount": 238080000,
-     "openedAt": "2025-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 46.07,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01181936",
-     "title": "영산강권역 AI 홍수예보 이중화 운영체계 구축",
-     "org": "기후에너지환경부 영산강홍수통제소",
-     "amount": 181363636,
-     "openedAt": "2025-11-27 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 196500000,
-     "rate": 99.996,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 196500000
-    },
-    {
-     "id": "R25BK01175872",
-     "title": "금강권역 AI홍수예보 이중화 운영체계 구축",
-     "org": "기후에너지환경부 금강홍수통제소",
-     "amount": 181363636,
-     "openedAt": "2025-11-25 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 196000000,
-     "rate": 99.74,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 196000000
-    },
-    {
-     "id": "R25BK01089815",
-     "title": "낙동강권역 AI홍수예보 이중화 운영체계 구축",
-     "org": "기후에너지환경부 낙동강홍수통제소",
-     "amount": 181363636,
-     "openedAt": "2025-10-17 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 196000000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 196000000
-    },
-    {
-     "id": "20241221667",
-     "title": "2025년도 물관리 정보시스템 유지관리 용역",
-     "org": "기후에너지환경부 낙동강홍수통제소",
-     "amount": 185700000,
-     "openedAt": "2024-12-17 13:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 30,
-     "contractAmount": null
-    },
-    {
-     "id": "20241227696",
-     "title": "2025년 정보시스템 유지관리용역",
-     "org": "기후에너지환경부 금강홍수통제소",
-     "amount": 133070000,
-     "openedAt": "2024-12-17 12:10:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 143400000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 130000000
-    },
-    {
-     "id": "20241206278",
-     "title": "AI 홍수예보 확대를 위한 전산체계 개발",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 363636364,
-     "openedAt": "2024-12-09 16:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 391000000,
-     "rate": 99.85,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 391000000
-    },
-    {
-     "id": "20241203198",
-     "title": "2025년 통합홍수예보시스템 유지보수 용역",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 607020000,
-     "openedAt": "2024-12-05 16:05:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 657700000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20240616341",
-     "title": "AI 홍수예보를 위한 홍수특보 발령 및 전파체계 개선",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 529454545,
-     "openedAt": "2024-06-17 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 573000000,
-     "rate": 99.883,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240335981",
-     "title": "2024년 통합홍수예보시스템(추가분) 유지보수 용역",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 185909091,
-     "openedAt": "2024-03-26 15:10:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 200410000,
-     "rate": 99.508,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231234321",
-     "title": "2024년 정보시스템 유지관리용역",
-     "org": "기후에너지환경부 금강홍수통제소",
-     "amount": 112890000,
-     "openedAt": "2023-12-20 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 121600000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231231582",
-     "title": "2024년 전산시스템 유지관리용역",
-     "org": "기후에너지환경부 영산강홍수통제소",
-     "amount": 121830000,
-     "openedAt": "2023-12-20 11:05:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 132000000,
-     "rate": 99.997,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231213819",
-     "title": "2024년 통합홍수예보시스템 유지보수 용역",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 429740000,
-     "openedAt": "2023-12-19 11:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 463000000,
-     "rate": 99.946,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231205922",
-     "title": "2024년 물관리정보유통시스템 유지보수",
-     "org": "기후에너지환경부 한강홍수통제소",
-     "amount": 131818182,
-     "openedAt": "2023-12-11 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 142825000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1138611016",
-     "name": "티쓰리큐 주식회사",
-     "count": 1,
-     "share": 22
-    },
-    {
-     "bizno": "2158180361",
-     "name": "유정정보시스템(주)",
-     "count": 1,
-     "share": 21
-    },
-    {
-     "bizno": "5078114095",
-     "name": "주식회사 이코어",
-     "count": 1,
-     "share": 43
-    },
-    {
-     "bizno": "6988802496",
-     "name": "주식회사 와이즈플러스",
-     "count": 1,
-     "share": 23
-    },
-    {
-     "bizno": "1978101414",
-     "name": "주식회사 굿퍼스트정보기술",
-     "count": 1,
-     "share": 54
-    },
-    {
-     "bizno": "6098193120",
-     "name": "주식회사 아이웍스",
-     "count": 1,
-     "share": 40
-    },
-    {
-     "bizno": "7568700633",
-     "name": "주식회사 컴윌",
-     "count": 1,
-     "share": 30
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "5168103461",
-     "name": "주식회사 지넥스",
-     "count": 1
-    },
-    {
-     "bizno": "4638101723",
-     "name": "주식회사 데이타트렌드",
-     "count": 1
-    },
-    {
-     "bizno": "3358100429",
-     "name": "(주)지오넷",
-     "count": 1
-    },
-    {
-     "bizno": "3148182273",
-     "name": "주식회사 메이아이",
-     "count": 1
-    },
-    {
-     "bizno": "1148686878",
-     "name": "주식회사 이노포스트",
-     "count": 1
-    },
-    {
-     "bizno": "2498101729",
-     "name": "주식회사 푸투라소프트",
-     "count": 1
-    },
-    {
-     "bizno": "1058759753",
-     "name": "주식회사 디바이언스",
-     "count": 1
-    },
-    {
-     "bizno": "4098626273",
-     "name": "주식회사 이즈소프트",
-     "count": 1
-    },
-    {
-     "bizno": "8698802443",
-     "name": "주식회사 코리아커넥트",
-     "count": 1
-    },
-    {
-     "bizno": "2978801315",
-     "name": "주식회사 아이디알소프트",
-     "count": 1
-    },
-    {
-     "bizno": "3118126651",
-     "name": "주식회사 세이소프트",
-     "count": 1
-    },
-    {
-     "bizno": "4228101080",
-     "name": "옵소프트 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "4668601047",
-     "name": "주식회사 엔플럭스",
-     "count": 1
     }
    ]
   },
@@ -853263,6 +853278,18 @@
    },
    "industries": [],
    "nps": [
+    {
+     "ym": "202511",
+     "cnt": 4
+    },
+    {
+     "ym": "202512",
+     "cnt": 4
+    },
+    {
+     "ym": "202601",
+     "cnt": 4
+    },
     {
      "ym": "202602",
      "cnt": 4
