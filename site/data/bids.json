@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T08:47:52.519Z",
+ "updatedAt": "2026-12-20T14:55:33.936Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -23379,15 +23379,15 @@
    }
   },
   {
-   "id": "R26BK01874703",
+   "id": "R26BK01915946",
    "ord": "000",
    "title": "2027년 양식장 정보 통합관리시스템 유지관리",
    "org": "해양수산부 국립수산과학원",
    "amount": 90909091,
-   "deadline": "2026-12-14 10:00:00",
-   "posted": "2026-12-02 18:06:56",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01874703&bidPbancOrd=000",
+   "deadline": "2026-12-21 16:00:00",
+   "posted": "2026-12-20 21:23:09",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915946&bidPbancOrd=000",
    "keywords": [
     "시스템",
     "유지관리",
@@ -23401,26 +23401,17 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "해양수산부 국립수산과학원",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-수의시담",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 100000000,
-    "regDeadline": "2026-12-13 18:00",
-    "bidBegin": "2026-12-03 10:00:00",
-    "opening": "2026-12-14 11:00:00",
+    "regDeadline": "2026-12-21 16:00",
+    "bidBegin": "2026-12-21 13:30:00",
+    "opening": "2026-12-21 17:00:00",
     "refNo": "운영지원과-18576",
-    "files": [
-     {
-      "name": "입찰 재공고문(2027년 양식장 정보 통합관리시스템 유지관리).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01874703&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "(제안요청서) 2027년 양식장 정보 통합관리시스템 유지관리.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01874703&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
+    "files": []
    },
    "regions": [],
    "licenses": [
@@ -23428,94 +23419,7 @@
      "group": "1",
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
-   ],
-   "doc": {
-    "scope": [
-     "□ 양식장 정보 통합관리시스템에 대한 안정적인 운영·관리",
-     "ㅇ 유지관리 대상 시스템의 장애 발생 시 신속한 예방점검 수행",
-     "ㅇ 정보보안 취약점, 업데이트 등 운영환경 변경에 따른 대응 및 적용",
-     "ㅇ 응용프로그램 형상 및 산출물 관리, 데이터 연계 등 모니터링 수행",
-     "□ 사용자 업무 지원 및 기능 개선",
-     "ㅇ 시스템 현행화 등 일상업무 지원과 사용자 문의에 대한 신속한 응대",
-     "ㅇ 업무환경 변화(법·제도, 프로세스 변경 등) 기능 보완 및 수정 Ⅱ. 유지관리 대상 현황",
-     "1. 시스템 운영환경 서버 소프트웨어 프레임워크 및 개발언어 Web Rocky Linux 9.4 전자정부프레임워크, java, jsp Apache WAS Rocky Linux 9.4 JBoss eap 7.4 Java JRE DB Rocky Linux 9.4 Postgresql 16.0 GIS Rocky Linux 9.4 Tomcat 8.5.xx GeoServer 2.19",
-     "2. 현행 서비스 구성도",
-     "3. 시스템 응용기능 대분류 중분류 소분류 개발도구 양식장 정보 등록관리 양식장 면허정보 JSP 관리실태 환경평가등급 어업재해현황 안전관리현황 양식업 면허 심사평가 심사평가 기준 관리 심사평가대상 관리 사전컨설팅 관리 사전컨설팅 심사평가 이의신청 처리 어장환경 개선조치 관리 심사평가 대시보드 어장환경평가 양식업 면허 심사평가 어장환경평가 기준 관리 어장환경평가대상 관리 어장환경평가 이의신청 처리"
-    ],
-    "background": [
-     "□ 양식장 정보 통합관리시스템의 오류‧장애 발생 예방 및 신속한 문제 해결을 통해 상시 최적의 가동상태 유지",
-     "□ 효율적인 업무 지원과 정보서비스 제고 등 신속하고 안정적인 정보시스템 운영을 위해 유지관리 계약 추진"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ∼ 2027. 12. 31.",
-    "eval": {
-     "cutoff": 85
-    },
-    "checks": {
-     "noLarge": true,
-     "subcontract": "불가",
-     "jointLimit": "최소 10%"
-    },
-    "reqs": {
-     "total": 28,
-     "groups": [
-      [
-       "SER",
-       6
-      ],
-      [
-       "COR",
-       5
-      ],
-      [
-       "PMR",
-       5
-      ],
-      [
-       "DAR",
-       4
-      ],
-      [
-       "MAR",
-       3
-      ],
-      [
-       "QUR",
-       2
-      ],
-      [
-       "PSR",
-       2
-      ],
-      [
-       "MHR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "PostgreSQL",
-     "클라우드",
-     "LLM/생성형AI",
-     "GIS/QGIS",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "입찰 재공고문(2027년 양식장 정보 통합관리시스템 유지관리).pdf",
-     "(제안요청서) 2027년 양식장 정보 통합관리시스템 유지관리.hwpx"
-    ],
-    "skipped": []
-   }
+   ]
   },
   {
    "id": "R26BK01843726",

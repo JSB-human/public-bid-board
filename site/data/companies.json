@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T08:51:07.402Z",
+ "updatedAt": "2026-12-20T14:58:18.350Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -259436,7 +259436,7 @@
     "opened": "2004-08-04",
     "region": "서울특별시 영등포구",
     "address": "서울특별시 영등포구 양평로21가길 19-0 (양평동5가) 우림라이온스밸리 B동 208~9호",
-    "employees": 16,
+    "employees": 15,
     "homepage": "www.creamhouse.net",
     "kinds": "물품,일반용역,용역"
    },
@@ -343499,7 +343499,7 @@
     "opened": "2016-06-29",
     "region": "서울특별시 마포구 도화동",
     "address": "서울특별시 마포구 마포대로 86, 6층 611호 (도화동)",
-    "employees": 20,
+    "employees": 19,
     "homepage": "https://0to1partners.com/",
     "kinds": "물품,일반용역,용역"
    },
@@ -360930,6 +360930,354 @@
     {
      "bizno": "3058620531",
      "name": "주식회사 엔큐브",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "3148634835",
+   "name": "주식회사 바론시스템",
+   "ceo": "이정수",
+   "stats": {
+    "bids": 15,
+    "wins": 10,
+    "wonAmount": 2251464031,
+    "contractCount": 6,
+    "firstBidAmount": 904148000,
+    "firstBidCount": 4,
+    "unpricedCount": 0,
+    "partners": 2,
+    "lastAt": "2026-12-18 16:00:00"
+   },
+   "basic": {
+    "opened": "2012-04-17",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 문지로 272-16, 305호(문지동)",
+    "employees": 31,
+    "homepage": "www.baronsys.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 38
+    },
+    {
+     "ym": "202511",
+     "cnt": 38
+    },
+    {
+     "ym": "202512",
+     "cnt": 38
+    },
+    {
+     "ym": "202601",
+     "cnt": 34
+    },
+    {
+     "ym": "202602",
+     "cnt": 34
+    },
+    {
+     "ym": "202603",
+     "cnt": 31
+    },
+    {
+     "ym": "202604",
+     "cnt": 28
+    },
+    {
+     "ym": "202605",
+     "cnt": 27
+    },
+    {
+     "ym": "202606",
+     "cnt": 28
+    },
+    {
+     "ym": "202607",
+     "cnt": 28
+    },
+    {
+     "ym": "202608",
+     "cnt": 29
+    },
+    {
+     "ym": "202609",
+     "cnt": 29
+    },
+    {
+     "ym": "202610",
+     "cnt": 29
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01909755",
+     "title": "경영정보시스템 유지관리",
+     "org": "한국원자력통제기술원",
+     "amount": 307761000,
+     "openedAt": "2026-12-18 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 335100000,
+     "rate": 99.984,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01608074",
+     "title": "경영정보시스템 기능개선 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 135477545,
+     "openedAt": "2026-07-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 147000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01561756",
+     "title": "방사능영향평가 정보시스템 운영 및 유지보수",
+     "org": "한국원자력안전기술원",
+     "amount": 1196578182,
+     "openedAt": "2026-06-08 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1296490000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 79.8,
+     "contractAmount": 1034599020
+    },
+    {
+     "id": "R26BK01352018",
+     "title": "NSG 기반 전략물자 식별 학습시스템 개발 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 44963636,
+     "openedAt": "2026-03-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 48470800,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 48470800
+    },
+    {
+     "id": "R25BK01149163",
+     "title": "원자력수출입통제시스템 운영 및 유지관리 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 389025455,
+     "openedAt": "2025-11-17 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 423640000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 423640000
+    },
+    {
+     "id": "R25BK00984852",
+     "title": "라이프로그 스마트 자가건강관리 플랫폼 구축 및 운영",
+     "org": "전남광주통합특별시 동구",
+     "amount": 1127272727,
+     "openedAt": "2025-08-18 14:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 1050000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00982179",
+     "title": "경영정보시스템 신규 기능개발 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 90367798,
+     "openedAt": "2025-07-29 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 97500000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 97500000
+    },
+    {
+     "id": "R25BK00880327",
+     "title": "원자력 비상대응 시스템 운영 및 유지보수",
+     "org": "한국원자력안전기술원",
+     "amount": 419259091,
+     "openedAt": "2025-06-10 11:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 454248000,
+     "rate": 99.997,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00852841",
+     "title": "`25~`27년도 환경방사선/능 감시망 운영 정보시스템 통합 유지관리",
+     "org": "한국원자력안전기술원",
+     "amount": 923312727,
+     "openedAt": "2025-05-21 11:10:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 37.3,
+     "contractAmount": 371254211
+    },
+    {
+     "id": "R25BK00658765",
+     "title": "IoT센서 제작 및 공원 정보 안내 앱 개발",
+     "org": "한국국토정보공사 대전충남지역본부",
+     "amount": 300000000,
+     "openedAt": "2025-03-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 304000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241022646",
+     "title": "연구성과통합관리시스템 기능개선용역",
+     "org": "한국원자력통제기술원",
+     "amount": 62730269,
+     "openedAt": "2024-10-22 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 69000000,
+     "rate": 100,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240721647",
+     "title": "경영정보시스템 기능개선 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 90262536,
+     "openedAt": "2024-07-17 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 98750000,
+     "rate": 99.747,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240423267",
+     "title": "[수의시담] 2024년 기초 R&D 연구정보 선순환 플랫폼(NRIC) 운영 및 유지관리 용역",
+     "org": "한국연구재단",
+     "amount": 195909091,
+     "openedAt": "2024-04-16 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 214500000,
+     "rate": 99.399,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240133720",
+     "title": "행정정보시스템 유지관리 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 255062727,
+     "openedAt": "2024-02-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 276000000,
+     "rate": 99.366,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 276000000
+    },
+    {
+     "id": "20231141176",
+     "title": "연구성과통합관리시스템 및 전자연구노트 개발",
+     "org": "한국원자력통제기술원",
+     "amount": 82050995,
+     "openedAt": "2023-11-27 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 88400000,
+     "rate": 99.943,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1388163255",
+     "name": "주식회사 아프로시스",
+     "count": 1,
+     "share": 20
+    },
+    {
+     "bizno": "3148630620",
+     "name": "(주)라드서치",
+     "count": 1,
+     "share": 63
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1563301504",
+     "name": "에스디와이",
+     "count": 1
+    },
+    {
+     "bizno": "3268703313",
+     "name": "주식회사 넥사코드",
+     "count": 1
+    },
+    {
+     "bizno": "6518701623",
+     "name": "주식회사 메가웍스",
+     "count": 1
+    },
+    {
+     "bizno": "2158763796",
+     "name": "(주)제타럭스 시스템",
+     "count": 1
+    },
+    {
+     "bizno": "3142139277",
+     "name": "네오리플렉션（NEO REFLECTION）",
      "count": 1
     }
    ]
@@ -386140,339 +386488,6 @@
    ]
   },
   {
-   "bizno": "3148634835",
-   "name": "주식회사 바론시스템",
-   "ceo": "이정수",
-   "stats": {
-    "bids": 14,
-    "wins": 10,
-    "wonAmount": 2251464031,
-    "contractCount": 6,
-    "firstBidAmount": 904148000,
-    "firstBidCount": 4,
-    "unpricedCount": 0,
-    "partners": 2,
-    "lastAt": "2026-07-21 11:00:00"
-   },
-   "basic": {
-    "opened": "2012-04-17",
-    "region": "대전광역시 유성구",
-    "address": "대전광역시 유성구 문지로 272-16, 305호(문지동)",
-    "employees": 31,
-    "homepage": "www.baronsys.co.kr",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 38
-    },
-    {
-     "ym": "202511",
-     "cnt": 38
-    },
-    {
-     "ym": "202512",
-     "cnt": 38
-    },
-    {
-     "ym": "202601",
-     "cnt": 34
-    },
-    {
-     "ym": "202602",
-     "cnt": 34
-    },
-    {
-     "ym": "202603",
-     "cnt": 31
-    },
-    {
-     "ym": "202604",
-     "cnt": 28
-    },
-    {
-     "ym": "202605",
-     "cnt": 27
-    },
-    {
-     "ym": "202606",
-     "cnt": 28
-    },
-    {
-     "ym": "202607",
-     "cnt": 28
-    },
-    {
-     "ym": "202608",
-     "cnt": 29
-    },
-    {
-     "ym": "202609",
-     "cnt": 29
-    },
-    {
-     "ym": "202610",
-     "cnt": 29
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01608074",
-     "title": "경영정보시스템 기능개선 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 135477545,
-     "openedAt": "2026-07-21 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 147000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01561756",
-     "title": "방사능영향평가 정보시스템 운영 및 유지보수",
-     "org": "한국원자력안전기술원",
-     "amount": 1196578182,
-     "openedAt": "2026-06-08 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1296490000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 79.8,
-     "contractAmount": 1034599020
-    },
-    {
-     "id": "R26BK01352018",
-     "title": "NSG 기반 전략물자 식별 학습시스템 개발 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 44963636,
-     "openedAt": "2026-03-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 48470800,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 48470800
-    },
-    {
-     "id": "R25BK01149163",
-     "title": "원자력수출입통제시스템 운영 및 유지관리 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 389025455,
-     "openedAt": "2025-11-17 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 423640000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 423640000
-    },
-    {
-     "id": "R25BK00984852",
-     "title": "라이프로그 스마트 자가건강관리 플랫폼 구축 및 운영",
-     "org": "전남광주통합특별시 동구",
-     "amount": 1127272727,
-     "openedAt": "2025-08-18 14:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 1050000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00982179",
-     "title": "경영정보시스템 신규 기능개발 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 90367798,
-     "openedAt": "2025-07-29 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 97500000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 97500000
-    },
-    {
-     "id": "R25BK00880327",
-     "title": "원자력 비상대응 시스템 운영 및 유지보수",
-     "org": "한국원자력안전기술원",
-     "amount": 419259091,
-     "openedAt": "2025-06-10 11:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 454248000,
-     "rate": 99.997,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00852841",
-     "title": "`25~`27년도 환경방사선/능 감시망 운영 정보시스템 통합 유지관리",
-     "org": "한국원자력안전기술원",
-     "amount": 923312727,
-     "openedAt": "2025-05-21 11:10:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 37.3,
-     "contractAmount": 371254211
-    },
-    {
-     "id": "R25BK00658765",
-     "title": "IoT센서 제작 및 공원 정보 안내 앱 개발",
-     "org": "한국국토정보공사 대전충남지역본부",
-     "amount": 300000000,
-     "openedAt": "2025-03-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 304000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241022646",
-     "title": "연구성과통합관리시스템 기능개선용역",
-     "org": "한국원자력통제기술원",
-     "amount": 62730269,
-     "openedAt": "2024-10-22 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 69000000,
-     "rate": 100,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240721647",
-     "title": "경영정보시스템 기능개선 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 90262536,
-     "openedAt": "2024-07-17 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 98750000,
-     "rate": 99.747,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240423267",
-     "title": "[수의시담] 2024년 기초 R&D 연구정보 선순환 플랫폼(NRIC) 운영 및 유지관리 용역",
-     "org": "한국연구재단",
-     "amount": 195909091,
-     "openedAt": "2024-04-16 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 214500000,
-     "rate": 99.399,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240133720",
-     "title": "행정정보시스템 유지관리 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 255062727,
-     "openedAt": "2024-02-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 276000000,
-     "rate": 99.366,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 276000000
-    },
-    {
-     "id": "20231141176",
-     "title": "연구성과통합관리시스템 및 전자연구노트 개발",
-     "org": "한국원자력통제기술원",
-     "amount": 82050995,
-     "openedAt": "2023-11-27 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 88400000,
-     "rate": 99.943,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1388163255",
-     "name": "주식회사 아프로시스",
-     "count": 1,
-     "share": 20
-    },
-    {
-     "bizno": "3148630620",
-     "name": "(주)라드서치",
-     "count": 1,
-     "share": 63
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1563301504",
-     "name": "에스디와이",
-     "count": 1
-    },
-    {
-     "bizno": "3268703313",
-     "name": "주식회사 넥사코드",
-     "count": 1
-    },
-    {
-     "bizno": "6518701623",
-     "name": "주식회사 메가웍스",
-     "count": 1
-    },
-    {
-     "bizno": "2158763796",
-     "name": "(주)제타럭스 시스템",
-     "count": 1
-    },
-    {
-     "bizno": "3142139277",
-     "name": "네오리플렉션（NEO REFLECTION）",
-     "count": 1
-    }
-   ]
-  },
-  {
    "bizno": "1108177974",
    "name": "(주)지앤티솔루션",
    "ceo": "강상철",
@@ -398141,7 +398156,7 @@
    "basic": {
     "opened": "2022-10-04",
     "region": "인천광역시 부평구 청천동",
-    "address": "인천광역시 부평구 부평대로 293, 11층 1117호 (청천동, 부평테크시티)",
+    "address": "인천광역시 부평구 부평대로 293, 7층 711호, 712호 (청천동)",
     "employees": 20,
     "homepage": "",
     "kinds": "물품,일반용역,용역,공사"
@@ -898234,6 +898249,38 @@
    },
    "industries": [],
    "nps": [
+    {
+     "ym": "202511",
+     "cnt": 17
+    },
+    {
+     "ym": "202512",
+     "cnt": 17
+    },
+    {
+     "ym": "202601",
+     "cnt": 17
+    },
+    {
+     "ym": "202602",
+     "cnt": 17
+    },
+    {
+     "ym": "202603",
+     "cnt": 17
+    },
+    {
+     "ym": "202604",
+     "cnt": 13
+    },
+    {
+     "ym": "202605",
+     "cnt": 13
+    },
+    {
+     "ym": "202606",
+     "cnt": 13
+    },
     {
      "ym": "202607",
      "cnt": 13
