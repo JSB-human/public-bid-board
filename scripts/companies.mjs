@@ -108,7 +108,8 @@ let industriesOn = true, industriesFails = 0, industriesLogged = false;
 const IND_NAME = ['indstrytyNm', 'indstrytyNmNm', 'indstrytyClsfcNm', 'bsnsIndstrytyNm', 'licnsIndstrytyNm'];
 async function fetchIndstryRows(bizno) {
   // 조회 구분 값이 문서마다 달라 몇 가지를 차례로 시도한다(성공한 조합은 기억).
-  for (const p of industryParams ? [industryParams] : [{ inqryDiv: '3', bizno }, { inqryDiv: '1', bizno }, { bizno }]) {
+  // 2026-12-21 실측: inqryDiv=1(사업자번호)이 맞고 3은 '필수값 입력 에러'.
+  for (const p of industryParams ? [industryParams] : [{ inqryDiv: '1', bizno }, { inqryDiv: '3', bizno }, { bizno }]) {
     const params = { ...p, bizno, numOfRows: '50', pageNo: '1' };
     try {
       const r = await callApi(API.usr, 'getPrcrmntCorpIndstrytyInfo02', params, { allowNoData: true });
