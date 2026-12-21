@@ -45,7 +45,8 @@ function titleBigrams(s) {
 // 예상 사업명: 원래 제목 앞의 연도·연도 범위("2026년", "2026년~2027년도", "26~27년", "2026-2027년")를 떼고
 // 예상 사업연도를 붙인다. 떼고 난 제목에 여전히 연도 표기(예: "(2026~2027)")가 있으면 연도를 붙이지 않는다.
 const YEAR_PART = String.raw`(?:20)?\d{2}(?:\s*년(?:도)?)?`;
-const LEADING_YEARS = new RegExp(String.raw`^\s*(?:${YEAR_PART}\s*[-~∼]\s*${YEAR_PART}|20\d{2}(?:\s*년(?:도)?)?)\s*`);
+const YEAR_END = String.raw`(?:${YEAR_PART}|\d\s*년(?:도)?)`; // '2026~7년'처럼 끝 연도를 한 자리로 쓰기도 한다
+const LEADING_YEARS = new RegExp(String.raw`^\s*(?:${YEAR_PART}\s*[-~∼]\s*${YEAR_END}|20\d{2}(?:\s*년(?:도)?)?)\s*`);
 export function predictTitle(base, year) {
   const raw = String(base || '').trim();
   let clean = raw;

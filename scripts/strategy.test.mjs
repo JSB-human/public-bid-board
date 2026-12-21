@@ -57,6 +57,7 @@ assert.equal(predictTitle('2026년-2027년 홈페이지 유지보수', 2027), '2
 assert.equal(predictTitle('26~27년 통계누리 위탁운영', 2027), '2027년 통계누리 위탁운영');
 assert.equal(predictTitle('2026년~2027년도 산림재해 유지관리', 2027), '2027년 산림재해 유지관리');
 assert.equal(predictTitle('2026년 도시계획정보시스템 유지관리', 2027), '2027년 도시계획정보시스템 유지관리');
+assert.equal(predictTitle('2026~7년 경찰청 IP 교환기 유지관리', 2027), '2027년 경찰청 IP 교환기 유지관리');
 assert.equal(predictTitle('ITS 유지관리 용역(2026~2027년)', 2027), 'ITS 유지관리 용역(2026~2027년)');
 
 // 5. 경량 업체 색인
