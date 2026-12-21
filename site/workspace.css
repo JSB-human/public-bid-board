@@ -575,3 +575,62 @@ body:not(.space) .tabs a[aria-current="page"] { border-bottom-color: var(--blue)
   .board-split .list-metrics :is(span, small) { font-size: 11px; }
   .board-split .list-metrics strong { font-size: 13px; }
 }
+
+/* =========================================================
+   디자인 다듬기 (2026-12)
+   - 상세의 진한 남색 핵심 정보 상자를 밝은 패널로: 사업명이 먼저 보이고 숫자는 또렷하게
+   - 급함은 빨강 하나로(배지 색 규칙과 같게), 나머지는 글자 굵기와 크기로 위계를 준다
+   - 바탕·카드·구분선을 한 톤 차분하게
+   ========================================================= */
+:root, :root[data-theme], :root:not([data-theme="light"]) {
+  --bg: light-dark(#f3f6fa, #0b121c);
+  --line: light-dark(#e1e7ef, #2c3a4e);
+  --summary-bg: var(--field);
+  --shadow: 0 1px 2px rgb(16 37 61 / 4%), 0 4px 16px -8px rgb(16 37 61 / 8%);
+}
+
+/* 상세: 핵심 정보 */
+.board-workspace .keyrow {
+  background: var(--field); box-shadow: none; border: 1px solid var(--line); border-radius: 12px; padding: 16px 0 15px;
+}
+.board-workspace .kf + .kf { border-left: 1px solid var(--line); }
+.board-workspace .keyrow .kf small { color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+.board-workspace .keyrow .kf b { color: var(--text); font-weight: 760; letter-spacing: -.03em; }
+.board-workspace .keyrow .kf-amt b { font-size: clamp(20px, 1.75vw, 26px); }
+.board-workspace .keyrow .kf span { color: var(--sub); font-size: 12.5px; }
+.board-workspace .keyrow .kf a.co { color: var(--blue-text); text-decoration-color: color-mix(in srgb, var(--blue-text) 40%, transparent); }
+.board-workspace .keyrow .kf:is(.soon,.today) span, .board-workspace .keyrow .kf.past span,
+.board-workspace .keyrow .kf .roster-warning { color: var(--red); }
+.board-workspace .keyrow .kf:is(.soon,.today) b { color: var(--red); }
+.board-workspace .keyrow .kf.past b { color: var(--muted); }
+
+/* 상세: 머리 */
+.board-workspace .pane-h { padding: 24px 26px 16px; }
+.board-workspace .pane-h h2 { font-size: clamp(21px, 1.75vw, 26px); font-weight: 800; letter-spacing: -.045em; margin: 10px 0 6px; }
+.board-workspace .pane-org { font-size: 13.5px; }
+.board-workspace .pane-tags .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; }
+.board-workspace .pane-actions .cta, .share-bid { height: 42px; border-radius: 10px; font-weight: 700; }
+.board-workspace .pane-actions .cta:not(.ghost) { box-shadow: 0 1px 0 rgb(0 0 0 / 6%), inset 0 1px 0 rgb(255 255 255 / 12%); }
+.board-workspace .pane-actions .cta:not(.ghost):hover { filter: brightness(1.06); }
+
+/* 목록: 요약 숫자도 같은 색 규칙(빨강=급함, 나머지는 기본 글자색) */
+.list-metrics :is([data-quick="reg"],[data-status="rebid"],[data-status="failed"]) strong { color: var(--text); }
+.board-split .list-metrics { background: none; border: 1px solid var(--line); border-radius: 10px; }
+.board-split .list-metrics span { color: var(--muted); font-size: 12.5px; }
+.board-split .list-metrics strong { font-size: 15px; }
+
+/* 목록: 행 */
+.board-split .item > .row { padding: 15px 20px; gap: 14px; transition: background-color .12s; }
+.board-split .item:not(.sel,.open) > .row:hover { background: var(--hover); }
+.board-split .rtitle { font-size: 15.5px; font-weight: 700; letter-spacing: -.03em; }
+.board-split .rmeta, .board-split .rkind { font-size: 12.5px; color: var(--muted); }
+.board-split .rside b { font-size: 16.5px; font-weight: 780; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.board-split .rside small { color: var(--muted); }
+.board-split .when { border-radius: 10px; }
+.board-split .when b { font-weight: 780; letter-spacing: -.02em; }
+.board-split .item:is(.sel,.open) > .row { box-shadow: inset 3px 0 var(--blue); background: color-mix(in srgb, var(--blue-weak) 75%, var(--card)); }
+
+/* 머리줄 */
+body:not(.space) > header { background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); }
+header .tabs a { font-weight: 640; }
+body:not(.space) .tabs a[aria-current="page"] { font-weight: 760; }
