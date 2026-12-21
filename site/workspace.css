@@ -14,7 +14,7 @@
   --line: light-dark(#dce4ef, #35455b);
   --field: light-dark(#f4f7fb, #223045);
   --hover: light-dark(#f6f9ff, #202f45);
-  --blue: light-dark(#2057cf, #3778ed);
+  --blue: light-dark(#2057cf, #2b67d6); /* 어두운 화면: 흰 글자 단추 대비 4.1 → 5.2 */
   --blue-text: light-dark(#164bbd, #a3c6ff);
   --blue-weak: light-dark(#eaf2ff, #1a365c);
   --green: light-dark(#08775d, #58d5b2);
