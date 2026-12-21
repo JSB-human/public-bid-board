@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T08:17:00.238Z",
+ "updatedAt": "2026-12-21T08:24:02.036Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -21991,15 +21991,15 @@
    }
   },
   {
-   "id": "R26BK01872073",
+   "id": "R26BK01917611",
    "ord": "000",
    "title": "2027년 국립문화유산연구원 전산장비 통합유지보수",
    "org": "국가유산청 국립문화유산연구원",
    "amount": 79806364,
-   "deadline": "2026-12-14 10:00:00",
-   "posted": "2026-12-02 10:58:38",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01872073&bidPbancOrd=000",
+   "deadline": "2026-12-22 15:00:00",
+   "posted": "2026-12-21 17:21:05",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917611&bidPbancOrd=000",
    "keywords": [
     "전산"
    ],
@@ -22011,28 +22011,20 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "국가유산청 국립문화유산연구원",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-수의시담",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 87787000,
-    "regDeadline": "2026-12-13 18:00",
-    "bidBegin": "2026-12-10 10:00:00",
-    "opening": "2026-12-14 11:00:00",
-    "refNo": "행정운영과-6095호",
+    "regDeadline": "2026-12-21 18:00",
+    "bidBegin": "2026-12-22 13:00:00",
+    "opening": "2026-12-22 16:00:00",
+    "refNo": "행정운영과-6498호",
     "files": [
      {
-      "name": "입찰 재공고문(2027년 국립문화유산연구원 전산장비 통합유지보수).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872073&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
       "name": "제안요청서(2027년 국립문화유산연구원 전산장비 통합유지보수).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872073&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "입찰 재공고문(2027년 국립문화유산연구원 전산장비 통합유지보수).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872073&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917611&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
      }
     ]
    },
@@ -22067,14 +22059,11 @@
     "regionDuty": false,
     "direct": [
      {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
+      "name": "직접생산확인 필요(품목은 원문 확인)",
+      "code": ""
      }
     ],
     "period": "2027년 01월 01일 ~ 12월 31일",
-    "eval": {
-     "cutoff": 85
-    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가",
@@ -22115,7 +22104,6 @@
      "드론/LiDAR"
     ],
     "files": [
-     "입찰 재공고문(2027년 국립문화유산연구원 전산장비 통합유지보수).pdf",
      "제안요청서(2027년 국립문화유산연구원 전산장비 통합유지보수).hwpx"
     ],
     "skipped": []
