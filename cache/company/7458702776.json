@@ -11,7 +11,103 @@
   "hq": "본사",
   "fetchedAt": "2026-12-01T12:23:32.251Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "엔지니어링사업(도로, 공항)",
+   "code": "3578",
+   "main": true
+  },
+  {
+   "name": "교통영향평가대행자",
+   "code": "1132",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(항만, 해안)",
+   "code": "3579",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(교통)",
+   "code": "3581",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(도시계획)",
+   "code": "3583",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(조경)",
+   "code": "3584",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(구조)",
+   "code": "3585",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(수자원개발)",
+   "code": "3586",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(상하수도)",
+   "code": "3587",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(토질, 지질)",
+   "code": "3588",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업자소속 건축사",
+   "code": "4807",
+   "main": false
+  },
+  {
+   "name": "건설엔지니어링업(설계,사업관리-일반)",
+   "code": "4967",
+   "main": false
+  },
+  {
+   "name": "측량업(기타-공공측량업)",
+   "code": "5023",
+   "main": false
+  },
+  {
+   "name": "측량업(기타-수치지도제작업)",
+   "code": "5029",
+   "main": false
+  },
+  {
+   "name": "측량업(기타-지하시설물측량업)",
+   "code": "5031",
+   "main": false
+  },
+  {
+   "name": "지질연구조사서비스",
+   "code": "6866",
+   "main": false
+  },
+  {
+   "name": "기술진단전문기관(하수관로)",
+   "code": "7451",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 14,
@@ -28,12 +124,13 @@
    "202610": 20
   },
   "found": true,
-  "fetchedAt": "2026-12-01T12:23:34.612Z"
+  "fetchedAt": "2026-12-21T19:04:49.556Z"
  },
  "dart": {
   "corpCode": null,
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-01T12:23:34.612Z"
- }
+ },
+ "industriesOk": "2026-12-21T19:04:49.325Z"
 }

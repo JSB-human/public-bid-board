@@ -11,7 +11,28 @@
   "hq": "본사",
   "fetchedAt": "2026-11-30T10:47:32.815Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "정보시스템 감리법인",
+   "code": "6146",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202602": 5,
@@ -32,5 +53,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-11-30T10:47:35.135Z"
- }
+ },
+ "industriesOk": "2026-12-21T19:04:23.199Z"
 }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T11:33:22.515Z",
+ "updatedAt": "2026-12-21T18:59:07.108Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -114561,6 +114561,233 @@
     "skipped": [
      "★산출내역서(2027년 갈매도서관 ICT장비 통합유지관리 용역).xlsx"
     ]
+   }
+  },
+  {
+   "id": "R26BK01918481",
+   "ord": "000",
+   "title": "당진시 평생학습 통합 플랫폼 배움나루 유지보수 용역 입찰 공고(협상에의한계약)",
+   "org": "충청남도 당진시",
+   "amount": 59090909,
+   "posted": "2026-12-21 21:47:36",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918481&bidPbancOrd=000",
+   "keywords": [
+    "플랫폼"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "충청남도 당진시",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "직찰",
+    "joint": "(수기)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 65000000,
+    "regDeadline": null,
+    "bidBegin": null,
+    "opening": "2027-01-19 14:00:00",
+    "refNo": "당진시 공고 제2026-3156호",
+    "files": [
+     {
+      "name": "공고문(2027년 평생학습 통합 플랫폼 배움나루 유지보수).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918481&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "공고문(2027년 평생학습 통합 플랫폼 배움나루 유지보수).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918481&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "[제안요청서]2027년_평생학습_통합플랫폼_배움나루_유지보수.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918481&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "○ 평생학습 통합 플랫폼 배움나루 홈페이지 유지관리",
+     "- 홈페이지 배너, 게시글, 통계 등 운영자료 현행화",
+     "- 사용자 요구사항, 관련 법령 변경 등 변경사항 반영",
+     "- 홈페이지 기능 수정 및 보완",
+     "○ WEB, WAS, DBMS 유지관리",
+     "- 오픈소스(WEB, WAS) 유지관리",
+     "- 통합 플랫폼 DBMS 유지관리",
+     "- 상용 소프트웨어 유지관리"
+    ],
+    "background": [
+     "○ 평생학습 통합 플랫폼의 원활한 운영을 위한 전문 유지관리 체계 필요",
+     "○ 사용자의 다양한 요구사항 수렴과 응대를 위한 서비스 데스크 운영",
+     "나. 사업개요"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027.1.1. ∼ 2027.12.31.(1년)",
+    "eval": {
+     "quant": 20,
+     "qual": 70,
+     "cutoff": 85
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "subcontract": "불가",
+     "jointLimit": "5개사 이내 · 최소 5%"
+    },
+    "reqs": {
+     "total": 35,
+     "groups": [
+      [
+       "PMR",
+       12
+      ],
+      [
+       "MPR",
+       8
+      ],
+      [
+       "QUR",
+       5
+      ],
+      [
+       "PSR",
+       5
+      ],
+      [
+       "MHR",
+       2
+      ],
+      [
+       "COR",
+       2
+      ],
+      [
+       "PER",
+       1
+      ]
+     ]
+    },
+    "tech": [
+     "전자정부프레임워크",
+     "Java/Spring",
+     "클라우드",
+     "드론/LiDAR"
+    ],
+    "files": [
+     "공고문(2027년 평생학습 통합 플랫폼 배움나루 유지보수).pdf",
+     "[제안요청서]2027년_평생학습_통합플랫폼_배움나루_유지보수.hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01918474",
+   "ord": "000",
+   "title": "당진시 지능형 교통체계(ITS) 유지관리 용역 입찰 공고(긴급)",
+   "org": "충청남도 당진시",
+   "amount": 520218182,
+   "deadline": "2026-12-28 10:00:00",
+   "posted": "2026-12-21 21:37:43",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918474&bidPbancOrd=000",
+   "keywords": [
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "충청남도 당진시",
+    "award": "적격심사제-관리규정외 수기심사(총점입력)",
+    "bidMethod": "전자입찰",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 572240000,
+    "regDeadline": "2026-12-27 18:00",
+    "bidBegin": "2026-12-21 23:00:00",
+    "opening": "2026-12-28 11:00:00",
+    "refNo": "당진시 공고 제2026-3154호",
+    "files": [
+     {
+      "name": "공고(2027~2028년 당진시 지능형 교통체계(ITS) 유지관리 용역).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "공고(2027~2028년 당진시 지능형 교통체계(ITS) 유지관리 용역).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "과업지시서(ITS).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     },
+     {
+      "name": "기술지원협약서.zip",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "당진시 교통과 교통관리팀 석정민(☎041-350-4545) 1. 입찰에 부치는 사항"
+    ],
+    "background": [],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027. 1. 1. ~ 2028. 12. 31.(24개월)",
+    "checks": {
+     "smeOnly": "소기업·소상공인",
+     "noLarge": true,
+     "subcontract": "불가",
+     "warranty": "1년",
+     "onsite": true
+    },
+    "tech": [
+     "드론/LiDAR"
+    ],
+    "files": [
+     "공고(2027~2028년 당진시 지능형 교통체계(ITS) 유지관리 용역).pdf",
+     "과업지시서(ITS).hwpx"
+    ],
+    "skipped": []
    }
   }
  ]

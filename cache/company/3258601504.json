@@ -11,7 +11,33 @@
   "hq": "본사",
   "fetchedAt": "2026-12-03T13:32:33.754Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "교통영향평가대행자",
+   "code": "1132",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(교통)",
+   "code": "3581",
+   "main": false
+  },
+  {
+   "name": "위치기반서비스사업",
+   "code": "6117",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 55,
@@ -35,5 +61,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-03T13:32:36.720Z"
- }
+ },
+ "industriesOk": "2026-12-21T19:03:38.576Z"
 }

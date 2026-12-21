@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-01T12:22:21.508Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보시스템 감리법인",
+   "code": "6146",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 24,
@@ -28,12 +39,13 @@
    "202610": 26
   },
   "found": true,
-  "fetchedAt": "2026-12-01T12:22:23.882Z"
+  "fetchedAt": "2026-12-21T19:04:38.644Z"
  },
  "dart": {
   "corpCode": null,
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-01T12:22:23.882Z"
- }
+ },
+ "industriesOk": "2026-12-21T19:04:38.406Z"
 }
