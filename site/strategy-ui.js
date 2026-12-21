@@ -513,6 +513,25 @@ function renderFitBanner(bid) {
   </div>`;
 }
 
+// ---------- 회사 한 줄 요약(경쟁사 카드용): 직원·업력·누적 수주액·업종 ----------
+// 수주 건수는 카드 윗줄(이 기관 참여·수주, 수주율)에 이미 있어 금액만 보탠다.
+function coFacts(bizno) {
+  const c = bizno && store.coByBiz?.get(bizno);
+  if (!c) return null;
+  const year = new Date().getFullYear();
+  const facts = [
+    c.e != null && c.e > 0 ? `직원 ${window.countText ? window.countText(c.e) : c.e}명` : '',
+    c.y ? (year - c.y >= 1 ? `업력 ${year - c.y}년` : '올해 설립') : '',
+    c.a ? `누적 수주 ${eokF(c.a)}` : '',
+  ].filter(Boolean);
+  return { facts, kinds: c.i || [] };
+}
+function coFactsHtml(bizno) {
+  const f = coFacts(bizno);
+  if (!f || (!f.facts.length && !f.kinds.length)) return '';
+  return `<div class="co-facts">${f.facts.map((x) => `<span>${escH(x)}</span>`).join('')}${f.kinds.map((k) => `<em>${escH(k)}</em>`).join('')}</div>`;
+}
+
 // ---------- 같은 기관과 유사 사업의 과거 결과 ----------
 function renderStrategySection(bid) {
   if (!store.strategy) {
@@ -544,6 +563,7 @@ function renderStrategySection(bid) {
       </div>
       ${inc.prevTitle ? `<div class="strat-alert-sub">${escH(inc.prevTitle)}</div>` : ''}
       ${meta ? `<div class="strat-alert-meta">${escH(meta)}</div>` : ''}
+      ${coFactsHtml(inc.bizno)}
     </div>`);
   }
 
@@ -602,7 +622,7 @@ function renderStrategySection(bid) {
         r.region || '',
       ].filter(Boolean).join(' · ');
       return `<a class="strat-co" href="#company/${escH(r.bizno)}">
-        <span class="strat-co-n"><b>${escH(r.name)}</b><small>${escH(detail)}</small></span>
+        <span class="strat-co-n"><b>${escH(r.name)}</b><small>${escH(detail)}</small>${coFactsHtml(r.bizno)}</span>
         <span class="strat-co-go">상세 →</span>
       </a>`;
     }).join('');

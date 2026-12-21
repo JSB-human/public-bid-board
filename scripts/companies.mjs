@@ -103,6 +103,49 @@ async function dartJson(api, params) {
   return (await fetch(`https://opendart.fss.or.kr/api/${api}.json?${qs}`)).json();
 }
 
+// 등록 업종 조회. 실패하면 null(저장하지 않음). 필드 이름이 달라도 업종명으로 보이는 값을 고른다.
+let industriesOn = true, industriesFails = 0, industriesLogged = false;
+const IND_NAME = ['indstrytyNm', 'indstrytyNmNm', 'indstrytyClsfcNm', 'bsnsIndstrytyNm', 'licnsIndstrytyNm'];
+async function fetchIndstryRows(bizno) {
+  // 조회 구분 값이 문서마다 달라 몇 가지를 차례로 시도한다(성공한 조합은 기억).
+  for (const p of industryParams ? [industryParams] : [{ inqryDiv: '3', bizno }, { inqryDiv: '1', bizno }, { bizno }]) {
+    const params = { ...p, bizno, numOfRows: '50', pageNo: '1' };
+    try {
+      const r = await callApi(API.usr, 'getPrcrmntCorpIndstrytyInfo02', params, { allowNoData: true });
+      industryParams = p;
+      return r.items;
+    } catch (e) {
+      if (!industriesLogged) console.warn(`업종 조회 실패 (${JSON.stringify(p)}): ${e.message}`);
+      if (industryParams) throw e;
+    }
+  }
+  industriesLogged = true;
+  return null;
+}
+let industryParams = null;
+async function fetchIndustries(bizno) {
+  let rows;
+  try { rows = await fetchIndstryRows(bizno); } catch { rows = null; }
+  if (!rows) {
+    if (++industriesFails >= 5) { industriesOn = false; console.warn('업종 조회가 계속 실패해 이번 실행에서는 건너뜁니다.'); }
+    return null;
+  }
+  industriesFails = 0;
+  if (rows.length && !industriesLogged) {
+    industriesLogged = true;
+    console.log(`업종 응답 필드: ${Object.keys(rows[0]).join(', ')}`);
+  }
+  const pick = (x) => {
+    for (const k of IND_NAME) if (x[k]) return String(x[k]).trim();
+    const k = Object.keys(x).find((k) => /indstryty.*nm$/i.test(k) && x[k]);
+    return k ? String(x[k]).trim() : '';
+  };
+  const main = (x) => Object.entries(x).some(([k, v]) => /rprsnt|rpsnt|main/i.test(k) && String(v).toUpperCase() === 'Y');
+  const seen = new Set();
+  return rows.map((x) => ({ name: pick(x), main: main(x) })).filter((x) => x.name && !seen.has(x.name) && seen.add(x.name))
+    .sort((a, b) => b.main - a.main);
+}
+
 const ACCOUNTS = ['매출액', '영업이익', '당기순이익', '자산총계', '부채총계', '자본총계'];
 let enriched = 0, warned = new Set();
 const warnOnce = (k, msg) => { if (!warned.has(k)) { warned.add(k); console.warn(msg); } };
@@ -120,11 +163,18 @@ for (const c of ranked) {
         name: b.corpNm, ceo: b.ceoNm, opened: (b.opbizDt || '').slice(0, 10), region: b.rgnNm, address: [b.adrs, b.dtlAdrs].filter(Boolean).join(' '),
         employees: num(b.emplyeNum), homepage: b.hmpgAdrs || '', kinds: b.corpBsnsDivNm || '', hq: b.hdoffceDivNm || '', fetchedAt: new Date().toISOString(),
       } : { missing: true, fetchedAt: new Date().toISOString() };
-      if (b && !cache.industries) {
-        const ind = await callApi(API.usr, 'getPrcrmntCorpIndstrytyInfo02', { inqryDiv: '3', bizno: c.bizno, numOfRows: '50', pageNo: '1' }).catch(() => ({ items: [] }));
-        cache.industries = ind.items.map((x) => ({ name: x.indstrytyNm, main: x.rprsntIndstrytyYn === 'Y' })).filter((x) => x.name);
-      }
       changed = true;
+    }
+    // 등록 업종: 예전 코드는 실패해도 빈 목록을 저장해 다시 묻지 않았다(5,752곳 모두 빈 칸).
+    // 이제 성공한 응답만 저장하고(industriesOk), 실패하면 이유를 남기고 다음 실행에 다시 묻는다.
+    if (apiKey && industriesOn && budgetLeft(API.usr) && cache.basic && !cache.basic.missing
+      && (!cache.industriesOk || now - Date.parse(cache.industriesOk) > 90 * DAY)) {
+      const items = await fetchIndustries(c.bizno);
+      if (items) {
+        cache.industries = items;
+        cache.industriesOk = new Date().toISOString();
+        changed = true;
+      }
     }
     // 국민연금 직원 수 추이: 사업장 검색 결과가 달마다 한 줄씩 나오고, 달마다 상세를 불러 가입자 수를 얻는다.
     if (apiKey && budgetLeft(API.nps) && (!cache.nps || now - Date.parse(cache.nps.fetchedAt) > 20 * DAY)) {

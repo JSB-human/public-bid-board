@@ -623,6 +623,9 @@ export function buildCompanyIndex(companies) {
       a: c.stats?.wonAmount || 0,
       j: jointWins,
       ...(emp != null ? { e: emp } : {}),
+      // 설립 연도와 대표 업종(공고 상세의 경쟁사 카드에 쓴다)
+      ...(/^\d{4}/.test(c.basic?.opened || '') ? { y: Number(c.basic.opened.slice(0, 4)) } : {}),
+      ...(c.industries?.length ? { i: c.industries.slice(0, 2).map((x) => x.name) } : {}),
       ...(topKinds.length ? { k: topKinds } : {}),
       ...(topPartners.length ? { p: topPartners } : {}),
       ...(topOrgs.length ? { o: topOrgs } : {}),
