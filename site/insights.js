@@ -798,6 +798,9 @@ function drawCompany(bizno) {
   const snapshot = Date.parse(data.companies.updatedAt);
   const updatedAt = Number.isFinite(snapshot) ? new Date(snapshot).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' }) : '';
   const ntsText = bizStatusText(c.status);
+  // 마지막 입찰이 1년 넘었으면 머리에 표시(쉬고 있을 뿐 영업 중일 수 있다)
+  const lastT = Date.parse(String(c.stats?.lastAt || '').replace(' ', 'T') + '+09:00');
+  const idleText = Number.isFinite(lastT) && Date.now() - lastT > 365 * 864e5 ? `최근 1년 입찰 없음 · 마지막 ${c.stats.lastAt.slice(0, 7).replace('-', '.')}` : '';
   const emp = c.nps?.length ? c.nps[c.nps.length - 1].cnt : c.basic?.employees;
   const staffMonth = c.nps?.at(-1)?.ym;
   const staffDate = staffMonth ? `<time datetime="${esc(staffMonth.slice(0, 4))}-${esc(staffMonth.slice(4))}">${esc(staffMonth.slice(0, 4))}.${esc(staffMonth.slice(4))}</time> · ` : '';
@@ -811,7 +814,7 @@ function drawCompany(bizno) {
   el.innerHTML = `
     <div class="company-header board-page-head">
       <div class="company-identity">
-        <h1 id="companyName">${esc(c.name)}${['02', '03'].includes(c.status?.cd) ? ` <span class="co-closed">${esc(ntsText)}</span>` : ''}</h1>
+        <h1 id="companyName">${esc(c.name)}${['02', '03'].includes(c.status?.cd) ? ` <span class="co-closed">${esc(ntsText)}</span>` : idleText ? ` <span class="co-idle" title="입찰노트가 모은 개찰 기록(2023년 11월~) 기준">${esc(idleText)}</span>` : ''}</h1>
         <div class="company-meta">${region ? `<span>${esc(region)}</span>` : ''}${kinds.length ? `<span>${kinds.map(esc).join(' · ')}</span>` : ''}${updatedAt ? `<span>${updatedAt} 수집</span>` : ''}</div>
       </div>
       <div class="company-identity-actions">

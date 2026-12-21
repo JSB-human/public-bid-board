@@ -48,7 +48,7 @@ body:not(.space) .tabs a[aria-current="page"] { color: var(--text); font-weight:
 .board-workspace .board-split > .pane { background: var(--card); border: 0; border-radius: 26px; box-shadow: none; }
 .board-page-head { padding-inline: 4px !important; }
 .board-page-head h1 { font-size: 26px !important; font-weight: 800 !important; letter-spacing: -.045em !important; }
-.board-page-head span:not(.co-closed) { color: var(--muted) !important; font-weight: 650 !important; }
+.board-page-head span:not(.co-closed, .co-idle) { color: var(--muted) !important; font-weight: 650 !important; }
 
 /* 검색·필터: 테두리 없는 흰 칸과 알약 단추 */
 .board-toolbar { padding-inline: 0 !important; background: transparent !important; border: 0 !important; }
@@ -198,3 +198,10 @@ table.lead tbody tr:hover td { background: var(--hover); }
 .co-closed { display: inline-block; vertical-align: middle; font-size: 12.5px; font-weight: 750; color: var(--card) !important; background: var(--sub); border-radius: 7px; padding: 2px 8px; letter-spacing: -.01em; }
 h1 .co-closed { font-size: 14px; padding: 3px 10px; margin-left: 6px; }
 .nts-at { color: var(--muted); font-weight: 500; margin-left: 4px; }
+
+/* 최근 1년 입찰 없음: 정보일 뿐이라 옅은 회색 꼬리표 */
+.co-idle { display: inline-block; vertical-align: middle; font-size: 12.5px; font-weight: 700; color: var(--sub) !important; background: var(--field); border: 1px solid var(--line); border-radius: 7px; padding: 1px 7px; }
+.strat-cos .co-idle { background: var(--card); }
+h1 .co-idle { font-size: 13px; padding: 3px 10px; margin-left: 6px; background: var(--card); }
+.board-page-head span.co-idle { color: var(--sub) !important; }
+.strat-ptags em.idle { background: var(--field) !important; color: var(--sub) !important; }

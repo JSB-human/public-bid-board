@@ -280,6 +280,10 @@ function recommendPartners(bid) {
 
     if (score < 22) continue;
     score += Math.min(10, Math.log10((c.w || 0) + 1) * 6);
+    // 1년 넘게 입찰이 없는 회사는 뒤로 미루고, 2년 넘었으면 기존 협업 파트너가 아닌 한 뺀다.
+    const idle = idleMonths(c);
+    if (idle >= 24 && !isDirectPartner) continue;
+    if (idle >= IDLE_MONTHS) { score -= 30; tags.unshift('최근 1년 입찰 없음'); }
     scored.push({
       bizno: c.b,
       name: c.n,
@@ -514,6 +518,14 @@ function renderFitBanner(bid) {
   </div>`;
 }
 
+// 마지막 입찰 후 지난 달 수(색인의 l = 'YYYY-MM'). 모르면 null.
+function idleMonths(c, now = new Date()) {
+  if (!c?.l) return null;
+  const [y, m] = c.l.split('-').map(Number);
+  return (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+}
+const IDLE_MONTHS = 12;
+
 // ---------- 회사 한 줄 요약(경쟁사 카드용): 휴폐업·직원·업력·누적 수주액·업종 ----------
 // 수주 건수는 카드 윗줄(이 기관 참여·수주, 수주율)에 이미 있어 금액만 보탠다.
 function coFacts(bizno) {
@@ -526,12 +538,13 @@ function coFacts(bizno) {
     c.y ? (year - c.y >= 1 ? `업력 ${year - c.y}년` : '올해 설립') : '',
     c.a ? `누적 수주 ${eokF(c.a)}` : '',
   ].filter(Boolean);
-  return { facts, kinds: c.i || [], closed };
+  const idle = !closed && idleMonths(c) >= IDLE_MONTHS ? `최근 1년 입찰 없음 · 마지막 ${c.l.replace('-', '.')}` : '';
+  return { facts, kinds: c.i || [], closed, idle };
 }
 function coFactsHtml(bizno) {
   const f = coFacts(bizno);
-  if (!f || (!f.facts.length && !f.kinds.length && !f.closed)) return '';
-  return `<div class="co-facts">${f.closed ? `<strong class="co-closed" title="국세청 사업자 상태조회 기준">${escH(f.closed)}</strong>` : ''}${f.facts.map((x) => `<span>${escH(x)}</span>`).join('')}${f.kinds.map((k) => `<em>${escH(k)}</em>`).join('')}</div>`;
+  if (!f || (!f.facts.length && !f.kinds.length && !f.closed && !f.idle)) return '';
+  return `<div class="co-facts">${f.closed ? `<strong class="co-closed" title="국세청 사업자 상태조회 기준">${escH(f.closed)}</strong>` : ''}${f.idle ? `<strong class="co-idle" title="입찰노트가 모은 개찰 기록(2023년 11월~) 기준. 쉬고 있을 뿐 영업 중일 수 있어요">${escH(f.idle)}</strong>` : ''}${f.facts.map((x) => `<span>${escH(x)}</span>`).join('')}${f.kinds.map((k) => `<em>${escH(k)}</em>`).join('')}</div>`;
 }
 
 // ---------- 같은 기관과 유사 사업의 과거 결과 ----------
@@ -639,7 +652,7 @@ function renderStrategySection(bid) {
     const pRows = partners.items.map((c) => `<a class="strat-co" href="#company/${escH(c.bizno)}">
       <span class="strat-co-n">
         <b>${escH(c.name)}</b>
-        <span class="strat-ptags">${c.tags.map((t) => `<em>${escH(t)}</em>`).join('')}</span>
+        <span class="strat-ptags">${c.tags.map((t) => `<em${t.startsWith('최근 1년') ? ' class="idle"' : ''}>${escH(t)}</em>`).join('')}</span>
       </span>
       <span class="strat-co-meta">수주 ${c.wins}건</span>
     </a>`).join('');
