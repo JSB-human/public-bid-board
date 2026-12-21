@@ -1055,9 +1055,10 @@ function drawForecast() {
   $('fcMore').querySelector('summary').textContent = moreN ? `상세 조건 (${moreN})` : '상세 조건';
   $('fcListCount').textContent = `${window.countText(rows.length)}건`;
   $('fcSummary').innerHTML = window.listOverview('', [
-    ['반복 근거 높음', `${window.countText(rows.filter((x) => x.confidence === 'high').length)}건`],
-    ['2회+ 반복', `${window.countText(rows.filter((x) => x.cycles >= 2).length)}건`],
-    ['반복 수주', `${window.countText(rows.filter((x) => (x.incumbent?.streak || 0) >= 2).length)}건`],
+    // 필터('반복 근거 높음')와 겹치지 않는, 고른 목록 안에서 바로 쓸 수 있는 숫자만 보여 준다.
+    ['이번 달 예상', `${window.countText(rows.filter((x) => x.daysUntil >= 0 && forecastWhen(x).rel === '이번 달').length)}건`],
+    ['3억 이상', `${window.countText(rows.filter((x) => (x.avgAmount || 0) >= 3e8).length)}건`],
+    ['같은 업체 연속 수주', `${window.countText(rows.filter((x) => (x.incumbent?.streak || 0) >= 2).length)}건`],
   ]);
 
   const active = !!(q || win || kind || moreN || highOnly);

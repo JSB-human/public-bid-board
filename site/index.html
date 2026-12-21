@@ -687,7 +687,8 @@
   .gx-canvas { position: absolute; inset: 0; cursor: grab; }
   .gx-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
   .gx-lb { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; font-weight: 600; color: #aeb8cb; opacity: 0; transition: opacity .25s; will-change: transform;
-    text-shadow: 0 0 4px #04050b, 0 0 8px #04050b, 0 1px 2px #04050b; letter-spacing: -0.01em; }
+    text-shadow: 0 0 4px #04050b, 0 1px 2px #04050b; letter-spacing: -0.01em;
+    padding: 1px 6px; border-radius: 6px; background: rgba(4, 5, 11, .72); } /* 별이 몰린 가운데에서도 읽히게 어두운 바탕 */
   .gx-lb.on { opacity: 1; pointer-events: auto; cursor: pointer; }
   .gx-lb em { font-style: normal; font-size: 11px; font-weight: 700; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: rgba(170, 182, 205, .22); color: #d5dceb; text-shadow: none; }
   .gx-lb em.win { background: rgba(90, 169, 255, .32); color: #d6eaff; } .gx-lb em.partner { background: rgba(255, 92, 138, .32); color: #ffd3df; }
@@ -1320,7 +1321,9 @@
   .profile-btn.is-set { background: var(--blue-weak); color: var(--blue-text); }
   .profile-btn svg { width: 15px; height: 15px; }
   .profile-btn em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--orange); }
-  body.space .profile-btn { background: rgba(255,255,255,.12); color: #d8e2f0; }
+  /* 관계도(어두운 화면): workspace.css 의 밝은 테두리가 남아 꺼진 버튼처럼 보이던 것을 어두운 화면 색으로 맞춘다 */
+  body.space .profile-btn { background: rgba(255,255,255,.1); color: #eef3fb; border-color: rgba(255,255,255,.28); }
+  body.space .profile-btn:hover { background: rgba(255,255,255,.18); color: #fff; }
 
   .board-list-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
   .mini-act { border: 0; background: var(--field); color: var(--sub); height: 28px; padding: 0 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
@@ -1603,7 +1606,7 @@
 
 <script type="module" src="viewer.js"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261221-forecast"></script>
+<script type="module" src="strategy-ui.js?v=20261221-review"></script>
 <script type="module" src="insights.js?v=20261218-calendar"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
