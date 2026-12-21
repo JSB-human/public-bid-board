@@ -556,3 +556,22 @@ body:not(.space) .tabs a[aria-current="page"] { border-bottom-color: var(--blue)
 .flag.urgent, .board-split .flag.urgent { background: var(--late-bg, var(--red-weak)); color: var(--red); }
 .badge.re, .board-split .badge.re,
 .badge.st-bad, .board-split .badge.st-bad { background: var(--field); color: var(--sub); }
+
+/* ---------- 휴대폰: 목록이 먼저 보이게 ----------
+   필터는 검색창 옆 '필터' 단추 안으로 접고, 요약 숫자는 한 줄로 줄인다. */
+.filter-toggle { display: none; }
+@media (max-width: 779px) {
+  /* 도구줄은 flex, 안쪽 묶음은 display: contents 라서 검색창+단추가 한 줄을 다 쓰게 하고 나머지는 아래 줄로 넘긴다 */
+  .board-toolbar { flex-wrap: wrap; }
+  .board-toolbar .board-filters > .search { flex: 1 1 calc(100% - 96px); min-width: 0; }
+  .board-toolbar .filter-toggle { display: inline-flex; align-items: center; gap: 5px; flex: none; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .board-toolbar .filter-toggle b { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--blue); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+  .board-toolbar .filter-toggle[aria-expanded="true"] { background: var(--field); }
+  .board-toolbar:not(.filters-open) .board-primary-filters,
+  .board-toolbar:not(.filters-open) .filter-foot { display: none !important; }
+  .board-split .list-overview { padding-top: 4px; padding-bottom: 6px; }
+  .board-split .list-metrics > * { padding: 5px 6px !important; min-height: 0 !important; }
+  .board-split .list-metrics :is(span, small) { font-size: 11px; }
+  .board-split .list-metrics strong { font-size: 13px; }
+}

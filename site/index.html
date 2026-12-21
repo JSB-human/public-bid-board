@@ -1478,7 +1478,7 @@
     .fit-prompt { flex-direction: column; align-items: stretch; }
   }
 </style>
-<link rel="stylesheet" href="workspace.css?v=20261221-badge">
+<link rel="stylesheet" href="workspace.css?v=20261221-mobile">
 <link rel="stylesheet" href="criteria.css?v=20261218-review">
 <link rel="stylesheet" href="result-evidence.css?v=20261218-review">
 <link rel="stylesheet" href="company-performance.css?v=20261221-ux">
@@ -2347,6 +2347,42 @@ fetch('data/bids.json', { cache: 'no-store' })
     $('retryBids').addEventListener('click', () => location.reload());
     $('updated').textContent = '공고 수집본 미확인';
   });
+</script>
+<script>
+// 휴대폰에서 목록 위 필터를 '필터' 단추 안으로 접는다(화면 모양은 workspace.css).
+// 목록 화면들은 나중에 그려지기도 하므로, 새로 생긴 도구줄에도 단추를 붙인다.
+(() => {
+  const changed = (tb) => [...tb.querySelectorAll('.board-primary-filters select, .filter-foot select, .filter-foot input[type=checkbox]')].filter((el) =>
+    el.type === 'checkbox' ? el.checked !== el.defaultChecked
+      : el.value !== ([...el.options].find((o) => o.defaultSelected) || el.options[0])?.value).length;
+  const paint = (tb) => {
+    const b = tb.querySelector(':scope .filter-toggle');
+    if (!b) return;
+    const n = changed(tb);
+    b.innerHTML = '필터' + (n ? ` <b>${n}</b>` : '');
+    b.setAttribute('aria-label', n ? `필터 열기 (바꾼 조건 ${n}개)` : '필터 열기');
+  };
+  const add = (tb) => {
+    const search = tb.querySelector('.board-filters > .search');
+    if (!search || tb.querySelector('.filter-toggle')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'filter-toggle';
+    b.setAttribute('aria-expanded', 'false');
+    search.after(b);
+    b.addEventListener('click', () => {
+      const open = tb.classList.toggle('filters-open');
+      b.setAttribute('aria-expanded', open);
+    });
+    tb.addEventListener('change', () => paint(tb));
+    paint(tb);
+  };
+  const scan = () => document.querySelectorAll('.board-toolbar').forEach(add);
+  scan();
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  // 조건 초기화처럼 코드가 값을 바꾼 경우도 숫자를 맞춘다
+  document.addEventListener('click', () => setTimeout(() => document.querySelectorAll('.board-toolbar').forEach(paint)), true);
+})();
 </script>
 </body>
 </html>
