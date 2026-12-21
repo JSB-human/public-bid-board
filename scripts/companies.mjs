@@ -233,6 +233,44 @@ for (const c of ranked) {
 }
 for (const c of ranked) if (!c.cache) c.cache = await readJson(path.join(CACHE, c.bizno + '.json'), {});
 
+// ---------- 국세청 휴업·폐업 상태 ----------
+// 사업자등록 상태조회(공공데이터포털 15081808, 한 번에 100곳). 같은 포털 키를 쓰지만 이 API 를 따로 활용 신청해야 한다.
+// 결과는 cache/nts-status.json 에 두고 7일마다 다시 본다. 실패해도 다른 수집은 계속한다.
+const NTS_FILE = path.join(ROOT, 'cache', 'nts-status.json');
+const nts = await readJson(NTS_FILE, {});
+if (apiKey) {
+  const due = ranked.map((c) => c.bizno).filter((b) => /^\d{10}$/.test(b) && (!nts[b] || now - Date.parse(nts[b].at) > 7 * DAY));
+  let ok = 0, failed = '';
+  for (let i = 0; i < due.length; i += 100) {
+    const chunk = due.slice(i, i + 100);
+    try {
+      const res = await fetch(`https://api.odcloud.kr/api/nts-businessman/v1/status?serviceKey=${encodeURIComponent(apiKey)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ b_no: chunk }), signal: AbortSignal.timeout(20000),
+      });
+      const text = await res.text();
+      let j = null;
+      try { j = JSON.parse(text); } catch {}
+      if (!res.ok || !Array.isArray(j?.data)) throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`);
+      const at = new Date().toISOString();
+      for (const d of j.data) {
+        const b = String(d.b_no || '').replace(/\D/g, '');
+        if (!b) continue;
+        // b_stt_cd: 01 계속사업자, 02 휴업자, 03 폐업자, '' 국세청에 없는 번호
+        nts[b] = { cd: d.b_stt_cd || '', endDt: d.end_dt || '', at };
+        ok++;
+      }
+    } catch (e) {
+      failed = e.message;
+      break;
+    }
+  }
+  await writeFile(NTS_FILE, JSON.stringify(nts) + '\n');
+  const closed = Object.values(nts).filter((x) => x.cd === '03').length, paused = Object.values(nts).filter((x) => x.cd === '02').length;
+  console.log(`휴폐업 상태: 이번에 ${ok}곳 확인 (조회 대상 ${due.length}곳) | 폐업 ${closed}곳, 휴업 ${paused}곳${failed ? ` | 조회 중단: ${failed}` : ''}`);
+}
+const ntsOf = (b) => (nts[b]?.cd ? { cd: nts[b].cd, endDt: nts[b].endDt || undefined, at: nts[b].at.slice(0, 10) } : null);
+
 // ---------- 3. 저장 ----------
 const top = (map, n) => [...map.values()].sort((a, b) => b.count - a.count).slice(0, n)
   .map((e) => ({ bizno: e.bizno, name: e.name, count: e.count, share: e.shares?.length ? Math.round(e.shares.reduce((s, x) => s + x, 0) / e.shares.length) : undefined }));
@@ -248,6 +286,7 @@ const out = ranked.map((c) => {
     },
     basic: k.basic && !k.basic.missing ? { opened: k.basic.opened, region: k.basic.region, address: k.basic.address, employees: k.basic.employees, homepage: k.basic.homepage, kinds: k.basic.kinds } : null,
     industries: k.industries || [],
+    status: ntsOf(c.bizno),
     nps: k.nps?.months ? Object.entries(k.nps.months).filter(([, v]) => v != null).sort((a, b) => a[0].localeCompare(b[0])).map(([ym, cnt]) => ({ ym, cnt })) : [],
     dart: k.dart?.years?.length ? k.dart.years : [],
     history: h,

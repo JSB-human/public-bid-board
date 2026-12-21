@@ -71,6 +71,13 @@ const eok = (n) => (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(n >= 1e10 ? 0
 const eokLong = (n) => { const e = Math.round(n / 1e8), jo = Math.floor(e / 1e4); return (jo ? `${jo}<small>조</small> ` : '') + `${(e % 1e4).toLocaleString('ko-KR')}<small>억</small>`; };
 const pct = (n) => (n == null ? '' : `${Number(n).toFixed(2).replace(/\.?0+$/, '')}%`);
 const bizFmt = (b) => (b && b.length === 10 ? `${b.slice(0, 3)}-${b.slice(3, 5)}-${b.slice(5)}` : b || '');
+// 국세청 사업자 상태(01 계속, 02 휴업, 03 폐업)를 글로 바꾼다.
+function bizStatusText(st) {
+  if (!st?.cd) return '';
+  if (st.cd === '03') return `폐업${st.endDt ? ` (${st.endDt.slice(0, 4)}.${st.endDt.slice(4, 6)}.${st.endDt.slice(6, 8)})` : ''}`;
+  if (st.cd === '02') return '휴업 중';
+  return '계속 사업 중';
+}
 const coLink = (bizno, name) => (bizno ? `<a class="co" href="#company/${esc(bizno)}">${esc(name)}</a>` : esc(name));
 const short = (name) => String(name || '').replace(/주식회사|\(주\)|㈜/g, '').trim();
 const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -762,7 +769,7 @@ function drawCompanyRows() {
       const emp = c.nps?.length ? c.nps[c.nps.length - 1].cnt : c.basic?.employees;
       return `<tr data-biz="${esc(c.bizno)}">
         <td class="num rk">${i + 1}</td>
-        <td class="company-list-name"><a class="co" href="#company/${esc(c.bizno)}${yearSuffix}">${esc(c.name)}</a><small>${esc([c.basic?.region?.split(' ').slice(0, 2).join(' '), c.ceo].filter(Boolean).join(' · '))}</small></td>
+        <td class="company-list-name"><a class="co" href="#company/${esc(c.bizno)}${yearSuffix}">${esc(c.name)}</a>${['02', '03'].includes(c.status?.cd) ? ` <span class="co-closed">${c.status.cd === '03' ? '폐업' : '휴업'}</span>` : ''}<small>${esc([c.basic?.region?.split(' ').slice(0, 2).join(' '), c.ceo].filter(Boolean).join(' · '))}</small></td>
         <td class="num" data-label="참여">${countText(bids)}</td><td class="num" data-label="수주"><b>${countText(wins)}</b></td>
         <td data-label="수주율"><span class="rate"><i style="width:${pct}%"></i></span><span class="rate-t">${pct}%</span></td>
         <td class="num" data-label="계약 지분액">${amountCell(wonAmount, contractCount)}</td>
@@ -790,11 +797,13 @@ function drawCompany(bizno) {
   const yearlyStats = new Map(years.map((year) => [year, companyHistoryStats(historyByYear.get(year))]));
   const snapshot = Date.parse(data.companies.updatedAt);
   const updatedAt = Number.isFinite(snapshot) ? new Date(snapshot).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' }) : '';
+  const ntsText = bizStatusText(c.status);
   const emp = c.nps?.length ? c.nps[c.nps.length - 1].cnt : c.basic?.employees;
   const staffMonth = c.nps?.at(-1)?.ym;
   const staffDate = staffMonth ? `<time datetime="${esc(staffMonth.slice(0, 4))}-${esc(staffMonth.slice(4))}">${esc(staffMonth.slice(0, 4))}.${esc(staffMonth.slice(4))}</time> · ` : '';
   const info = [
     ['대표자', esc(c.ceo || '-')], ['사업자번호', bizFmt(c.bizno)],
+    ntsText && ['사업자 상태', `${esc(ntsText)} <small class="nts-at">국세청 ${esc(c.status.at.slice(5).replace('-', '.'))} 확인</small>`],
     c.basic?.opened && ['설립', esc(c.basic.opened)], emp != null && ['직원', `${emp}명`], c.basic?.address && ['주소', esc(c.basic.address)],
     c.basic?.homepage && ['홈페이지', `<a href="${esc(/^https?:/.test(c.basic.homepage) ? c.basic.homepage : 'http://' + c.basic.homepage)}" target="_blank" rel="noopener">${esc(c.basic.homepage)}</a>`],
     c.industries?.length && ['등록 업종', c.industries.map((i) => `<span class="lic">${esc(i.name)}</span>`).join('')],
@@ -802,7 +811,7 @@ function drawCompany(bizno) {
   el.innerHTML = `
     <div class="company-header board-page-head">
       <div class="company-identity">
-        <h1 id="companyName">${esc(c.name)}</h1>
+        <h1 id="companyName">${esc(c.name)}${['02', '03'].includes(c.status?.cd) ? ` <span class="co-closed">${esc(ntsText)}</span>` : ''}</h1>
         <div class="company-meta">${region ? `<span>${esc(region)}</span>` : ''}${kinds.length ? `<span>${kinds.map(esc).join(' · ')}</span>` : ''}${updatedAt ? `<span>${updatedAt} 수집</span>` : ''}</div>
       </div>
       <div class="company-identity-actions">

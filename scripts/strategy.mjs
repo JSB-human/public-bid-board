@@ -626,6 +626,8 @@ export function buildCompanyIndex(companies) {
       // 설립 연도와 대표 업종(공고 상세의 경쟁사 카드에 쓴다)
       ...(/^\d{4}/.test(c.basic?.opened || '') ? { y: Number(c.basic.opened.slice(0, 4)) } : {}),
       ...(c.industries?.length ? { i: c.industries.slice(0, 2).map((x) => x.name) } : {}),
+      // 휴업(02)·폐업(03)만 싣는다. 폐업일은 xd.
+      ...(['02', '03'].includes(c.status?.cd) ? { x: c.status.cd, ...(c.status.endDt ? { xd: c.status.endDt } : {}) } : {}),
       ...(topKinds.length ? { k: topKinds } : {}),
       ...(topPartners.length ? { p: topPartners } : {}),
       ...(topOrgs.length ? { o: topOrgs } : {}),
