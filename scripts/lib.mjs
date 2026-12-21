@@ -55,11 +55,24 @@ export async function saveUsage() {
 }
 
 // 공공데이터포털은 가끔 "어플리케이션 에러"를 내므로 몇 번 다시 시도한다. 입력값 오류는 재시도하지 않는다.
+// 서버에 아예 닿지 않는 연결 오류(연결 시간 초과 등)는 몇 분씩 이어지기도 해서 더 길게 기다리며 다시 시도한다.
+// 그래도 안 되면 포털이 내려간 것으로 보고, 이번 실행의 나머지 호출은 기다리지 않고 바로 실패시킨다.
+const isNetErr = (e) => e instanceof TypeError || e?.name === 'TimeoutError' || /fetch failed|ECONN|ETIMEDOUT|UND_ERR/.test(String(e?.message) + String(e?.cause?.code));
+let portalDown = false;
 export async function callApi(base, operation, params, { allowNoData = false } = {}) {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await callApiOnce(base, operation, params);
+      const out = await callApiOnce(base, operation, params);
+      portalDown = false;
+      return out;
     } catch (e) {
+      if (isNetErr(e)) {
+        // 10·20·30·40·50·60초 기다리며 7번까지 (연결 시간 초과까지 합쳐 5분쯤)
+        if (portalDown || attempt >= 7) { portalDown = true; throw e; }
+        console.warn(`공공데이터포털 연결 실패, ${attempt * 10}초 뒤 다시 시도 (${attempt}/6): ${e.cause?.code || e.message}`);
+        await new Promise((r) => setTimeout(r, attempt * 10000));
+        continue;
+      }
       if (allowNoData && /^API 오류 0?3:/.test(e.message)) return { items: [], total: 0 };
       // 하루 한도를 넘었으면 오늘은 이 API 를 더 부르지 않는다.
       // 원래 메시지("요청제한…")는 그대로 둔다. results.mjs 가 이 글자로 한도 초과를 알아챈다.

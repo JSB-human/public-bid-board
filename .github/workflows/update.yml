@@ -48,6 +48,8 @@ jobs:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      fetch: ${{ steps.fetch.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -60,6 +62,9 @@ jobs:
         run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
 
       - name: 공고 수집
+        # 포털이 내려가 있어도 직전 데이터로 화면은 배포한다. 실패는 맨 끝 'check' 작업이 알린다.
+        id: fetch
+        continue-on-error: true
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: node scripts/fetch.mjs
@@ -81,6 +86,7 @@ jobs:
         run: node scripts/results.mjs
 
       - name: 발주기관 이력 요약 생성
+        continue-on-error: true
         run: node scripts/org-history.mjs
 
       - name: 업체 정보 정리 (이력·관계·직원 수·재무)
@@ -123,3 +129,17 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # 공고 수집이 실패했으면 화면 배포는 끝낸 뒤 실행을 실패로 표시해 알린다.
+  # 예약 실행이면 bids.json 이 갱신되지 않았으므로 30분 뒤 예약이 다시 수집을 시도한다.
+  check:
+    needs: [update, deploy]
+    if: always() && needs.update.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "${{ needs.update.outputs.fetch }}" != "success" ]; then
+            echo "::error::공고 수집에 실패해 직전 데이터로 배포했습니다. 공공데이터포털 연결 상태를 확인하세요."
+            exit 1
+          fi
+          echo "공고 수집·배포 모두 정상"
