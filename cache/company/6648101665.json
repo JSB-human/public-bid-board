@@ -11,7 +11,33 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T08:26:13.174Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(도시계획)",
+   "code": "3583",
+   "main": false
+  },
+  {
+   "name": "환경컨설팅회사",
+   "code": "5578",
+   "main": false
+  },
+  {
+   "name": "초경량비행장치사용사업",
+   "code": "6039",
+   "main": false
+  }
+ ],
  "dart": {
   "corpCode": null,
   "listed": false,
@@ -35,5 +61,6 @@
   },
   "found": true,
   "fetchedAt": "2026-12-15T08:24:05.323Z"
- }
+ },
+ "industriesOk": "2026-12-21T11:34:49.758Z"
 }

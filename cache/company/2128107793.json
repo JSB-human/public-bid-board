@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-05T00:18:28.533Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "토목공사업",
+   "code": "0001",
+   "main": true
+  },
+  {
+   "name": "건축공사업",
+   "code": "0002",
+   "main": false
+  },
+  {
+   "name": "토목건축공사업",
+   "code": "0003",
+   "main": false
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "전문소방시설공사업",
+   "code": "0040",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "철도시설 안전진단전문기관(신호제어)",
+   "code": "7615",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 11,
@@ -35,5 +81,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-05T00:18:31.200Z"
- }
+ },
+ "industriesOk": "2026-12-21T11:36:05.223Z"
 }

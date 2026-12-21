@@ -11,7 +11,23 @@
   "hq": "본사",
   "fetchedAt": "2026-11-28T05:05:56.023Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "전자금융업(선불전자지급수단의발행및관리)",
+   "code": "4486",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 147,
@@ -35,5 +51,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-11-28T05:05:59.310Z"
- }
+ },
+ "industriesOk": "2026-12-21T11:35:02.076Z"
 }

@@ -11,7 +11,48 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T08:26:38.300Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "해외건설업(건설엔지니어링업)",
+   "code": "1516",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보통신)",
+   "code": "3572",
+   "main": false
+  },
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": false
+  },
+  {
+   "name": "해외건설업(정보통신공사업)",
+   "code": "4921",
+   "main": false
+  }
+ ],
  "dart": {
   "corpCode": "01841006",
   "listed": false,
@@ -24,5 +65,6 @@
   },
   "found": true,
   "fetchedAt": "2026-12-16T03:50:35.422Z"
- }
+ },
+ "industriesOk": "2026-12-21T11:34:57.389Z"
 }

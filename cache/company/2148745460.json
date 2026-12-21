@@ -14,22 +14,27 @@
  "industries": [
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": true
   },
   {
    "name": "정보통신공사업",
+   "code": "0036",
    "main": false
   },
   {
    "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
    "main": false
   },
   {
    "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
    "main": false
   },
   {
    "name": "기타자유업종",
+   "code": "9999",
    "main": false
   }
  ],
@@ -57,5 +62,5 @@
   "found": true,
   "fetchedAt": "2026-12-14T10:53:38.902Z"
  },
- "industriesOk": "2026-12-21T07:23:03.076Z"
+ "industriesOk": "2026-12-21T11:34:43.306Z"
 }
