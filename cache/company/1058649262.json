@@ -11,7 +11,52 @@
   "hq": "본사",
   "fetchedAt": "2026-12-20T19:23:18.973Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "main": false
+  },
+  {
+   "name": "부가통신사업",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "main": false
+  },
+  {
+   "name": "기상장비업",
+   "main": false
+  },
+  {
+   "name": "위치기반서비스사업",
+   "main": false
+  },
+  {
+   "name": "기계설비ㆍ가스공사업",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202510": 15,
@@ -36,5 +81,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-20T19:23:18.973Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:04:51.633Z"
 }

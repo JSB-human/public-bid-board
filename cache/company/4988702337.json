@@ -11,7 +11,52 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T02:43:54.148Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "main": true
+  },
+  {
+   "name": "건물위생관리업",
+   "main": false
+  },
+  {
+   "name": "시설경비업무",
+   "main": false
+  },
+  {
+   "name": "신변보호업무",
+   "main": false
+  },
+  {
+   "name": "기계경비업무",
+   "main": false
+  },
+  {
+   "name": "소독업",
+   "main": false
+  },
+  {
+   "name": "건물(시설)관리용역",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": false
+  },
+  {
+   "name": "혼잡ㆍ교통유도경비업무",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202510": 6,
@@ -36,5 +81,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-11-23T02:43:56.845Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:06:35.409Z"
 }

@@ -11,7 +11,48 @@
   "hq": "본사",
   "fetchedAt": "2026-11-21T16:58:40.337Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "main": false
+  },
+  {
+   "name": "전문소방시설공사업",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "main": false
+  },
+  {
+   "name": "건물(시설)관리용역",
+   "main": false
+  },
+  {
+   "name": "기술사사무소(정보통신)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "main": false
+  },
+  {
+   "name": "기상장비업",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202510": 4,
@@ -36,5 +77,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-11-21T16:58:43.293Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:05:27.475Z"
 }

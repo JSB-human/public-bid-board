@@ -11,7 +11,56 @@
   "hq": "본사",
   "fetchedAt": "2026-12-20T19:23:09.606Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "main": true
+  },
+  {
+   "name": "설계업(전문설계1종)",
+   "main": false
+  },
+  {
+   "name": "감리업(전문감리)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": false
+  },
+  {
+   "name": "일반소방시설설계업(기계)",
+   "main": false
+  },
+  {
+   "name": "일반소방시설설계업(전기)",
+   "main": false
+  },
+  {
+   "name": "일반소방공사감리업(기계)",
+   "main": false
+  },
+  {
+   "name": "일반소방공사감리업(전기)",
+   "main": false
+  },
+  {
+   "name": "기업부설연구소",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보통신)",
+   "main": false
+  },
+  {
+   "name": "건설엔지니어링업(설계,사업관리-건설사업관리)",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202510": 13,
@@ -36,5 +85,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-20T19:23:09.737Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:04:40.014Z"
 }
