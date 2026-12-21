@@ -12,8 +12,11 @@ const scoreOf = (c) => c.stats.wins * 3 + Math.log10(1 + c.stats.wonAmount / 1e7
 const pairKey = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
 const idOf = (x) => (typeof x === 'object' ? x.id : x);
 
-// 우주는 테마와 상관없이 늘 어둡다.
-const C = { org: '#ffc857', won: '#5aa9ff', plain: '#8f9bb3', partner: '#ff5c8a', rival: '#ff8a3d', label: '#e8ecf4', labelDim: '#aab3c5' };
+// 어두운 테마에서는 우주처럼, 밝은 테마에서는 다른 화면과 같은 밝은 지도처럼 그린다.
+const DARK = { org: '#ffc857', won: '#5aa9ff', plain: '#8f9bb3', partner: '#ff5c8a', rival: '#ff8a3d', label: '#e8ecf4', labelDim: '#aab3c5', bg: '#04050b', flow: '#cfe6ff', ring: '#ffffff' };
+const LIGHT = { org: '#e08a00', won: '#1b64da', plain: '#a3acb9', partner: '#d6336c', rival: '#e8590c', label: '#191f28', labelDim: '#5f6b7a', bg: '#f2f4f6', flow: '#1b64da', ring: '#191f28' };
+const isLight = () => { const t = document.documentElement.dataset.theme; return t ? t === 'light' : !matchMedia('(prefers-color-scheme: dark)').matches; };
+const C = { ...(isLight() ? LIGHT : DARK) };
 // 선의 양 끝 색(기관 쪽 → 업체 쪽)과 밝기: [아무것도 안 골랐을 때, 고른 별에 이어진 선, 그 밖의 선]
 const LINK = {
   win: { from: C.org, to: C.won, alpha: [0.2, 0.95, 0.02] },
@@ -21,6 +24,14 @@ const LINK = {
   partner: { from: C.partner, to: C.partner, alpha: [0.6, 1, 0.04] },
   rival: { from: C.rival, to: C.rival, alpha: [0.07, 0, 0.008] },
 };
+function usePalette(light) {
+  Object.assign(C, light ? LIGHT : DARK);
+  Object.assign(LINK.win, { from: C.org, to: C.won, alpha: light ? [0.2, 0.9, 0.04] : [0.2, 0.95, 0.02] });
+  Object.assign(LINK.bid, { from: C.plain, to: C.plain, alpha: light ? [0.08, 0.5, 0.02] : [0.07, 0.4, 0.01] });
+  Object.assign(LINK.partner, { from: C.partner, to: C.partner });
+  Object.assign(LINK.rival, { from: C.rival, to: C.rival, alpha: light ? [0.12, 0, 0.015] : [0.07, 0, 0.008] });
+  texCache.clear();
+}
 const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 
 // ---------- 데이터 → 별과 선 ----------
@@ -107,7 +118,7 @@ function starTexture(color, shape) {
   const S = 128, c = S / 2, cv = document.createElement('canvas');
   cv.width = cv.height = S;
   const ctx = cv.getContext('2d');
-  const k = shape === 'dim' ? 0.45 : 1, core = c * CORE * (shape === 'ring' ? 0.72 : 1);
+  const k = (shape === 'dim' ? 0.45 : 1) * (C.bg === LIGHT.bg ? 0.55 : 1), core = c * CORE * (shape === 'ring' ? 0.72 : 1);
   const halo = ctx.createRadialGradient(c, c, core * 0.8, c, c, c);
   halo.addColorStop(0, rgba(color, 0.3 * k));
   halo.addColorStop(0.3, rgba(color, 0.08 * k));
@@ -120,6 +131,7 @@ function starTexture(color, shape) {
   body.addColorStop(1, rgba(color, 0.92));
   ctx.fillStyle = body;
   ctx.beginPath(); ctx.arc(c, c, core, 0, Math.PI * 2); ctx.fill();
+  if (C.bg === LIGHT.bg) { ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 3; ctx.stroke(); }
   if (shape === 'ring') {
     ctx.strokeStyle = rgba(color, 0.95);
     ctx.lineWidth = 3;
@@ -216,12 +228,12 @@ export async function openGalaxy(el, { companies, results }) {
       </div>
     </div>
     <div class="gx-legend">
-      <span><i class="dot" style="background:${C.org}"></i>발주기관</span>
-      <span><i class="dot" style="background:${C.won}"></i>수주한 업체</span>
-      <span><i class="dot" style="background:${C.plain}"></i>참여만 한 업체</span>
-      <span><i class="ln" style="background:${C.won}"></i>수주</span>
-      <span><i class="ln" style="background:${C.partner}"></i>컨소시엄</span>
-      <span><i class="ln" style="background:rgba(170,182,205,.5)"></i>참여</span>
+      <span><i class="dot org"></i>발주기관</span>
+      <span><i class="dot won"></i>수주한 업체</span>
+      <span><i class="dot"></i>참여만 한 업체</span>
+      <span><i class="ln won"></i>수주</span>
+      <span><i class="ln partner"></i>컨소시엄</span>
+      <span><i class="ln bid"></i>참여</span>
       <span title="업체를 고르면 그 회사와 같은 공고에서 자주 겨룬 회사가 주황 별과 점선으로 보여요"><i class="dot rival"></i><i class="ln dashed"></i>경쟁 업체</span>
       <span class="gx-count"></span>
     </div>
@@ -233,7 +245,7 @@ export async function openGalaxy(el, { companies, results }) {
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const Graph = new ForceGraph3D(box, { controlType: 'orbit' })
-    .backgroundColor('#04050b')
+    .backgroundColor(C.bg)
     .showNavInfo(false)
     .enableNodeDrag(false)
     .nodeThreeObject(starObject)
@@ -257,7 +269,8 @@ export async function openGalaxy(el, { companies, results }) {
   const gravity = (alpha) => { const g = (st.flat ? 0.02 : 0.035) * alpha; for (const n of simNodes) { n.vx -= n.x * g; n.vy -= n.y * g; if (n.z != null) n.vz -= n.z * g; } };
   gravity.initialize = (ns) => { simNodes = ns; };
   Graph.d3Force('gravity', gravity);
-  Graph.scene().add(starfield());
+  const sky = starfield();
+  Graph.scene().add(sky);
 
   // ---------- 선·경쟁 점선·흐르는 빛: 각각 한 번에 그리는 덩어리 ----------
   const lineMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false });
@@ -269,7 +282,7 @@ export async function openGalaxy(el, { companies, results }) {
   const flowGeo = new THREE.BufferGeometry();
   flowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(FLOW_MAX * 3), 3));
   flowGeo.setDrawRange(0, 0);
-  const flow = new THREE.Points(flowGeo, new THREE.PointsMaterial({ map: glowTexture(), color: '#cfe6ff', size: 5, sizeAttenuation: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const flow = new THREE.Points(flowGeo, new THREE.PointsMaterial({ map: glowTexture(), color: C.flow, size: 5, sizeAttenuation: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
   flow.frustumCulled = false; flow.renderOrder = -1; flow.raycast = () => {};
   const selRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture(), transparent: true, opacity: 0.8, depthWrite: false }));
   selRing.raycast = () => {}; selRing.visible = false;
@@ -345,7 +358,8 @@ export async function openGalaxy(el, { companies, results }) {
   function setQuality(v) {
     quality = v;
     const composer = Graph.postProcessingComposer();
-    if (bloom && (v === 2) !== bloomOn) { bloomOn = v === 2; bloomOn ? composer.addPass(bloom) : composer.removePass(bloom); }
+    const wantBloom = v === 2 && C.bg === DARK.bg;
+    if (bloom && wantBloom !== bloomOn) { bloomOn = wantBloom; bloomOn ? composer.addPass(bloom) : composer.removePass(bloom); }
     // 고해상도 화면은 그릴 점이 4배라 가장 큰 부담이다. 1.5배까지만 쓰고, 가장 낮은 품질에서는 1배.
     const pr = v === 0 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     Graph.renderer().setPixelRatio(pr);
@@ -358,6 +372,26 @@ export async function openGalaxy(el, { companies, results }) {
     b.textContent = v === 2 ? '빛 효과' : v === 1 ? '빛 효과 줄임' : '빛 효과 끔';
   }
   setQuality(calm ? 1 : 2);
+  // 테마가 바뀌면 바탕·별·선 색을 그 자리에서 바꾼다.
+  function applyTheme(first) {
+    const light = isLight();
+    usePalette(light);
+    el.classList.toggle('gx-light', light);
+    Graph.backgroundColor(C.bg);
+    sky.visible = !light;
+    flow.material.color.set(C.flow);
+    flow.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    flow.material.opacity = light ? 0.55 : 0.9;
+    flow.material.needsUpdate = true;
+    dashMat.color.set(C.rival);
+    selRing.material.color.set(C.ring);
+    setQuality(quality);
+    if (first !== true) paint(); // 처음에는 아직 별이 없다(아래에서 apply 가 그린다)
+  }
+  applyTheme(true);
+  const themeObs = new MutationObserver(() => applyTheme());
+  themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme());
   // 멀리서 날아 들어오며 시작한다
   if (!calm) Graph.cameraPosition({ x: 0, y: 0, z: 1900 });
   Graph.numDimensions(2);

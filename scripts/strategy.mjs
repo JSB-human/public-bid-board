@@ -506,9 +506,12 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
     // 앞으로 180일 이내 + 최근 21일 이내(발주 임박/약간 지연) 항목만 추린다.
     if (daysUntil < -21 || daysUntil > 180) continue;
 
-    // 이미 진행 중 공고에 떴는지 확인
+    // 이미 진행 중 공고에 떴으면 빼지 않고 그 공고를 이어 붙인다(예측이 맞았는지 보여 주려고).
     const activeSameOrg = openByOrg.get(g.org) || [];
-    if (activeSameOrg.some((b) => titleSim(b.title, latestSample.title) >= 0.65)) continue;
+    const postedBid = activeSameOrg
+      .map((b) => ({ b, sim: titleSim(b.title, latestSample.title) }))
+      .filter((x) => x.sim >= 0.65 && !g.rows.some((row) => row.r.id === x.b.id))
+      .sort((a, c) => c.sim - a.sim)[0]?.b;
 
     // 사이클별 대표(낙찰 우선) 기록 정리
     const history = cycles.map((c) => {
@@ -579,6 +582,7 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
       avgRate: rates.length ? round2(rates.reduce((s, v) => s + v, 0) / rates.length) : null,
       region,
       ...(incumbent ? { incumbent } : {}),
+      ...(postedBid ? { posted: { id: postedBid.id, title: postedBid.title, postedAt: String(postedBid.posted || '').slice(0, 10) || null, deadline: postedBid.deadline || null } } : {}),
       history: history.slice(0, 4),
     });
   }

@@ -1482,7 +1482,7 @@
 <link rel="stylesheet" href="criteria.css?v=20261218-review">
 <link rel="stylesheet" href="result-evidence.css?v=20261218-review">
 <link rel="stylesheet" href="company-performance.css?v=20261221-ux">
-<link rel="stylesheet" href="theme-app.css?v=20261221-a9">
+<link rel="stylesheet" href="theme-app.css?v=20261221-a10">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
   try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
@@ -1607,8 +1607,8 @@
 
 <script type="module" src="viewer.js?v=20261221-stored"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261221-ind"></script>
-<script type="module" src="insights.js?v=20261221-idle"></script>
+<script type="module" src="strategy-ui.js?v=20261221-fc"></script>
+<script type="module" src="insights.js?v=20261221-gx"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
@@ -1667,6 +1667,17 @@ const categoryOf = (x) => (x.detail?.category || x.category || [])[0]?.trim() ||
 const awardOf = (x) => (x.detail?.award || x.award || '').split('-')[0].trim();
 const regionsOfBid = (x) => [...new Set([...(x.regions || []), ...(x.doc?.regionReq || [])])];
 const countText = (n) => Number(n).toLocaleString('ko-KR');
+// 조달청 업종 이름을 칩에 들어갈 만큼 줄인다. 원래 이름은 title 로 보여 준다.
+const SW_SHORT = { '컴퓨터관련서비스사업': 'SW 컴퓨터관련서비스', '패키지소프트웨어개발.공급사업': 'SW 패키지개발', '데이터베이스제작및검색서비스사업': 'SW DB 제작', '디지털콘텐츠개발서비스사업': 'SW 디지털콘텐츠', 'IT컨설팅사업': 'SW IT컨설팅' };
+function shortIndustry(name) {
+  const n = String(name || '').trim();
+  const m = n.match(/^(.+?)\((.+)\)$/);
+  if (m && m[1] === '소프트웨어사업자') return SW_SHORT[m[2]] || 'SW ' + m[2].replace(/사업$/, '');
+  if (m && /^측량업$/.test(m[1])) return m[2].replace(/^기타-/, '').replace(/업$/, '');
+  if (m && /^(엔지니어링사업|건설엔지니어링업)$/.test(m[1])) return '엔지니어링(' + m[2] + ')';
+  return n.replace(/\./g, '·').replace(/^학술·연구용역$/, '학술연구용역');
+}
+window.shortIndustry = shortIndustry;
 const yearsOf = (rows, date) => [...new Set(rows.map((r) => yearOf(date(r))).filter(Boolean))].sort().reverse();
 
 function setOptions(select, entries) {
@@ -2083,7 +2094,7 @@ function detailHtml(x, now) {
   const addE = (k, v, tone = '') => elig.push(`<div class="elig ${tone}"><span class="ei" aria-hidden="true"></span><span class="ek">${k}</span><span class="ev">${v}</span></div>`);
   const req = [...new Set([...(x.regions || []), ...(doc.regionReq || [])])];
   addE('참가 지역', req.length ? esc(req.join('·')) + ' 업체만' : Array.isArray(x.regions) ? '등록된 제한 없음' : '지역 정보 미확인', req.length ? 'warn' : '');
-  const lic = (x.licenses || []).map(({ name }) => { const [, l, c] = name.match(/^(.*?)\s*\/\s*(\d+)$/) || [null, name, '']; return `<span class="lic">${esc(l)}${c ? ` <small>${esc(c)}</small>` : ''}</span>`; }).join('');
+  const lic = (x.licenses || []).map(({ name }) => { const [, l, c] = name.match(/^(.*?)\s*\/\s*(\d+)$/) || [null, name, '']; return `<span class="lic" title="${esc(l)}">${esc(shortIndustry(l))}${c ? ` <small>${esc(c)}</small>` : ''}</span>`; }).join('');
   addE('면허·업종', lic ? `<span class="lics">${lic}</span>` : '등록 정보 없음');
   const prods = (doc.direct || []).map((p) => `<span class="lic">${esc(p.name)}${p.code ? ` <small>${esc(p.code)}</small>` : ''}</span>`).join('');
   addE('직접생산확인', prods ? `<span class="lics">${prods}</span>` : '공고문에서 확인', prods ? 'warn' : '');

@@ -38,7 +38,7 @@ assert.equal(s.pricing.median, 89.5);
 assert.equal(s.pricing.swFloor80, true);
 assert.equal(s.rivals[0].bizno, '1111111111');
 
-// 4. 연례 공고 예측: 이미 진행 중인 사업은 제외하고, 2년 반복된 다른 사업은 예측
+// 4. 연례 공고 예측: 이미 진행 중인 사업은 빼지 않고 실제 공고(posted)를 붙이고, 2년 반복된 다른 사업은 예측
 const resultsForForecast = [
   ...results,
   { id: 'F-2024', title: '2024년 도시계획정보시스템 유지관리 용역', org: '예측시', amount: 400000000, openedAt: '2024-02-10 11:00:00', status: '개찰완료', participants: 3, winner: { bizno: '1111111111', name: '에이아이(주)', rate: 90.1 } },
@@ -46,11 +46,15 @@ const resultsForForecast = [
   { id: 'F-2026', title: '2026년 도시계획정보시스템 유지관리 용역', org: '예측시', amount: 430000000, openedAt: '2026-02-11 11:00:00', status: '개찰완료', participants: 2, winner: { bizno: '1111111111', name: '에이아이(주)', rate: 91.0 } },
 ];
 const fc = buildForecast(bids, resultsForForecast, Date.parse('2026-12-18T09:00:00+09:00'));
-assert.equal(fc.items.length, 1);
-assert.equal(fc.items[0].org, '예측시');
-assert.equal(fc.items[0].confidence, 'high');
-assert.equal(fc.items[0].incumbent.streak, 3);
-assert.ok(fc.items[0].expectedDate.startsWith('2027-02-'));
+assert.equal(fc.items.length, 2);
+const posted = fc.items.filter((x) => x.posted);
+assert.equal(posted.length, 1);
+assert.equal(posted[0].posted.id, 'B-2027');
+const pred = fc.items.find((x) => x.org === '예측시');
+assert.ok(!pred.posted);
+assert.equal(pred.confidence, 'high');
+assert.equal(pred.incumbent.streak, 3);
+assert.ok(pred.expectedDate.startsWith('2027-02-'));
 
 // 4-1. 예상 사업명: 앞의 연도·연도 범위를 떼고 예상 연도를 붙인다
 assert.equal(predictTitle('2026년-2027년 홈페이지 유지보수', 2027), '2027년 홈페이지 유지보수');

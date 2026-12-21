@@ -557,7 +557,7 @@ function coFacts(bizno) {
 function coFactsHtml(bizno) {
   const f = coFacts(bizno);
   if (!f || (!f.facts.length && !f.kinds.length && !f.closed && !f.idle)) return '';
-  return `<div class="co-facts">${f.closed ? `<strong class="co-closed" title="국세청 사업자 상태조회 기준">${escH(f.closed)}</strong>` : ''}${f.idle ? `<strong class="co-idle" title="입찰노트가 모은 개찰 기록(2023년 11월~) 기준. 쉬고 있을 뿐 영업 중일 수 있어요">${escH(f.idle)}</strong>` : ''}${f.facts.map((x) => `<span>${escH(x)}</span>`).join('')}${f.kinds.map((k) => `<em>${escH(k)}</em>`).join('')}</div>`;
+  return `<div class="co-facts">${f.closed ? `<strong class="co-closed" title="국세청 사업자 상태조회 기준">${escH(f.closed)}</strong>` : ''}${f.idle ? `<strong class="co-idle" title="입찰노트가 모은 개찰 기록(2023년 11월~) 기준. 쉬고 있을 뿐 영업 중일 수 있어요">${escH(f.idle)}</strong>` : ''}${f.facts.map((x) => `<span>${escH(x)}</span>`).join('')}${f.kinds.map((k) => `<em title="${escH(k)}">${escH(window.shortIndustry ? window.shortIndustry(k) : k)}</em>`).join('')}</div>`;
 }
 
 // ---------- 같은 기관과 유사 사업의 과거 결과 ----------
@@ -1001,7 +1001,8 @@ async function renderForecastView() {
                 <div class="filter-fields board-primary-filters">
                   <label>예상 시기 <select id="fcWindow">
                     <option value="">전체 시기</option>
-                    <option value="past">예상일 지남</option>
+                    <option value="posted">공고 뜬 것</option>
+                    <option value="past">예상일 지남 · 아직 공고 전</option>
                     <option value="30">30일 이내</option>
                     <option value="60" selected>60일 이내</option>
                     <option value="90">90일 이내</option>
@@ -1092,16 +1093,21 @@ function drawForecast() {
   const within30 = all.filter((x) => x.daysUntil >= 0 && x.daysUntil <= 30).length;
   const highN = all.filter((x) => x.confidence === 'high').length;
   const sumAmt = all.reduce((s, x) => s + (x.avgAmount || 0), 0);
+  const gaps = all.map(postedGap).filter((g) => g != null);
+  const avgGap = gaps.length ? Math.round(gaps.reduce((s, g) => s + Math.abs(g), 0) / gaps.length) : null;
   $('fcStats').innerHTML = [
     ['예측 공고', `${window.countText(all.length)}<small>건</small>`],
-    ['30일 이내', `${window.countText(within30)}<small>건</small>`, 'red'],
+    ['30일 이내', `${window.countText(within30)}<small>건</small>`],
+    ['예측대로 공고 뜸', `${window.countText(gaps.length)}<small>건${avgGap != null ? ` · 평균 ±${avgGap}일` : ''}</small>`],
     ['반복 근거 높음', `${window.countText(highN)}<small>건</small>`],
     ['과거 평균액 합계', `${Math.round(sumAmt / 1e8).toLocaleString('ko-KR')}<small>억</small>`],
   ].map(([k, v, cls = '']) => `<div class="stat ${cls}" role="presentation"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('');
 
   const rows = all.filter((x) => {
-    if (win === 'past' && x.daysUntil >= 0) return false;
-    if (Number(win) && (x.daysUntil < 0 || x.daysUntil > Number(win))) return false;
+    if (win === 'posted' && !x.posted) return false;
+    if (win === 'past' && (x.daysUntil >= 0 || x.posted)) return false;
+    // 시기 필터는 '아직 안 뜬 것'을 고르는 용도라 이미 공고된 것은 '공고 뜬 것'에서만 보여 준다.
+    if (Number(win) && (x.posted || x.daysUntil < 0 || x.daysUntil > Number(win))) return false;
     if (kind && x.kind !== kind) return false;
     if (highOnly && x.confidence !== 'high') return false;
     if (conf === 'high' && x.confidence !== 'high') return false;
@@ -1124,14 +1130,16 @@ function drawForecast() {
   $('fcListCount').textContent = `${window.countText(rows.length)}건`;
   $('fcSummary').innerHTML = window.listOverview('', [
     // 필터('반복 근거 높음')와 겹치지 않는, 고른 목록 안에서 바로 쓸 수 있는 숫자만 보여 준다.
-    ['이번 달 예상', `${window.countText(rows.filter((x) => x.daysUntil >= 0 && forecastWhen(x).rel === '이번 달').length)}건`],
+    win === 'posted'
+      ? ['예상일과 차이', (() => { const g = rows.map(postedGap).filter((v) => v != null); return g.length ? `평균 ±${Math.round(g.reduce((s, v) => s + Math.abs(v), 0) / g.length)}일` : '-'; })()]
+      : ['이번 달 예상', `${window.countText(rows.filter((x) => !x.posted && x.daysUntil >= 0 && forecastWhen(x).rel === '이번 달').length)}건`],
     ['3억 이상', `${window.countText(rows.filter((x) => (x.avgAmount || 0) >= 3e8).length)}건`],
     ['같은 업체 연속 수주', `${window.countText(rows.filter((x) => (x.incumbent?.streak || 0) >= 2).length)}건`],
   ]);
 
   const active = !!(q || win || kind || moreN || highOnly);
   $('fcCount').hidden = !active;
-  const period = win === 'past' ? '예상일 지남' : win ? `${win}일 이내 예상` : '';
+  const period = win === 'posted' ? '실제 공고가 뜬 예측' : win === 'past' ? '예상일 지남 · 아직 공고 전' : win ? `${win}일 이내 예상` : '';
   $('fcCount').innerHTML = `<span>${period}</span>${active ? '<button class="chip" id="fcReset">조건 초기화</button>' : ''}`;
 
   const W = !!window.wide?.();
@@ -1160,6 +1168,14 @@ function appendForecast() {
   if (remaining) list.insertAdjacentHTML('beforeend', `<button type="button" class="more-btn" id="fcMoreRows">다음 ${Math.min(remaining, FC_BATCH)}건 보기 · ${window.countText(remaining)}건 남음</button>`);
 }
 
+// 실제 게시일 − 예상일(일). 앞당겨졌으면 음수.
+function postedGap(x) {
+  if (!x.posted?.postedAt || !x.expectedDate) return null;
+  const a = Date.parse(x.posted.postedAt), b = Date.parse(x.expectedDate);
+  return Number.isFinite(a) && Number.isFinite(b) ? Math.round((a - b) / 86400e3) : null;
+}
+const fmtMd = (d) => `${Number(d.slice(5, 7))}.${Number(d.slice(8, 10))}`;
+
 const CONF_LABEL = { high: ['높음', 'good'], medium: ['보통', 'warn'], low: ['참고', ''] };
 
 // 예측은 '몇 월쯤'까지만 믿을 만하므로 날짜(오늘·D-n) 대신 달 단위로 말한다.
@@ -1169,6 +1185,7 @@ function forecastWhen(x) {
   const y = Number(x.expectedDate.slice(0, 4)), m = Number(x.expectedDate.slice(5, 7));
   const diff = y * 12 + (m - 1) - nowIdx;
   const month = `${m}월`;
+  if (x.posted) return { month, rel: '공고 떴어요', long: `공고 떴어요${x.posted.postedAt ? ` · ${fmtMd(x.posted.postedAt)} 게시` : ''}` };
   if (x.daysUntil < 0) return { month, rel: '예상 시기 지남', long: `${month} 예상 · 아직 공고 전` };
   if (diff <= 0) return { month, rel: '이번 달', long: '이번 달 중 공고 예상' };
   if (diff === 1) return { month, rel: '다음 달', long: '다음 달 중 공고 예상' };
@@ -1178,7 +1195,7 @@ function forecastWhen(x) {
 function forecastRowHtml(x, W) {
   const on = W ? fsState.sel === x.id : fsState.open.has(x.id);
   const fw = forecastWhen(x);
-  const when = `<b>${fw.month}</b><small>${fw.rel}</small>`;
+  const when = x.posted ? `<b>${fw.month}</b><small class="fc-posted">공고 뜸</small>` : `<b>${fw.month}</b><small>${fw.rel}</small>`;
   const whenCls = ''; // 예측은 마감이 아니므로 급함(빨강·주황) 색을 쓰지 않는다
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
@@ -1229,6 +1246,13 @@ function showForecastPane(cur) {
 
 function forecastDetailHtml(x) {
   const dueText = forecastWhen(x).long;
+  const gap = postedGap(x);
+  const postedBox = x.posted ? `<a class="fc-posted-box" href="#?bid=${encodeURIComponent(x.posted.id)}">
+      <span class="fc-posted-k">예측했던 공고가 실제로 올라왔어요${gap != null ? ` · ${gap === 0 ? '예상일 그대로' : `예상보다 ${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`}` : ''}</span>
+      <b>${escH(x.posted.title)}</b>
+      <small>${[x.posted.postedAt && `${fmtMd(x.posted.postedAt)} 게시`, x.posted.deadline && `입찰 마감 ${escH(x.posted.deadline.slice(5, 16).replace('-', '.'))}`].filter(Boolean).join(' · ')}</small>
+      <span class="fc-posted-go">공고 보러 가기 →</span>
+    </a>` : '';
   const incBox = x.incumbent ? `<div class="strat-alert warn">
       <div class="strat-alert-k">${x.incumbent.streak >= 2 ? `최근 확인된 수주 ${x.incumbent.streak}회` : '최근 수주사'}</div>
       <div class="strat-alert-v"><a class="co" href="#company/${escH(x.incumbent.bizno)}">${escH(x.incumbent.name)}</a></div>
@@ -1239,13 +1263,14 @@ function forecastDetailHtml(x) {
       <span class="ha">${eokF(h.amount)}</span>
     </a>`).join('');
   return `<div class="detail">
+    ${postedBox}
     <div class="keyrow">
       <div class="kf kf-amt"><small>예상 발주 시기</small><b>${escH(x.expectedDate.slice(0, 7).replace('-', '.'))}</b><span>${escH(dueText)}</span></div>
       <div class="kf"><small>평균 사업 규모</small><b>${eokF(x.avgAmount)}</b><span>${escH(x.method || '일반')}</span></div>
       <div class="kf"><small>평균 참여 업체</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
     </div>
     <div class="pane-actions">
-      ${x.daysUntil >= 1 ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}" title="구글·아웃룩·아이폰 캘린더에 넣을 수 있는 일정 파일(.ics)을 받아요">내 캘린더에 추가</button>` : ''}
+      ${x.daysUntil >= 1 && !x.posted ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}" title="구글·아웃룩·아이폰 캘린더에 넣을 수 있는 일정 파일(.ics)을 받아요">내 캘린더에 추가</button>` : ''}
       <a class="cta ghost" href="#results?org=${encodeURIComponent(x.org)}">이 기관 결과 보기</a>
     </div>
     ${incBox ? `<h3 class="psec">수주 업체</h3>${incBox}` : ''}

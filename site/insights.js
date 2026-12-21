@@ -198,7 +198,10 @@ async function renderResults() {
       const year = params.get('year');
       if (year && [...$('rYear').options].some((option) => option.value === year)) $('rYear').value = year;
     } else rs.org = '';
-    $('rFoot').textContent = `출처: ${d.source || '-'} · 갱신 ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '-'}`;
+    const kst = (t) => new Date(t).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+    const stale = d.lastTriedAt && d.updatedAt && Date.parse(d.lastTriedAt) - Date.parse(d.updatedAt) > 3 * 3600e3;
+    $('rFoot').textContent = `출처: ${d.source || '-'} · 갱신 ${d.updatedAt ? kst(d.updatedAt) : '-'}`
+      + (stale ? ` · ${kst(d.lastTriedAt)}에 다시 시도했지만 조달청 서버가 응답하지 않았어요` : '');
     drawResults();
   } catch (e) {
     $('rList').innerHTML = emptyState('결과를 불러오지 못했습니다.', '') + '<button class="chip" id="retryResults">다시 불러오기</button>';
@@ -809,7 +812,7 @@ function drawCompany(bizno) {
     ntsText && ['사업자 상태', `${esc(ntsText)} <small class="nts-at">국세청 ${esc(c.status.at.slice(5).replace('-', '.'))} 확인</small>`],
     c.basic?.opened && ['설립', esc(c.basic.opened)], emp != null && ['직원', `${emp}명`], c.basic?.address && ['주소', esc(c.basic.address)],
     c.basic?.homepage && ['홈페이지', `<a href="${esc(/^https?:/.test(c.basic.homepage) ? c.basic.homepage : 'http://' + c.basic.homepage)}" target="_blank" rel="noopener">${esc(c.basic.homepage)}</a>`],
-    c.industries?.length && ['등록 업종', c.industries.map((i) => `<span class="lic">${esc(i.name)}</span>`).join('')],
+    c.industries?.length && ['등록 업종', c.industries.map((i) => `<span class="lic" title="${esc(i.name)}">${esc(window.shortIndustry ? window.shortIndustry(i.name) : i.name)}</span>`).join('')],
   ].filter(Boolean);
   el.innerHTML = `
     <div class="company-header board-page-head">
@@ -1072,7 +1075,7 @@ async function renderGalaxy() {
       root.innerHTML = '<div class="gx-state"><div class="v-spin"></div>별을 띄우는 중이에요</div>';
       galaxy = (async () => {
         const [c, r] = await Promise.all([load('companies'), load('results')]);
-        const { openGalaxy } = await import('./galaxy.js?v=20261221-ux');
+        const { openGalaxy } = await import('./galaxy.js?v=20261221-light');
         return openGalaxy(root, { companies: c.items, results: r.items });
       })();
     }
@@ -1087,11 +1090,18 @@ async function renderGalaxy() {
   }
 }
 
+// 관계도는 어두운 테마에서만 우주처럼 꾸민다. 밝은 테마에서는 다른 화면과 같은 머리줄을 쓴다.
+const darkTheme = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+function syncSpace() { document.body.classList.toggle('space', document.body.classList.contains('gx-page') && darkTheme()); }
+new MutationObserver(syncSpace).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncSpace);
+
 function route() {
   const h = location.hash;
   const tab = /^#saved/.test(h) ? 'saved' : /^#forecast/.test(h) ? 'forecast' : /^#results/.test(h) ? 'results' : /^#compan/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
   for (const t of ['open', 'saved', 'forecast', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
-  document.body.classList.toggle('space', tab === 'galaxy');
+  document.body.classList.toggle('gx-page', tab === 'galaxy');
+  syncSpace();
   if (tab === 'galaxy') renderGalaxy(); else galaxy?.then((g) => g.pause()).catch(() => {});
   document.querySelectorAll('.tabs [data-tab]').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (tab === 'saved') renderSaved();

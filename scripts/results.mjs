@@ -327,7 +327,11 @@ for (const [id, r] of results) if (!wanted(r) || !regionOk(r)) results.delete(id
 const items = [...results.values()].sort((a, b) => String(b.openedAt || b.deadline || '').localeCompare(String(a.openedAt || a.deadline || '')));
 await mkdir(path.dirname(OUT), { recursive: true });
 await mkdir(path.dirname(STATE), { recursive: true });
-await writeFile(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), source: '조달청 나라장터 낙찰정보·계약정보서비스', items }, null, 1) + '\n');
+// 갱신 시각은 실제로 결과를 확인했을 때만 바꾼다(포털이 막혀 하나도 못 본 실행은 예전 시각 유지).
+const checkedSomething = done > 0 || excludedNow > 0 || (recentOk && failed === 0);
+const updatedAt = checkedSomething || !data.updatedAt ? new Date().toISOString() : data.updatedAt;
+if (!checkedSomething) console.warn('결과를 하나도 확인하지 못해 갱신 시각을 그대로 둡니다.');
+await writeFile(OUT, JSON.stringify({ updatedAt, lastTriedAt: new Date().toISOString(), source: '조달청 나라장터 낙찰정보·계약정보서비스', items }, null, 1) + '\n');
 // 아직 공고 정보도 못 채운 후보는 다음 실행으로 넘긴다
 state.pending = {};
 for (const [id, c] of candidates) if (!state.excluded[id] && !results.get(id)?.title) state.pending[id] = { ord: c.ord || '000', keyword: c.keyword, open: c.open, win: c.win };
