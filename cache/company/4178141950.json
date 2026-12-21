@@ -14,34 +14,42 @@
  "industries": [
   {
    "name": "정보통신공사업",
+   "code": "0036",
    "main": false
   },
   {
    "name": "전기공사업",
+   "code": "0037",
    "main": false
   },
   {
    "name": "항로표지위탁관리업",
+   "code": "1401",
    "main": false
   },
   {
    "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
    "main": false
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "기상장비업",
+   "code": "3562",
    "main": false
   },
   {
    "name": "엔지니어링사업(해양)",
+   "code": "3599",
    "main": false
   },
   {
    "name": "수중ㆍ준설공사업",
+   "code": "4999",
    "main": false
   }
  ],
@@ -69,5 +77,5 @@
   "years": [],
   "fetchedAt": "2026-11-28T14:19:38.591Z"
  },
- "industriesOk": "2026-12-21T07:22:31.450Z"
+ "industriesOk": "2026-12-21T08:21:00.558Z"
 }

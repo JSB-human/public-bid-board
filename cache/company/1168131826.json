@@ -14,30 +14,37 @@
  "industries": [
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": true
   },
   {
    "name": "학술.연구용역",
+   "code": "1169",
    "main": false
   },
   {
    "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
    "main": false
   },
   {
    "name": "엔지니어링사업(구조)",
+   "code": "3585",
    "main": false
   },
   {
    "name": "도시 및 주거환경 정비사업전문관리업",
+   "code": "4712",
    "main": false
   },
   {
    "name": "건설엔지니어링업(설계,사업관리-일반)",
+   "code": "4967",
    "main": false
   },
   {
    "name": "기타자유업종",
+   "code": "9999",
    "main": false
   }
  ],
@@ -66,5 +73,5 @@
   "years": [],
   "fetchedAt": "2026-11-23T04:06:14.187Z"
  },
- "industriesOk": "2026-12-21T07:20:37.523Z"
+ "industriesOk": "2026-12-21T08:18:50.373Z"
 }

@@ -14,26 +14,32 @@
  "industries": [
   {
    "name": "학술.연구용역",
+   "code": "1169",
    "main": true
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "측량업(기타-공간영상도화업)",
+   "code": "5027",
    "main": false
   },
   {
    "name": "측량업(기타-영상처리업)",
+   "code": "5028",
    "main": false
   },
   {
    "name": "측량업(기타-수치지도제작업)",
+   "code": "5029",
    "main": false
   },
   {
    "name": "초경량비행장치사용사업",
+   "code": "6039",
    "main": false
   }
  ],
@@ -60,5 +66,5 @@
   "years": [],
   "fetchedAt": "2026-11-23T06:19:10.757Z"
  },
- "industriesOk": "2026-12-21T07:21:59.839Z"
+ "industriesOk": "2026-12-21T08:20:24.281Z"
 }

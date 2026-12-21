@@ -14,34 +14,42 @@
  "industries": [
   {
    "name": "교통영향평가대행자",
+   "code": "1132",
    "main": true
   },
   {
    "name": "학술.연구용역",
+   "code": "1169",
    "main": false
   },
   {
    "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
    "main": false
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "엔지니어링사업(교통)",
+   "code": "3581",
    "main": false
   },
   {
    "name": "엔지니어링사업(도시계획)",
+   "code": "3583",
    "main": false
   },
   {
    "name": "건설엔지니어링업(설계,사업관리-설계등용역-일반)",
+   "code": "4968",
    "main": false
   },
   {
    "name": "초경량비행장치사용사업",
+   "code": "6039",
    "main": false
   }
  ],
@@ -70,5 +78,5 @@
   "years": [],
   "fetchedAt": "2026-11-23T04:30:37.239Z"
  },
- "industriesOk": "2026-12-21T07:20:36.387Z"
+ "industriesOk": "2026-12-21T08:18:49.039Z"
 }

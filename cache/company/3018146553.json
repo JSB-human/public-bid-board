@@ -14,46 +14,57 @@
  "industries": [
   {
    "name": "정보통신공사업",
+   "code": "0036",
    "main": true
   },
   {
    "name": "건물위생관리업",
+   "code": "1162",
    "main": false
   },
   {
    "name": "시설경비업무",
+   "code": "1164",
    "main": false
   },
   {
    "name": "신변보호업무",
+   "code": "1166",
    "main": false
   },
   {
    "name": "기계경비업무",
+   "code": "1167",
    "main": false
   },
   {
    "name": "근로자파견사업",
+   "code": "1172",
    "main": false
   },
   {
    "name": "소독업",
+   "code": "1192",
    "main": false
   },
   {
    "name": "건물(시설)관리용역",
+   "code": "1260",
    "main": false
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "혼잡ㆍ교통유도경비업무",
+   "code": "2775",
    "main": false
   },
   {
    "name": "기타자유업종",
+   "code": "9999",
    "main": false
   }
  ],
@@ -82,5 +93,5 @@
   "years": [],
   "fetchedAt": "2026-11-23T02:18:14.468Z"
  },
- "industriesOk": "2026-12-21T07:06:25.321Z"
+ "industriesOk": "2026-12-21T08:18:23.854Z"
 }
