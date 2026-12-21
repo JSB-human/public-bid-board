@@ -60,6 +60,8 @@ export async function saveUsage() {
 const isNetErr = (e) => e instanceof TypeError || e?.name === 'TimeoutError' || /fetch failed|ECONN|ETIMEDOUT|UND_ERR/.test(String(e?.message) + String(e?.cause?.code));
 let portalDown = false;
 export async function callApi(base, operation, params, { allowNoData = false } = {}) {
+  // 이미 5분을 기다려도 닿지 않았으면 남은 호출은 연결 시간 초과(10초)도 기다리지 않는다.
+  if (portalDown) throw new TypeError('fetch failed (공공데이터포털 연결 안 됨: 이번 실행에서는 더 부르지 않음)');
   for (let attempt = 1; ; attempt++) {
     try {
       const out = await callApiOnce(base, operation, params);
@@ -68,7 +70,7 @@ export async function callApi(base, operation, params, { allowNoData = false } =
     } catch (e) {
       if (isNetErr(e)) {
         // 10·20·30·40·50·60초 기다리며 7번까지 (연결 시간 초과까지 합쳐 5분쯤)
-        if (portalDown || attempt >= 7) { portalDown = true; throw e; }
+        if (attempt >= 7) { portalDown = true; throw e; }
         console.warn(`공공데이터포털 연결 실패, ${attempt * 10}초 뒤 다시 시도 (${attempt}/6): ${e.cause?.code || e.message}`);
         await new Promise((r) => setTimeout(r, attempt * 10000));
         continue;
