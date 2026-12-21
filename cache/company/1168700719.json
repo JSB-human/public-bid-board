@@ -11,7 +11,16 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T06:17:23.872Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "기타자유업종",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202510": 27,
@@ -36,5 +45,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-11-23T06:17:26.789Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:13:22.417Z"
 }

@@ -11,7 +11,28 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T07:30:38.013Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "main": false
+  },
+  {
+   "name": "유효기간 경과",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +43,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-11-23T07:30:39.869Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:14:05.590Z"
 }

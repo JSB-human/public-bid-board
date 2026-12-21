@@ -11,7 +11,12 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T03:08:06.321Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": true
+  }
+ ],
  "nps": {
   "months": {
    "202510": 11,
@@ -36,5 +41,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-11-23T03:08:09.019Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:12:17.672Z"
 }

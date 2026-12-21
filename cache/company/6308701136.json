@@ -11,7 +11,20 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T08:25:34.800Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "main": false
+  }
+ ],
  "dart": {
   "corpCode": null,
   "listed": false,
@@ -34,5 +47,6 @@
   },
   "found": true,
   "fetchedAt": "2026-12-14T10:53:37.650Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:13:27.979Z"
 }

@@ -11,7 +11,140 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T08:27:24.248Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "기간통신사업",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "main": false
+  },
+  {
+   "name": "전문소방시설공사업",
+   "main": false
+  },
+  {
+   "name": "시설경비업무",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "main": false
+  },
+  {
+   "name": "부가통신사업",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "main": false
+  },
+  {
+   "name": "해외건설업(건설엔지니어링업)",
+   "main": false
+  },
+  {
+   "name": "계량기수리업",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "main": false
+  },
+  {
+   "name": "방사선발생장치 판매허가자",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보통신)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(교통)",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(환경디자인분야)",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(멀티미디어디자인분야)",
+   "main": false
+  },
+  {
+   "name": "전자금융업(선불전자지급수단의발행및관리)",
+   "main": false
+  },
+  {
+   "name": "실내건축공사업",
+   "main": false
+  },
+  {
+   "name": "금속창호ㆍ지붕건축물조립공사업",
+   "main": false
+  },
+  {
+   "name": "개인위치정보사업",
+   "main": false
+  },
+  {
+   "name": "위치기반서비스사업",
+   "main": false
+  },
+  {
+   "name": "기계설비ㆍ가스공사업",
+   "main": false
+  },
+  {
+   "name": "인터넷멀티미디어방송제공사업",
+   "main": false
+  },
+  {
+   "name": "이러닝콘텐츠업",
+   "main": false
+  },
+  {
+   "name": "이러닝솔루션업",
+   "main": false
+  },
+  {
+   "name": "이러닝서비스업",
+   "main": false
+  },
+  {
+   "name": "특수유형 부가통신사업",
+   "main": false
+  },
+  {
+   "name": "공인전자문서중계자",
+   "main": false
+  },
+  {
+   "name": "에너지절약전문기업",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "main": false
+  }
+ ],
  "dart": {
   "corpCode": "00190321",
   "listed": true,
@@ -63,5 +196,6 @@
   },
   "found": true,
   "fetchedAt": "2026-12-14T10:53:01.397Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:14:15.455Z"
 }

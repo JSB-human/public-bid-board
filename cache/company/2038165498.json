@@ -11,7 +11,120 @@
   "hq": "본사",
   "fetchedAt": "2026-11-23T07:58:51.376Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "안전진단전문기관(교량 및 터널분야)",
+   "main": true
+  },
+  {
+   "name": "지하수개발·이용시공업",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "main": false
+  },
+  {
+   "name": "지하수영향조사기관",
+   "main": false
+  },
+  {
+   "name": "장의.장묘용역",
+   "main": false
+  },
+  {
+   "name": "건물(시설)관리용역",
+   "main": false
+  },
+  {
+   "name": "안전진단전문기관(건축분야)",
+   "main": false
+  },
+  {
+   "name": "안전진단전문기관(수리분야)",
+   "main": false
+  },
+  {
+   "name": "개인하수처리시설설계·시공업(구:오수처리시설설계·시공업)",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(도로, 공항)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(교통)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(농어업토목)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(도시계획)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(조경)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(구조)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(수자원개발)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(상하수도)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(토질, 지질)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(측량, 지적)",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(수질관리)",
+   "main": false
+  },
+  {
+   "name": "건설엔지니어링업(설계,사업관리-일반)",
+   "main": false
+  },
+  {
+   "name": "측량업(기타-공공측량업)",
+   "main": false
+  },
+  {
+   "name": "측량업(기타-영상처리업)",
+   "main": false
+  },
+  {
+   "name": "측량업(기타-수치지도제작업)",
+   "main": false
+  },
+  {
+   "name": "측량업(기타-지하시설물측량업)",
+   "main": false
+  },
+  {
+   "name": "초경량비행장치사용사업",
+   "main": false
+  },
+  {
+   "name": "지질연구조사서비스",
+   "main": false
+  }
+ ],
  "dart": {
   "corpCode": null,
   "listed": false,
@@ -22,5 +135,6 @@
   "months": {},
   "found": false,
   "fetchedAt": "2026-12-14T10:53:28.823Z"
- }
+ },
+ "industriesOk": "2026-12-21T07:14:35.801Z"
 }
