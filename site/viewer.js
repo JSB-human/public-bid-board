@@ -150,6 +150,28 @@ export async function openViewer(file) {
 
 let current = null; // 지금 보고 있는 ZIP 의 항목들
 
+// ---------- 보관본: 수집 때 읽어 둔 공고문·제안요청서 글자(docs/<공고번호>.json) ----------
+// 나라장터 파일 서버가 막히거나 느릴 때 이 글자로 보여 준다. 수집 때 고른 공고문·제안요청서만 있다.
+const storedDocs = new Map();
+function bidIdOf(url) {
+  try { return new URL(url, location.href).searchParams.get('bidPbancNo') || ''; } catch { return ''; }
+}
+async function storedText(file) {
+  const id = bidIdOf(file.url || '');
+  if (!id) return null;
+  if (!storedDocs.has(id)) {
+    storedDocs.set(id, fetch(`docs/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  const doc = await storedDocs.get(id);
+  const clean = (n) => String(n || '').replace(/^\[제안요청서\]\s*/, '').trim();
+  const name = clean(file.name);
+  const part = doc?.parts?.find((p) => clean(p.name) === name || clean(p.name).startsWith(name + ' › '));
+  return part ? part.text : null;
+}
+const STORED_WHY = '나라장터 파일 서버가 응답하지 않아, 미리 읽어 둔 글자로 보여 드려요.';
+const STORED_EARLY = '미리 읽어 둔 글자로 보여 드려요. 원본 모양이 필요하면 다시 시도하세요.';
+const retryBtn = '<button type="button" class="v-inline-btn" data-retry>원본 다시 시도</button>';
+
 async function show(file, dl, data) {
   const my = ++token;
   lastFile = file;
@@ -161,14 +183,30 @@ async function show(file, dl, data) {
     return;
   }
   body(loading('파일을 불러오는 중'));
+  // 3초가 지나도 받는 중이면, 보관본이 있을 때 기다리지 않고 볼 수 있는 단추를 띄운다.
+  const early = data ? null : setTimeout(async () => {
+    const text = await storedText(file);
+    const st = root.querySelector('.v-state');
+    if (!text || my !== token || !st || st.querySelector('[data-stored]')) return;
+    st.insertAdjacentHTML('beforeend', '<button type="button" class="v-btn" data-stored style="margin-top:6px;border:0;cursor:pointer">기다리지 않고 미리 읽어 둔 글자로 보기</button>');
+    st.querySelector('[data-stored]').addEventListener('click', () => {
+      ++token; // 받던 원본은 버린다
+      showText(text, STORED_EARLY, retryBtn);
+    });
+  }, 3000);
   try {
     if (!data) data = await download(file.url, my);
+    clearTimeout(early);
     if (my !== token) return;
     if (ext === 'pdf') await showPdf(data, my);
     else if (ext === 'hwp' || ext === 'hwpx') await showHwp(data, ext, my);
     else showZip(file, data);
   } catch (e) {
+    clearTimeout(early);
     if (my !== token || e.message === 'cancelled') return;
+    const text = file.url ? await storedText(file) : null;
+    if (my !== token) return;
+    if (text) { showText(text, STORED_WHY, retryBtn); return; }
     body(failed(e.message === 'Failed to fetch' ? '나라장터에서 파일을 받지 못했어요. 아래 버튼으로 직접 내려받아 확인해 주세요.' : e.message, dl.href, !!file.url));
   }
 }
@@ -219,7 +257,7 @@ function showHtml(html, why = '') {
   body(`<div class="v-note">${esc(why)} 글자와 표만 보여 드려요. 그림·서식은 내려받아 확인하세요.</div><article class="v-text v-doc">${html}</article>`);
 }
 
-function showText(text, why = '') {
+function showText(text, why = '', extra = '') {
   const paras = text.split('\n').map((l) => l.trim()).filter((l) => !IMG_NOTE.test(l));
   const html = [];
   let blank = 0;
@@ -230,7 +268,7 @@ function showText(text, why = '') {
     const head = l.length <= 40 && /^([ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.?|\d{1,2}\.|제\s*\d+\s*[장절]|[□■◆▣])\s*\S/.test(l);
     html.push(`<p class="${head ? 'h' : ''}">${esc(l)}</p>`);
   }
-  body(`<div class="v-note">${esc(why)} 표·그림·서식은 내려받아 확인하세요.</div><article class="v-text">${html.join('')}</article>`);
+  body(`<div class="v-note">${esc(why)} 표·그림·서식은 내려받아 확인하세요.${extra}</div><article class="v-text">${html.join('')}</article>`);
 }
 
 function showZip(file, data) {

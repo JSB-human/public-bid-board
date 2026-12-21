@@ -131,6 +131,10 @@ jobs:
             git pull --rebase origin main
           fi
 
+      - name: 첨부 보관본 만들기 (나라장터가 막혀도 문서 글자를 보여 준다)
+        continue-on-error: true
+        run: node scripts/publish-docs.mjs
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -145,6 +149,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: 첨부 보관본 만들기 (나라장터가 막혀도 문서 글자를 보여 준다)
+        continue-on-error: true
+        run: node scripts/publish-docs.mjs
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

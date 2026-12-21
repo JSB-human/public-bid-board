@@ -209,3 +209,6 @@ h1 .co-idle { font-size: 13px; padding: 3px 10px; margin-left: 6px; background: 
 
 /* 내 회사 설정: 업종 자동 채움 안내 */
 .pm-auto { margin: 8px 0 0; font-size: 13px; font-weight: 650; color: var(--blue-text); }
+
+/* 첨부 뷰어: 보관본 안내 줄의 '원본 다시 시도' */
+.v-inline-btn { margin-left: 8px; border: 0; border-radius: 8px; padding: 3px 9px; font: inherit; font-size: 12.5px; font-weight: 700; background: var(--card); color: var(--blue-text); cursor: pointer; }
