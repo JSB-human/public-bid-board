@@ -14,22 +14,27 @@
  "industries": [
   {
    "name": "실내건축공사업",
+   "code": "4990",
    "main": true
   },
   {
    "name": "정보통신공사업",
+   "code": "0036",
    "main": false
   },
   {
    "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
    "main": false
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "기상장비업",
+   "code": "3562",
    "main": false
   }
  ],
@@ -58,5 +63,5 @@
   "years": [],
   "fetchedAt": "2026-11-22T23:43:01.212Z"
  },
- "industriesOk": "2026-12-21T07:05:30.801Z"
+ "industriesOk": "2026-12-21T08:10:04.855Z"
 }

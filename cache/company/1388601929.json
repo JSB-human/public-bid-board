@@ -14,30 +14,37 @@
  "industries": [
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": true
   },
   {
    "name": "학술.연구용역",
+   "code": "1169",
    "main": false
   },
   {
    "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
    "main": false
   },
   {
    "name": "기상컨설팅업",
+   "code": "3561",
    "main": false
   },
   {
    "name": "기상장비업",
+   "code": "3562",
    "main": false
   },
   {
    "name": "환경컨설팅회사",
+   "code": "5578",
    "main": false
   },
   {
    "name": "악취기술진단전문기관",
+   "code": "7475",
    "main": false
   }
  ],
@@ -66,5 +73,5 @@
   "years": [],
   "fetchedAt": "2026-11-22T07:04:11.607Z"
  },
- "industriesOk": "2026-12-21T07:05:53.963Z"
+ "industriesOk": "2026-12-21T08:11:23.355Z"
 }

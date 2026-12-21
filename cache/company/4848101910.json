@@ -9,35 +9,42 @@
   "homepage": "",
   "kinds": "물품,일반용역,용역,공사",
   "hq": "본사",
-  "fetchedAt": "2026-11-21T07:24:46.272Z"
+  "fetchedAt": "2026-12-21T08:09:02.071Z"
  },
  "industries": [
   {
    "name": "정보통신공사업",
+   "code": "0036",
    "main": true
   },
   {
    "name": "전기공사업",
+   "code": "0037",
    "main": false
   },
   {
    "name": "전문소방시설공사업",
+   "code": "0040",
    "main": false
   },
   {
    "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
    "main": false
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
    "main": false
   },
   {
    "name": "기상장비업",
+   "code": "3562",
    "main": false
   }
  ],
@@ -64,7 +71,7 @@
   "corpCode": null,
   "listed": false,
   "years": [],
-  "fetchedAt": "2026-11-21T07:24:49.295Z"
+  "fetchedAt": "2026-12-21T08:09:02.292Z"
  },
- "industriesOk": "2026-12-21T07:04:49.618Z"
+ "industriesOk": "2026-12-21T08:09:02.292Z"
 }

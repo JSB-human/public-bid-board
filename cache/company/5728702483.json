@@ -14,30 +14,37 @@
  "industries": [
   {
    "name": "시약판매업",
+   "code": "7468",
    "main": true
   },
   {
    "name": "정보통신공사업",
+   "code": "0036",
    "main": false
   },
   {
    "name": "건물위생관리업",
+   "code": "1162",
    "main": false
   },
   {
    "name": "건물(시설)관리용역",
+   "code": "1260",
    "main": false
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "의료기기판매업",
+   "code": "5312",
    "main": false
   },
   {
    "name": "사회적기업",
+   "code": "5660",
    "main": false
   }
  ],
@@ -66,5 +73,5 @@
   "years": [],
   "fetchedAt": "2026-11-22T07:03:53.852Z"
  },
- "industriesOk": "2026-12-21T07:05:34.966Z"
+ "industriesOk": "2026-12-21T08:11:02.401Z"
 }

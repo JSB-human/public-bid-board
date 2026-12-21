@@ -14,22 +14,27 @@
  "industries": [
   {
    "name": "학술.연구용역",
+   "code": "1169",
    "main": true
   },
   {
    "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
    "main": false
   },
   {
    "name": "기타자유업(행사대행업)",
+   "code": "9901",
    "main": false
   },
   {
    "name": "기타자유업(광고대행업)",
+   "code": "9902",
    "main": false
   },
   {
    "name": "기타자유업종",
+   "code": "9999",
    "main": false
   }
  ],
@@ -58,5 +63,5 @@
   "years": [],
   "fetchedAt": "2026-12-20T14:57:31.778Z"
  },
- "industriesOk": "2026-12-21T07:04:32.666Z"
+ "industriesOk": "2026-12-21T08:08:22.391Z"
 }
