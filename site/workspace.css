@@ -541,3 +541,18 @@ body:not(.space) .tabs a[aria-current="page"] { border-bottom-color: var(--blue)
   header .tabs { gap: 2px; }
   header .tabs a { font-size: 13px; letter-spacing: -0.03em; }
 }
+
+/* ---------- 배지 색 규칙 ----------
+   빨강 = 급함(오늘·3일 안 입찰 마감, 오늘 끝나는 참가등록)
+   파랑 = 확정된 사실(낙찰, 지역 제한)   초록 = 근거 높음·조건 맞음
+   회색 = 나머지 전부(재공고, 등록 종료, 유찰, 3일 안 참가등록, 예측 시기)
+   주황은 목록 배지에 쓰지 않는다. */
+.when.soon, .board-split .when.soon { background: var(--late-bg, var(--red-weak)); }
+.when.soon :is(b,small), .board-split .when.soon :is(b,small) { color: var(--red); opacity: 1; }
+.when.st-bad, .board-split .when.st-bad { background: var(--field); color: var(--sub); }
+.flag.warn, .board-split .flag.warn,
+.flag.re, .board-split .flag.re { background: var(--field); color: var(--sub); }
+.flag.bad, .board-split .flag.bad { background: var(--field); color: var(--muted); }
+.flag.urgent, .board-split .flag.urgent { background: var(--late-bg, var(--red-weak)); color: var(--red); }
+.badge.re, .board-split .badge.re,
+.badge.st-bad, .board-split .badge.st-bad { background: var(--field); color: var(--sub); }

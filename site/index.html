@@ -1478,7 +1478,7 @@
     .fit-prompt { flex-direction: column; align-items: stretch; }
   }
 </style>
-<link rel="stylesheet" href="workspace.css?v=20261221-ux">
+<link rel="stylesheet" href="workspace.css?v=20261221-badge">
 <link rel="stylesheet" href="criteria.css?v=20261218-review">
 <link rel="stylesheet" href="result-evidence.css?v=20261218-review">
 <link rel="stylesheet" href="company-performance.css?v=20261221-ux">
@@ -1606,7 +1606,7 @@
 
 <script type="module" src="viewer.js"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261221-review"></script>
+<script type="module" src="strategy-ui.js?v=20261221-badge"></script>
 <script type="module" src="insights.js?v=20261221-ux"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
@@ -1921,7 +1921,8 @@ function rowHtml(x, now, W) {
   // 아래 줄에는 챙겨야 할 표시만 둔다: 참가등록 마감 임박·지남, 재공고, 지역 제한.
   const reg = registrationSchedule(x, now);
   const flags = [];
-  if (!closed && reg.tone === 'soon') flags.push(`<span class="flag warn">참가등록 ${shortDate(x._regDeadline)}까지</span>`);
+  // 빨강은 오늘 끝나는 참가등록에만 쓴다. 3일 안이면 회색으로 날짜만 알린다.
+  if (!closed && reg.tone === 'soon') flags.push(`<span class="flag ${daysLeft(x._regDeadline, now) === 0 ? 'urgent' : 'warn'}">참가등록 ${daysLeft(x._regDeadline, now) === 0 ? '오늘 ' + shortDate(x._regDeadline).split(' ').pop() : shortDate(x._regDeadline)}까지</span>`);
   if (!closed && reg.tone === 'past') flags.push('<span class="flag bad">참가등록 종료</span>');
   if (!closed && !reg.tone && x._regDeadline !== null) flags.push(`<span class="flag reg">등록 ${shortDate(x._regDeadline)}</span>`);
   if (isRe(x)) flags.push('<span class="flag re">재공고</span>');

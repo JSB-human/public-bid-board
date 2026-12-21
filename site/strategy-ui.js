@@ -1111,7 +1111,7 @@ function forecastRowHtml(x, W) {
   const on = W ? fsState.sel === x.id : fsState.open.has(x.id);
   const fw = forecastWhen(x);
   const when = `<b>${fw.month}</b><small>${fw.rel}</small>`;
-  const whenCls = x.daysUntil <= 14 ? 'soon' : '';
+  const whenCls = ''; // 예측은 마감이 아니므로 급함(빨강·주황) 색을 쓰지 않는다
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
     `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}">${x.cycles}회 확인 · 근거 ${cLbl}</span>`,
