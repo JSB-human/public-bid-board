@@ -596,7 +596,27 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
 }
 
 // ---------- 4. 경량 업체 색인 (내 회사 검색 + 컨소시엄 추천용) ----------
-export function buildCompanyIndex(companies) {
+// 업종 이름 → 4자리 업종 코드. 공고의 참가 자격 업종이 "이름/코드" 로 오므로 거기서 짝을 모은다.
+export function industryCodeMap(bids) {
+  const m = new Map();
+  for (const b of bids || []) for (const l of b.licenses || []) {
+    const mm = String(l.name || '').match(/^(.*)\/\s*(\d{4})\s*$/);
+    if (mm) m.set(mm[1].trim(), mm[2]);
+  }
+  return m;
+}
+// API 가 준 코드(있으면)와 이름으로 찾은 코드를 합친다. 앞에 0이 붙은 긴 코드는 4자리로 맞춘다.
+const normCode = (v) => { const d = String(v || '').replace(/\D/g, ''); return d.length > 4 && /^0+/.test(d) ? d.slice(-4) : d; };
+export function companyIndustryCodes(c, nameToCode) {
+  const out = new Set();
+  for (const i of c.industries || []) {
+    const code = normCode(i.code) || nameToCode?.get(i.name) || '';
+    if (/^\d{4}$/.test(code)) out.add(code);
+  }
+  return [...out];
+}
+
+export function buildCompanyIndex(companies, nameToCode = new Map()) {
   const items = companies.map((c) => {
     const kindCounts = new Map();
     const orgCounts = new Map();
@@ -626,6 +646,8 @@ export function buildCompanyIndex(companies) {
       // 설립 연도와 대표 업종(공고 상세의 경쟁사 카드에 쓴다)
       ...(/^\d{4}/.test(c.basic?.opened || '') ? { y: Number(c.basic.opened.slice(0, 4)) } : {}),
       ...(c.industries?.length ? { i: c.industries.slice(0, 2).map((x) => x.name) } : {}),
+      // 보유 업종 코드(쉼표로 이음). '내 회사' 를 고르면 참가 자격 비교에 바로 쓴다.
+      ...((codes) => (codes.length ? { ic: codes.join(',') } : {}))(companyIndustryCodes(c, nameToCode)),
       // 마지막 입찰(개찰) 연월. 화면에서 '최근 1년 입찰 없음'을 가린다.
       ...(/^\d{4}-\d{2}/.test(c.stats?.lastAt || '') ? { l: c.stats.lastAt.slice(0, 7) } : {}),
       // 휴업(02)·폐업(03)만 싣는다. 폐업일은 xd.
@@ -649,7 +671,7 @@ async function main() {
 
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
   const forecast = buildForecast(bids.items || [], results.items || []);
-  const companyIndex = buildCompanyIndex(companies.items || []);
+  const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []));
 
   await Promise.all([
     writeFile(path.join(DATA, 'strategy.json'), JSON.stringify(strategy) + '\n'),

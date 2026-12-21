@@ -143,7 +143,7 @@ async function fetchIndustries(bizno) {
   };
   const main = (x) => Object.entries(x).some(([k, v]) => /rprsnt|rpsnt|main/i.test(k) && String(v).toUpperCase() === 'Y');
   const seen = new Set();
-  return rows.map((x) => ({ name: pick(x), main: main(x) })).filter((x) => x.name && !seen.has(x.name) && seen.add(x.name))
+  return rows.map((x) => ({ name: pick(x), code: String(x.indstrytyCd || '').trim(), main: main(x) })).filter((x) => x.name && !seen.has(x.name) && seen.add(x.name))
     .sort((a, b) => b.main - a.main);
 }
 
@@ -169,7 +169,8 @@ for (const c of ranked) {
     // 등록 업종: 예전 코드는 실패해도 빈 목록을 저장해 다시 묻지 않았다(5,752곳 모두 빈 칸).
     // 이제 성공한 응답만 저장하고(industriesOk), 실패하면 이유를 남기고 다음 실행에 다시 묻는다.
     if (apiKey && industriesOn && budgetLeft(API.usr) && cache.basic && !cache.basic.missing
-      && (!cache.industriesOk || now - Date.parse(cache.industriesOk) > 90 * DAY)) {
+      && (!cache.industriesOk || now - Date.parse(cache.industriesOk) > 90 * DAY
+        || (cache.industries?.length && cache.industries[0].code === undefined))) { // 코드 없이 저장된 것은 코드까지 다시 받는다
       const items = await fetchIndustries(c.bizno);
       if (items) {
         cache.industries = items;

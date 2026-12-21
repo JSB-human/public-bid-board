@@ -205,3 +205,6 @@ h1 .co-closed { font-size: 14px; padding: 3px 10px; margin-left: 6px; }
 h1 .co-idle { font-size: 13px; padding: 3px 10px; margin-left: 6px; background: var(--card); }
 .board-page-head span.co-idle { color: var(--sub) !important; }
 .strat-ptags em.idle { background: var(--field) !important; color: var(--sub) !important; }
+
+/* 내 회사 설정: 업종 자동 채움 안내 */
+.pm-auto { margin: 8px 0 0; font-size: 13px; font-weight: 650; color: var(--blue-text); }

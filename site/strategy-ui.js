@@ -161,6 +161,17 @@ function profileConfiguredByUser(p = store.profile) {
   return !!(p.bizno || p.name || p.region || p.size || p.industries.length || p.directCodes.length || p.minAmount || p.maxAmount || p.kinds.length);
 }
 
+// 보유 업종: 직접 고른 것이 있으면 그것, 없으면 고른 회사의 조달청 등록 업종(업체 색인 ic).
+function companyIndustryCodes(bizno) {
+  const ic = bizno && store.coByBiz?.get(bizno)?.ic;
+  return ic ? ic.split(',') : [];
+}
+function ownedIndustries(p = store.profile) {
+  if (p.industries.length) return { codes: p.industries, auto: false };
+  const codes = companyIndustryCodes(p.bizno);
+  return { codes, auto: codes.length > 0 };
+}
+
 function evaluateFit(bid, now = Date.now()) {
   const p = store.profile;
   if (!profileConfiguredByUser()) return { active: false, status: 'neutral', reasons: [], missingRegions: [], missingDirect: [] };
@@ -193,12 +204,14 @@ function evaluateFit(bid, now = Date.now()) {
   // 제한 그룹에는 선택 가능한 업종도 있다. 일부 코드가 없을 때는 미충족으로 단정하지 않는다.
   const licenses = bid.licenses || [];
   const required = [...new Set(licenses.map(l => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]))];
-  const unlisted = required.filter(code => !p.industries.includes(code));
+  const owned = ownedIndustries(p);
+  const unlisted = required.filter(code => !owned.codes.includes(code));
+  const src = owned.auto ? ' (조달청 등록 업종 기준)' : '';
   if (!licenses.length) add('warn', '등록 업종', '업종 코드 원문 확인');
   else if (unlisted.length) {
     const codes = unlisted.filter(Boolean).join(' · ');
-    add('warn', '등록 업종', (codes ? codes + ' ' : '') + (p.industries.length ? '추가 확인' : '보유 정보 미입력'));
-  } else add('ok', '등록 업종', required.join(' · ') + ' 일치');
+    add('warn', '등록 업종', (codes ? codes + ' ' : '') + (owned.codes.length ? '보유 업종에 없음 · 공고문 확인' + src : '보유 정보 미입력'));
+  } else add('ok', '등록 업종', required.join(' · ') + ' 일치' + src);
 
   const directReqs = bid.doc?.direct || [];
   const missingDirect = directReqs.filter(d => !d.code || !p.directCodes.includes(d.code));
@@ -812,8 +825,9 @@ function openProfileModal() {
           </div>
         </div>
         <div class="pm-field" role="group" aria-label="보유 업종">
-          <label>등록 업종 <small>나라장터에 등록한 업종 선택</small></label>
+          <label>등록 업종 <small>나라장터에 등록한 업종 선택 · 회사를 고르면 자동으로 채워요</small></label>
           ${codeOptions('pmIndustry', INDUSTRIES, p.industries, 4)}
+          <p class="pm-auto" id="pmIndustryAuto" aria-live="polite" ${!p.industries.length && companyIndustryCodes(p.bizno).length ? '' : 'hidden'}>${!p.industries.length && companyIndustryCodes(p.bizno).length ? `직접 고르지 않으면 조달청 등록 업종 ${companyIndustryCodes(p.bizno).length}개로 비교해요.` : ''}</p>
         </div>
         <div class="pm-field" role="group" aria-label="직접생산확인 품목">
           <label>직접생산확인 품목 <small>유효한 증명서를 보유한 품목 선택</small></label>
@@ -896,9 +910,28 @@ function pickCompanyInModal(bizno) {
   $('pmPickedName').textContent = co.n;
   $('pmPickedBiz').textContent = co.b;
   $('pmRegion').value = co.r || '';
+  fillIndustriesFromCompany(co);
   $('pmCoSearch').value = '';
   $('pmSuggest').hidden = true;
   $('pmRegion').focus({ preventScroll: true });
+}
+
+// 고른 회사의 조달청 등록 업종을 체크 칸과 '기타 업종 코드' 칸에 채운다(이미 고른 것은 그대로 둔다).
+function fillIndustriesFromCompany(co) {
+  const note = $('pmIndustryAuto');
+  const codes = co?.ic ? co.ic.split(',') : [];
+  if (!codes.length) {
+    if (note) { note.hidden = false; note.textContent = '이 회사의 등록 업종은 아직 수집 중이에요. 직접 골라 주세요.'; }
+    return;
+  }
+  const boxes = [...profileModal.querySelectorAll('input[name="pmIndustry"]')];
+  for (const b of boxes) if (codes.includes(b.value)) b.checked = true;
+  const known = new Set(boxes.map((b) => b.value));
+  const extraEl = $('pmIndustryExtra');
+  const extra = new Set(extraEl.value.split(/[,\s]+/).filter(Boolean));
+  for (const c of codes) if (!known.has(c)) extra.add(c);
+  extraEl.value = [...extra].join(', ');
+  if (note) { note.hidden = false; note.textContent = `조달청에 등록된 업종 ${codes.length}개를 채웠어요. 빼거나 더할 수 있어요.`; }
 }
 
 function clearPickedCompany() {
