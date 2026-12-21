@@ -15,16 +15,16 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+# 겹침 막기는 작업별로 건다(아래 update·deploy). 화면만 바뀐 푸시가 20분짜리 수집 뒤에 줄 서지 않게 하려고.
 
 jobs:
   # 예약 실행은 마지막 데이터 갱신 후 충분히 지났을 때만 통과시킨다. 직접 실행·푸시는 늘 통과.
+  # 푸시가 화면 파일(site/, site/data 제외)만 바꿨으면 수집 없이 바로 배포한다(mode=site).
   gate:
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.check.outputs.run }}
+      mode: ${{ steps.check.outputs.mode }}
     steps:
       - id: check
         env:
@@ -41,13 +41,27 @@ jobs:
               if [ "$age" -lt "$MIN_GAP_MINUTES" ]; then run=false; fi
             fi
           fi
+          mode=full
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$before" ] && [ "$before" != "0000000000000000000000000000000000000000" ]; then
+            # 확인에 실패하면 수집까지 하는 원래 흐름으로 간다.
+            if files=$(gh api "repos/${{ github.repository }}/compare/${before}...${{ github.sha }}" --jq '.files[].filename'); then
+              echo "바뀐 파일:"; echo "$files"
+              if [ -n "$files" ] && ! echo "$files" | grep -qvE '^site/' && ! echo "$files" | grep -qE '^site/data/'; then mode=site; fi
+            fi
+          fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
-          echo "갱신 실행: $run"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "갱신 실행: $run · 방식: $mode (site=화면만 바로 배포)"
 
   update:
     needs: gate
-    if: needs.gate.outputs.run == 'true'
+    if: needs.gate.outputs.run == 'true' && needs.gate.outputs.mode != 'site'
     runs-on: ubuntu-latest
+    # 수집은 한 번에 하나만(뒤에 온 것은 기다린다).
+    concurrency:
+      group: collect
+      cancel-in-progress: false
     outputs:
       fetch: ${{ steps.fetch.outcome }}
     steps:
@@ -104,14 +118,17 @@ jobs:
 
       - name: 데이터 변경분 커밋
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain site/data cache)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add site/data cache
             git commit -m "공고 데이터 갱신"
             # 다시 실행하거나 실행이 겹쳐 원격이 앞서 있으면 그 위에 얹는다.
             git pull --rebase -X theirs origin main
             git push
+          else
+            # 수집하는 동안 화면만 바뀐 푸시가 먼저 배포됐을 수 있다. 그 화면을 되돌리지 않게 최신 main 을 받는다.
+            git pull --rebase origin main
           fi
 
       - uses: actions/configure-pages@v5
@@ -119,10 +136,28 @@ jobs:
         with:
           path: site
 
+  # 화면만 바뀐 푸시: 수집 없이 최신 main(마지막 수집 데이터 포함)을 그대로 올린다.
+  publish:
+    needs: gate
+    if: needs.gate.outputs.mode == 'site'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
   # 올리기와 배포를 다른 작업으로 나눠, 올린 묶음이 확정된 뒤에 배포한다.
   deploy:
-    needs: update
+    needs: [update, publish]
+    if: always() && (needs.update.result == 'success' || needs.publish.result == 'success')
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
