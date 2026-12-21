@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T02:11:43.230Z",
+ "updatedAt": "2026-12-21T02:46:21.976Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -78355,15 +78355,15 @@
    }
   },
   {
-   "id": "R26BK01879383",
+   "id": "R26BK01916369",
    "ord": "000",
    "title": "2027년 국가보훈등록증 발급관리시스템 운영 및 유지관리 용역",
    "org": "국가보훈부",
    "amount": 151818182,
-   "deadline": "2026-12-15 10:00:00",
-   "posted": "2026-12-04 11:15:15",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01879383&bidPbancOrd=000",
+   "deadline": "2026-12-22 15:00:00",
+   "posted": "2026-12-21 11:25:26",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916369&bidPbancOrd=000",
    "keywords": [
     "시스템",
     "유지관리"
@@ -78376,31 +78376,17 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청 대전지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 168737120,
-    "regDeadline": "2026-12-14 18:00",
-    "bidBegin": "2026-12-11 10:00:00",
-    "opening": "2026-12-15 11:00:00",
+    "regDeadline": "2026-12-21 18:00",
+    "bidBegin": "2026-12-22 14:00:00",
+    "opening": "2026-12-22 16:00:00",
     "refNo": "",
-    "files": [
-     {
-      "name": "'27년 국가보훈등록증 발급관리시스템 운영·유지관리 제안요청서_수정.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00062005&rfpOrd=000&rfpUntyAtchFileNo=5",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "재공고(2027년 국가보훈등록증 발급관리시스템 운영 및 유지관리).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01879383&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "재공고(2027년 국가보훈등록증 발급관리시스템 운영 및 유지관리).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01879383&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
+    "files": []
    },
    "regions": [],
    "licenses": [
@@ -78408,88 +78394,7 @@
      "group": "1",
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
-   ],
-   "doc": {
-    "scope": [
-     "1. 요구사항 총괄표 요구사항 구분 설명 요구사항수 page 요구상세 유지관리수행 요구사항(MAR) 유지관리 대상 서비스 및 장비를 정의하고, 각 대상별 유지관리 수행방안에 대하여 기술 8 12 (Maintenance Requirement) 유지관리 인력 요구사항(MHR) 유지관리 수행인력에 대한 구성방안, 자격 조건 등에 대하여 기술 3 21 (Maintenance HR Requirement) 성능 요구사항(PER) 목표시스템의 처리속도, 시간, 처리량, 동적․정적 용량, 가용성 등 성능에 대한 요구사항을 기술함 1 25 (Performance Requirement) 보안 요구사항(SER) 정보 자산의 기밀성과 무결성을 위해 목표시스템의 데이터 및 기능, 운영 접근을 통제하기 위한 요건을 기술 4 26 (Security Requirement) 품질 요구사항(QUR) 목표시스템이 가져야 하는 품질 항목, 품질 평가 대상 및 목표값에 대한 요구사항을 기술 1 29 (Quality Requirement) 제약사항(COR) 사업의 특성 및 범위, 운영환경 등에 추가적으로 필요한 요건을 기술 7 30 (Constraint Requirement) 프로젝트관리 요구사항(PMR) 응용시스템의 원활한 수행을 위한 관리 방법론 및 추진 단계별 수행 방안에 대한 요구사항을 기술하고 사업을 수행하기 위한 계약방식과 조건, 프로젝트 추진 기간 등에 대한 요구사항을 기술 4 37 (Project Management Requirement) 프로젝트지원 요구사항(PSR) 앞서 제시한 요건 외에 프로젝트 수행 및 향후 지원을 위해 필요한 요구사항으로 표준화, 교육지원, 기술지원 등에 대하여 기술 5 41 (Project Support Requirement) 데이터 요구사항(DAR) 목표시스템의 서비스에 필요한 초기자료 구축 및 데이터 변환을 위한 대상, 방법, 보안이 필요한 데이터 등 데이터를 구축하기 위해 필요한 요구사항을 기술 6 46 (Data Requirement) 합계 39"
-    ],
-    "background": [
-     "▢ 국가보훈등록증 발급(발급 대상 본인 및 선순위 유족 등 66만 여 명)을 원활하게 추진하기 위한 발급시스템 운영 유지‧관리 필요",
-     "○ 국가보훈등록증(실물 및 모바일) 발급을 위한 정보시스템의 상용 SW 등에 대한 운영 및 유지관리 추진 필요",
-     "- 이에 따라 법령 제·개정 등 제도 개선 사항을 적기에 반영하여 업무를 차질 없이 수행할 수 있도록 유지관리 되어야 하며",
-     "- 서비스 이용과정에서 도출된 불편사항, 사용자 편의를 위한 기능 개선사항을 지속적으로 시스템에 반영하여야 함"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "운영위탁서비스",
-      "code": "8111181101"
-     }
-    ],
-    "period": "’27.1.1.(또는",
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "최소 10%"
-    },
-    "reqs": {
-     "total": 39,
-     "groups": [
-      [
-       "MAR",
-       8
-      ],
-      [
-       "COR",
-       7
-      ],
-      [
-       "DAR",
-       6
-      ],
-      [
-       "PSR",
-       5
-      ],
-      [
-       "SER",
-       4
-      ],
-      [
-       "PMR",
-       4
-      ],
-      [
-       "MHR",
-       3
-      ],
-      [
-       "PER",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "클라우드",
-     "LLM/생성형AI",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "재공고(2027년 국가보훈등록증 발급관리시스템 운영 및 유지관리).pdf",
-     "'27년 국가보훈등록증 발급관리시스템 운영·유지관리 제안요청서_수정.hwpx"
-    ],
-    "skipped": []
-   }
+   ]
   },
   {
    "id": "R26BK01893512",
