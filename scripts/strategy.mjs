@@ -42,6 +42,19 @@ function titleBigrams(s) {
   return set;
 }
 
+// 예상 사업명: 원래 제목 앞의 연도·연도 범위("2026년", "2026년~2027년도", "26~27년", "2026-2027년")를 떼고
+// 예상 사업연도를 붙인다. 떼고 난 제목에 여전히 연도 표기(예: "(2026~2027)")가 있으면 연도를 붙이지 않는다.
+const YEAR_PART = String.raw`(?:20)?\d{2}(?:\s*년(?:도)?)?`;
+const LEADING_YEARS = new RegExp(String.raw`^\s*(?:${YEAR_PART}\s*[-~∼]\s*${YEAR_PART}|20\d{2}(?:\s*년(?:도)?)?)\s*`);
+export function predictTitle(base, year) {
+  const raw = String(base || '').trim();
+  let clean = raw;
+  for (let i = 0; i < 2; i++) clean = clean.replace(LEADING_YEARS, '').trim();
+  if (!clean) return raw;
+  if (/(?:^|[^\d])(?:20\d{2}|\d{2}\s*[-~∼]\s*\d{2}\s*년)/.test(clean)) return clean;
+  return `${year}년 ${clean}`;
+}
+
 export function titleSim(a, b) {
   const na = normTitle(a), nb = normTitle(b);
   if (!na || !nb) return 0;
@@ -544,8 +557,7 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
     const origDateYear = Number(history[0].year);
     const yearOffset = origYearM && origDateYear ? Math.max(0, Math.min(1, Number(origYearM[1]) - origDateYear)) : (expMonth >= 11 ? 1 : 0);
     const titleYear = expYear + yearOffset;
-    const cleanBaseTitle = latestSample.title.replace(/^\s*(?:20\d{2})\s*(?:[-~]\s*(?:20)?\d{2})?\s*년(?:도)?\s*/, '').trim();
-    const predictedTitle = `${titleYear}년 ${cleanBaseTitle || latestSample.title}`;
+    const predictedTitle = predictTitle(latestSample.title, titleYear);
     const region = shortRegion((latestSample.regions || [])[0] || g.org);
 
     items.push({

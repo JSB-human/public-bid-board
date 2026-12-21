@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, percentile, circularMeanDoy, buildStrategy, buildForecast, buildCompanyIndex } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, buildCompanyIndex } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -51,6 +51,13 @@ assert.equal(fc.items[0].org, '예측시');
 assert.equal(fc.items[0].confidence, 'high');
 assert.equal(fc.items[0].incumbent.streak, 3);
 assert.ok(fc.items[0].expectedDate.startsWith('2027-02-'));
+
+// 4-1. 예상 사업명: 앞의 연도·연도 범위를 떼고 예상 연도를 붙인다
+assert.equal(predictTitle('2026년-2027년 홈페이지 유지보수', 2027), '2027년 홈페이지 유지보수');
+assert.equal(predictTitle('26~27년 통계누리 위탁운영', 2027), '2027년 통계누리 위탁운영');
+assert.equal(predictTitle('2026년~2027년도 산림재해 유지관리', 2027), '2027년 산림재해 유지관리');
+assert.equal(predictTitle('2026년 도시계획정보시스템 유지관리', 2027), '2027년 도시계획정보시스템 유지관리');
+assert.equal(predictTitle('ITS 유지관리 용역(2026~2027년)', 2027), 'ITS 유지관리 용역(2026~2027년)');
 
 // 5. 경량 업체 색인
 const idx = buildCompanyIndex(companies);

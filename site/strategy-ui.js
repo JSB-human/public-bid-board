@@ -431,20 +431,30 @@ function exportIcs(rows, filename = 'public-bids-deadlines.ics') {
   downloadBlob(filename, ics, 'text/calendar;charset=utf-8');
 }
 
+// 예상 발주일은 과거 개찰 시기로 짐작한 날짜라 시각이 없다: 종일 일정으로 넣고, 아직 지나지 않은 알림만 단다.
 function exportForecastIcs(item) {
-  const ms = Date.parse(item.expectedDate + 'T09:00:00+09:00');
-  if (Number.isNaN(ms)) return;
-  const nowStamp = fmtIcsUtc(Date.now());
-  const desc = `${item.org} · 과거 평균 규모 ${eokF(item.avgAmount)}${item.incumbent ? ` · 최근 수주사 ${item.incumbent.name}` : ''}`;
+  const day = String(item.expectedDate || '').replace(/-/g, '');
+  if (!/^\d{8}$/.test(day)) return;
+  const next = new Date(Date.UTC(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8) + 1));
+  const nextDay = next.toISOString().slice(0, 10).replace(/-/g, '');
+  const month = `${Number(day.slice(4, 6))}월`;
+  const desc = [
+    `${item.org} · 과거 평균 규모 ${eokF(item.avgAmount)}${item.incumbent ? ` · 최근 수주사 ${item.incumbent.name}` : ''}`,
+    `과거 ${item.cycles}회 발주 시기로 짐작한 날짜예요. 실제 공고는 ${month} 앞뒤로 달라질 수 있으니 나라장터에서 확인하세요.`,
+  ].join('\n');
+  const alarms = [];
+  if (item.daysUntil > 14) alarms.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P13DT15H', 'DESCRIPTION:예상 발주 2주 전 · 제안 준비 시작', 'END:VALARM');
+  alarms.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT9H', 'DESCRIPTION:오늘쯤 공고 예상 · 나라장터 확인', 'END:VALARM');
   const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//public-bid-board//KO', 'BEGIN:VEVENT',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//public-bid-board//KO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
     `UID:fc-${item.id}@public-bid-board`,
-    `DTSTAMP:${nowStamp}`,
-    `DTSTART:${fmtIcsUtc(ms)}`,
-    `DTEND:${fmtIcsUtc(ms + 3600000)}`,
-    `SUMMARY:${escIcs(`[예상 공고] ${item.title}`)}`,
+    `DTSTAMP:${fmtIcsUtc(Date.now())}`,
+    `DTSTART;VALUE=DATE:${day}`,
+    `DTEND;VALUE=DATE:${nextDay}`,
+    'TRANSP:TRANSPARENT',
+    `SUMMARY:${escIcs(`[${month} 예상 공고] ${item.title}`)}`,
     `DESCRIPTION:${escIcs(desc)}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P14D', 'DESCRIPTION:예상 발주 2주 전 사전 준비 알림', 'END:VALARM',
+    ...alarms,
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');
   downloadBlob(`forecast-${item.id}.ics`, ics, 'text/calendar;charset=utf-8');
@@ -937,7 +947,7 @@ async function renderForecastView() {
                   <label>예상 규모 <select id="fcMin"><option value="">전체 금액</option><option value="100000000">1억 이상</option><option value="300000000">3억 이상</option><option value="500000000">5억 이상</option></select></label>
                   <label>정렬 <select id="fcSort"><option value="soon">예상 시기 빠른 순</option><option value="amount">예상 규모 큰 순</option><option value="cycles">반복 횟수 많은 순</option></select></label>
                 </div></details>
-                <label class="toggle">반복 근거 높음 <input type="checkbox" id="fcHighOnly"></label>
+                <label class="toggle">반복 근거 높음 <input type="checkbox" id="fcHighOnly" checked></label>
               </div>
             </div>
             <div class="list-card">
@@ -1083,14 +1093,23 @@ function appendForecast() {
 
 const CONF_LABEL = { high: ['높음', 'good'], medium: ['보통', 'warn'], low: ['참고', ''] };
 
+// 예측은 '몇 월쯤'까지만 믿을 만하므로 날짜(오늘·D-n) 대신 달 단위로 말한다.
+function forecastWhen(x) {
+  const now = new Date(Date.now() + 9 * 3600000);
+  const nowIdx = now.getUTCFullYear() * 12 + now.getUTCMonth();
+  const y = Number(x.expectedDate.slice(0, 4)), m = Number(x.expectedDate.slice(5, 7));
+  const diff = y * 12 + (m - 1) - nowIdx;
+  const month = `${m}월`;
+  if (x.daysUntil < 0) return { month, rel: '예상 시기 지남', long: `${month} 예상 · 아직 공고 전` };
+  if (diff <= 0) return { month, rel: '이번 달', long: '이번 달 중 공고 예상' };
+  if (diff === 1) return { month, rel: '다음 달', long: '다음 달 중 공고 예상' };
+  return { month, rel: `${diff}개월 뒤`, long: `${diff}개월 뒤 공고 예상` };
+}
+
 function forecastRowHtml(x, W) {
   const on = W ? fsState.sel === x.id : fsState.open.has(x.id);
-  const month = `${Number(x.expectedDate.slice(5, 7))}월`;
-  const when = x.daysUntil <= 0
-    ? `<b>${x.daysUntil < 0 ? '지남' : '오늘'}</b><small>${month} 예상</small>`
-    : x.daysUntil <= 30
-      ? `<b>~D-${x.daysUntil}</b><small>${month} 예상</small>`
-      : `<b>${month}</b><small>${x.expectedDate.slice(2, 4)}년</small>`;
+  const fw = forecastWhen(x);
+  const when = `<b>${fw.month}</b><small>${fw.rel}</small>`;
   const whenCls = x.daysUntil <= 14 ? 'soon' : '';
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
@@ -1140,7 +1159,7 @@ function showForecastPane(cur) {
 }
 
 function forecastDetailHtml(x) {
-  const dueText = x.daysUntil < 0 ? `예상일 ${Math.abs(x.daysUntil)}일 지남` : x.daysUntil ? `약 ${x.daysUntil}일 뒤` : '예상일 도래';
+  const dueText = forecastWhen(x).long;
   const incBox = x.incumbent ? `<div class="strat-alert warn">
       <div class="strat-alert-k">${x.incumbent.streak >= 2 ? `최근 확인된 수주 ${x.incumbent.streak}회` : '최근 수주사'}</div>
       <div class="strat-alert-v"><a class="co" href="#company/${escH(x.incumbent.bizno)}">${escH(x.incumbent.name)}</a></div>
@@ -1157,7 +1176,7 @@ function forecastDetailHtml(x) {
       <div class="kf"><small>평균 참여 업체</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
     </div>
     <div class="pane-actions">
-      ${x.daysUntil >= 0 ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}">예상 일정 저장 (.ics)</button>` : ''}
+      ${x.daysUntil >= 1 ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}" title="구글·아웃룩·아이폰 캘린더에 넣을 수 있는 일정 파일(.ics)을 받아요">내 캘린더에 추가</button>` : ''}
       <a class="cta ghost" href="#results?org=${encodeURIComponent(x.org)}">이 기관 결과 보기</a>
     </div>
     ${incBox ? `<h3 class="psec">수주 업체</h3>${incBox}` : ''}
