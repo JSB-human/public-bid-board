@@ -292,3 +292,6 @@
   #companyHistoryRows .rank .company-outcome { padding-inline: 5px; }
   #companyHistoryRows .rank .history-amount strong { font-size: 13px; }
 }
+/* 업체 표 위 용어 풀이: 굵은 글자가 용어, 이어지는 말이 뜻 */
+#cCount .lead-help { flex-basis: 100%; font-size: 12px; line-height: 1.6; color: var(--sub); }
+#cCount .lead-help b { color: var(--text); font-weight: 700; margin-right: 2px; }

@@ -740,7 +740,7 @@ function drawCompanyRows() {
   }).sort((a, b) => key(b) - key(a) || b.stats.bids - a.stats.bids || b.stats.wonAmount - a.stats.wonAmount);
   const winCount = rows.filter((c) => c.stats.wins > 0).length;
   $('cCount').innerHTML = `<span>업체 <b>${countText(rows.length)}곳</b> · 수주 업체 <b>${countText(winCount)}곳</b></span>
-    <span>계약 지분액이 없는 수주 건의 1순위 투찰액은 별도 표시합니다.</span>`;
+    <span class="lead-help"><b>계약 지분액</b> 계약서로 확인된, 이 업체 몫의 금액 · <b>1순위 투찰액</b> 계약 금액을 못 찾은 수주는 낙찰 때 써낸 금액 · <b>금액 미확인</b> 수주했지만 두 금액을 다 못 찾은 건수</span>`;
   if (!rows.length) {
     $('cRows').innerHTML = emptyState('조건에 맞는 업체가 없어요', '검색어나 실적 연도를 바꿔 보세요.');
     return;
@@ -751,8 +751,11 @@ function drawCompanyRows() {
     : '–';
   $('cRows').innerHTML = `<div class="board" tabindex="0" role="region" aria-label="업체 목록"><table class="lead">
     <thead><tr><th class="num rk">#</th><th>업체명</th><th class="num">참여</th><th class="num">수주</th><th>수주율</th>
-    <th class="num">계약 지분액</th><th class="num">1순위 투찰액</th><th class="num">금액 미확인</th>
-    <th class="num hide-s">협력사·전체</th><th class="num hide-s">직원·최근</th></tr></thead><tbody>
+    <th class="num" title="계약서로 확인된, 이 업체 몫(컨소시엄이면 지분만큼)의 계약 금액 합계">계약 지분액</th>
+    <th class="num" title="계약 금액을 찾지 못한 수주 건은 낙찰 때 써낸 금액(1순위 투찰액)으로 따로 합쳐요">1순위 투찰액</th>
+    <th class="num" title="수주했지만 계약 금액도 투찰 금액도 찾지 못한 건수">금액 미확인</th>
+    <th class="num hide-s" title="컨소시엄으로 함께 입찰한 적 있는 회사 수">함께한 회사</th>
+    <th class="num hide-s" title="국민연금 가입자 기준 최근 직원 수">직원 수</th></tr></thead><tbody>
     ${rows.slice(0, cs.limit).map((c, i) => {
       const { bids, wins, wonAmount, contractCount, firstBidAmount, firstBidCount, unpricedCount } = c.stats;
       const pct = Math.round(rate(c) * 100);
@@ -1057,7 +1060,7 @@ async function renderGalaxy() {
       root.innerHTML = '<div class="gx-state"><div class="v-spin"></div>별을 띄우는 중이에요</div>';
       galaxy = (async () => {
         const [c, r] = await Promise.all([load('companies'), load('results')]);
-        const { openGalaxy } = await import('./galaxy.js?v=20261218-review');
+        const { openGalaxy } = await import('./galaxy.js?v=20261221-ux');
         return openGalaxy(root, { companies: c.items, results: r.items });
       })();
     }

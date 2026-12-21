@@ -535,3 +535,9 @@ body:not(.space) .tabs a[aria-current="page"] { border-bottom-color: var(--blue)
   .col-list .board-page-head { padding-right: 105px; }
   .col-list .board-page-head h1 { font-size: 17px; }
 }
+
+/* 좁은 휴대폰: 메뉴 6개가 한 줄에 다 들어오게(오른쪽 '관계도'가 잘리던 것) */
+@media (max-width: 420px) {
+  header .tabs { gap: 2px; }
+  header .tabs a { font-size: 13px; letter-spacing: -0.03em; }
+}

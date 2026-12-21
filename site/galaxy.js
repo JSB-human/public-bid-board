@@ -207,12 +207,12 @@ export async function openGalaxy(el, { companies, results }) {
     <div class="gx-top">
       <div class="gx-search">${SEARCH}<input type="search" placeholder="회사·기관 이름으로 찾아가기" aria-label="관계도에서 찾기" autocomplete="off"><div class="gx-sug" hidden></div></div>
       <div class="gx-tools">
-        <div class="gx-seg" role="group" aria-label="보기 범위"><button data-mode="win" aria-pressed="true">수주 관계만</button><button data-mode="all" aria-pressed="false">참여까지</button></div>
-        <div class="gx-seg" role="group" aria-label="배치"><button data-dim="flat" aria-pressed="true">평면</button><button data-dim="3d" aria-pressed="false">입체</button></div>
-        <button class="gx-btn" data-rival aria-pressed="false" title="모든 회사의 경쟁 관계를 옅은 주황 선으로 한꺼번에 봐요. 한 회사의 경쟁 업체는 그 별을 누르면 바로 보여요.">경쟁선 전체</button>
-        <button class="gx-btn" data-side aria-pressed="false">순위</button>
-        <button class="gx-btn" data-fx aria-pressed="true" title="빛 번짐·흐르는 빛 같은 꾸밈 효과. 느리면 꺼 보세요.">효과</button>
-        <button class="gx-btn" data-fit>전체 보기</button>
+        <div class="gx-seg" role="group" aria-label="보기 범위"><button data-mode="win" aria-pressed="true" title="일을 맡긴 기관과 실제로 따낸 업체만 이어요">수주만</button><button data-mode="all" aria-pressed="false" title="떨어진 입찰까지 포함해 참여한 업체를 모두 이어요">참여 포함</button></div>
+        <div class="gx-seg" role="group" aria-label="배치"><button data-dim="flat" aria-pressed="true" title="종이처럼 펼쳐서 봐요">2D</button><button data-dim="3d" aria-pressed="false" title="공간에 띄워 돌려 가며 봐요">3D</button></div>
+        <button class="gx-btn" data-rival aria-pressed="false" title="모든 회사의 경쟁 관계를 옅은 주황 선으로 한꺼번에 봐요. 한 회사의 경쟁 업체는 그 별을 누르면 바로 보여요.">경쟁 관계 보기</button>
+        <button class="gx-btn" data-side aria-pressed="false" title="일을 많이 맡긴 기관·많이 따낸 업체 목록을 열고 닫아요">순위표</button>
+        <button class="gx-btn" data-fx aria-pressed="true" title="빛 번짐·흐르는 빛 같은 꾸밈 효과. 느리면 꺼 보세요.">빛 효과</button>
+        <button class="gx-btn" data-fit title="확대·이동한 화면을 되돌려 전체를 한 화면에 보여요">처음 화면</button>
       </div>
     </div>
     <div class="gx-legend">
@@ -355,7 +355,7 @@ export async function openGalaxy(el, { companies, results }) {
     paintLines();
     const b = q('[data-fx]');
     b.setAttribute('aria-pressed', v === 2);
-    b.textContent = v === 2 ? '효과' : v === 1 ? '효과 줄임' : '효과 끔';
+    b.textContent = v === 2 ? '빛 효과' : v === 1 ? '빛 효과 줄임' : '빛 효과 끔';
   }
   setQuality(calm ? 1 : 2);
   // 멀리서 날아 들어오며 시작한다
