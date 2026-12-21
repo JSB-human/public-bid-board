@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T03:07:30.504Z",
+ "updatedAt": "2026-12-21T03:31:59.378Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -415056,6 +415056,368 @@
    ]
   },
   {
+   "bizno": "4548100579",
+   "name": "주식회사 올포원",
+   "ceo": "추수현",
+   "stats": {
+    "bids": 12,
+    "wins": 8,
+    "wonAmount": 370340000,
+    "contractCount": 2,
+    "firstBidAmount": 1716500000,
+    "firstBidCount": 5,
+    "unpricedCount": 1,
+    "partners": 1,
+    "lastAt": "2026-12-08 12:00:00"
+   },
+   "basic": {
+    "opened": "2016-12-01",
+    "region": "대전광역시 서구 괴정동",
+    "address": "대전광역시 서구 계룡로 566 (괴정동), 5층",
+    "employees": 7,
+    "homepage": "www.allforone21.com",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 15
+    },
+    {
+     "ym": "202511",
+     "cnt": 15
+    },
+    {
+     "ym": "202512",
+     "cnt": 15
+    },
+    {
+     "ym": "202601",
+     "cnt": 15
+    },
+    {
+     "ym": "202602",
+     "cnt": 15
+    },
+    {
+     "ym": "202603",
+     "cnt": 15
+    },
+    {
+     "ym": "202604",
+     "cnt": 14
+    },
+    {
+     "ym": "202605",
+     "cnt": 14
+    },
+    {
+     "ym": "202606",
+     "cnt": 15
+    },
+    {
+     "ym": "202607",
+     "cnt": 15
+    },
+    {
+     "ym": "202608",
+     "cnt": 14
+    },
+    {
+     "ym": "202609",
+     "cnt": 14
+    },
+    {
+     "ym": "202610",
+     "cnt": 14
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01845616",
+     "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
+     "org": "한국연구재단",
+     "amount": 136172727,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01640557",
+     "title": "2026년도 국가연구개발성과 활용 및 확산 플랫폼 구축",
+     "org": "한국과학기술정보연구원",
+     "amount": 450000000,
+     "openedAt": "2026-07-23 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 487000000,
+     "rate": 99.87,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01602366",
+     "title": "나노팹 데이터 공유 및 활용 플랫폼 고도화",
+     "org": "한국과학기술정보연구원",
+     "amount": 245454545,
+     "openedAt": "2026-06-26 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 264500000,
+     "rate": 98.694,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 264500000
+    },
+    {
+     "id": "R26BK01533212",
+     "title": "DataON 개발 및 AI 활용 기반 환경 구축",
+     "org": "한국과학기술정보연구원",
+     "amount": 363636364,
+     "openedAt": "2026-06-10 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 400000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01142049",
+     "title": "2026년 국가연구데이터플랫폼(DataON) 운영 및 관리",
+     "org": "한국과학기술정보연구원",
+     "amount": 136363636,
+     "openedAt": "2025-12-09 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 147000000,
+     "rate": 99.661,
+     "won": true,
+     "role": "주계약업체",
+     "share": 72,
+     "contractAmount": 105840000
+    },
+    {
+     "id": "R25BK01037104",
+     "title": "연구개발기관 성과활용 플랫폼 구축",
+     "org": "한국과학기술정보연구원",
+     "amount": 445454545,
+     "openedAt": "2025-10-16 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 30,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00896045",
+     "title": "AI·데이터 기반 나노팹 공정 스마트 서비스 활용체계 구축",
+     "org": "한국과학기술정보연구원",
+     "amount": 445454545,
+     "openedAt": "2025-07-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 475000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20240820476",
+     "title": "2024년 기초학문자료센터 시스템 운영 및 연구성과물 DB구축 사업",
+     "org": "한국연구재단",
+     "amount": 193000000,
+     "openedAt": "2024-08-23 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 211000000,
+     "rate": 99.501,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240714926",
+     "title": "AI 기반 나노팹 데이터 공유 및 활용 플랫폼 시범 구축",
+     "org": "한국과학기술정보연구원",
+     "amount": 445454545,
+     "openedAt": "2024-08-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 465500000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240616849",
+     "title": "2024년 기초학문자료센터 시스템 기능개선",
+     "org": "한국연구재단",
+     "amount": 72672727,
+     "openedAt": "2024-06-25 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 78000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240440443",
+     "title": "2024년 중소기업 전략기술로드맵 시스템 유지보수 및 기능개선",
+     "org": "중소기업기술정보진흥원",
+     "amount": 72233941,
+     "openedAt": "2024-05-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 75500000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240320827",
+     "title": "실험동물자원은행 정보시스템 고도화사업",
+     "org": "식품의약품안전처 식품의약품안전평가원",
+     "amount": 238181818,
+     "openedAt": "2024-04-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 248900000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "3148165838",
+     "name": "(주)아르고넷",
+     "count": 2,
+     "share": 49
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1242280578",
+     "name": "가피아",
+     "count": 2
+    },
+    {
+     "bizno": "7878103312",
+     "name": "주식회사 한국데이터소프트",
+     "count": 1
+    },
+    {
+     "bizno": "3268703313",
+     "name": "주식회사 넥사코드",
+     "count": 1
+    },
+    {
+     "bizno": "4948103782",
+     "name": "유한회사 세일랩",
+     "count": 1
+    },
+    {
+     "bizno": "4818103073",
+     "name": "주식회사 에이드올",
+     "count": 1
+    },
+    {
+     "bizno": "3358604089",
+     "name": "주식회사 크래프틱시스템즈",
+     "count": 1
+    },
+    {
+     "bizno": "2048601599",
+     "name": "주식회사 플러스온넷",
+     "count": 1
+    },
+    {
+     "bizno": "6548701957",
+     "name": "주식회사 시즌",
+     "count": 1
+    },
+    {
+     "bizno": "1548100795",
+     "name": "주식회사 케이엘큐브",
+     "count": 1
+    },
+    {
+     "bizno": "8898701698",
+     "name": "퍼스널에이아이 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8038101557",
+     "name": "주식회사 데이콘인피니티",
+     "count": 1
+    },
+    {
+     "bizno": "2888800587",
+     "name": "주식회사 카를로",
+     "count": 1
+    },
+    {
+     "bizno": "7438602088",
+     "name": "(주)비스텔리젼스",
+     "count": 1
+    },
+    {
+     "bizno": "5238101457",
+     "name": "주식회사 더블유에이아이",
+     "count": 1
+    },
+    {
+     "bizno": "3058620531",
+     "name": "주식회사 엔큐브",
+     "count": 1
+    },
+    {
+     "bizno": "4738102020",
+     "name": "주식회사 데이터쿡",
+     "count": 1
+    },
+    {
+     "bizno": "1078163682",
+     "name": "켐아이넷(주)",
+     "count": 1
+    },
+    {
+     "bizno": "3178112418",
+     "name": "(주)터보소프트",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "2118652456",
    "name": "(주)포씨소프트",
    "ceo": "배정훈",
@@ -443233,323 +443595,6 @@
     {
      "bizno": "1298638418",
      "name": "한국정보기술 주식회사",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "4548100579",
-   "name": "주식회사 올포원",
-   "ceo": "추수현",
-   "stats": {
-    "bids": 11,
-    "wins": 8,
-    "wonAmount": 370340000,
-    "contractCount": 2,
-    "firstBidAmount": 1716500000,
-    "firstBidCount": 5,
-    "unpricedCount": 1,
-    "partners": 1,
-    "lastAt": "2026-07-23 16:00:00"
-   },
-   "basic": {
-    "opened": "2016-12-01",
-    "region": "대전광역시 서구 괴정동",
-    "address": "대전광역시 서구 계룡로 566 (괴정동), 5층",
-    "employees": 7,
-    "homepage": "www.allforone21.com",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 15
-    },
-    {
-     "ym": "202511",
-     "cnt": 15
-    },
-    {
-     "ym": "202512",
-     "cnt": 15
-    },
-    {
-     "ym": "202601",
-     "cnt": 15
-    },
-    {
-     "ym": "202602",
-     "cnt": 15
-    },
-    {
-     "ym": "202603",
-     "cnt": 15
-    },
-    {
-     "ym": "202604",
-     "cnt": 14
-    },
-    {
-     "ym": "202605",
-     "cnt": 14
-    },
-    {
-     "ym": "202606",
-     "cnt": 15
-    },
-    {
-     "ym": "202607",
-     "cnt": 15
-    },
-    {
-     "ym": "202608",
-     "cnt": 14
-    },
-    {
-     "ym": "202609",
-     "cnt": 14
-    },
-    {
-     "ym": "202610",
-     "cnt": 14
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01640557",
-     "title": "2026년도 국가연구개발성과 활용 및 확산 플랫폼 구축",
-     "org": "한국과학기술정보연구원",
-     "amount": 450000000,
-     "openedAt": "2026-07-23 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 487000000,
-     "rate": 99.87,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01602366",
-     "title": "나노팹 데이터 공유 및 활용 플랫폼 고도화",
-     "org": "한국과학기술정보연구원",
-     "amount": 245454545,
-     "openedAt": "2026-06-26 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 264500000,
-     "rate": 98.694,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 264500000
-    },
-    {
-     "id": "R26BK01533212",
-     "title": "DataON 개발 및 AI 활용 기반 환경 구축",
-     "org": "한국과학기술정보연구원",
-     "amount": 363636364,
-     "openedAt": "2026-06-10 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 400000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01142049",
-     "title": "2026년 국가연구데이터플랫폼(DataON) 운영 및 관리",
-     "org": "한국과학기술정보연구원",
-     "amount": 136363636,
-     "openedAt": "2025-12-09 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 147000000,
-     "rate": 99.661,
-     "won": true,
-     "role": "주계약업체",
-     "share": 72,
-     "contractAmount": 105840000
-    },
-    {
-     "id": "R25BK01037104",
-     "title": "연구개발기관 성과활용 플랫폼 구축",
-     "org": "한국과학기술정보연구원",
-     "amount": 445454545,
-     "openedAt": "2025-10-16 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 30,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00896045",
-     "title": "AI·데이터 기반 나노팹 공정 스마트 서비스 활용체계 구축",
-     "org": "한국과학기술정보연구원",
-     "amount": 445454545,
-     "openedAt": "2025-07-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 475000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20240820476",
-     "title": "2024년 기초학문자료센터 시스템 운영 및 연구성과물 DB구축 사업",
-     "org": "한국연구재단",
-     "amount": 193000000,
-     "openedAt": "2024-08-23 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 211000000,
-     "rate": 99.501,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240714926",
-     "title": "AI 기반 나노팹 데이터 공유 및 활용 플랫폼 시범 구축",
-     "org": "한국과학기술정보연구원",
-     "amount": 445454545,
-     "openedAt": "2024-08-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 465500000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240616849",
-     "title": "2024년 기초학문자료센터 시스템 기능개선",
-     "org": "한국연구재단",
-     "amount": 72672727,
-     "openedAt": "2024-06-25 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 78000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240440443",
-     "title": "2024년 중소기업 전략기술로드맵 시스템 유지보수 및 기능개선",
-     "org": "중소기업기술정보진흥원",
-     "amount": 72233941,
-     "openedAt": "2024-05-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 75500000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240320827",
-     "title": "실험동물자원은행 정보시스템 고도화사업",
-     "org": "식품의약품안전처 식품의약품안전평가원",
-     "amount": 238181818,
-     "openedAt": "2024-04-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 248900000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "3148165838",
-     "name": "(주)아르고넷",
-     "count": 2,
-     "share": 49
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1242280578",
-     "name": "가피아",
-     "count": 2
-    },
-    {
-     "bizno": "6548701957",
-     "name": "주식회사 시즌",
-     "count": 1
-    },
-    {
-     "bizno": "1548100795",
-     "name": "주식회사 케이엘큐브",
-     "count": 1
-    },
-    {
-     "bizno": "8898701698",
-     "name": "퍼스널에이아이 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8038101557",
-     "name": "주식회사 데이콘인피니티",
-     "count": 1
-    },
-    {
-     "bizno": "2888800587",
-     "name": "주식회사 카를로",
-     "count": 1
-    },
-    {
-     "bizno": "7438602088",
-     "name": "(주)비스텔리젼스",
-     "count": 1
-    },
-    {
-     "bizno": "5238101457",
-     "name": "주식회사 더블유에이아이",
-     "count": 1
-    },
-    {
-     "bizno": "3058620531",
-     "name": "주식회사 엔큐브",
-     "count": 1
-    },
-    {
-     "bizno": "4738102020",
-     "name": "주식회사 데이터쿡",
-     "count": 1
-    },
-    {
-     "bizno": "1078163682",
-     "name": "켐아이넷(주)",
-     "count": 1
-    },
-    {
-     "bizno": "3178112418",
-     "name": "(주)터보소프트",
      "count": 1
     }
    ]
@@ -480167,6 +480212,322 @@
    ]
   },
   {
+   "bizno": "3268703313",
+   "name": "주식회사 넥사코드",
+   "ceo": "김남정",
+   "stats": {
+    "bids": 9,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-08 12:00:00"
+   },
+   "basic": {
+    "opened": "2024-08-02",
+    "region": "서울특별시 금천구 가산동",
+    "address": "서울특별시 금천구 디지털로 178,  A동 1515-1516호 (퍼블릭 가산)",
+    "employees": 8,
+    "homepage": "www.nexacode.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202511",
+     "cnt": 11
+    },
+    {
+     "ym": "202512",
+     "cnt": 13
+    },
+    {
+     "ym": "202601",
+     "cnt": 12
+    },
+    {
+     "ym": "202602",
+     "cnt": 13
+    },
+    {
+     "ym": "202603",
+     "cnt": 13
+    },
+    {
+     "ym": "202604",
+     "cnt": 11
+    },
+    {
+     "ym": "202605",
+     "cnt": 10
+    },
+    {
+     "ym": "202606",
+     "cnt": 10
+    },
+    {
+     "ym": "202607",
+     "cnt": 8
+    },
+    {
+     "ym": "202608",
+     "cnt": 8
+    },
+    {
+     "ym": "202609",
+     "cnt": 9
+    },
+    {
+     "ym": "202610",
+     "cnt": 8
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01845616",
+     "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
+     "org": "한국연구재단",
+     "amount": 136172727,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01835047",
+     "title": "「울산 창업 통합포털 구축」",
+     "org": "(재)울산창조경제혁신센터",
+     "amount": 159090909,
+     "openedAt": "2026-12-02 15:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01831347",
+     "title": "2026년 충남 지역주도형 AI대전환 사업 - 대시보드 구축 용역",
+     "org": "(주)지에스티",
+     "amount": 70000000,
+     "openedAt": "2026-11-27 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 70070000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01832720",
+     "title": "차세대자격정보시스템 구축에 따른 CBT정보시스템 연계 개선 사업",
+     "org": "한국산업인력공단",
+     "amount": 90701818,
+     "openedAt": "2026-11-27 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01464818",
+     "title": "2026년도 미추홀구의회 홈페이지 통합개편 용역",
+     "org": "인천광역시 미추홀구",
+     "amount": 54545455,
+     "openedAt": "2026-04-22 11:00:00",
+     "status": "개찰완료",
+     "rank": 7,
+     "bidAmount": 52987000,
+     "rate": 88.502,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01352018",
+     "title": "NSG 기반 전략물자 식별 학습시스템 개발 용역",
+     "org": "한국원자력통제기술원",
+     "amount": 44963636,
+     "openedAt": "2026-03-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 45008600,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01253035",
+     "title": "코레일유통 스토리웨이플러스 앱(APP) 고도화 및 유지관리 용역",
+     "org": "코레일유통(주)",
+     "amount": 181131818,
+     "openedAt": "2026-01-12 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 185488500,
+     "rate": 92.981,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01198079",
+     "title": "[긴급]농어업·농어촌특별위원회 홈페이지 개편 및 유지보수",
+     "org": "농어업농어촌특별위원회",
+     "amount": 36363636,
+     "openedAt": "2025-12-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 36400000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00724008",
+     "title": "화성서해마루 유스호스텔 홈페이지 제작 용역",
+     "org": "경기도 화성시",
+     "amount": 82263636,
+     "openedAt": "2025-03-31 17:00:00",
+     "status": "개찰완료",
+     "rank": 14,
+     "bidAmount": 82300000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "1438133020",
+     "name": "주식회사 파란샘",
+     "count": 2
+    },
+    {
+     "bizno": "6528101134",
+     "name": "주식회사 타이드플로",
+     "count": 2
+    },
+    {
+     "bizno": "6518101126",
+     "name": "소명소프트 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "4098626273",
+     "name": "주식회사 이즈소프트",
+     "count": 2
+    },
+    {
+     "bizno": "4548100579",
+     "name": "주식회사 올포원",
+     "count": 1
+    },
+    {
+     "bizno": "7878103312",
+     "name": "주식회사 한국데이터소프트",
+     "count": 1
+    },
+    {
+     "bizno": "4948103782",
+     "name": "유한회사 세일랩",
+     "count": 1
+    },
+    {
+     "bizno": "4818103073",
+     "name": "주식회사 에이드올",
+     "count": 1
+    },
+    {
+     "bizno": "3358604089",
+     "name": "주식회사 크래프틱시스템즈",
+     "count": 1
+    },
+    {
+     "bizno": "2048601599",
+     "name": "주식회사 플러스온넷",
+     "count": 1
+    },
+    {
+     "bizno": "6228601351",
+     "name": "(주)엠브이픽",
+     "count": 1
+    },
+    {
+     "bizno": "5498604164",
+     "name": "주식회사 에이룸",
+     "count": 1
+    },
+    {
+     "bizno": "7398703673",
+     "name": "주식회사 슈퍼런",
+     "count": 1
+    },
+    {
+     "bizno": "1408199168",
+     "name": "주식회사 마스킷",
+     "count": 1
+    },
+    {
+     "bizno": "7321400195",
+     "name": "옐로우핑거(Yellow Finger)",
+     "count": 1
+    },
+    {
+     "bizno": "4388803781",
+     "name": "주식회사 로콘",
+     "count": 1
+    },
+    {
+     "bizno": "7428101534",
+     "name": "주식회사 에이엑스",
+     "count": 1
+    },
+    {
+     "bizno": "1068668277",
+     "name": "주식회사 유앤유",
+     "count": 1
+    },
+    {
+     "bizno": "1078832306",
+     "name": "주식회사 디지포레",
+     "count": 1
+    },
+    {
+     "bizno": "2018702349",
+     "name": "엑스투알 주식회사",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "2648131538",
    "name": "주식회사 다루소프트",
    "ceo": "김태구",
@@ -510875,307 +511236,6 @@
    ]
   },
   {
-   "bizno": "3268703313",
-   "name": "주식회사 넥사코드",
-   "ceo": "김남정",
-   "stats": {
-    "bids": 8,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-12-02 15:00:00"
-   },
-   "basic": {
-    "opened": "2024-08-02",
-    "region": "서울특별시 금천구 가산동",
-    "address": "서울특별시 금천구 디지털로 178,  A동 1515-1516호 (퍼블릭 가산)",
-    "employees": 8,
-    "homepage": "www.nexacode.co.kr",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202511",
-     "cnt": 11
-    },
-    {
-     "ym": "202512",
-     "cnt": 13
-    },
-    {
-     "ym": "202601",
-     "cnt": 12
-    },
-    {
-     "ym": "202602",
-     "cnt": 13
-    },
-    {
-     "ym": "202603",
-     "cnt": 13
-    },
-    {
-     "ym": "202604",
-     "cnt": 11
-    },
-    {
-     "ym": "202605",
-     "cnt": 10
-    },
-    {
-     "ym": "202606",
-     "cnt": 10
-    },
-    {
-     "ym": "202607",
-     "cnt": 8
-    },
-    {
-     "ym": "202608",
-     "cnt": 8
-    },
-    {
-     "ym": "202609",
-     "cnt": 9
-    },
-    {
-     "ym": "202610",
-     "cnt": 8
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01835047",
-     "title": "「울산 창업 통합포털 구축」",
-     "org": "(재)울산창조경제혁신센터",
-     "amount": 159090909,
-     "openedAt": "2026-12-02 15:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01831347",
-     "title": "2026년 충남 지역주도형 AI대전환 사업 - 대시보드 구축 용역",
-     "org": "(주)지에스티",
-     "amount": 70000000,
-     "openedAt": "2026-11-27 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 70070000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01832720",
-     "title": "차세대자격정보시스템 구축에 따른 CBT정보시스템 연계 개선 사업",
-     "org": "한국산업인력공단",
-     "amount": 90701818,
-     "openedAt": "2026-11-27 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01464818",
-     "title": "2026년도 미추홀구의회 홈페이지 통합개편 용역",
-     "org": "인천광역시 미추홀구",
-     "amount": 54545455,
-     "openedAt": "2026-04-22 11:00:00",
-     "status": "개찰완료",
-     "rank": 7,
-     "bidAmount": 52987000,
-     "rate": 88.502,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01352018",
-     "title": "NSG 기반 전략물자 식별 학습시스템 개발 용역",
-     "org": "한국원자력통제기술원",
-     "amount": 44963636,
-     "openedAt": "2026-03-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 45008600,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01253035",
-     "title": "코레일유통 스토리웨이플러스 앱(APP) 고도화 및 유지관리 용역",
-     "org": "코레일유통(주)",
-     "amount": 181131818,
-     "openedAt": "2026-01-12 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 185488500,
-     "rate": 92.981,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01198079",
-     "title": "[긴급]농어업·농어촌특별위원회 홈페이지 개편 및 유지보수",
-     "org": "농어업농어촌특별위원회",
-     "amount": 36363636,
-     "openedAt": "2025-12-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 36400000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00724008",
-     "title": "화성서해마루 유스호스텔 홈페이지 제작 용역",
-     "org": "경기도 화성시",
-     "amount": 82263636,
-     "openedAt": "2025-03-31 17:00:00",
-     "status": "개찰완료",
-     "rank": 14,
-     "bidAmount": 82300000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "1438133020",
-     "name": "주식회사 파란샘",
-     "count": 2
-    },
-    {
-     "bizno": "6528101134",
-     "name": "주식회사 타이드플로",
-     "count": 2
-    },
-    {
-     "bizno": "6518101126",
-     "name": "소명소프트 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "4098626273",
-     "name": "주식회사 이즈소프트",
-     "count": 2
-    },
-    {
-     "bizno": "6228601351",
-     "name": "(주)엠브이픽",
-     "count": 1
-    },
-    {
-     "bizno": "5498604164",
-     "name": "주식회사 에이룸",
-     "count": 1
-    },
-    {
-     "bizno": "7398703673",
-     "name": "주식회사 슈퍼런",
-     "count": 1
-    },
-    {
-     "bizno": "1408199168",
-     "name": "주식회사 마스킷",
-     "count": 1
-    },
-    {
-     "bizno": "7321400195",
-     "name": "옐로우핑거(Yellow Finger)",
-     "count": 1
-    },
-    {
-     "bizno": "4388803781",
-     "name": "주식회사 로콘",
-     "count": 1
-    },
-    {
-     "bizno": "7428101534",
-     "name": "주식회사 에이엑스",
-     "count": 1
-    },
-    {
-     "bizno": "1068668277",
-     "name": "주식회사 유앤유",
-     "count": 1
-    },
-    {
-     "bizno": "1078832306",
-     "name": "주식회사 디지포레",
-     "count": 1
-    },
-    {
-     "bizno": "2018702349",
-     "name": "엑스투알 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "2298136689",
-     "name": "주식회사 제론소프트",
-     "count": 1
-    },
-    {
-     "bizno": "7601201405",
-     "name": "안녕소프트",
-     "count": 1
-    },
-    {
-     "bizno": "5191402867",
-     "name": "에이치지네트웍스 (HGNetworks)",
-     "count": 1
-    },
-    {
-     "bizno": "2918800166",
-     "name": "주식회사 투에니원센추리",
-     "count": 1
-    },
-    {
-     "bizno": "2148862296",
-     "name": "주식회사 에듀엠지티",
-     "count": 1
-    },
-    {
-     "bizno": "1632601921",
-     "name": "위드소프트",
-     "count": 1
-    }
-   ]
-  },
-  {
    "bizno": "2118199266",
    "name": "주식회사 다래파크텍",
    "ceo": "김호중",
@@ -540992,6 +541052,243 @@
     {
      "bizno": "5391302753",
      "name": "디더블류케이 파트너스",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "4948103782",
+   "name": "유한회사 세일랩",
+   "ceo": "박지현",
+   "stats": {
+    "bids": 7,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-15 15:00:00"
+   },
+   "basic": {
+    "opened": "2026-06-12",
+    "region": "전라남도 순천시 가곡동",
+    "address": "전라남도 순천시 고지1길 64, 2동 4층 (가곡동)",
+    "employees": 4,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01869441",
+     "title": "대표 홈페이지 유지보수 사업",
+     "org": "국무조정실",
+     "amount": 45454545,
+     "openedAt": "2026-12-15 15:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01875430",
+     "title": "2027 다모아 사이트 유지관리 용역",
+     "org": "시청자미디어재단",
+     "amount": 27272727,
+     "openedAt": "2026-12-15 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01862876",
+     "title": "열간 곡가공 멀티센서 데이터 통합 가시화 및 분석 UI 개발",
+     "org": "한국로봇융합연구원",
+     "amount": 68181818,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01845616",
+     "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
+     "org": "한국연구재단",
+     "amount": 136172727,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01852410",
+     "title": "2027년 국립민속박물관 발간자료 웹서비스 확장 및 기능 개선",
+     "org": "문화체육관광부 국립민속박물관",
+     "amount": 27272727,
+     "openedAt": "2026-12-08 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01848989",
+     "title": "2027년 통일플러스센터 통합홈페이지 유지관리 용역(긴급)",
+     "org": "통일부",
+     "amount": 45454545,
+     "openedAt": "2026-12-04 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01842656",
+     "title": "2027년 한반도통일미래센터 홈페이지 유지관리 사업",
+     "org": "통일부 국립평화통일민주교육원 한반도통일미래센터",
+     "amount": 43636364,
+     "openedAt": "2026-12-02 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "1728803523",
+     "name": "주식회사 당찬아이들",
+     "count": 3
+    },
+    {
+     "bizno": "2148862296",
+     "name": "주식회사 에듀엠지티",
+     "count": 3
+    },
+    {
+     "bizno": "6694901127",
+     "name": "킬슨 스튜디오",
+     "count": 2
+    },
+    {
+     "bizno": "6528101134",
+     "name": "주식회사 타이드플로",
+     "count": 2
+    },
+    {
+     "bizno": "4738102020",
+     "name": "주식회사 데이터쿡",
+     "count": 2
+    },
+    {
+     "bizno": "8728803244",
+     "name": "인테그로 주식회사(Integro Co., Ltd.)",
+     "count": 2
+    },
+    {
+     "bizno": "3258102056",
+     "name": "(주)버디소프트",
+     "count": 2
+    },
+    {
+     "bizno": "6098703673",
+     "name": "주식회사 탑정보",
+     "count": 2
+    },
+    {
+     "bizno": "2118819276",
+     "name": "(주)앤드와이즈",
+     "count": 1
+    },
+    {
+     "bizno": "2708800612",
+     "name": "주식회사 리핏",
+     "count": 1
+    },
+    {
+     "bizno": "4020768976",
+     "name": "이너인터랙티브",
+     "count": 1
+    },
+    {
+     "bizno": "2108600955",
+     "name": "랜드소프트 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "4082142679",
+     "name": "시안",
+     "count": 1
+    },
+    {
+     "bizno": "3490302923",
+     "name": "하이코딩",
+     "count": 1
+    },
+    {
+     "bizno": "1968803965",
+     "name": "(주)스위트파워",
+     "count": 1
+    },
+    {
+     "bizno": "1078719801",
+     "name": "주식회사 쿠노소프트",
+     "count": 1
+    },
+    {
+     "bizno": "3148635853",
+     "name": "(주)로임시스템",
+     "count": 1
+    },
+    {
+     "bizno": "4138803609",
+     "name": "주식회사 동호로보틱스",
+     "count": 1
+    },
+    {
+     "bizno": "5524501286",
+     "name": "인버스페이스",
+     "count": 1
+    },
+    {
+     "bizno": "7448703807",
+     "name": "주식회사 시넥스",
      "count": 1
     }
    ]
@@ -585087,228 +585384,6 @@
    ]
   },
   {
-   "bizno": "4948103782",
-   "name": "유한회사 세일랩",
-   "ceo": "박지현",
-   "stats": {
-    "bids": 6,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-12-15 15:00:00"
-   },
-   "basic": {
-    "opened": "2026-06-12",
-    "region": "전라남도 순천시 가곡동",
-    "address": "전라남도 순천시 고지1길 64, 2동 4층 (가곡동)",
-    "employees": 4,
-    "homepage": "",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01869441",
-     "title": "대표 홈페이지 유지보수 사업",
-     "org": "국무조정실",
-     "amount": 45454545,
-     "openedAt": "2026-12-15 15:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01875430",
-     "title": "2027 다모아 사이트 유지관리 용역",
-     "org": "시청자미디어재단",
-     "amount": 27272727,
-     "openedAt": "2026-12-15 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01862876",
-     "title": "열간 곡가공 멀티센서 데이터 통합 가시화 및 분석 UI 개발",
-     "org": "한국로봇융합연구원",
-     "amount": 68181818,
-     "openedAt": "2026-12-08 12:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01852410",
-     "title": "2027년 국립민속박물관 발간자료 웹서비스 확장 및 기능 개선",
-     "org": "문화체육관광부 국립민속박물관",
-     "amount": 27272727,
-     "openedAt": "2026-12-08 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01848989",
-     "title": "2027년 통일플러스센터 통합홈페이지 유지관리 용역(긴급)",
-     "org": "통일부",
-     "amount": 45454545,
-     "openedAt": "2026-12-04 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01842656",
-     "title": "2027년 한반도통일미래센터 홈페이지 유지관리 사업",
-     "org": "통일부 국립평화통일민주교육원 한반도통일미래센터",
-     "amount": 43636364,
-     "openedAt": "2026-12-02 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "1728803523",
-     "name": "주식회사 당찬아이들",
-     "count": 3
-    },
-    {
-     "bizno": "2148862296",
-     "name": "주식회사 에듀엠지티",
-     "count": 3
-    },
-    {
-     "bizno": "6694901127",
-     "name": "킬슨 스튜디오",
-     "count": 2
-    },
-    {
-     "bizno": "6528101134",
-     "name": "주식회사 타이드플로",
-     "count": 2
-    },
-    {
-     "bizno": "4738102020",
-     "name": "주식회사 데이터쿡",
-     "count": 2
-    },
-    {
-     "bizno": "8728803244",
-     "name": "인테그로 주식회사(Integro Co., Ltd.)",
-     "count": 2
-    },
-    {
-     "bizno": "3258102056",
-     "name": "(주)버디소프트",
-     "count": 2
-    },
-    {
-     "bizno": "6098703673",
-     "name": "주식회사 탑정보",
-     "count": 2
-    },
-    {
-     "bizno": "2118819276",
-     "name": "(주)앤드와이즈",
-     "count": 1
-    },
-    {
-     "bizno": "2708800612",
-     "name": "주식회사 리핏",
-     "count": 1
-    },
-    {
-     "bizno": "4020768976",
-     "name": "이너인터랙티브",
-     "count": 1
-    },
-    {
-     "bizno": "2108600955",
-     "name": "랜드소프트 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "4082142679",
-     "name": "시안",
-     "count": 1
-    },
-    {
-     "bizno": "3490302923",
-     "name": "하이코딩",
-     "count": 1
-    },
-    {
-     "bizno": "1968803965",
-     "name": "(주)스위트파워",
-     "count": 1
-    },
-    {
-     "bizno": "1078719801",
-     "name": "주식회사 쿠노소프트",
-     "count": 1
-    },
-    {
-     "bizno": "3148635853",
-     "name": "(주)로임시스템",
-     "count": 1
-    },
-    {
-     "bizno": "4138803609",
-     "name": "주식회사 동호로보틱스",
-     "count": 1
-    },
-    {
-     "bizno": "5524501286",
-     "name": "인버스페이스",
-     "count": 1
-    },
-    {
-     "bizno": "7448703807",
-     "name": "주식회사 시넥스",
-     "count": 1
-    }
-   ]
-  },
-  {
    "bizno": "2208178208",
    "name": "(주)시터스",
    "ceo": "이준표",
@@ -587329,6 +587404,233 @@
     {
      "bizno": "3148613539",
      "name": "(주)소프트데이타시스템",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "3358604089",
+   "name": "주식회사 크래프틱시스템즈",
+   "ceo": "이지훈",
+   "stats": {
+    "bids": 6,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-08 12:00:00"
+   },
+   "basic": {
+    "opened": "2026-02-11",
+    "region": "서울특별시 금천구 가산동",
+    "address": "서울특별시 금천구 가산디지털2로 34 (가산동)",
+    "employees": 3,
+    "homepage": "www.crafticsystems.com",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01845616",
+     "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
+     "org": "한국연구재단",
+     "amount": 136172727,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01704085",
+     "title": "2026년 부동산 빅데이터 플랫폼 기능 개발",
+     "org": "한국부동산원",
+     "amount": 165454545,
+     "openedAt": "2026-09-21 10:40:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01682425",
+     "title": "고준위위원회 행정정보시스템 구축",
+     "org": "고준위방사성폐기물관리위원회",
+     "amount": 136363636,
+     "openedAt": "2026-09-04 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 140000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01683732",
+     "title": "동아시아 GNSS 전리권 정보 웹서비스 개발",
+     "org": "한국천문연구원",
+     "amount": 50000000,
+     "openedAt": "2026-08-25 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01658180",
+     "title": "비전AI 기반 지능형 문화관람 서비스 시범 구축 사업",
+     "org": "한국문화정보원",
+     "amount": 363636364,
+     "openedAt": "2026-08-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 390000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01622967",
+     "title": "국회기록원 홈페이지 기능 개선 사업",
+     "org": "국회 국회기록원",
+     "amount": 99090909,
+     "openedAt": "2026-07-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 99000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "6908102718",
+     "name": "주식회사 디에이티",
+     "count": 2
+    },
+    {
+     "bizno": "4548100579",
+     "name": "주식회사 올포원",
+     "count": 1
+    },
+    {
+     "bizno": "7878103312",
+     "name": "주식회사 한국데이터소프트",
+     "count": 1
+    },
+    {
+     "bizno": "3268703313",
+     "name": "주식회사 넥사코드",
+     "count": 1
+    },
+    {
+     "bizno": "4948103782",
+     "name": "유한회사 세일랩",
+     "count": 1
+    },
+    {
+     "bizno": "4818103073",
+     "name": "주식회사 에이드올",
+     "count": 1
+    },
+    {
+     "bizno": "2048601599",
+     "name": "주식회사 플러스온넷",
+     "count": 1
+    },
+    {
+     "bizno": "1388172429",
+     "name": "아이씨티웨이 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "3773801445",
+     "name": "주은테크",
+     "count": 1
+    },
+    {
+     "bizno": "4840703747",
+     "name": "지깃테르",
+     "count": 1
+    },
+    {
+     "bizno": "3148187147",
+     "name": "지엔소프트(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1208657776",
+     "name": "주식회사 이노디스",
+     "count": 1
+    },
+    {
+     "bizno": "8128801619",
+     "name": "주식회사 엑소텍",
+     "count": 1
+    },
+    {
+     "bizno": "1242280578",
+     "name": "가피아",
+     "count": 1
+    },
+    {
+     "bizno": "2718802331",
+     "name": "주식회사 아이리포트",
+     "count": 1
+    },
+    {
+     "bizno": "1078611215",
+     "name": "주식회사 인밸류비즈",
+     "count": 1
+    },
+    {
+     "bizno": "4098617793",
+     "name": "에스시지주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "3718103489",
+     "name": "주식회사 코드그림",
+     "count": 1
+    },
+    {
+     "bizno": "1438133020",
+     "name": "주식회사 파란샘",
+     "count": 1
+    },
+    {
+     "bizno": "1058761720",
+     "name": "(주)스톤인테그리티",
      "count": 1
     }
    ]
@@ -642362,218 +642664,6 @@
     {
      "bizno": "4758703255",
      "name": "주식회사 큐비틱",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "3358604089",
-   "name": "주식회사 크래프틱시스템즈",
-   "ceo": "이지훈",
-   "stats": {
-    "bids": 5,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-09-21 10:40:00"
-   },
-   "basic": {
-    "opened": "2026-02-11",
-    "region": "서울특별시 금천구 가산동",
-    "address": "서울특별시 금천구 가산디지털2로 34 (가산동)",
-    "employees": 3,
-    "homepage": "www.crafticsystems.com",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202610",
-     "cnt": 3
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01704085",
-     "title": "2026년 부동산 빅데이터 플랫폼 기능 개발",
-     "org": "한국부동산원",
-     "amount": 165454545,
-     "openedAt": "2026-09-21 10:40:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01682425",
-     "title": "고준위위원회 행정정보시스템 구축",
-     "org": "고준위방사성폐기물관리위원회",
-     "amount": 136363636,
-     "openedAt": "2026-09-04 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 140000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01683732",
-     "title": "동아시아 GNSS 전리권 정보 웹서비스 개발",
-     "org": "한국천문연구원",
-     "amount": 50000000,
-     "openedAt": "2026-08-25 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01658180",
-     "title": "비전AI 기반 지능형 문화관람 서비스 시범 구축 사업",
-     "org": "한국문화정보원",
-     "amount": 363636364,
-     "openedAt": "2026-08-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 390000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01622967",
-     "title": "국회기록원 홈페이지 기능 개선 사업",
-     "org": "국회 국회기록원",
-     "amount": 99090909,
-     "openedAt": "2026-07-21 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 99000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "6908102718",
-     "name": "주식회사 디에이티",
-     "count": 2
-    },
-    {
-     "bizno": "1388172429",
-     "name": "아이씨티웨이 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "3773801445",
-     "name": "주은테크",
-     "count": 1
-    },
-    {
-     "bizno": "4840703747",
-     "name": "지깃테르",
-     "count": 1
-    },
-    {
-     "bizno": "3148187147",
-     "name": "지엔소프트(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1208657776",
-     "name": "주식회사 이노디스",
-     "count": 1
-    },
-    {
-     "bizno": "8128801619",
-     "name": "주식회사 엑소텍",
-     "count": 1
-    },
-    {
-     "bizno": "1242280578",
-     "name": "가피아",
-     "count": 1
-    },
-    {
-     "bizno": "2718802331",
-     "name": "주식회사 아이리포트",
-     "count": 1
-    },
-    {
-     "bizno": "1078611215",
-     "name": "주식회사 인밸류비즈",
-     "count": 1
-    },
-    {
-     "bizno": "4098617793",
-     "name": "에스시지주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "3718103489",
-     "name": "주식회사 코드그림",
-     "count": 1
-    },
-    {
-     "bizno": "1438133020",
-     "name": "주식회사 파란샘",
-     "count": 1
-    },
-    {
-     "bizno": "1058761720",
-     "name": "(주)스톤인테그리티",
-     "count": 1
-    },
-    {
-     "bizno": "7638100380",
-     "name": "스페이스웨어주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8721401833",
-     "name": "한숲",
-     "count": 1
-    },
-    {
-     "bizno": "7818601062",
-     "name": "주식회사 딥비전스",
-     "count": 1
-    },
-    {
-     "bizno": "1208127660",
-     "name": "(주)포스트미디어",
-     "count": 1
-    },
-    {
-     "bizno": "5108136396",
-     "name": "인트플로우 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8808603877",
-     "name": "주식회사 클라로",
      "count": 1
     }
    ]
@@ -776112,6 +776202,168 @@
    ]
   },
   {
+   "bizno": "7878103312",
+   "name": "주식회사 한국데이터소프트",
+   "ceo": "김우중",
+   "stats": {
+    "bids": 3,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-08 12:00:00"
+   },
+   "basic": {
+    "opened": "2024-09-30",
+    "region": "경기도 화성시 동탄구 영천동",
+    "address": "경기도 화성시 동탄구 동탄기흥로 614 (영천동) 더퍼스트타워2차 12층 1216호",
+    "employees": 3,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01845616",
+     "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
+     "org": "한국연구재단",
+     "amount": 136172727,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01684335",
+     "title": "연구행정 데이터 기반 AI 플랫폼 구축",
+     "org": "한국생명공학연구원",
+     "amount": 85980909,
+     "openedAt": "2026-08-27 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 94579000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01397176",
+     "title": "[긴급] AI 계약서류 검토시스템 구축 용역",
+     "org": "서울특별시 서초구",
+     "amount": 100000000,
+     "openedAt": "2026-03-27 17:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 90200000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "4548100579",
+     "name": "주식회사 올포원",
+     "count": 1
+    },
+    {
+     "bizno": "3268703313",
+     "name": "주식회사 넥사코드",
+     "count": 1
+    },
+    {
+     "bizno": "4948103782",
+     "name": "유한회사 세일랩",
+     "count": 1
+    },
+    {
+     "bizno": "4818103073",
+     "name": "주식회사 에이드올",
+     "count": 1
+    },
+    {
+     "bizno": "3358604089",
+     "name": "주식회사 크래프틱시스템즈",
+     "count": 1
+    },
+    {
+     "bizno": "2048601599",
+     "name": "주식회사 플러스온넷",
+     "count": 1
+    },
+    {
+     "bizno": "3148121617",
+     "name": "주식회사 에이투엠",
+     "count": 1
+    },
+    {
+     "bizno": "5088800574",
+     "name": "주식회사 에이직스",
+     "count": 1
+    },
+    {
+     "bizno": "1448120964",
+     "name": "반디에스앤씨 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6908102718",
+     "name": "주식회사 디에이티",
+     "count": 1
+    },
+    {
+     "bizno": "1208765235",
+     "name": "주식회사 아르스프락시아",
+     "count": 1
+    },
+    {
+     "bizno": "2148858206",
+     "name": "주식회사 에이치나인",
+     "count": 1
+    },
+    {
+     "bizno": "7488703129",
+     "name": "주식회사 포너즈",
+     "count": 1
+    },
+    {
+     "bizno": "2578803450",
+     "name": "주식회사 디컴소프트",
+     "count": 1
+    },
+    {
+     "bizno": "1438133020",
+     "name": "주식회사 파란샘",
+     "count": 1
+    },
+    {
+     "bizno": "1288141725",
+     "name": "소프트온넷(주)",
+     "count": 1
+    },
+    {
+     "bizno": "2108600955",
+     "name": "랜드소프트 주식회사",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "8418603168",
    "name": "주식회사 내일은개발",
    "ceo": "이응재",
@@ -878762,6 +879014,113 @@
    ]
   },
   {
+   "bizno": "2048601599",
+   "name": "주식회사 플러스온넷",
+   "ceo": "염종관",
+   "stats": {
+    "bids": 2,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-08 12:00:00"
+   },
+   "basic": {
+    "opened": "2007-02-12",
+    "region": "서울특별시 강동구 길동",
+    "address": "서울특별시 강동구 천호대로 1107, 제807호 (길동, 강동역에스케이허브 제8층)",
+    "employees": 3,
+    "homepage": "www.plusonnet.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 4
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01845616",
+     "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
+     "org": "한국연구재단",
+     "amount": 136172727,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01679020",
+     "title": "AI 기반 주차정보 분석 및 데이터 연계 사업",
+     "org": "한국관광공사",
+     "amount": 90909091,
+     "openedAt": "2026-08-27 15:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "4548100579",
+     "name": "주식회사 올포원",
+     "count": 1
+    },
+    {
+     "bizno": "7878103312",
+     "name": "주식회사 한국데이터소프트",
+     "count": 1
+    },
+    {
+     "bizno": "3268703313",
+     "name": "주식회사 넥사코드",
+     "count": 1
+    },
+    {
+     "bizno": "4948103782",
+     "name": "유한회사 세일랩",
+     "count": 1
+    },
+    {
+     "bizno": "4818103073",
+     "name": "주식회사 에이드올",
+     "count": 1
+    },
+    {
+     "bizno": "3358604089",
+     "name": "주식회사 크래프틱시스템즈",
+     "count": 1
+    },
+    {
+     "bizno": "5198802650",
+     "name": "클로아이 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "5168103461",
+     "name": "주식회사 지넥스",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "6438602226",
    "name": "주식회사 팀모노리스",
    "ceo": "전종현",
@@ -891987,123 +892346,6 @@
     {
      "bizno": "1478602432",
      "name": "(주)나라원시스템",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "7878103312",
-   "name": "주식회사 한국데이터소프트",
-   "ceo": "김우중",
-   "stats": {
-    "bids": 2,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-08-27 11:00:00"
-   },
-   "basic": {
-    "opened": "2024-09-30",
-    "region": "경기도 화성시 동탄구 영천동",
-    "address": "경기도 화성시 동탄구 동탄기흥로 614 (영천동) 더퍼스트타워2차 12층 1216호",
-    "employees": 3,
-    "homepage": "",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01684335",
-     "title": "연구행정 데이터 기반 AI 플랫폼 구축",
-     "org": "한국생명공학연구원",
-     "amount": 85980909,
-     "openedAt": "2026-08-27 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 94579000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01397176",
-     "title": "[긴급] AI 계약서류 검토시스템 구축 용역",
-     "org": "서울특별시 서초구",
-     "amount": 100000000,
-     "openedAt": "2026-03-27 17:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 90200000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "3148121617",
-     "name": "주식회사 에이투엠",
-     "count": 1
-    },
-    {
-     "bizno": "5088800574",
-     "name": "주식회사 에이직스",
-     "count": 1
-    },
-    {
-     "bizno": "1448120964",
-     "name": "반디에스앤씨 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6908102718",
-     "name": "주식회사 디에이티",
-     "count": 1
-    },
-    {
-     "bizno": "1208765235",
-     "name": "주식회사 아르스프락시아",
-     "count": 1
-    },
-    {
-     "bizno": "2148858206",
-     "name": "주식회사 에이치나인",
-     "count": 1
-    },
-    {
-     "bizno": "7488703129",
-     "name": "주식회사 포너즈",
-     "count": 1
-    },
-    {
-     "bizno": "2578803450",
-     "name": "주식회사 디컴소프트",
-     "count": 1
-    },
-    {
-     "bizno": "1438133020",
-     "name": "주식회사 파란샘",
-     "count": 1
-    },
-    {
-     "bizno": "1288141725",
-     "name": "소프트온넷(주)",
-     "count": 1
-    },
-    {
-     "bizno": "2108600955",
-     "name": "랜드소프트 주식회사",
      "count": 1
     }
    ]
@@ -1026074,6 +1026316,88 @@
    ]
   },
   {
+   "bizno": "4818103073",
+   "name": "주식회사 에이드올",
+   "ceo": "김제필",
+   "stats": {
+    "bids": 1,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-08 12:00:00"
+   },
+   "basic": {
+    "opened": "2023-12-05",
+    "region": "전남광주통합특별시 동구 금남로4가",
+    "address": "전남광주통합특별시 동구 금남로 193-22 (금남로4가) 410호(광주 에이아이창업캠프 1호)",
+    "employees": 13,
+    "homepage": "https://aidall.ai",
+    "kinds": "일반용역,용역"
+   },
+   "industries": [],
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 12
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01845616",
+     "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
+     "org": "한국연구재단",
+     "amount": 136172727,
+     "openedAt": "2026-12-08 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "4548100579",
+     "name": "주식회사 올포원",
+     "count": 1
+    },
+    {
+     "bizno": "7878103312",
+     "name": "주식회사 한국데이터소프트",
+     "count": 1
+    },
+    {
+     "bizno": "3268703313",
+     "name": "주식회사 넥사코드",
+     "count": 1
+    },
+    {
+     "bizno": "4948103782",
+     "name": "유한회사 세일랩",
+     "count": 1
+    },
+    {
+     "bizno": "3358604089",
+     "name": "주식회사 크래프틱시스템즈",
+     "count": 1
+    },
+    {
+     "bizno": "2048601599",
+     "name": "주식회사 플러스온넷",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "4098160956",
    "name": "주식회사 대진정보기술",
    "ceo": "서금석",
@@ -1040396,68 +1040720,6 @@
     {
      "bizno": "2048601599",
      "name": "주식회사 플러스온넷",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "2048601599",
-   "name": "주식회사 플러스온넷",
-   "ceo": "염종관",
-   "stats": {
-    "bids": 1,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-08-27 15:00:00"
-   },
-   "basic": {
-    "opened": "2007-02-12",
-    "region": "서울특별시 강동구 길동",
-    "address": "서울특별시 강동구 천호대로 1107, 제807호 (길동, 강동역에스케이허브 제8층)",
-    "employees": 3,
-    "homepage": "www.plusonnet.co.kr",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [],
-   "nps": [
-    {
-     "ym": "202610",
-     "cnt": 4
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01679020",
-     "title": "AI 기반 주차정보 분석 및 데이터 연계 사업",
-     "org": "한국관광공사",
-     "amount": 90909091,
-     "openedAt": "2026-08-27 15:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "5198802650",
-     "name": "클로아이 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "5168103461",
-     "name": "주식회사 지넥스",
      "count": 1
     }
    ]
