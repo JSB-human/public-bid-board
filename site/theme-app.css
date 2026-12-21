@@ -1,0 +1,188 @@
+/* =========================================================
+   테마 A · 깔끔한 앱형
+   다른 스타일 파일보다 마지막에 읽는다. 화면 구조(HTML·JS)는 그대로 두고 겉모습만 바꾼다.
+   - 회색 바탕 위에 흰 카드, 테두리 대신 여백과 둥근 모서리
+   - 큰 숫자·굵은 제목으로 위계, 색은 파랑(동작)과 빨강(급함)만
+   - 글자 대비는 모두 4.5:1 이상으로 고른 색
+   ========================================================= */
+:root, :root[data-theme], :root:not([data-theme="light"]) {
+  --bg: light-dark(#f2f4f6, #101013);
+  --card: light-dark(#ffffff, #1d1d23);
+  --text: light-dark(#191f28, #f2f2f4);
+  --sub: light-dark(#4e5968, #c9c9cf);
+  --muted: light-dark(#5f6b7a, #a3a3ad);
+  --faint: light-dark(#8b95a1, #6e6e78);
+  --line: light-dark(#eceef1, #2b2b33);
+  --field: light-dark(#f2f4f6, #2a2a32);
+  --hover: light-dark(#f9fafb, #24242b);
+  --blue: light-dark(#1b64da, #3a6fd8);
+  --blue-text: light-dark(#1b64da, #8ab8ff);
+  --blue-weak: light-dark(#e8f3ff, #1c2a44);
+  --red: light-dark(#d22030, #ff7a84);
+  --red-weak: light-dark(#fff0f1, #3a1f24);
+  --late-bg: var(--red-weak);
+  --green: light-dark(#00785a, #4fd1a5);
+  --orange: light-dark(#a9500c, #ffc08a);
+  --board-accent: var(--blue-text);
+  --summary-bg: var(--card);
+  --radius-card: 22px;
+  --shadow: none;
+  --header-h: 64px;
+}
+body { background: var(--bg); font-family: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif; letter-spacing: -.01em; }
+
+/* ---------- 머리줄 ---------- */
+body:not(.space) > header { background: var(--card); border-bottom: 0; box-shadow: none; }
+.brand { font-size: 21px; font-weight: 800; letter-spacing: -.05em; }
+header .tabs a { font-size: 16px; font-weight: 600; color: var(--muted); border-bottom: 0 !important; padding-top: 0; }
+header .tabs a:hover { color: var(--text); }
+body:not(.space) .tabs a[aria-current="page"] { color: var(--text); font-weight: 750; }
+.profile-btn { border: 0; background: var(--field); color: var(--sub); border-radius: 12px; height: 38px; font-weight: 650; }
+.profile-btn:hover { background: var(--line); color: var(--text); }
+.updated { color: var(--muted); }
+
+/* ---------- 작업 화면 틀: 목록 칸은 바탕 위에, 상세는 큰 흰 카드 ---------- */
+.board-workspace { padding-top: 22px; }
+.board-workspace > .board-split { gap: 22px; }
+.board-workspace .board-split > .col-list { background: transparent; border: 0; box-shadow: none; }
+.board-workspace .board-split > .pane { background: var(--card); border: 0; border-radius: 26px; box-shadow: none; }
+.board-page-head { padding-inline: 4px !important; }
+.board-page-head h1 { font-size: 26px !important; font-weight: 800 !important; letter-spacing: -.045em !important; }
+.board-page-head span { color: var(--muted) !important; font-weight: 650 !important; }
+
+/* 검색·필터: 테두리 없는 흰 칸과 알약 단추 */
+.board-toolbar { padding-inline: 0 !important; background: transparent !important; border: 0 !important; }
+.board-toolbar .search input { background: var(--card); border: 0 !important; border-radius: 16px; height: 50px; font-size: 15.5px; box-shadow: none; }
+.board-toolbar .search input:focus { box-shadow: 0 0 0 2px var(--blue); }
+.board-toolbar .search kbd { background: var(--field); border: 0; color: var(--muted); }
+.board-split .board-toolbar .filter-fields select, .board-split .filter-more > summary,
+.board-toolbar .filter-toggle, .board-split .quick-pill {
+  background-color: var(--card); border: 0 !important; border-radius: 999px; height: 40px; font-weight: 650; color: var(--sub); box-shadow: none;
+}
+.board-split .board-toolbar .filter-fields select:has(option:checked:not([value=""]):not([value="deadline"]):not([value="soon"][selected])),
+.board-split .filter-more[open] > summary, .board-split .quick-pill[aria-pressed="true"] {
+  background-color: var(--text); color: var(--card);
+}
+.filter-more[open] > .filter-fields { background: var(--card); border: 0; border-radius: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / 10%); }
+.toggle { font-weight: 650; color: var(--sub); }
+
+/* 목록 머리와 요약 숫자 */
+.board-split .col-list .list-card { background: transparent; }
+.col-list .board-list-head { padding: 14px 4px 2px !important; }
+.col-list .board-list-head h2 { font-size: 17px; font-weight: 750; }
+.col-list .mini-act { color: var(--muted); font-weight: 650; border-radius: 10px; }
+.col-list .mini-act:hover { background: var(--card); }
+.board-split .list-overview { padding: 10px 0 12px !important; background: transparent !important; }
+.board-split .list-metrics { background: transparent !important; border: 0 !important; gap: 8px !important; }
+.board-split .list-metrics > :is(div,button) {
+  background: var(--card) !important; border-radius: 16px !important; padding: 12px 6px !important; box-shadow: none !important;
+  flex-direction: column; align-items: center; row-gap: 2px;
+}
+.board-split .list-metrics > * + * { box-shadow: none !important; }
+.board-split .list-metrics > button:is(:hover,[aria-pressed="true"]) { background: var(--text) !important; }
+.board-split .list-metrics > button:is(:hover,[aria-pressed="true"]) :is(span,strong) { color: var(--card) !important; }
+.board-split .list-metrics span { color: var(--muted); font-size: 13px; font-weight: 600; }
+.board-split .list-metrics strong { font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+.list-metrics :is([data-quick="reg"],[data-status="rebid"],[data-status="failed"]) strong { color: var(--text); }
+.board-split .col-list .count:not([hidden]) { padding: 0 4px 10px !important; }
+
+/* 목록 행 → 한 장씩 떨어진 카드 */
+.board-split .rows { border-top: 0 !important; gap: 10px !important; padding: 3px 3px 24px !important; }
+.board-split .rows .item { background: var(--card); border: 0 !important; border-radius: 22px !important; overflow: hidden; }
+.board-split .item > .row { padding: 20px 22px !important; gap: 16px !important; border-radius: 22px; transition: background-color .12s; }
+.board-split .item:not(.sel,.open) > .row:hover { background: var(--hover); }
+.board-split .item:is(.sel,.open) { box-shadow: 0 0 0 2px var(--blue); }
+.board-split .item:is(.sel,.open) > .row { box-shadow: none !important; background: var(--card) !important; }
+.board-split .item:is(.sel,.open) > .row .rtitle { color: var(--text) !important; }
+.board-split .rtitle { font-size: 17px !important; font-weight: 700 !important; letter-spacing: -.035em !important; line-height: 1.42 !important; }
+.board-split .rmeta, .board-split .rkind { font-size: 14px !important; color: var(--muted) !important; }
+.board-split .rside b { font-size: 18px !important; font-weight: 800 !important; letter-spacing: -.035em; }
+.board-split .rside small { color: var(--muted); font-size: 12.5px; }
+#list .row { padding-right: 56px !important; }
+
+/* 마감 표시: 상자 없이 큰 글씨, 급하면 빨강 */
+.board-split .when, .board-split .when:is(.today,.soon,.st-bad,.st-ok,.st-wait,.st-none,.past),
+.board-split .item:is(.sel,.open) > .row .when { background: none !important; box-shadow: none !important; height: auto; min-width: 58px; }
+.board-split .when b { font-size: 20px; font-weight: 800; letter-spacing: -.04em; color: var(--text); }
+.board-split .when small { font-size: 12.5px; color: var(--muted) !important; font-weight: 600; opacity: 1 !important; }
+.board-split .when:is(.today,.soon) b { color: var(--red) !important; }
+.board-split .when.st-ok b { color: var(--blue-text) !important; }
+.board-split .when:is(.st-bad,.st-wait,.st-none,.past) b { color: var(--sub) !important; }
+
+/* 배지: 작은 둥근 꼬리표 */
+.board-split .flag { border-radius: 7px; font-size: 12.5px; font-weight: 650; padding: 1px 8px; }
+.flag.warn, .board-split .flag.warn, .flag.re, .board-split .flag.re, .flag.bad, .board-split .flag.bad { background: var(--field); }
+.badge { border-radius: 8px !important; }
+.row-star { right: 12px; color: var(--faint); }
+
+/* ---------- 상세 카드 ---------- */
+.board-workspace .pane-h { padding: 30px 30px 6px !important; }
+.board-workspace .pane-tags .badge { font-size: 13px; padding: 5px 10px; border-radius: 9px !important; font-weight: 700; }
+.board-workspace .pane-h h2 { font-size: clamp(22px, 1.9vw, 28px) !important; font-weight: 800 !important; letter-spacing: -.05em !important; line-height: 1.35 !important; margin: 14px 0 6px !important; }
+.board-workspace .pane-org { font-size: 15px; color: var(--muted); }
+.board-workspace .detail { padding-inline: 30px !important; }
+
+/* 핵심 정보: 첫 칸(금액·결과)은 아주 크게, 나머지는 '이름 ……… 값' 줄 */
+.board-workspace .keyrow { display: block !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 4px 0 18px; }
+.board-workspace .keyrow .kf { display: flex !important; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 15px 0 !important; border: 0 !important; border-top: 1px solid var(--line) !important; }
+.board-workspace .keyrow .kf small { flex: 1 1 auto; order: 0; color: var(--muted) !important; font-size: 15px !important; font-weight: 550 !important; }
+.board-workspace .keyrow .kf b { order: 1; color: var(--text) !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: -.02em; }
+.board-workspace .keyrow .kf span { order: 2; flex-basis: 100%; text-align: right; color: var(--muted) !important; font-size: 13px !important; font-weight: 600 !important; margin-top: -2px; }
+.board-workspace .keyrow .kf:first-child { display: block !important; border-top: 0 !important; padding: 10px 0 20px !important; }
+.board-workspace .keyrow .kf:first-child small { display: block; font-size: 14px !important; margin-bottom: 4px; }
+.board-workspace .keyrow .kf:first-child b { display: block; font-size: clamp(32px, 3vw, 42px) !important; font-weight: 800 !important; letter-spacing: -.055em; line-height: 1.15; }
+.board-workspace .keyrow .kf:first-child span { display: block; text-align: left; margin-top: 6px; font-size: 14px !important; }
+.board-workspace .keyrow .kf:is(.soon,.today) :is(b,span) { color: var(--red) !important; }
+.board-workspace .keyrow .kf.past :is(b,span) { color: var(--muted) !important; }
+.board-workspace .keyrow .kf:is(.soon,.today,.past) span::before { background: currentColor; }
+.board-workspace .keyrow .kf a.co { color: var(--blue-text); }
+.board-workspace .keyrow .kf + .kf { border-left: 0 !important; }
+
+/* 동작 단추: 큰 파란 단추 하나, 나머지는 회색 */
+.board-workspace .pane-actions .cta, .share-bid { height: 54px !important; border-radius: 16px !important; font-size: 16px !important; font-weight: 700 !important; }
+.board-workspace .pane-actions .cta:not(.ghost) { background: var(--blue) !important; color: #fff !important; box-shadow: none; }
+.board-workspace .pane-actions .cta:not(.ghost):hover { filter: brightness(1.08); }
+.board-workspace .pane-actions .cta.ghost, .board-workspace .share-bid { background: var(--field) !important; border: 0 !important; color: var(--sub) !important; }
+.board-workspace :is(.save-btn,.save-ics,.save-stage) { height: 44px !important; border-radius: 14px !important; background: var(--field) !important; border: 0 !important; font-weight: 650; }
+.board-workspace .save-btn.on { background: var(--blue-weak) !important; color: var(--blue-text) !important; }
+
+/* 상세 안쪽 구역 */
+.detail-jumps { border-bottom: 0 !important; gap: 6px !important; }
+.detail-jumps a { border-radius: 999px; padding: 7px 13px !important; background: var(--field); color: var(--sub) !important; font-weight: 650; border: 0 !important; }
+.board-workspace .psec { font-size: 19px !important; font-weight: 800 !important; letter-spacing: -.04em; margin-top: 30px !important; }
+.fit-prompt, .strat-alert { border: 0 !important; border-radius: 16px !important; background: var(--field) !important; }
+.elig-list > *, .orghist > * { border-color: var(--line) !important; }
+.orghist > a { border-radius: 16px; background: var(--field); border: 0 !important; }
+
+/* ---------- 업체·관심 공고 등 한 장짜리 화면 ---------- */
+.saved-work, .board-detail, .company-column.board-detail { border: 0 !important; border-radius: 26px !important; box-shadow: none !important; }
+.board table.lead, .board { border-radius: 22px; }
+.board { background: var(--card); border: 0 !important; box-shadow: none !important; }
+table.lead th { color: var(--muted); font-weight: 650; background: var(--card); border-bottom: 1px solid var(--line); }
+table.lead td { border-bottom: 1px solid var(--line); }
+table.lead tbody tr:hover td { background: var(--hover); }
+.chip, .sort-chips button, [data-s].chip { border: 0 !important; border-radius: 999px !important; background: var(--card) !important; font-weight: 650; }
+.chip[aria-pressed="true"], .chip.on, .chip[aria-current="true"] { background: var(--text) !important; color: var(--card) !important; }
+.more-btn { border: 0 !important; border-radius: 18px !important; background: var(--card) !important; height: 54px; font-weight: 700; }
+.stat, .dash-card { border: 0 !important; border-radius: 20px !important; box-shadow: none !important; }
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width: 779px) {
+  .board-workspace { padding-top: 12px; }
+  .board-page-head h1 { font-size: 22px !important; }
+  .board-split .item > .row { padding: 16px 14px !important; gap: 10px !important; }
+  #list .row, .board-split .rows .row { padding-right: 38px !important; }
+  .row-star { right: 6px; }
+  .board-split .rtitle { font-size: 16px !important; }
+  .board-split .rmeta, .board-split .rkind { font-size: 13px !important; }
+  .board-split .rside b { font-size: 16px !important; }
+  .board-split .when { min-width: 40px; }
+  .board-split .when b { font-size: 17px; }
+  .board-split .rows { gap: 8px !important; }
+  .board-split .list-metrics strong { font-size: 16px; }
+  .board-split .list-metrics > :is(div,button) { padding: 9px 4px !important; border-radius: 14px !important; }
+  .board-workspace .pane-h { padding: 22px 20px 4px !important; }
+  .board-workspace .detail { padding-inline: 20px !important; }
+  .board-workspace .keyrow .kf:first-child b { font-size: 32px !important; }
+  .board-toolbar .filter-toggle { border-radius: 16px; height: 50px; }
+}
