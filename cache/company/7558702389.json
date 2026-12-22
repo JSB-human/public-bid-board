@@ -1,0 +1,48 @@
+{
+ "basic": {
+  "name": "한성컴퍼니 주식회사",
+  "ceo": "심동섭",
+  "opened": "2022-01-04",
+  "region": "경기도 수원시 장안구",
+  "address": "경기도 수원시 장안구 금당로39번길 34, 209동 502호(조원동, 주공뉴타운)",
+  "employees": 5,
+  "homepage": "",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:25:39.382Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:25:39.587Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:25:39.816Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:25:39.999Z"
+ }
+}

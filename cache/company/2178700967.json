@@ -1,0 +1,80 @@
+{
+ "basic": {
+  "name": "주식회사 이마고픽쳐스",
+  "ceo": "이성수",
+  "opened": "2018-08-01",
+  "region": "서울특별시 강남구 논현동",
+  "address": "서울특별시 강남구 학동로7길 5, 4층 (논현동, 베틀빌딩)",
+  "employees": 24,
+  "homepage": "www.imagopictures.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:30:28.949Z"
+ },
+ "industries": [
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(환경디자인분야)",
+   "code": "4442",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(멀티미디어디자인분야)",
+   "code": "4443",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(종합디자인분야)",
+   "code": "4444",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:30:29.166Z",
+ "nps": {
+  "months": {
+   "202610": 31
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:30:29.623Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:30:29.623Z"
+ }
+}

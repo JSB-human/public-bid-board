@@ -11,7 +11,43 @@
   "hq": "본사",
   "fetchedAt": "2026-12-14T10:54:20.793Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": false
+  },
+  {
+   "name": "건강기능식품일반판매업",
+   "code": "5241",
+   "main": false
+  },
+  {
+   "name": "의료기기판매업",
+   "code": "5312",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 145
@@ -24,5 +60,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-14T10:54:22.058Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:31:20.533Z"
 }

@@ -1,0 +1,43 @@
+{
+ "basic": {
+  "name": "주식회사 미디어포유",
+  "ceo": "김용은",
+  "opened": "2013-01-22",
+  "region": "전남광주통합특별시 목포시",
+  "address": "전남광주통합특별시 목포시 석현로 46, 목포벤처지원센터 203호(석현동)",
+  "employees": 3,
+  "homepage": "http://www.im4u.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:30:05.632Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "초경량비행장치사용사업",
+   "code": "6039",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:30:05.848Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:30:06.078Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:30:06.078Z"
+ }
+}

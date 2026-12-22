@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-10T03:53:20.917Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기상장비업",
+   "code": "3562",
+   "main": false
+  },
+  {
+   "name": "초경량비행장치사용사업",
+   "code": "6039",
+   "main": false
+  },
+  {
+   "name": "농업기계 사후관리업(소형)",
+   "code": "7270",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 10
@@ -24,5 +70,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-10T03:53:21.406Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:27:26.753Z"
 }

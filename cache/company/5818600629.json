@@ -11,7 +11,58 @@
   "hq": "본사",
   "fetchedAt": "2026-12-10T03:52:08.137Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "옥외광고사업",
+   "code": "2604",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(환경디자인분야)",
+   "code": "4442",
+   "main": false
+  },
+  {
+   "name": "해외건설업(정보통신공사업)",
+   "code": "4921",
+   "main": false
+  },
+  {
+   "name": "금속창호ㆍ지붕건축물조립공사업",
+   "code": "4991",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 50
@@ -24,5 +75,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-10T03:52:09.186Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:25:50.285Z"
 }

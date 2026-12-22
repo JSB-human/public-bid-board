@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 티엠미디어",
+  "ceo": "박용호",
+  "opened": "2013-12-17",
+  "region": "서울특별시 강서구",
+  "address": "서울특별시 강서구 등촌로57길 9-7 (등촌동, 거산하이빌)202호",
+  "employees": 6,
+  "homepage": "",
+  "kinds": "물품,외자,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:25:55.821Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:25:56.022Z",
+ "nps": {
+  "months": {
+   "202610": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:25:56.484Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:25:56.484Z"
+ }
+}

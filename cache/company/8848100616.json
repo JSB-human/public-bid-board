@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 제나드이엔씨",
+  "ceo": "신효선",
+  "opened": "2017-02-22",
+  "region": "경기도 화성시",
+  "address": "경기도 화성시 동탄대로 635, 1203-1호, 1204호(영천동)",
+  "employees": 9,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:31:27.958Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:31:28.539Z",
+ "nps": {
+  "months": {
+   "202610": 11
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:31:28.997Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:31:28.997Z"
+ }
+}

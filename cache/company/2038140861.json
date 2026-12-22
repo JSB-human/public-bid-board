@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "(주)대통기획",
+  "ceo": "조우기",
+  "opened": "1988-01-21",
+  "region": "서울특별시 중구",
+  "address": "서울특별시 중구 퇴계로26길 15 (남학동)",
+  "employees": 24,
+  "homepage": "www.lucksway.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:29:56.739Z"
+ },
+ "industries": [
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:29:57.890Z",
+ "nps": {
+  "months": {
+   "202610": 20
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:29:58.341Z"
+ },
+ "dart": {
+  "corpCode": "00524014",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:30:00.089Z"
+ }
+}

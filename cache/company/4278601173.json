@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-15T08:25:39.309Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "엔지니어링사업(해양)",
+   "code": "3599",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 6
@@ -24,5 +35,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-15T08:25:39.829Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:32:33.440Z"
 }

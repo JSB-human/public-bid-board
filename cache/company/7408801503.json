@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-10T03:53:44.106Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "산업디자인전문회사(종합디자인분야)",
+   "code": "4444",
+   "main": true
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 18
@@ -24,5 +35,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-10T03:53:44.576Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:27:34.459Z"
 }

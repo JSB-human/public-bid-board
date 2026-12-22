@@ -11,7 +11,43 @@
   "hq": "본사",
   "fetchedAt": "2026-12-10T03:52:33.727Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "계량기제조업",
+   "code": "1519",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "건물(시설)관리용역",
+   "code": "1260",
+   "main": false
+  },
+  {
+   "name": "계량기수리업",
+   "code": "1520",
+   "main": false
+  },
+  {
+   "name": "항공기정비업",
+   "code": "6021",
+   "main": false
+  },
+  {
+   "name": "기계설비ㆍ가스공사업",
+   "code": "6202",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 9
@@ -24,5 +60,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-10T03:52:34.194Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:25:58.426Z"
 }

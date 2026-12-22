@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "더레코드 주식회사",
+  "ceo": "이형수",
+  "opened": "2015-10-26",
+  "region": "서울특별시 영등포구 양평동1가",
+  "address": "서울특별시 영등포구 선유로 114 (양평동1가)",
+  "employees": 6,
+  "homepage": "www.therecord.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:27:32.280Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:27:32.886Z",
+ "nps": {
+  "months": {
+   "202610": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:27:33.342Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:27:33.342Z"
+ }
+}

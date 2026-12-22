@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 라운드미디어",
+  "ceo": "박원영",
+  "opened": "2016-09-27",
+  "region": "경기도 고양시 덕양구 향동동",
+  "address": "경기도 고양시 덕양구 꽃마을로 36 (향동동) 스타비즈 6차 1508호",
+  "employees": 31,
+  "homepage": "www.roundmedia.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:31:33.671Z"
+ },
+ "industries": [
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:31:33.915Z",
+ "nps": {
+  "months": {
+   "202610": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:31:34.365Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:31:34.365Z"
+ }
+}

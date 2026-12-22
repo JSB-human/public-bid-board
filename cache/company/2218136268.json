@@ -11,7 +11,33 @@
   "hq": "본사",
   "fetchedAt": "2026-12-10T03:52:52.289Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "전문소방시설공사업",
+   "code": "0040",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "의료기기판매업",
+   "code": "5312",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 25
@@ -24,5 +50,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-10T03:52:53.190Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:26:03.818Z"
 }

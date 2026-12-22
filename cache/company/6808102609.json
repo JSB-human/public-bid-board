@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 클로버룩",
+  "ceo": "이종화",
+  "opened": "2023-02-27",
+  "region": "경기도 용인시 기흥구",
+  "address": "경기도 용인시 기흥구 강남서로 9 (구갈동) 7층 703호",
+  "employees": 2,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:30:06.291Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:30:06.504Z",
+ "nps": {
+  "months": {
+   "202610": 3
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:30:06.955Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:30:06.955Z"
+ }
+}

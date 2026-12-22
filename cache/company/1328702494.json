@@ -1,0 +1,65 @@
+{
+ "basic": {
+  "name": "주식회사 퓨처젠씨플래닛",
+  "ceo": "성시철",
+  "opened": "2022-01-03",
+  "region": "서울특별시 구로구",
+  "address": "서울특별시 구로구 디지털로31길 38-21, 1103호(구로동, 이앤씨벤처드림타워3차)",
+  "employees": 42,
+  "homepage": "www.futuregen-cp.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:32:18.579Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "이러닝콘텐츠업",
+   "code": "6527",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:32:18.827Z",
+ "nps": {
+  "months": {
+   "202610": 23
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:32:19.278Z"
+ },
+ "dart": {
+  "corpCode": "01719637",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:32:21.275Z"
+ }
+}

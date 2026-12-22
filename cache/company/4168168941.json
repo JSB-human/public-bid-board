@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "(주)한성",
+  "ceo": "이종순",
+  "opened": "2009-10-01",
+  "region": "전남광주통합특별시 순천시",
+  "address": "전남광주통합특별시 순천시 해룡면 해룡산단5로 71-25",
+  "employees": 14,
+  "homepage": "www.hansung-steel.com",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:30:22.029Z"
+ },
+ "industries": [
+  {
+   "name": "산업디자인전문회사(환경디자인분야)",
+   "code": "4442",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "금속창호ㆍ지붕건축물조립공사업",
+   "code": "4991",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:30:22.252Z",
+ "nps": {
+  "months": {
+   "202610": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:30:22.782Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:30:24.725Z"
+ }
+}
