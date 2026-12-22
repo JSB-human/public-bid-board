@@ -29,7 +29,12 @@ const results = new Map(data.items.map((x) => [x.id, x]));
 const state = await readJson(STATE, { scannedTo: null, excluded: {} });
 const bidderChecks = state.bidderChecks ??= {};
 const now = Date.now();
-const budgetLeft = () => stats.calls < MAX_CALLS;
+// 배포가 이 단계에 묶이지 않게 시간도 제한한다. 못 한 것은 state 에 남아 다음 실행이 이어 간다(최근 공고부터 한다).
+const MAX_MS = (config.resultsMaxMinutes ?? 12) * 60e3;
+const BACKFILL_MS = (config.backfillMaxMinutes ?? 4) * 60e3;
+const startedAt = Date.now();
+const timeLeft = (ms) => Date.now() - startedAt < ms;
+const budgetLeft = () => stats.calls < MAX_CALLS && timeLeft(MAX_MS);
 
 const openingOf = (it) => ({
   ord: it.bidNtceOrd, classification: it.bidClsfcNo, round: it.rbidNo,
@@ -207,7 +212,7 @@ async function scanWindowCode(b, e, code) {
     if (code) params.indstrytyCd = code;
     let r;
     try { r = await callApi(API.scsbid, 'getScsbidListSttusServcPPSSrch', params); } catch (err) { if (isQuota(err.message)) quotaHit = true; break; }
-    for (const w of r.items) if (candidates.has(w.bidNtceNo) && w.bidwinnrNm) add(w.bidNtceNo, { win: { name: w.bidwinnrNm.trim(), bizno: (w.bidwinnrBizno || '').replace(/D/g, ''), ceo: (w.bidwinnrCeoNm || '').trim(), amount: num(w.sucsfbidAmt), rate: num(w.sucsfbidRate), date: w.fnlSucsfDate || null } });
+    for (const w of r.items) if (candidates.has(w.bidNtceNo) && w.bidwinnrNm) add(w.bidNtceNo, { win: { name: w.bidwinnrNm.trim(), bizno: (w.bidwinnrBizno || '').replace(/\D/g, ''), ceo: (w.bidwinnrCeoNm || '').trim(), amount: num(w.sucsfbidAmt), rate: num(w.sucsfbidRate), date: w.fnlSucsfDate || null } });
     if (page * 100 >= r.total || !r.items.length) break;
   }
   return rows;
@@ -224,7 +229,7 @@ state.backfilledFrom ??= state.scannedTo ? now - 90 * DAY : now; // 처음 수�
 const target = Math.max(now - BACKFILL_DAYS * DAY, state.dataStart || 0);
 const backfillLimit = stats.calls + BACKFILL_BUDGET;
 let emptyRun = state.emptyRun || 0;
-while (state.backfilledFrom > target && stats.calls < backfillLimit && budgetLeft()) {
+while (state.backfilledFrom > target && stats.calls < backfillLimit && budgetLeft() && timeLeft(BACKFILL_MS)) {
   const e = state.backfilledFrom, b = Math.max(target, e - 6 * DAY);
   const rows = await scanWindow(b, e);
   if (rows === null) break;
@@ -241,7 +246,7 @@ for (const code of CODES.filter((c) => c !== firstCode)) {
   const goal = Math.max(now - BACKFILL_DAYS * DAY, state.dataStart || 0);
   const limit = stats.calls + Math.floor(BACKFILL_BUDGET / 2);
   let windows = 0;
-  while (from > goal && stats.calls < limit && budgetLeft()) {
+  while (from > goal && stats.calls < limit && budgetLeft() && timeLeft(BACKFILL_MS)) {
     const b = Math.max(goal, from - 6 * DAY);
     if ((await scanWindow(b, from, [code])) === null) break;
     from = b; windows++;
@@ -361,6 +366,7 @@ await writeFile(OUT, JSON.stringify({ updatedAt, lastTriedAt: new Date().toISOSt
 // 아직 공고 정보도 못 채운 후보는 다음 실행으로 넘긴다
 state.pending = {};
 for (const [id, c] of candidates) if (!state.excluded[id] && !results.get(id)?.title) state.pending[id] = { ord: c.ord || '000', keyword: c.keyword, open: c.open, win: c.win };
+if (!timeLeft(MAX_MS)) console.warn('시간 상한이 되어 나머지는 다음 실행에서 이어 갑니다.');
 if (quotaHit) console.warn('오늘 낙찰정보 API 호출 한도를 다 써서 나머지는 다음 실행에서 이어 갑니다.');
 console.log(`다음 실행으로 넘긴 후보 ${Object.keys(state.pending).length}건`);
 await writeFile(STATE, JSON.stringify(state, null, 1) + '\n');
