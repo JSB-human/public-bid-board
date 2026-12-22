@@ -70,10 +70,20 @@ export function pmGrade(flat) {
 }
 
 // 상주 인원. '비상주 1명'이나 '상주인력 중 1명을 보안책임자로'는 상주 인원이 아니다.
+const ONSITE = [
+  /(?<!비\s*)상주\s*(?:인력|인원)(?!\s*중)(?:[^.。/중]|중급){0,34}?(?<![-~\d.])(\d{1,2})\s*(?:명|인)(?![가-힣]{0,2}분)(?!\s*(?:당|이내))/,
+  // '유지관리요원(상주 2명', '상주(센터 상주) 1명', '상주관제 요원(1명', '전문요원 상주(1명 이상)'
+  /(?<!비\s*)상주\s*(?:관제\s*)?(?:요원|근무자?|지원)?\s*(?:\([^)\d]{0,12}\)\s*)?[(:：]?\s*(?:총\s*)?(\d{1,2})\s*(?:명|인)(?![가-힣]{0,2}분)(?!\s*(?:당|이내|은|는|중))/,
+  // '운영인력 5명이상 상주', '유지관리인력 최소 1인 이상 상주'
+  /(?:인력|요원|개발자|엔지니어|기술자|관리자)\s*(?:은|는|을)?\s*(?:최소\s*)?(\d{1,2})\s*(?:명|인)\s*(?:이상)?\s*(?:을|이)?\s*상주/,
+];
 export function onsiteCount(flat) {
-  const m = /(?<!비\s*)상주\s*(?:인력|인원)(?!\s*중)(?:[^.。/중]|중급){0,34}?(?<![-~\d.])(\d{1,2})\s*(?:명|인)(?![가-힣]{0,2}분)(?!\s*(?:당|이내))/.exec(flat);
-  const n = m ? Number(m[1]) : 0;
-  return n >= 1 && n <= 50 ? n : null;
+  for (const re of ONSITE) {
+    const m = re.exec(flat);
+    const n = m ? Number(m[1]) : 0;
+    if (n >= 1 && n <= 50) return n;
+  }
+  return null;
 }
 
 // '정량적 평가점수(20점)', '정량적 평가항목 및 배점한도(5점)' 같은 합계 표기. 한 줄 안에서만 본다.
@@ -82,4 +92,56 @@ export function quantScore(line) {
     || /정량(?:적)?\s*(?:평가|배점)?[^\d]{0,24}소\s*계\s*[(:]?\s*(\d{1,2})(?!\d)/.exec(line);
   const v = m ? Number(m[1]) : 0;
   return v >= 5 && v <= 40 && v % 5 === 0 ? v : null;
+}
+
+// 본점(주된 영업소) 소재지 제한. 한 문장 안에서 '본점·주된 영업소·사업장'과 '지역 + 에 소재한·둔·있는 업체'를 함께 찾는다.
+const SIDO = [
+  ['서울', '서울(?:특별시|시)?'], ['부산', '부산(?:광역시|시)?'], ['대구', '대구(?:광역시|시)?'], ['인천', '인천(?:광역시|시)?'],
+  ['광주', '광주(?:광역시)'], ['대전', '대전(?:광역시|시)?'], ['울산', '울산(?:광역시|시)?'], ['세종', '세종(?:특별자치시|시)?'],
+  ['경기', '경기도?'], ['강원', '강원(?:특별자치도|도)?'], ['충북', '충청북도|충북'], ['충남', '충청남도|충남'],
+  ['전북', '전북특별자치도|전라북도|전북'], ['전남', '전라남도|전남'], ['경북', '경상북도|경북'], ['경남', '경상남도|경남'], ['제주', '제주(?:특별자치도|도)?'],
+];
+const ONE = SIDO.map(([, p]) => p).join('|');
+const Q = String.raw`[\s"'‘’“”′＇｢｣「」]*`;
+const LIST = String.raw`((?:수도권\s*\(\s*)?(?:${ONE})(?:${Q}(?:,|및|또는|[·ㆍ/])${Q}(?:${ONE}))*(?:\s*\))?)`;
+const SEAT = String.raw`(?:본점|본사|주된\s*(?:영업소|사무소|사업장)|주사무소|사업장)`;
+const TAIL = String.raw`${Q}(?:지역)?${Q}(?:관?내)?${Q}(?:에)?\s*(?:계속\s*)?(?:소재\s*(?:해야|하여야)|(?:소재(?:하는|한|하고)|있는|둔|두고|위치한|인)\s*[^.。]{0,14}?(?:업체|자(?![가-힣])|자이|자로|사업자|법인|기업))`;
+const REGION_LIMIT = new RegExp(`${SEAT}[^.。]{0,170}?(?:가|이|를|을|로|현재|계속|\\)|기준으로)${Q}(?:계속\\s*)?${LIST}${TAIL}`, 'g');
+export function regionLimit(flat) {
+  const found = [];
+  let evidence = '';
+  for (const m of flat.matchAll(REGION_LIMIT)) {
+    const near = flat.slice(Math.max(0, m.index - 40), m.index + m[0].length + 10);
+    if (/공동\s*수급|구성원|분담|지분|가점|우대/.test(near)) continue;
+    for (const [name, p] of SIDO) if (new RegExp(p).test(m[1]) && !found.includes(name)) found.push(name);
+    if (!evidence) evidence = m[0].length <= 120 ? m[0] : `…${m[0].slice(-110)}`;
+  }
+  return { regions: found, evidence };
+}
+
+// 사업기간. 뒤에 붙은 계약서 빈칸('20 년 월 일 ~ 년 월 일')을 건너뛰고 실제 날짜가 있는 첫 표기를 쓴다.
+const YMD = String.raw`(?:[‘’'′]?\s*\d{2,4}\s*[.년]?\s*\d{1,2}\s*[.월]\s*(?:\d{1,2}\s*[.일]?)?)`;
+const FROM = String.raw`(?:${YMD}|계약\s*(?:체결)?\s*일|착수일)`;
+const LABEL = String.raw`(?:용역|사업|과업|계약|수행|위탁)\s*기\s*간\s*[:：•]?\s*`;
+const RANGE = new RegExp(`${LABEL}(${FROM}\\s*(?:부터|로부터)?\\s*[~∼～〜-]?\\s*${YMD}(?:\\s*까지)?(?:\\s*\\([^)]{0,24}\\))?)`, 'g');
+const TERM = new RegExp(`${LABEL}((?:계약\\s*(?:체결)?\\s*일|착수일)\\s*(?:로?부터)?\\s*(?:~\\s*)?\\d{1,4}\\s*(?:일|개월|년)(?:\\s*(?:이내|간))?)`, 'g');
+export function projectPeriod(flat) {
+  for (const re of [RANGE, TERM]) {
+    for (const m of flat.matchAll(re)) {
+      const v = m[1].replace(/\s+/g, ' ').trim();
+      if (/20(?:2[4-9]|3\d)|[‘’'′]\s*(?:2[4-9]|3\d)|\d+\s*(?:일|개월|년)(?:\s*(?:이내|간))?$/.test(v)) return v;
+    }
+  }
+  return '';
+}
+
+// 처음 찾은 기간 표기를 다듬고, 빈 서식·잘린 값이면 본문에서 다시 찾는다.
+export function pickPeriod(first, flat) {
+  const v = String(first || '').replace(/\s+/g, ' ')
+    .replace(/\s*(?:제\s*\d+\s*조.*|[「｢*※].*|[①-⑳☐▮❍○◦●□■ㅇ〇,]+)$/u, '').trim();
+  const ranged = /(?:20\d\d|[‘’'′`]\s*\d\d)[^~∼～〜]*(?:[~∼～〜]|부터|로부터)\s*\S*\d/.test(v) || /(?:계약|착수|효력)[^~∼～〜]*(?:[~∼～〜]|부터|후)\s*\S*\d.*\d/.test(v);
+  const term = /\d\s*(?:일|개월|년)(?:\s*(?:이내|간|까지))?(?:\s*\([^)]*\))?$/.test(v) && !/^20\d\d\s*년$/.test(v);
+  const blank = /년\s+월|[oO○]{1,2}\s*[년월일]|\.\s+\.\s|예시|\((?:또는)?$/.test(v);
+  if (blank || !(ranged || term)) return projectPeriod(flat);
+  return v.lastIndexOf('(') > v.lastIndexOf(')') ? `${v})` : v;
 }

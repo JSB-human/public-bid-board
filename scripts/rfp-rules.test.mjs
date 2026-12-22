@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bigFirms, companySize, jointRule, onsiteCount, pmGrade, quantScore, subcontract } from './rfp-rules.mjs';
+import { bigFirms, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
 
 // 문장은 실제 공고에서 옮긴 것이다.
 test('기업 규모: 중·소기업·소상공인 확인서는 중기업도 된다', () => {
@@ -64,4 +64,31 @@ test('정량 배점 합계', () => {
   assert.equal(quantScore('정량적 평가 사업수행 일반사항 소 계 20'), 20);
   assert.equal(quantScore('2. 정량적 지표 평가기준 57'), null);
   assert.equal(quantScore('정량 경영상태 ㆍ제안업체 경영상태 ㆍ신용평가등급 5'), null);
+});
+
+test('상주 인원: 다른 표기', () => {
+  assert.equal(onsiteCount('ㅇ 유지관리요원(상주 2명 : 상시 1명, 주3일 1명)'), 2);
+  assert.equal(onsiteCount('기술인력 : 상주(센터 상주) 1명, 비상주 2명 이상'), 1);
+  assert.equal(onsiteCount('○ 운영인력 5명이상 상주지원(상담원 5명이상)'), 5);
+  assert.equal(onsiteCount('참여인원 상주:00명/비상주:00명'), null);
+  assert.equal(onsiteCount('MHR 003 상주 인력 및 전담인력 지원 계획'), null);
+});
+test('본점 소재지 제한', () => {
+  const r = (t) => regionLimit(t).regions;
+  assert.deepEqual(r('까지 주된 영업소가 ’서울특별시‘에 소재한 업체이어야 합니다.'), ['서울']);
+  assert.deepEqual(r('서류에 기재된 사업장의 소재지)를 계속 경상남도에 소재한 자.'), ['경남']);
+  assert.deepEqual(r('기준으로 사업장이 수도권(서울, 경기)에 소재하는 업체'), ['서울', '경기']);
+  assert.deepEqual(r('본점(개인사업자는 사업장)】가 경기도 및 서울특별시에 있는 업체(지사 투찰 불허)'), ['서울', '경기']);
+  assert.deepEqual(r('업체로 주된 사무소가 서울특별시 내 소재해야하며 입찰일까지'), ['서울']);
+  assert.deepEqual(r('본 사업은 서울특별시에 있는 사업장에서 수행한다. 업체는 사업장에 위치하여야 함'), []);
+});
+test('사업기간: 빈 서식과 잘린 값은 다시 찾는다', () => {
+  assert.equal(pickPeriod('년 월 일 ~ 년 월 일 제5조', '사업기간 : 2027. 1. 1. ~ 2027. 12. 31.(12개월)'), '2027. 1. 1. ~ 2027. 12. 31.(12개월)');
+  assert.equal(pickPeriod('20 년 월 일 ~ 20 년 월 일 제5조', ''), '');
+  assert.equal(pickPeriod('계약체결일로부터 10개월 제6조', ''), '계약체결일로부터 10개월');
+  assert.equal(pickPeriod('2027년 1월 1일 ~ 12월 31일(12개월)', ''), '2027년 1월 1일 ~ 12월 31일(12개월)');
+  assert.equal(pickPeriod('계약 후 120일', ''), '계약 후 120일');
+  assert.equal(pickPeriod('1.2.2.', ''), '');
+  assert.equal(pickPeriod('계약일로부터 2028. 12. 31.(2년, 장기계속계약*) *「지방', ''), '계약일로부터 2028. 12. 31.(2년, 장기계속계약)');
+  assert.equal(pickPeriod('효력발생일부터 2027.12.31. 까지', '사업기간 : 2027. 1. 1. ~ 2027. 6. 30.'), '효력발생일부터 2027.12.31. 까지');
 });

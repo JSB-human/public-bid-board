@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { unzip, unwrap, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
-import { bigFirms, companySize, jointRule, onsiteCount, pmGrade, quantScore, subcontract } from './rfp-rules.mjs';
+import { bigFirms, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
@@ -274,6 +274,9 @@ function conditions(text) {
       if (!found.regionEvidence) found.regionEvidence = m[0].slice(0, 120);
     }
   }
+  const seat = regionLimit(flat);
+  for (const r of seat.regions) if (!found.regionReq.includes(r)) found.regionReq.push(r);
+  if (!found.regionEvidence) found.regionEvidence = seat.evidence;
   if (/지역\s*의무\s*공동\s*도급|공동수급체\s*구성원\s*중[^.。]{0,40}지역\s*업체/.test(flat)) found.regionDuty = true;
 
   // 직접생산확인 품목: "○○서비스 … 8111159901" 같은 이름과 10자리 번호
@@ -281,7 +284,7 @@ function conditions(text) {
     const name = PRODUCTS[m[2]] || m[1].replace(/\s+/g, '').replace(/^.*(?:품명|및|또는|,)/, '');
     if (!found.direct.some((d) => d.code === m[2])) found.direct.push({ name, code: m[2] });
   }
-  if (!found.direct.length && /직접\s*생산\s*확인/.test(flat)) found.direct.push({ name: '직접생산확인 필요(품목은 원문 확인)', code: '' });
+  if (!found.direct.length && /직접\s*생산\s*(?:확인|증명)/.test(flat)) found.direct.push({ name: '직접생산확인 필요(품목은 원문 확인)', code: '' });
 
   const p = flat.match(/(?:용역|사업|과업|계약)\s*기간\s*[:：]\s*([^:：]{4,60}?)(?=\s+(?:[가-하]\s*[.)]\s*[가-힣]|\d{1,2}\s*[.)]\s*[가-힣]|\(|※|용역|사업|과업|기초|추정|배정|계약|입찰)|\s*$)/);
   // 날짜 범위로 적혀 있으면 그 모양 그대로 끝까지 가져온다.
@@ -289,6 +292,7 @@ function conditions(text) {
   const range = flat.match(new RegExp(`(?:용역|사업|과업|계약)\\s*기간\\s*[:：]\\s*((?:${D}|계약\\s*(?:체결)?일|착수일)\\s*(?:부터|로부터)?\\s*[~∼～-]\\s*(?:${D}|\\d{1,2}\\s*[.월]\\s*(?:\\d{1,2}\\s*[.일]?)?)(?:\\s*\\([^)]{0,24}\\))?)`));
   if (range) found.period = range[1].replace(/\s+/g, ' ').trim();
   else if (p) found.period = p[1].replace(/\s+/g, ' ').replace(/[\s❍○●□■ㅇ〇\-–]+$/, '').trim();
+  found.period = pickPeriod(found.period, flat);
   return found;
 }
 
