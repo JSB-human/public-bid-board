@@ -162,3 +162,56 @@ export function presentationAbsent(flat) {
   }
   return paper ? 'paper' : null;
 }
+
+// 소프트웨어사업자(1468)와 정보통신공사업(0036)을 함께 올린 공고에서 둘 다 필요한가('all'), 하나면 되는가('any').
+const SW = String.raw`(?:소프트웨어\s*사업자?|1468)`;
+const ICT = String.raw`(?:정보통신공사업(?!법)자?|0036)`;
+const EITHER = new RegExp(`(?:${SW}[^。]{0,60}?(?:또는|이거나|혹은)[^。]{0,45}?${ICT}|${ICT}[^。]{0,60}?(?:또는|이거나|혹은)[^。]{0,45}?${SW}|(?:하나|어느\\s*하나|1개)\\s*(?:이상)?[^。]{0,40}?${SW}[^。]{0,70}?${ICT})`);
+const BOTH = new RegExp(`(?:모두|각각|다음\\s*각\\s*호)[^。]{0,110}?(?:${SW}[^。]{0,140}?${ICT}|${ICT}[^。]{0,140}?${SW})|(?:${SW}[^。]{0,90}?${ICT}|${ICT}[^。]{0,90}?${SW})[^。]{0,40}?모두|(?:${SW}[^。]{0,40}?(?:및|과|와|이면서|[,+])[^。]{0,45}?${ICT}|${ICT}[^。]{0,40}?(?:및|과|와|이면서|[,+])[^。]{0,45}?${SW})`);
+export function licenseNeed(flat) {
+  // 업종코드나 근거 법이 함께 적힌 문장만 본다(실적표 서식의 '소프트웨어사업 또는 정보통신공사업'은 아니다).
+  const either = EITHER.exec(flat);
+  if (either && /1468|0036|공사업법/.test(flat.slice(either.index, either.index + either[0].length + 15)) && !/실적|협회/.test(either[0])) return 'any';
+  return BOTH.test(flat) ? 'all' : null;
+}
+
+// 제안 발표 시간(분). '발표시간 40분(발표 20분, 질의응답 20분)'이면 질의응답을 뺀 20분.
+export function presentMinutes(flat) {
+  const ok = (m) => (m && Number(m[1]) >= 5 && Number(m[1]) <= 60 ? Number(m[1]) : null);
+  return ok(/(?:발표|설명|PT)\s*(?:시간)?\s*[:：]?\s*(?:약\s*)?(\d{1,2})\s*분\s*(?:이내|내외)?\s*[,，/·및+)\s-]{0,4}(?:질의|질문|Q\s*&\s*A)/i.exec(flat))
+    ?? ok(/(\d{1,2})\s*분\s*(?:이내|내외)?(?:의)?\s*(?:제안\s*)?발표\s*[,，/·및+\s]{0,4}(?:\d{1,2}\s*분\s*)?(?:이내|내외)?\s*(?:질의|질문|Q\s*&\s*A)/i.exec(flat))
+    ?? ok(/(?:제안\s*)?(?:발표|설명)\s*(?:시간)?\s*[:：]?\s*(?:은|는)?\s*(?:제안사별|업체별|업체당|제안사당|제안업체당|제안업체별)?\s*(?:약|최대)?\s*(\d{1,2})\s*분/.exec(flat));
+}
+
+// 제안서 본문 분량(쪽). '100장'은 양면이라 200쪽으로 셈하고, 요약서·발표자료 분량은 세지 않는다.
+export function proposalPages(flat) {
+  const U = String.raw`(\d{2,3})\s*(쪽|페이지|면|매|장|page|p(?![a-z]))`;
+  const pats = [
+    new RegExp(`제안\\s*서\\s*(?:의\\s*)?본문[^.。]{0,40}?${U}`, 'gi'),
+    new RegExp(`(?<!요약\\s?)제안\\s*서(?![^.。]{0,10}요약)[^.。]{0,60}?(?:총|전체|분량|이내|본문|는|은)?[^.。]{0,20}?${U}\\s*(?:\\([^)]{0,45}\\))?\\s*(?:이내|내외|이하|[,，]|로)`, 'gi'),
+    new RegExp(`본문\\s*(?:내용|분량)?\\s*(?:\\([^)]{0,20}\\))?\\s*(?:은|는)?\\s*(?:가급적|양면으로)?\\s*${U}\\s*(?:\\([^)]{0,45}\\))?\\s*(?:이내|내외)`, 'gi'),
+  ];
+  for (const re of pats) {
+    for (const m of flat.matchAll(re)) {
+      if (/요약|발표\s*자료|첫\s*페이지/.test(m[0].replace(/\([^)]*\)/g, ''))) continue;
+      const n = Number(m[1]);
+      const both = /장|매/.test(m[2]) && /양면[^\d]*$/.test(m[0].slice(0, m[0].search(/\d{2,3}\s*(?:장|매)/)));
+      const twin = /^\s*\(\s*(?:양면[^)\d]{0,8})?(\d{2,3})\s*(?:쪽|페이지|면)\s*\)/.exec(flat.slice(m.index + m[0].search(/\d{2,3}\s*(?:쪽|페이지|면|매|장|page|p)/i)).replace(/^\d{2,3}\s*\S{1,4}?(?=\s*\()/, ''));
+      const v = twin && /장|매/.test(m[2]) ? Number(twin[1]) : both ? n * 2 : n;
+      if (v >= 10 && v <= 500) return v;
+    }
+  }
+  const last = /제안\s*서(?:는|의\s*분량은)\s*(?:A4\s*용지|가급적|A4)?\s*(\d{2,3})\s*(?:쪽|페이지|매)/.exec(flat);
+  return last && Number(last[1]) <= 500 ? Number(last[1]) : null;
+}
+
+// PM 경력 요건(년). 'PM은 …에 5년 이상 경험', 'PM / 10년 이상'
+export function pmYears(flat) {
+  const re = /(?:사업\s*(?:책임자|관리자)|프로젝트\s*관리자|(?<![A-Za-z])PM(?![A-Za-z]))([^.。]{0,70}?)(\d{1,2})\s*년\s*(?:이상|차)/g;
+  for (const m of flat.matchAll(re)) {
+    const v = Number(m[2]);
+    if (v < 2 || v > 30 || /최근|이내|\bPL\b|개발자|명\s|엔지니어|운영자|기술자\s*\d|팀원|응용|보안|실적/.test(m[1])) continue;
+    if (/경력|경험|\/\s*$|수행/.test(m[1] + flat.slice(m.index + m[0].length, m.index + m[0].length + 22))) return v;
+  }
+  return null;
+}

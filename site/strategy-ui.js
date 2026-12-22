@@ -216,7 +216,13 @@ function evaluateFit(bid, now = Date.now()) {
   const unlisted = required.filter(code => !owned.codes.includes(code));
   const src = owned.auto ? ' (조달청 등록 업종 기준)' : '';
   if (!licenses.length) add('warn', '등록 업종', '업종 코드 원문 확인');
-  else if (unlisted.length) {
+  // 공고문이 '또는'이면 하나만 있어도 되고, '모두'면 둘 다 있어야 한다(과거 참여 480건이 모두 둘 다 보유).
+  else if (unlisted.length && bid.doc?.lic === 'any' && required.length === 2 && unlisted.length < 2) {
+    add('ok', '등록 업종', required.filter(code => owned.codes.includes(code)).join(' · ') + ' 일치 · 둘 중 하나면 됨' + src);
+  } else if (unlisted.length && bid.doc?.lic === 'all' && required.length === 2 && owned.codes.length) {
+    const alone = /불허|불가/.test(bid.detail?.joint || '');
+    add(alone ? 'bad' : 'warn', '등록 업종', unlisted.join(' · ') + ' 없음 · ' + required.join('과 ') + ' 모두 필요' + (alone ? ' · 공동수급 불허' : ' · 공동수급 조건 확인') + src);
+  } else if (unlisted.length) {
     const codes = unlisted.filter(Boolean).join(' · ');
     add('warn', '등록 업종', (codes ? codes + ' ' : '') + (owned.codes.length ? '보유 업종에 없음 · 공고문 확인' + src : '보유 정보 미입력'));
   } else add('ok', '등록 업종', required.join(' · ') + ' 일치' + src);

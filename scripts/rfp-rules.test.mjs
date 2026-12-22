@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bigFirms, briefingRequired, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, presentationAbsent, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
+import { bigFirms, briefingRequired, companySize, jointRule, licenseNeed, onsiteCount, pickPeriod, pmGrade, pmYears, presentationAbsent, presentMinutes, proposalPages, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
 import { techTags } from './tech-tags.mjs';
 
 // 문장은 실제 공고에서 옮긴 것이다.
@@ -108,4 +108,32 @@ test('기술 태그: 서식에 든 말은 세지 않는다', () => {
   assert.deepEqual(techTags('ｏ 개발프레임워크: 전자정부 표준프레임워크 ○ 프로그래밍 - C ○ - C++ ○ - Java ○ - C# ｏ 동적표현 - JSP 2.x ○ - ASP.net'), []);
   assert.deepEqual(techTags('클라우드 서비스 보안인증(CSAP)을 받은 서비스 / 상용 생성형AI 입력·전송 금지 / JAVA 시큐어코딩 가이드'), []);
   assert.deepEqual(techTags('프레임워크 전자정부 표준프레임워크 4.3(Spring Boot 2.7), 드론 촬영 영상 DB 처리'), ['전자정부프레임워크', 'Java/Spring', '드론/LiDAR']);
+});
+
+test('두 업종이 모두 필요한지', () => {
+  assert.equal(licenseNeed('다음의 분야 모두를 입찰참가자격으로 등록한 자 ㉮ 소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 : 1468) ㉯ 정보통신공사업(업종코드 : 0036)'), 'all');
+  assert.equal(licenseNeed('정보통신공사업자(업종코드: 0036) 또는 소프트웨어사업자(컴퓨터관련 서비스 사업, 업종코드: 1468)로 입찰참가자격을 등록한 자'), 'any');
+  assert.equal(licenseNeed('주요사업내용 소프트웨어사업 또는 정보통신공사업 인증기관'), null);
+});
+test('발표 시간은 질의응답을 뺀다', () => {
+  assert.equal(presentMinutes('발표시간 : 20분(제안발표 10분, 질의응답 10분)'), 10);
+  assert.equal(presentMinutes('□ 발표시간 : 40분 내외(발표 20분, 질의응답 20분)'), 20);
+  assert.equal(presentMinutes('발표시간 : 총 30분(20분 발표, 10분 Q&A)'), 20);
+  assert.equal(presentMinutes('- 발표시간: 제안사별 20분 이내, 질의응답 15분 이내'), 20);
+  assert.equal(presentMinutes('제안서 발표: 15 분, 질의응답: 10 분'), 15);
+});
+test('제안서 분량', () => {
+  assert.equal(proposalPages('제안서 본문 내용은 200페이지(100장) 이내로 작성'), 200);
+  assert.equal(proposalPages('제안서는 200페이지(100장, 표지, 목차, 간지 등 포함) 이내로 작성'), 200);
+  assert.equal(proposalPages('제안서 본문 내용은 양면인쇄기준 100장 이내로 작성 권장 - 발표 자료는 40페이지 이내'), 200);
+  assert.equal(proposalPages('제안서 본문 내용은 300면(150장), 요약본은 60면(30장)'), 300);
+  assert.equal(proposalPages('본문 내용(별지 제외)은 가급적 200페이지(요약본 30장) 이내로 작성'), 200);
+  assert.equal(proposalPages('정성적 제안서: A4, 가급적 200매(양면 100매) 이내'), 200);
+  assert.equal(proposalPages('제안서는 가급적 100페이지 이내, 발표 자료는 30쪽 이내'), 100);
+  assert.equal(proposalPages('제안서의 요약서 제출이 필요한 경우 가급적 50페이지 이내로 작성'), null);
+});
+test('PM 경력', () => {
+  assert.equal(pmYears('사업관리자(PM)는 관련분야 및 중급기술자 5년 이상, 기술자는 각 분야별 관리경력 3년 이상'), 5);
+  assert.equal(pmYears('사업총괄인력(PM)은 해당 분야에서 3년 이상 업무를 수행한 자로'), 3);
+  assert.equal(pmYears('ㅇ 인력은 PM을 포함하여 3명 이상으로 한다'), null);
 });

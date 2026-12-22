@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { unzip, unwrap, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
-import { bigFirms, briefingRequired, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, presentationAbsent, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
+import { bigFirms, briefingRequired, companySize, jointRule, licenseNeed, onsiteCount, pickPeriod, pmGrade, pmYears, presentationAbsent, presentMinutes, proposalPages, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
 import { techTags } from './tech-tags.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -317,14 +317,12 @@ function practical(flat) {
   if (n) out.onsiteN = n;
   const pm = pmGrade(flat);
   if (pm) out.pmGrade = pm;
-  const py = flat.match(/(?:사업\s*책임자|\bPM\b)[^.。]{0,40}?경력\s*(\d{1,2})\s*년/);
-  if (py && Number(py[1]) >= 3 && Number(py[1]) <= 30) out.pmYears = Number(py[1]);
-  // 본문 분량을 먼저 찾고, 없으면 '요약서'가 아닌 제안서 분량
-  const pg = flat.match(/제안\s*서\s*(?:의\s*)?본문[^.。]{0,40}?(\d{2,3})\s*(?:쪽|페이지|매|page)/i)
-    || flat.match(/제안\s*서(?![^.。]{0,10}요약)[^.。]{0,40}?(?<!요약[^.。]{0,20})(\d{2,3})\s*(?:쪽|페이지|매|page)/i);
-  if (pg && Number(pg[1]) >= 10 && Number(pg[1]) <= 500) out.pages = Number(pg[1]);
-  const pr = flat.match(/(?:제안\s*)?(?:발표|설명)\s*(?:시간)?\s*[:：]?\s*(\d{1,2})\s*분/);
-  if (pr && Number(pr[1]) >= 5 && Number(pr[1]) <= 60) out.presentMin = Number(pr[1]);
+  const py = pmYears(flat);
+  if (py) out.pmYears = py;
+  const pages = proposalPages(flat);
+  if (pages) out.pages = pages;
+  const min = presentMinutes(flat);
+  if (min) out.presentMin = min;
   return out;
 }
 
@@ -510,6 +508,11 @@ for (const item of data.items) {
   raw ??= before?.partial ? before : null;
   if (!raw) continue;
   const doc = raw.text.trim() ? parse(raw.text) : { scope: [], background: [], regionReq: [], direct: [], period: '' };
+  const codes = (item.licenses || []).map((l) => l.name.slice(-4));
+  if (codes.includes('1468') && codes.includes('0036')) {
+    const need = licenseNeed(raw.text.replace(/\s+/g, ' '));
+    if (need) doc.lic = need;
+  }
   doc.files = raw.files;
   doc.skipped = raw.skipped;
   item.doc = doc;
