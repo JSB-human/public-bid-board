@@ -19,7 +19,7 @@ const OPERATION = 'getBidPblancListInfoServcPPSSrch02'; // 나라장터검색조
 const ROWS = 100;
 const callApi = (params, operation = OPERATION) => call(API.bid, operation, params);
 // 재공고는 공고번호가 바뀌어 같은 사업이 두 번 보인다. 제목과 기관이 같으면 최신 것만 남긴다.
-const titleKey = (row) => (row.org || '') + '|' + row.title.replace(/재공고|긴급/g, '').replace(/[^0-9A-Za-z가-힣]/g, '');
+const titleKey = (row) => (row.org || '') + '|' + row.title.replace(/재공고|긴급|수의시담/g, '').replace(/[^0-9A-Za-z가-힣]/g, '');
 if (!key) console.warn('DATA_GO_KR_KEY 가 없어 수집은 건너뛰고 기존 데이터 정리만 합니다.');
 
 const end = new Date();
@@ -137,7 +137,7 @@ for (const row of merged.values()) {
   if (c.licenses) row.licenses = c.licenses;
   if (c.eorder?.length && row.detail) {
     // 제안요청서를 앞에 둔다. 같은 이름이 이미 있으면 한 번만.
-    const base = (row.detail.files || []).filter((f) => !f.kind);
+    const base = (row.detail.files || []).filter((f) => !f.kind && !f.from);
     const names = new Set(base.map((f) => f.name));
     row.detail.files = [...c.eorder.filter((f) => !names.has(f.name)), ...base];
   }
@@ -158,6 +158,45 @@ for (const x of kept) {
   if (!prev || (x.posted || x.id) > (prev.posted || prev.id)) byTitle.set(k, x);
 }
 const items = [...byTitle.values()];
+
+// 유찰 뒤 재공고·수의시담은 첨부가 비어 있고 제안요청서는 앞선 공고에만 있는 일이 많다(2026-12-22: 첨부 없는 135건 중 94건).
+// 앞선 공고의 첨부를 이어받아(from = 앞선 공고번호) 사업 내용·제안요청서 보기가 그대로 되게 한다.
+if (key) {
+  const need = items.filter((x) => x.detail && !x.detail.files?.length && !x.prior);
+  if (need.length) {
+    const past = new Map();
+    const push = (r) => { if (r.id && r.title) (past.get(titleKey(r)) || past.set(titleKey(r), []).get(titleKey(r))).push({ id: r.id, at: Date.parse(String(r.openedAt || r.deadline || '').slice(0, 10)) }); };
+    try { JSON.parse(await readFile(path.join(ROOT, 'site', 'data', 'results.json'), 'utf8')).items.forEach(push); } catch {}
+    kept.forEach(push);
+    let linked = 0, failed = 0;
+    for (const x of need) {
+      // 75일 안에 개찰(유찰)된 앞선 공고만 본다. 더 오래된 것은 작년 사업일 수 있다. 가까운 것부터 세 개까지.
+      const posted = Date.parse(String(x.posted || '').slice(0, 10));
+      const ids = [...new Set((past.get(titleKey(x)) || []).filter((p) => p.id < x.id && posted - p.at <= 75 * 86400e3).map((p) => p.id))].sort().reverse().slice(0, 3);
+      try {
+        for (const id of ids) {
+          const q = { inqryDiv: '2', bidNtceNo: id, numOfRows: '50', pageNo: '1' };
+          const { items: ef } = await callApi(q, EORDER_OPERATION);
+          const { items: nt } = await callApi(q, 'getBidPblancListInfoServc02');
+          const last = nt.map((it) => normalize(it, '')).sort((a, b) => String(b.ord).localeCompare(String(a.ord)))[0];
+          const files = [
+            ...ef.map((f) => ({ name: String(f.eorderAtchFileNm || '').trim(), url: f.eorderAtchFileUrl, kind: String(f.eorderDocDivNm || '').trim() })).filter((f) => f.name && f.url),
+            ...(last?.detail.files || []),
+          ].filter((f, i, a) => a.findIndex((g) => g.name === f.name) === i).map((f) => ({ ...f, from: id }));
+          if (!files.length) continue;
+          x.prior = { id, posted: last?.posted || null, url: last?.url || null, files };
+          linked++;
+          break;
+        }
+      } catch (e) {
+        if (!failed++) console.warn('앞선 공고 첨부 조회 실패:', e.message);
+        if (failed >= 3) break;
+      }
+    }
+    console.log(`앞선 공고 첨부 이어받기: 첨부 없는 ${need.length}건 중 ${linked}건`);
+  }
+}
+for (const x of items) if (x.prior?.files?.length && x.detail && !x.detail.files?.length) x.detail.files = x.prior.files;
 
 await mkdir(path.dirname(OUT), { recursive: true });
 // 키 없이 정리만 한 경우에는 갱신 시각과 출처를 바꾸지 않는다.

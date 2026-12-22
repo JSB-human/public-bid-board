@@ -386,3 +386,8 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .fc-spec-box b { font-size: 16px; line-height: 1.4; }
 .fc-spec-box small { color: var(--muted); font-size: 13px; }
 .fc-spec-tip { font-size: 13px; color: var(--sub); margin-top: 2px; }
+.winc-score small { margin-top: 0; }
+.winc-score b small { font-size: 12px; font-weight: 700; }
+.winc-f li b { min-width: 52px; }
+.winc.none .winc-h strong { color: var(--sub); }
+.files-from { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--field); font-size: 13px; line-height: 1.5; color: var(--sub); }

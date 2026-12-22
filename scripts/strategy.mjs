@@ -72,6 +72,17 @@ export function titleSim(a, b) {
   return dice * 0.65 + tok * 0.35;
 }
 
+// '직전 사업' 고르기: 가장 비슷한 것과 비슷한 정도가 거의 같은 후보들 중 가장 최근 것.
+// 넉 달 안의 것은 같은 해의 다른 사업일 때가 많아(다시 딴 비율 33%, 그 밖은 73%) 다른 후보가 있으면 뒤로 미룬다.
+// cands: [{ sim, date: 'YYYY-MM-DD' }], at: 이 공고의 날짜(ms)
+export function pickPrevious(cands, at) {
+  if (!cands.length) return null;
+  const old = cands.filter((c) => at - Date.parse(c.date) >= 120 * DAY);
+  const top = Math.max(...cands.map((c) => c.sim));
+  const near = (list) => list.filter((c) => c.sim >= top - 0.1).sort((a, b) => b.date.localeCompare(a.date) || b.sim - a.sim)[0];
+  return near(old) || near(cands);
+}
+
 export function percentile(sorted, p) {
   if (!sorted.length) return null;
   if (sorted.length === 1) return sorted[0];
@@ -349,7 +360,8 @@ export function buildStrategy(bids, results, companies) {
     const om = orgCompany.get(bid.org) || new Map();
     const orgWonTotal = orgHist.filter((r) => r.winner || r.contract).length;
     let incumbent = null;
-    const bestPrev = similar.find((s) => s.lead?.bizno && s.sim >= 0.55);
+    const bidAt = Date.parse(String(bid.deadline || '').slice(0, 10)) || Date.now();
+    const bestPrev = pickPrevious(sims.filter((s) => s.lead?.bizno && s.sim >= 0.55 && s.date), bidAt);
     if (bestPrev) {
       const oe = om.get(bestPrev.lead.bizno);
       incumbent = {
@@ -721,8 +733,12 @@ export function companyIndustryCodes(c, nameToCode) {
   return [...out];
 }
 
-export function buildCompanyIndex(companies, nameToCode = new Map()) {
+export function buildCompanyIndex(companies, nameToCode = new Map(), openOrgs = new Set()) {
   const items = companies.map((c) => {
+    // o·k 는 응찰만 해도 들어간다. '수주한 적 있음'은 실제로 딴 이력(wo·wk)으로만 말한다. wo 는 지금 공고가 있는 기관만 싣는다.
+    const won = (c.history || []).filter((h) => h.won);
+    const wonOrgs = [...new Set(won.map((h) => h.org).filter((o) => openOrgs.has(o)))];
+    const wonKinds = [...new Set(won.map(kindOf))];
     const kindCounts = new Map();
     const orgCounts = new Map();
     let jointWins = 0;
@@ -760,6 +776,8 @@ export function buildCompanyIndex(companies, nameToCode = new Map()) {
       ...(topKinds.length ? { k: topKinds } : {}),
       ...(topPartners.length ? { p: topPartners } : {}),
       ...(topOrgs.length ? { o: topOrgs } : {}),
+      ...(wonOrgs.length ? { wo: wonOrgs } : {}),
+      ...(wonKinds.length ? { wk: wonKinds } : {}),
     };
   });
   return { updatedAt: new Date().toISOString(), items };
@@ -777,8 +795,20 @@ async function main() {
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
   const prespec = await read('prespec.json').catch(() => ({ items: [] }));
   const forecast = buildForecast(bids.items || [], results.items || [], Date.now(), prespec.items || []);
-  const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []));
+  const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []), new Set((bids.items || []).map((b) => b.org)));
   attachAnnual(strategy, forecast);
+
+  // 수주 가능성: 과거 개찰로 배운 확률 모델(chance.mjs)
+  const { buildChanceModel, chanceFor } = await import('./chance.mjs');
+  const model = buildChanceModel(results.items || []);
+  if (model) {
+    strategy.chance = model;
+    const hist = new Map();
+    for (const r of results.items || []) (hist.get(r.org) || hist.set(r.org, []).get(r.org)).push(r);
+    for (const h of hist.values()) h.sort((a, b) => String(a.openedAt || a.deadline || '').localeCompare(String(b.openedAt || b.deadline || '')));
+    for (const b of bids.items || []) (strategy.byBid[b.id] ??= {}).ch = chanceFor(b, hist.get(b.org) || []);
+    console.log(`수주 가능성 모델: 응찰 ${model.n}건으로 학습 · 최근 ${model.check.n}건 검증 AUC ${model.check.auc}`);
+  }
 
   await Promise.all([
     writeFile(path.join(DATA, 'strategy.json'), JSON.stringify(strategy) + '\n'),
@@ -794,4 +824,7 @@ async function main() {
   console.log(`경량 업체 색인: ${companyIndex.items.length}곳`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // 여기서 await 하면 chance.mjs(이 파일을 다시 불러 씀)와 서로 기다리다 멈춘다.
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

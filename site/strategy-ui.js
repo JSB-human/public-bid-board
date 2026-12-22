@@ -528,74 +528,81 @@ function renderRowBadges(bid) {
     out.push(`<span class="flag ${fit.status === 'no' ? 'bad' : 'fit-check'}">${escH(message)}</span>`);
   }
   const wc = winChance(bid);
-  if (wc && wc.tone === 'good' && wc.label === '해볼 만함') out.push(`<span class="flag fit-ok" title="수주 가능성 어림 ${wc.score}점">해볼 만함 ${wc.score}</span>`);
+  if (wc?.mine && wc.tone === 'good') out.push(`<span class="flag fit-ok" title="우리 회사가 참여하면 낙찰될 확률">낙찰 확률 ${wc.score}%</span>`);
   const inc = store.strategy?.byBid?.[bid.id]?.incumbent;
   if (inc?.type === 'prev') out.push(`<span class="flag inc" title="유사 사업 수주사 ${escH(inc.name)}">유사 수주 ${escH(shortCo(inc.name))}</span>`);
   if (bid.doc?.eval?.briefingMandatory && fit.issue?.label !== '설명회') out.push('<span class="flag bad">설명회 확인</span>');
   return out.join('');
 }
 
-// ---------- 수주 가능성 점수 ----------
-// 참가 자격(evaluateFit)과 별개로, 모아 둔 이력으로 '해볼 만한가'를 0~100점으로 어림한다.
-// 점수마다 근거(+/−)를 함께 돌려줘서 화면에서 왜 그런지 보여 준다. 회사를 고르지 않으면 우리 회사 항목은 빼고 계산한다.
+// ---------- 수주 가능성 ----------
+// scripts/chance.mjs 가 과거 개찰로 배운 확률 모델을 그대로 계산한다. 점수(score)는 '참여했을 때 낙찰될 확률(%)'.
+// 회사를 고르지 않으면 직전 수행사가 아닌 '보통 참여 업체'로 계산한다.
+const sigmoid = (z) => 1 / (1 + Math.exp(-z));
 function winChance(bid) {
-  const st = store.strategy?.byBid?.[bid.id];
-  if (!st) return null;
+  const model = store.strategy?.chance;
+  const ch = store.strategy?.byBid?.[bid.id]?.ch;
+  if (!model || !ch) return null;
   const end = bid._bidDeadline ?? window.parseDeadline?.(bid.deadline);
   if (end != null && end < Date.now()) return null; // 마감된 공고는 어림하지 않는다
+  if (ch.type === 'sole') return { score: null, tone: 'none', label: '수의시담', factors: [], sole: true };
   const p = store.profile;
   const me = p.bizno ? store.coByBiz?.get(p.bizno) : null;
-  const f = [];
-  const add = (pts, text) => f.push({ pts, text });
-  const inc = st.incumbent, an = st.annual, pr = st.pricing;
-  const streak = an?.incumbent?.streak || (inc?.type === 'prev' ? 1 : 0);
-  const iAmInc = me && inc?.bizno === me.b;
-  const method = `${bid.method || ''} ${bid.detail?.award || ''}`;
-  const sole = /수의/.test(method);
-
-  if (iAmInc) add(30, '직전 유사 사업을 우리 회사가 수행');
-  else if (inc?.type === 'prev') {
-    add(-Math.min(30, 10 * streak + 5), streak >= 2 ? `${shortCo(inc.name)}가 ${streak}년 연속 수주` : `직전 수행사 ${shortCo(inc.name)} 있음`);
-    if (inc.prevParticipants === 1) add(-10, '지난번 1곳만 응찰(사실상 단독)');
-  } else if (!inc) add(10, '같은 사업을 따낸 업체가 아직 없음');
-  if (sole && !iAmInc) add(-15, '수의계약 · 보통 이미 정해진 업체와 계약');
-
-  const avgP = pr?.avgParticipants;
-  if (avgP != null) {
-    if (avgP <= 2) add(8, `참여 업체가 적음(평균 ${avgP}곳)`);
-    else if (avgP >= 6) add(-10, `경쟁이 많음(평균 ${avgP}곳)`);
-  }
-  if (pr?.failRate >= 40) add(5, `유찰이 잦음(${Math.round(pr.failRate)}%) · 재공고 기회`);
-  const strong = (st.rivals || []).filter((r) => r.orgWins >= 3 && r.bizno !== me?.b).length;
-  if (strong >= 2) add(-5, `이 기관에서 3번 넘게 따낸 업체 ${strong}곳`);
-
+  const F = model.features, at = (k) => F.indexOf(k);
+  const x = [...ch.x, ...model.typical.slice(ch.x.length)];
+  const isInc = !!me && ch.inc === me.b;
   if (me) {
-    if ((me.o || []).includes(bid.org)) add(15, '이 기관에서 수주한 적 있음');
     const kind = window.kindOf?.(bid);
-    if (kind && (me.k || []).includes(kind)) add(5, '같은 분야 수주 실적 있음');
-    if (me.w >= 10) add(5, `누적 수주 ${me.w}건`);
-    else if (!me.w) add(-5, '조달 수주 이력 없음');
+    x[at('meInc')] = +isInc;
+    x[at('meIncSim')] = isInc ? ch.sim - 0.8 : 0;
+    const w = me.w || 0;
+    x[at('meRate')] = Math.log((w + 1) / (Math.max(me.t || 0, w) - w + 3)); // chance.mjs 의 vector 와 같은 식
+    x[at('meOrg')] = +!!me.wo?.includes(bid.org);
+    x[at('meKind')] = +!!(kind && me.wk?.includes(kind));
+    if (isInc) x[at('otherInc')] = x[at('otherIncCrowd')] = x[at('otherIncSim')] = 0;
   }
-
+  const prob = (v) => sigmoid(v.reduce((a, n, i) => a + n * model.w[i], 0));
+  const pr = prob(x);
+  // 요인별 효과: 그 조건만 '보통'으로 바꿨을 때와의 차이(%p)
+  const f = [];
+  const effect = (keys, text, neutral = {}) => {
+    const v = x.slice();
+    for (const k of keys) v[at(k)] = neutral[k] ?? 0;
+    const d = Math.round((pr - prob(v)) * 100);
+    if (d) f.push({ pts: d, text });
+  };
+  const typ = Object.fromEntries(F.map((k, i) => [k, model.typical[i]]));
+  if (isInc) effect(['meInc', 'meIncSim'], '직전 유사 사업을 우리 회사가 수행');
+  else if (ch.inc) effect(['otherInc', 'otherIncCrowd', 'otherIncSim'], `직전 수행사 ${shortCo(ch.incName)} 있음${ch.prevN ? ` · 지난번 ${ch.prevN}곳 참여` : ''}`);
+  if (ch.type === 'price') effect(['price'], '적격심사·최저가라 참여 업체가 많음');
+  if (ch.type === 'small') effect(['small'], '소액 견적이라 참여 업체가 많음');
+  if (x[at('re')]) effect(['re'], '재공고 · 앞선 입찰에서 낙찰자가 없었음');
+  if (me) {
+    effect(['meRate'], me.t ? `우리 회사 ${me.t}번 참여해 ${me.w || 0}번 수주` : '우리 회사 입찰 이력 없음', typ);
+    if (x[at('meOrg')]) effect(['meOrg'], '이 기관에서 수주한 적 있음');
+    if (x[at('meKind')]) effect(['meKind'], '같은 분야 수주 실적 있음');
+  }
   const fit = evaluateFit(bid);
-  let score = Math.round(50 + f.reduce((a, x) => a + x.pts, 0));
-  if (fit.active && fit.status === 'no') { score = Math.min(score, 5); f.unshift({ pts: 0, text: `참가 자격 문제: ${fit.issue?.text || ''}` }); }
-  score = Math.max(3, Math.min(95, score));
-  const tone = score >= 65 ? 'good' : score >= 40 ? 'mid' : 'low';
-  const label = fit.active && fit.status === 'no' ? '참가 어려움' : tone === 'good' ? '해볼 만함' : tone === 'mid' ? '경쟁 보통' : '어려움';
-  return { score, tone, label, factors: f, mine: !!me };
+  const blocked = fit.active && fit.status === 'no';
+  const score = Math.max(1, Math.min(99, Math.round(pr * 100)));
+  if (blocked) f.unshift({ pts: 0, text: `참가 자격 문제: ${fit.issue?.text || ''}` });
+  const tone = blocked ? 'low' : score >= 40 ? 'good' : score >= 15 ? 'mid' : 'low';
+  const label = blocked ? '참가 어려움' : tone === 'good' ? '해볼 만함' : tone === 'mid' ? '경쟁 보통' : '경쟁 치열';
+  return { score, sort: blocked ? 0 : pr * 100, tone, label, factors: f, mine: !!me, blocked };
 }
 
 function winChanceHtml(bid) {
   const w = winChance(bid);
   if (!w) return '';
-  const fx = w.factors.filter((x) => x.pts || x.text.startsWith('참가'))
-    .sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts))
-    .map((x) => `<li class="${x.pts > 0 ? 'up' : x.pts < 0 ? 'down' : 'stop'}"><b>${x.pts > 0 ? '+' + x.pts : x.pts < 0 ? x.pts : '!'}</b>${escH(x.text)}</li>`).join('');
+  if (w.sole) return `<div class="winc none"><div class="winc-h"><div><strong>수의시담 공고</strong><span>한 곳을 정해 협의하는 절차라 낙찰 확률을 내지 않아요.</span></div></div></div>`;
+  const c = store.strategy.chance.check;
+  const bin = c.bins.find((b) => w.score >= b.from && w.score < b.to) || c.bins.at(-1);
+  const fx = w.factors.slice().sort((a, b) => (a.pts === 0 ? -1 : b.pts === 0 ? 1 : Math.abs(b.pts) - Math.abs(a.pts)))
+    .map((x) => `<li class="${x.pts > 0 ? 'up' : x.pts < 0 ? 'down' : 'stop'}"><b>${x.pts ? `${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}%p` : '!'}</b>${escH(x.text)}</li>`).join('');
   return `<div class="winc ${w.tone}">
-    <div class="winc-h"><div class="winc-score"><b>${w.score}</b><small>/100</small></div><div><strong>${escH(w.label)}</strong><span>수주 가능성 어림 · ${w.mine ? '우리 회사 이력 포함' : "'내 회사'를 고르면 우리 회사 이력도 반영해요"}</span></div></div>
+    <div class="winc-h"><div class="winc-score"><b>${w.score}<small>%</small></b></div><div><strong>${escH(w.label)}</strong><span>${w.mine ? '우리 회사가 참여하면 낙찰될 확률' : "보통 업체가 참여하면 낙찰될 확률 · '내 회사'를 고르면 우리 이력으로 계산해요"}</span></div></div>
     ${fx ? `<ul class="winc-f">${fx}</ul>` : ''}
-    <p class="winc-note">모아 둔 개찰·수주 이력으로 어림한 참고 점수예요. 기술 평가·가격은 반영하지 않아요.</p>
+    <p class="winc-note">과거 응찰 ${window.countText(store.strategy.chance.n)}건으로 계산했어요.${bin.n >= 50 ? ` 최근 6개월에 ${bin.from}~${bin.to}%로 계산된 응찰은 실제로 ${bin.real}%가 낙찰됐어요.` : ''} 제안서 품질과 투찰 가격은 반영하지 않아요.</p>
   </div>`;
 }
 
