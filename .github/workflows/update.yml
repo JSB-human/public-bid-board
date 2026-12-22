@@ -128,11 +128,13 @@ jobs:
       - name: 입찰 전략 · 연례 공고 예측 · 경량 업체 색인 생성
         continue-on-error: true
         run: |
-          node --test scripts/strategy.test.mjs scripts/chance.test.mjs
+          node --test scripts/strategy.test.mjs scripts/chance.test.mjs scripts/rfp-rules.test.mjs scripts/unwrap.test.mjs
           node scripts/strategy.mjs
 
       - name: 데이터 변경분 커밋
+        id: commit
         run: |
+          START=$(git rev-parse HEAD)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain site/data cache)" ]; then
@@ -144,6 +146,20 @@ jobs:
           else
             # 수집하는 동안 화면만 바뀐 푸시가 먼저 배포됐을 수 있다. 그 화면을 되돌리지 않게 최신 main 을 받는다.
             git pull --rebase origin main
+          fi
+          git diff --quiet "$START" HEAD -- scripts site/hwp.js || echo "code=changed" >> "$GITHUB_OUTPUT"
+
+      - name: 수집하는 동안 바뀐 규칙으로 다시 분석 (옛 코드의 결과로 덮지 않게)
+        if: steps.commit.outputs.code == 'changed'
+        continue-on-error: true
+        run: |
+          node scripts/docs.mjs --cache-only
+          node scripts/strategy.mjs
+          if [ -n "$(git status --porcelain site/data cache)" ]; then
+            git add site/data cache
+            git commit -m "공고 데이터 갱신 (바뀐 규칙으로 다시 분석)"
+            git pull --rebase -X theirs origin main
+            git push
           fi
 
       - name: 첨부 보관본 만들기 (나라장터가 막혀도 문서 글자를 보여 준다)
