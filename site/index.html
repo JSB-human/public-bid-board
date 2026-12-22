@@ -1482,7 +1482,7 @@
 <link rel="stylesheet" href="criteria.css?v=20261218-review">
 <link rel="stylesheet" href="result-evidence.css?v=20261218-review">
 <link rel="stylesheet" href="company-performance.css?v=20261221-ux">
-<link rel="stylesheet" href="theme-app.css?v=20261221-a10">
+<link rel="stylesheet" href="theme-app.css?v=20261222-a12">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
   try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
@@ -1570,6 +1570,7 @@
             <button type="button" class="mini-act" id="openLibrary">검색 저장</button>
             <button type="button" class="mini-act" id="exportCsvBtn" title="현재 목록 CSV(엑셀)로 내려받기">CSV</button>
             <button type="button" class="mini-act" id="exportIcsBtn" title="현재 목록 마감일 캘린더(.ics) 내려받기">일정 .ics</button>
+            <button type="button" class="mini-act" id="feedBtn" title="새 공고를 RSS나 캘린더 구독으로 받아보기">구독</button>
           </div>
         </div>
         <div class="list-overview" id="openSummary"></div>
@@ -1607,8 +1608,8 @@
 
 <script type="module" src="viewer.js?v=20261221-stored"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261221-fc"></script>
-<script type="module" src="insights.js?v=20261221-gx"></script>
+<script type="module" src="strategy-ui.js?v=20261222-all"></script>
+<script type="module" src="insights.js?v=20261222-chg"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.

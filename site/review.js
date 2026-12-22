@@ -41,6 +41,11 @@ function updateCount() {
   const count = window.BidStrategy?.savedCount() || 0;
   byId('savedCount').hidden = !count;
   byId('savedCount').textContent = countText(count);
+  // 바뀐 공고가 있으면 탭 숫자 옆에 점을 찍는다
+  const bs = window.BidStrategy;
+  const changed = bs && window.state?.loaded ? bs.getSavedEntries().filter(([id]) => bs.savedChanges(id).length).length : 0;
+  byId('savedCount').classList.toggle('has-change', changed > 0);
+  byId('savedCount').title = changed ? `바뀐 공고 ${changed}건` : '';
 }
 
 function savedRow({ x, saved, archived, closed }, now) {
@@ -53,10 +58,12 @@ function savedRow({ x, saved, archived, closed }, now) {
     const tone = ms < now ? 'ended' : imminent(ms, now) ? 'near' : '';
     return `<span class="${tone}">${label} ${dayKey(ms).slice(2).replaceAll('-', '.')} ${shortDate(ms).split(' ')[1]}</span>`;
   };
-  return `<article class="saved-entry">
+  const changes = archived ? [] : window.BidStrategy.savedChanges(x.id);
+  return `<article class="saved-entry${changes.length ? ' changed' : ''}">
     <div class="saved-name">
       <span>${esc(x.org || x.id)}${x.amount ? ' · 추정 ' + eokS(x.amount) + ' 원' : ''}</span>
       <a href="${href}">${esc(x.title || x.id)}</a>
+      ${changes.length ? `<div class="saved-changes"><b>바뀜</b>${changes.map((c) => `<span>${esc(c)}</span>`).join('')}<button type="button" data-ack-saved="${esc(x.id)}">확인했어요</button></div>` : ''}
     </div>
     <div class="saved-deadlines">
       ${closed || archived ? `<a href="${href}">${closed ? '마감·결과 확인' : '목록에서 제외 · 결과 확인'} ↗</a>` : date(x._regDeadline, '등록')}
@@ -107,13 +114,15 @@ export function renderSaved() {
     const n = key ? rows.filter(({saved}) => saved.stage === key).length : rows.length;
     return `<button type="button" data-stage-filter="${key}" aria-pressed="${stage === key}">${item.label} <b>${n}</b></button>`;
   }).join('');
+  const changedN = rows.filter(({ x, archived }) => !archived && bs.savedChanges(x.id).length).length;
   const selected = rows.filter(({saved}) => !stage || saved.stage === stage);
   displayed = selected.map(({x}) => x);
   byId('savedCsv').disabled = !selected.length;
   const empty = entries.length
     ? '<div class="empty"><b>조건에 맞는 관심 공고가 없습니다.</b><button class="mini-act" data-reset-saved>조건 초기화</button></div>'
     : '<div class="empty"><b>다시 볼 공고에 별표를 눌러 두세요.</b>마감 일정과 검토 메모를 한곳에서 확인할 수 있습니다.<a href="#">진행 중 공고 보기 ›</a></div>';
-  byId('savedRows').innerHTML = selected.map(row => savedRow(row, now)).join('') || empty;
+  byId('savedRows').innerHTML = (changedN ? `<div class="saved-changed-banner">저장한 뒤 내용이 바뀐 공고가 <b>${changedN}건</b> 있어요. 마감일·첨부를 다시 확인하세요.</div>` : '')
+    + (selected.map(row => savedRow(row, now)).join('') || empty);
 }
 
 byId('savedQuery').addEventListener('input', renderSaved);
@@ -128,6 +137,10 @@ byId('view-saved').addEventListener('click', (event) => {
   }
   stage = button.dataset.stageFilter || '';
   renderSaved();
+});
+byId('savedRows').addEventListener('click', (event) => {
+  const b = event.target.closest('[data-ack-saved]');
+  if (b) { window.BidStrategy.ackSaved(b.dataset.ackSaved); renderSaved(); }
 });
 byId('savedRows').addEventListener('change', (event) => {
   if (event.target.matches('[data-save-memo]') && byId('savedQuery').value) renderSaved();

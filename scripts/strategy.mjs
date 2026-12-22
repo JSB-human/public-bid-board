@@ -445,7 +445,53 @@ export function buildStrategy(bids, results, companies) {
 // ---------- 3. 연례·반복 공고 예측 레이더 ----------
 const RECURRING_RE = /유지\s*(?:관리|보수)|위탁\s*운영|통합\s*운영|연간|임대|운영\s*및\s*유지/;
 
+// 공고 게시일 → 개찰일 사이 날 수(낙찰 방법별 가운데값). 개찰 이력으로 예측한 날짜를 '공고가 올라올 날'로 당긴다.
+const awardHead = (x) => String(x || '').split('-')[0].trim() || '기타';
+export function postingLeads(bids) {
+  const by = new Map();
+  for (const b of bids) {
+    const p = Date.parse(String(b.posted || '').replace(' ', 'T') + '+09:00');
+    const o = Date.parse(String(b.detail?.opening || b.deadline || '').replace(' ', 'T') + '+09:00');
+    if (!Number.isFinite(p) || !Number.isFinite(o) || o <= p) continue;
+    const d = (o - p) / DAY;
+    for (const k of [awardHead(b.detail?.award || b.award), '전체']) (by.get(k) || by.set(k, []).get(k)).push(d);
+  }
+  const out = {};
+  for (const [k, v] of by) if (v.length >= 5 || k === '전체') { v.sort((a, c) => a - c); out[k] = Math.round(v[v.length >> 1]); }
+  if (out['전체'] == null) out['전체'] = 12;
+  return out;
+}
+
+// 해마다 반복된 날짜(1년 중 몇째 날)로 다음 날짜를 잡는다. 시험해 보니 평균보다 '작년 날짜'가 잘 맞아서 작년에 3배 무게를 준다.
+const nextDoy = (doys) => (doys.length < 2 ? doys[0] : circularMeanDoy([...doys, doys.at(-1), doys.at(-1), doys.at(-1)]));
+const circDist = (a, b) => { const d = Math.abs(a - b) % 365; return Math.min(d, 365 - d); };
+const spreadBucket = (doys) => (doys.length < 2 ? 'one' : ((sp) => (sp <= 7 ? 'tight' : sp <= 14 ? 'steady' : sp <= 30 ? 'loose' : 'wild'))(circularDoySpread(doys)));
+
+// 지난 이력으로 '그다음 해'를 맞혀 보는 시험. 이력이 얼마나 고른지(묶음)별로 얼마나 맞았는지 센다.
+export function backtestForecast(cycleLists) {
+  const errs = {};
+  for (const cycles of cycleLists) {
+    if (cycles.length < 2) continue;
+    const doys = cycles.map((ms) => dayOfYear(ms));
+    for (let i = 1; i < doys.length; i++) {
+      const prev = doys.slice(0, i);
+      (errs[spreadBucket(prev)] ??= []).push(circDist(nextDoy(prev), doys[i]));
+    }
+  }
+  const out = {};
+  const all = [];
+  for (const [k, v] of Object.entries(errs)) {
+    v.sort((a, c) => a - c);
+    all.push(...v);
+    out[k] = { n: v.length, p50: v[v.length >> 1], p80: v[Math.floor(v.length * 0.8)], hit14: Math.round((v.filter((x) => x <= 14).length / v.length) * 100), hit30: Math.round((v.filter((x) => x <= 30).length / v.length) * 100) };
+  }
+  all.sort((a, c) => a - c);
+  out.all = all.length ? { n: all.length, p50: all[all.length >> 1], p80: all[Math.floor(all.length * 0.8)], hit14: Math.round((all.filter((x) => x <= 14).length / all.length) * 100), hit30: Math.round((all.filter((x) => x <= 30).length / all.length) * 100) } : null;
+  return out;
+}
+
 export function buildForecast(bids, results, nowMs = Date.now()) {
+  const leads = postingLeads(bids);
   // 현재 진행 중(마감 전) 공고 목록 — 이미 뜬 사업은 예측에서 제외한다.
   const openByOrg = new Map();
   for (const b of bids) {
@@ -467,6 +513,16 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
     if (!groups.has(key)) groups.set(key, { org: r.org, norm, rows: [] });
     groups.get(key).rows.push({ r, ms, dt: dtStr });
   }
+
+  // 묶음별 적중률(이력 → 다음 해 맞히기)을 먼저 구해 둔다
+  const cycleLists = [];
+  for (const g of groups.values()) {
+    const ms = g.rows.map((x) => x.ms).sort((a, b) => a - b);
+    const firsts = [];
+    for (const m of ms) if (!firsts.length || m - firsts.at(-1) > 75 * DAY) firsts.push(m);
+    cycleLists.push(firsts);
+  }
+  const acc = backtestForecast(cycleLists);
 
   const items = [];
   for (const g of groups.values()) {
@@ -493,18 +549,24 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
 
     // 최근 90일 내에 이미 결과가 난 공고면 다음 주기는 내년으로 넘어가므로 자연스럽게 계산됨
     const doys = cycles.map((c) => dayOfYear(c.firstMs));
-    const targetDoy = circularMeanDoy(doys);
+    const targetDoy = nextDoy(doys);
     const spread = circularDoySpread(doys);
+    const bucket = spreadBucket(doys);
+    const a = acc[bucket] || acc.all || { p50: 14, p80: 30, hit14: 50, hit30: 80, n: 0 };
+    const lead = leads[awardHead(latestSample.award)] ?? leads['전체'];
 
     // 가장 최근 사이클 이후 최소 240일 뒤의 가장 가까운 targetDoy 날짜를 예측일로 잡는다.
     const minNextMs = latestCycle.firstMs + 240 * DAY;
     const minYear = new Date(minNextMs + 9 * 3600000).getUTCFullYear();
-    let expectedMs = Date.UTC(minYear, 0, 1) + targetDoy * DAY;
-    if (expectedMs < minNextMs - 30 * DAY) expectedMs = Date.UTC(minYear + 1, 0, 1) + targetDoy * DAY;
+    let openMs = Date.UTC(minYear, 0, 1) + targetDoy * DAY;
+    if (openMs < minNextMs - 30 * DAY) openMs = Date.UTC(minYear + 1, 0, 1) + targetDoy * DAY;
+    // 이력은 개찰일이라, 공고는 그보다 낙찰 방법별 보통 날 수만큼 먼저 올라온다.
+    const expectedMs = openMs - lead * DAY;
+    const win = Math.max(7, Math.min(45, a.p80));
 
     const daysUntil = Math.round((expectedMs - nowMs) / DAY);
-    // 앞으로 180일 이내 + 최근 21일 이내(발주 임박/약간 지연) 항목만 추린다.
-    if (daysUntil < -21 || daysUntil > 180) continue;
+    // 앞으로 180일 이내 + 예상일이 지났어도 오차 범위(최대 45일) 안이면 남긴다(늦어지는 중).
+    if (daysUntil < -Math.max(21, win) || daysUntil > 180) continue;
 
     // 이미 진행 중 공고에 떴으면 빼지 않고 그 공고를 이어 붙인다(예측이 맞았는지 보여 주려고).
     const activeSameOrg = openByOrg.get(g.org) || [];
@@ -547,11 +609,8 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
       incumbent = { bizno: lastWon.bizno, name: lastWon.winner, streak };
     }
 
-    const confidence = cycles.length >= 3 || (cycles.length === 2 && spread <= 40)
-      ? 'high'
-      : cycles.length >= 2
-        ? 'medium'
-        : 'low';
+    // 근거 높음/보통은 '비슷한 이력의 사업을 시험해 보니 2주 안에 맞은 비율'로 정한다.
+    const confidence = cycles.length >= 2 && a.hit14 >= 58 ? 'high' : cycles.length >= 2 && a.hit14 >= 45 ? 'medium' : 'low';
 
     // 예상 사업명: 연말(10~12월) 공고는 보통 다음 연도 사업이므로 사업연도를 자연스럽게 맞춘다.
     const expectedDate = fmtKstDate(expectedMs);
@@ -574,10 +633,19 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
       method: latestSample.method || '',
       expectedDate,
       expectedMonth: expectedDate.slice(0, 7),
+      expectedOpen: fmtKstDate(openMs),
+      rangeFrom: fmtKstDate(expectedMs - win * DAY),
+      rangeTo: fmtKstDate(expectedMs + win * DAY),
+      lead,
       daysUntil,
+      late: !postedBid && daysUntil < -win,
+      acc: { bucket, hit14: a.hit14, hit30: a.hit30, p50: a.p50, n: a.n },
+      spreadDays: Math.round(spread),
       confidence,
       cycles: cycles.length,
       avgAmount: amounts.length ? Math.round(amounts.reduce((s, v) => s + v, 0) / amounts.length) : null,
+      lastAmount: history[0]?.amount || null,
+      trend: history[0]?.amount && history[1]?.amount ? Math.round(((history[0].amount - history[1].amount) / history[1].amount) * 100) : null,
       avgParticipants: parts.length ? round1(parts.reduce((s, v) => s + v, 0) / parts.length) : null,
       avgRate: rates.length ? round2(rates.reduce((s, v) => s + v, 0) / rates.length) : null,
       region,
@@ -587,16 +655,37 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
     });
   }
 
-  // 신뢰도 높은 + 임박한 순 정렬, 최대 700건
+  // 신뢰도 높은 + 임박한 순 정렬, 최대 1600건(여섯 달 치가 다 들어가게)
   const confRank = { high: 0, medium: 1, low: 2 };
   items.sort((a, b) => (Math.max(-5, a.daysUntil) - Math.max(-5, b.daysUntil)) || (confRank[a.confidence] - confRank[b.confidence]) || ((b.avgAmount || 0) - (a.avgAmount || 0)));
 
   return {
     updatedAt: new Date().toISOString(),
     asOf: fmtKstDate(nowMs),
+    accuracy: acc,
+    leads,
     total: items.length,
-    items: items.slice(0, 700),
+    items: items.slice(0, 1600),
   };
+}
+
+// 진행 중 공고가 '해마다 나오는 사업'이면 지난 해들의 낙찰 기록을 공고 분석에 붙인다(발주 예측과 같은 묶음).
+export function attachAnnual(strategy, forecast) {
+  for (const f of forecast.items || []) {
+    if (!f.posted) continue;
+    const st = (strategy.byBid[f.posted.id] ??= {});
+    st.annual = {
+      cycles: f.cycles,
+      expectedDate: f.expectedDate,
+      postedAt: f.posted.postedAt,
+      avgParticipants: f.avgParticipants,
+      avgRate: f.avgRate,
+      trend: f.trend,
+      incumbent: f.incumbent || null,
+      history: (f.history || []).map((h) => ({ year: h.year, id: h.id, amount: h.amount, winner: h.winner, bizno: h.bizno, participants: h.participants, rate: h.rate })),
+    };
+  }
+  return strategy;
 }
 
 // ---------- 4. 경량 업체 색인 (내 회사 검색 + 컨소시엄 추천용) ----------
@@ -676,6 +765,7 @@ async function main() {
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
   const forecast = buildForecast(bids.items || [], results.items || []);
   const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []));
+  attachAnnual(strategy, forecast);
 
   await Promise.all([
     writeFile(path.join(DATA, 'strategy.json'), JSON.stringify(strategy) + '\n'),

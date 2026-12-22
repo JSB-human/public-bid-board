@@ -54,7 +54,13 @@ const pred = fc.items.find((x) => x.org === '예측시');
 assert.ok(!pred.posted);
 assert.equal(pred.confidence, 'high');
 assert.equal(pred.incumbent.streak, 3);
-assert.ok(pred.expectedDate.startsWith('2027-02-'));
+// 개찰은 해마다 2월 10~12일 → 공고는 그보다 보통 12일 먼저(1월 말)
+assert.ok(pred.expectedOpen.startsWith('2027-02-'));
+assert.ok(pred.expectedDate < pred.expectedOpen);
+assert.equal(pred.acc.bucket, 'tight');
+assert.ok(pred.rangeFrom < pred.expectedDate && pred.expectedDate < pred.rangeTo);
+assert.equal(pred.trend, 2); // 4.2억 → 4.3억
+assert.ok(fc.accuracy.all.n > 0);
 
 // 4-1. 예상 사업명: 앞의 연도·연도 범위를 떼고 예상 연도를 붙인다
 assert.equal(predictTitle('2026년-2027년 홈페이지 유지보수', 2027), '2027년 홈페이지 유지보수');

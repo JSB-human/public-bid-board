@@ -146,7 +146,10 @@ function ensureOpenData() {
     let changed = false;
     for (const bid of bids) {
       const entry = store.saved[bid.id];
-      if (!entry || entry.title) continue;
+      if (!entry) continue;
+      // 예전에 저장한 공고는 비교할 기준이 없으니 지금 모습을 기준으로 삼는다.
+      if (!entry.seen) { entry.seen = seenSnapshot(bid); changed = true; }
+      if (entry.title) continue;
       Object.assign(entry, bidSnapshot(bid));
       changed = true;
     }
@@ -319,6 +322,32 @@ function savedCount() {
   return Object.keys(store.saved).length;
 }
 
+// 저장할 때(또는 '확인' 누를 때) 본 공고 모습. 지금 공고와 비교해 무엇이 바뀌었는지 알려 준다.
+function seenSnapshot(bid) {
+  return { ord: bid.ord || '', title: bid.title || '', deadline: bid.deadline || '', regDeadline: bid.detail?.regDeadline || '', amount: bid.amount || 0, files: (bid.detail?.files || []).length, at: new Date().toISOString() };
+}
+const mdhm = (s) => { const m = String(s || '').match(/^\d{4}-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/); return m ? `${Number(m[1])}.${Number(m[2])}${m[3] ? ' ' + m[3] : ''}` : '없음'; };
+const eokShort = (n) => (!n ? '-' : n >= 1e8 ? `${(n / 1e8).toFixed(n >= 1e10 ? 0 : 1)}억` : `${Math.round(n / 1e4).toLocaleString('ko-KR')}만`);
+function savedChanges(id) {
+  const seen = store.saved[id]?.seen;
+  const bid = window.state?.items?.find((x) => x.id === id);
+  if (!seen || !bid) return [];
+  const now = seenSnapshot(bid), out = [];
+  if (now.ord && seen.ord && now.ord !== seen.ord) out.push(`정정·재공고 (${Number(now.ord)}차)`);
+  if (now.deadline !== seen.deadline) out.push(`입찰 마감 ${mdhm(seen.deadline)} → ${mdhm(now.deadline)}`);
+  if (now.regDeadline !== seen.regDeadline && seen.regDeadline) out.push(`참가등록 마감 ${mdhm(seen.regDeadline)} → ${mdhm(now.regDeadline)}`);
+  if (now.amount !== seen.amount && seen.amount) out.push(`추정가격 ${eokShort(seen.amount)} → ${eokShort(now.amount)}`);
+  if (now.files > seen.files) out.push(`첨부 ${now.files - seen.files}개 추가`);
+  if (now.title !== seen.title && seen.title) out.push('공고명 바뀜');
+  return out;
+}
+function ackSaved(id) {
+  const bid = window.state?.items?.find((x) => x.id === id);
+  if (!bid || !store.saved[id]) return;
+  writeSaved(id, { seen: seenSnapshot(bid) });
+  notify('saved');
+}
+
 function bidSnapshot(bid) {
   return { title: bid.title, org: bid.org, deadline: bid.deadline, regDeadline: bid.detail?.regDeadline, amount: bid.amount };
 }
@@ -331,6 +360,7 @@ function writeSaved(id, changes) {
     const bid = window.state?.items.find(x => x.id === id);
     latest[id] = {
       stage: 'review', memo: '', savedAt: new Date().toISOString(),
+      ...(!previous?.seen && bid ? { seen: seenSnapshot(bid) } : {}),
       ...previous, ...(bid ? bidSnapshot(bid) : {}), ...changes,
     };
   } else {
@@ -457,8 +487,8 @@ function exportForecastIcs(item) {
   const nextDay = next.toISOString().slice(0, 10).replace(/-/g, '');
   const month = `${Number(day.slice(4, 6))}월`;
   const desc = [
-    `${item.org} · 과거 평균 규모 ${eokF(item.avgAmount)}${item.incumbent ? ` · 최근 수주사 ${item.incumbent.name}` : ''}`,
-    `과거 ${item.cycles}회 발주 시기로 짐작한 날짜예요. 실제 공고는 ${month} 앞뒤로 달라질 수 있으니 나라장터에서 확인하세요.`,
+    `${item.org} · 작년 규모 ${eokF(item.lastAmount || item.avgAmount)}${item.incumbent ? ` · 최근 수주사 ${item.incumbent.name}` : ''}`,
+    `과거 ${item.cycles}회 발주 시기로 짐작한 날짜예요.${item.rangeFrom ? ` 공고될 만한 범위는 ${fmtMd(item.rangeFrom)}~${fmtMd(item.rangeTo)}이고,` : ''}${item.acc ? ` 비슷한 사업은 10건 중 ${Math.round(item.acc.hit14 / 10)}건이 ±2주 안에 공고됐어요.` : ''} 나라장터에서 확인하세요.`,
   ].join('\n');
   const alarms = [];
   if (item.daysUntil > 14) alarms.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P13DT15H', 'DESCRIPTION:예상 발주 2주 전 · 제안 준비 시작', 'END:VALARM');
@@ -572,6 +602,22 @@ function renderStrategySection(bid) {
   if (!st) return '<h3 class="psec">과거 입찰 분석</h3><div class="note">이 공고의 분석 자료가 아직 없습니다.</div>';
 
   const blocks = [];
+
+  // 해마다 나오는 사업이면 지난 해들의 낙찰 흐름을 맨 위에 한눈에 보여 준다.
+  if (st.annual?.history?.length >= 2) {
+    const an = st.annual;
+    const winners = new Set(an.history.map((h) => h.bizno).filter(Boolean));
+    const story = an.incumbent?.streak >= 2 ? `${escH(shortCo(an.incumbent.name))}가 ${an.incumbent.streak}년 연속 수주`
+      : winners.size > 1 ? `해마다 수주사가 바뀌었어요(${winners.size}곳)` : an.incumbent ? `작년 수주 ${escH(shortCo(an.incumbent.name))}` : '';
+    const gap = an.postedAt && an.expectedDate ? Math.round((Date.parse(an.postedAt) - Date.parse(an.expectedDate)) / 86400e3) : null;
+    blocks.push(`<div class="annual">
+      <div class="annual-h"><b>해마다 나오는 사업 · 올해가 ${an.cycles + 1}년째</b>${story ? `<span>${story}</span>` : ''}</div>
+      <div class="annual-years">${an.history.slice(0, 4).reverse().map((h) => `<a href="#results" data-goto="${escH(h.id)}" class="annual-y">
+        <small>${escH(h.year)}</small><b>${eokF(h.amount)}</b><span>${escH(shortCo(h.winner) || '낙찰자 미확인')}</span><em>${[h.participants ? `${h.participants}곳` : '', h.rate != null ? pct2(h.rate) : ''].filter(Boolean).join(' · ')}</em>
+      </a>`).join('')}</div>
+      <div class="annual-meta">${[an.trend != null ? `규모 전년 대비 ${an.trend > 0 ? '+' : ''}${an.trend}%` : '', an.avgParticipants != null ? `평균 ${an.avgParticipants}곳 참여` : '', gap != null && Math.abs(gap) <= 30 ? `발주 예측보다 ${gap === 0 ? '딱 맞게' : `${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`} 공고` : ''].filter(Boolean).join(' · ')}</div>
+    </div>`);
+  }
 
   // 유사도 순위가 가장 높은 사업은 시간상 직전 사업과 다를 수 있다.
   if (st.incumbent) {
@@ -700,7 +746,19 @@ function renderRfpDeepSection(bid) {
   if (ch.warranty) pills.push({ cls: 'info', text: `하자보수 ${ch.warranty}` });
   if (ch.jointLimit) pills.push({ cls: 'info', text: `공동수급 ${ch.jointLimit}` });
 
-  if (!pills.length && !reqs && !tech.length) return '';
+  // 제안 준비에 바로 쓰는 숫자(문서에서 찾은 것만)
+  const pr = doc.prep || {};
+  const prep = [
+    pr.onsiteN != null && ['상주 인력', `${pr.onsiteN}명`],
+    (pr.pmGrade || pr.pmYears) && ['사업책임자(PM)', [pr.pmGrade && `${pr.pmGrade} 이상`, pr.pmYears && `경력 ${pr.pmYears}년+`].filter(Boolean).join(' · ')],
+    pr.pages != null && ['제안서 분량', `${pr.pages}쪽 이내`],
+    pr.presentMin != null && ['발표 시간', `${pr.presentMin}분`],
+  ].filter(Boolean);
+  const prepHtml = prep.length
+    ? `<div class="rfp-prep" aria-label="제안 준비">${prep.map(([k, v]) => `<div><small>${escH(k)}</small><b>${escH(v)}</b></div>`).join('')}</div>`
+    : '';
+
+  if (!pills.length && !reqs && !tech.length && !prepHtml) return '';
 
   const pillsHtml = pills.length
     ? `<div class="rfp-pills">${pills.map((p) => `<span class="rfp-pill ${p.cls}">${escH(p.text)}</span>`).join('')}</div>`
@@ -720,7 +778,7 @@ function renderRfpDeepSection(bid) {
     ? `<div class="rfp-box"><div class="rfp-box-h"><b>감지된 기술 키워드</b><span>${tech.length}개</span></div><div class="tech-tags">${tech.map((t) => `<span class="tech-tag">${escH(t)}</span>`).join('')}</div></div>`
     : '';
 
-  return `<h3 class="psec">제안요청서 분석</h3><div class="rfp-deep">${pillsHtml}<div class="rfp-grid">${reqHtml}${techHtml}</div></div>`;
+  return `<h3 class="psec">제안요청서 분석</h3><div class="rfp-deep">${prepHtml}${pillsHtml}<div class="rfp-grid">${reqHtml}${techHtml}</div></div>`;
 }
 
 // ---------- UI: 헤더 내 회사 버튼 & 프로필 모달 ----------
@@ -1016,7 +1074,7 @@ async function renderForecastView() {
                   <label>예상 규모 <select id="fcMin"><option value="">전체 금액</option><option value="100000000">1억 이상</option><option value="300000000">3억 이상</option><option value="500000000">5억 이상</option></select></label>
                   <label>정렬 <select id="fcSort"><option value="soon">예상 시기 빠른 순</option><option value="amount">예상 규모 큰 순</option><option value="cycles">반복 횟수 많은 순</option></select></label>
                 </div></details>
-                <label class="toggle">반복 근거 높음 <input type="checkbox" id="fcHighOnly" checked></label>
+                <label class="toggle">반복 근거 높음 <input type="checkbox" id="fcHighOnly"></label>
               </div>
             </div>
             <div class="list-card">
@@ -1075,7 +1133,9 @@ async function renderForecastView() {
     return;
   }
   const scope = data.total > data.items.length ? ` · 후보 ${window.countText(data.total)}건 중 ${window.countText(data.items.length)}건 제공` : '';
-  $('fcFoot').textContent = `${data.asOf || ''} 기준${scope}. 과거 개찰 이력으로 추정한 일정과 규모입니다.`;
+  const A = data.accuracy?.all;
+  $('fcFoot').textContent = `${data.asOf || ''} 기준${scope}. 해마다 반복된 개찰일(작년에 무게)에서 낙찰 방법별 공고~개찰 기간(협상 ${data.leads?.['협상에의한계약'] ?? 13}일, 수의 ${data.leads?.['수의시담'] ?? 2}일 등)을 빼 공고일을 잡아요.`
+    + (A ? ` 지난 이력으로 시험해 보니 ${window.countText(A.n)}번 중 ${A.hit14}%가 ±2주, ${A.hit30}%가 ±한 달 안에 맞았어요.` : '');
   drawForecast();
 }
 
@@ -1090,18 +1150,15 @@ function drawForecast() {
   const highOnly = $('fcHighOnly')?.checked;
 
   // 상단 전체 통계
-  const within30 = all.filter((x) => x.daysUntil >= 0 && x.daysUntil <= 30).length;
   const highN = all.filter((x) => x.confidence === 'high').length;
-  const sumAmt = all.reduce((s, x) => s + (x.avgAmount || 0), 0);
   const gaps = all.map(postedGap).filter((g) => g != null);
-  const avgGap = gaps.length ? Math.round(gaps.reduce((s, g) => s + Math.abs(g), 0) / gaps.length) : null;
+  const avgGap = medianAbs(gaps);
   $('fcStats').innerHTML = [
     ['예측 공고', `${window.countText(all.length)}<small>건</small>`],
-    ['30일 이내', `${window.countText(within30)}<small>건</small>`],
-    ['예측대로 공고 뜸', `${window.countText(gaps.length)}<small>건${avgGap != null ? ` · 평균 ±${avgGap}일` : ''}</small>`],
+    ['예측대로 공고 뜸', `${window.countText(gaps.length)}<small>건${avgGap != null ? ` · 보통 ±${avgGap}일` : ''}</small>`],
     ['반복 근거 높음', `${window.countText(highN)}<small>건</small>`],
-    ['과거 평균액 합계', `${Math.round(sumAmt / 1e8).toLocaleString('ko-KR')}<small>억</small>`],
-  ].map(([k, v, cls = '']) => `<div class="stat ${cls}" role="presentation"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('');
+    ['늦어지는 중', `${window.countText(all.filter((x) => x.late).length)}<small>건</small>`],
+  ].map(([k, v, cls = '']) => `<div class="stat ${cls}" role="presentation"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('') + monthStripHtml(all);
 
   const rows = all.filter((x) => {
     if (win === 'posted' && !x.posted) return false;
@@ -1131,7 +1188,7 @@ function drawForecast() {
   $('fcSummary').innerHTML = window.listOverview('', [
     // 필터('반복 근거 높음')와 겹치지 않는, 고른 목록 안에서 바로 쓸 수 있는 숫자만 보여 준다.
     win === 'posted'
-      ? ['예상일과 차이', (() => { const g = rows.map(postedGap).filter((v) => v != null); return g.length ? `평균 ±${Math.round(g.reduce((s, v) => s + Math.abs(v), 0) / g.length)}일` : '-'; })()]
+      ? ['예상일과 차이', (() => { const m = medianAbs(rows.map(postedGap).filter((v) => v != null)); return m != null ? `보통 ±${m}일` : '-'; })()]
       : ['이번 달 예상', `${window.countText(rows.filter((x) => !x.posted && x.daysUntil >= 0 && forecastWhen(x).rel === '이번 달').length)}건`],
     ['3억 이상', `${window.countText(rows.filter((x) => (x.avgAmount || 0) >= 3e8).length)}건`],
     ['같은 업체 연속 수주', `${window.countText(rows.filter((x) => (x.incumbent?.streak || 0) >= 2).length)}건`],
@@ -1168,13 +1225,34 @@ function appendForecast() {
   if (remaining) list.insertAdjacentHTML('beforeend', `<button type="button" class="more-btn" id="fcMoreRows">다음 ${Math.min(remaining, FC_BATCH)}건 보기 · ${window.countText(remaining)}건 남음</button>`);
 }
 
+// 앞으로 여섯 달 동안 달마다 몇 건이 나올지(아직 안 뜬 것만) 막대로 보여 준다.
+function monthStripHtml(all) {
+  const now = new Date(Date.now() + 9 * 3600000);
+  const months = Array.from({ length: 6 }, (_, i) => { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + i, 1)); return d.toISOString().slice(0, 7); });
+  const cnt = months.map((m) => all.filter((x) => !x.posted && x.expectedMonth === m));
+  const max = Math.max(1, ...cnt.map((c) => c.length));
+  return `<div class="fc-months" role="img" aria-label="달별 예상 공고 수">${months.map((m, i) => {
+    const amt = cnt[i].reduce((s, x) => s + (x.lastAmount || x.avgAmount || 0), 0);
+    return `<div class="fc-m"><span class="fc-m-bar"><i style="height:${Math.round((cnt[i].length / max) * 100)}%"></i></span><b>${cnt[i].length}</b><small>${Number(m.slice(5))}월</small><small class="fc-m-amt">${amt ? Math.round(amt / 1e8).toLocaleString('ko-KR') + '억' : ''}</small></div>`;
+  }).join('')}</div>`;
+}
+
 // 실제 게시일 − 예상일(일). 앞당겨졌으면 음수.
 function postedGap(x) {
   if (!x.posted?.postedAt || !x.expectedDate) return null;
   const a = Date.parse(x.posted.postedAt), b = Date.parse(x.expectedDate);
   return Number.isFinite(a) && Number.isFinite(b) ? Math.round((a - b) / 86400e3) : null;
 }
+const medianAbs = (v) => { if (!v.length) return null; const a = v.map(Math.abs).sort((x, y) => x - y); return a[a.length >> 1]; };
 const fmtMd = (d) => `${Number(d.slice(5, 7))}.${Number(d.slice(8, 10))}`;
+const mdKo = (d) => `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일`;
+const ACC_TEXT = {
+  tight: '해마다 거의 같은 때(±1주) 나왔어요.',
+  steady: '해마다 비슷한 때(±2주) 나왔어요.',
+  loose: '해마다 날짜가 조금씩(±한 달) 달랐어요.',
+  wild: '해마다 날짜가 크게 달랐어요.',
+  one: '작년 한 번만 확인된 연례 사업이에요.',
+};
 
 const CONF_LABEL = { high: ['높음', 'good'], medium: ['보통', 'warn'], low: ['참고', ''] };
 
@@ -1186,7 +1264,8 @@ function forecastWhen(x) {
   const diff = y * 12 + (m - 1) - nowIdx;
   const month = `${m}월`;
   if (x.posted) return { month, rel: '공고 떴어요', long: `공고 떴어요${x.posted.postedAt ? ` · ${fmtMd(x.posted.postedAt)} 게시` : ''}` };
-  if (x.daysUntil < 0) return { month, rel: '예상 시기 지남', long: `${month} 예상 · 아직 공고 전` };
+  if (x.late) return { month, rel: '늦어지는 중', long: '예상 범위를 지났는데 아직 공고 전이에요' };
+  if (x.daysUntil < 0) return { month, rel: '곧 나올 듯', long: '예상일이 지났지만 아직 오차 범위 안이에요' };
   if (diff <= 0) return { month, rel: '이번 달', long: '이번 달 중 공고 예상' };
   if (diff === 1) return { month, rel: '다음 달', long: '다음 달 중 공고 예상' };
   return { month, rel: `${diff}개월 뒤`, long: `${diff}개월 뒤 공고 예상` };
@@ -1199,7 +1278,9 @@ function forecastRowHtml(x, W) {
   const whenCls = ''; // 예측은 마감이 아니므로 급함(빨강·주황) 색을 쓰지 않는다
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
-    `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}">${x.cycles}회 확인 · 근거 ${cLbl}</span>`,
+    `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}" title="이력이 비슷한 사업을 지난 자료로 시험해 2주 안에 맞힌 비율">${x.cycles}회 반복 · 적중 ${x.acc?.hit14 ?? '-'}%</span>`,
+    x.late ? '<span class="flag warn">늦어지는 중</span>' : '',
+    x.trend != null && Math.abs(x.trend) >= 5 ? `<span class="flag">${x.trend > 0 ? '규모 +' : '규모 '}${x.trend}%</span>` : '',
     x.incumbent ? `<span class="flag inc">${escH(shortCo(x.incumbent.name))}${x.incumbent.streak >= 2 ? ` ${x.incumbent.streak}회 수주` : ''}</span>` : '',
   ].filter(Boolean).join('');
   return `<article class="item ${on ? (W ? 'sel' : 'open') : ''}">
@@ -1265,10 +1346,12 @@ function forecastDetailHtml(x) {
   return `<div class="detail">
     ${postedBox}
     <div class="keyrow">
-      <div class="kf kf-amt"><small>예상 발주 시기</small><b>${escH(x.expectedDate.slice(0, 7).replace('-', '.'))}</b><span>${escH(dueText)}</span></div>
-      <div class="kf"><small>평균 사업 규모</small><b>${eokF(x.avgAmount)}</b><span>${escH(x.method || '일반')}</span></div>
+      <div class="kf kf-amt"><small>예상 공고일</small><b>${escH(mdKo(x.expectedDate))}쯤</b><span>${escH(dueText)}</span></div>
+      <div class="kf"><small>공고될 만한 범위</small><b>${x.rangeFrom ? `${escH(fmtMd(x.rangeFrom))} ~ ${escH(fmtMd(x.rangeTo))}` : '-'}</b><span>${x.expectedOpen ? `개찰은 보통 ${x.lead}일 뒤(${escH(fmtMd(x.expectedOpen))}쯤)` : ''}</span></div>
+      <div class="kf"><small>작년 규모</small><b>${eokF(x.lastAmount || x.avgAmount)}</b><span>${x.trend != null ? `전년보다 ${x.trend > 0 ? '+' : ''}${x.trend}%` : escH(x.method || '')}</span></div>
       <div class="kf"><small>평균 참여 업체</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
     </div>
+    ${x.acc ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>${escH(ACC_TEXT[x.acc.bucket] || '')} 이런 사업은 지난 자료로 시험해 보니 <strong>10건 중 ${Math.round(x.acc.hit14 / 10)}건</strong>이 ±2주, ${Math.round(x.acc.hit30 / 10)}건이 ±한 달 안에 공고됐어요.</span>${x.late ? '<span class="fc-late">예상 범위를 지났는데 아직 공고가 없어요. 올해는 늦어지거나 다른 이름·방식(수의계약 등)으로 나올 수 있어요.</span>' : ''}</div>` : ''}
     <div class="pane-actions">
       ${x.daysUntil >= 1 && !x.posted ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}" title="구글·아웃룩·아이폰 캘린더에 넣을 수 있는 일정 파일(.ics)을 받아요">내 캘린더에 추가</button>` : ''}
       <a class="cta ghost" href="#results?org=${encodeURIComponent(x.org)}">이 기관 결과 보기</a>
@@ -1280,6 +1363,57 @@ function forecastDetailHtml(x) {
   </div>`;
 }
 
+// ---------- 새 공고 구독(RSS·캘린더) ----------
+// 정적 사이트라 사람마다 걸러 줄 수 없어서, 배포 때 만든 전체·업종별·지역별 주소 중 내 조건에 맞는 것을 골라 보여 준다.
+let feedDlg = null;
+async function openFeedsDialog() {
+  if (!feedDlg) {
+    feedDlg = document.createElement('dialog');
+    feedDlg.className = 'feed-dlg';
+    feedDlg.addEventListener('click', async (e) => {
+      if (e.target === feedDlg || e.target.closest('[data-feed-close]')) { feedDlg.close(); return; }
+      const cp = e.target.closest('[data-copy]');
+      if (cp) {
+        try { await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = '복사했어요'; setTimeout(() => { cp.textContent = cp.dataset.label; }, 1600); }
+        catch { window.prompt('이 주소를 복사하세요.', cp.dataset.copy); }
+      }
+    });
+    document.body.appendChild(feedDlg);
+  }
+  feedDlg.innerHTML = '<div class="feed-body"><div class="v-spin"></div></div>';
+  feedDlg.showModal();
+  let idx = null;
+  try { idx = await (await fetch('feeds/index.json', { cache: 'no-store' })).json(); } catch {}
+  if (!idx?.feeds?.length) {
+    feedDlg.innerHTML = '<div class="feed-body"><h2>새 공고 받아보기</h2><p>구독 주소를 아직 만들지 못했어요. 잠시 뒤 다시 열어 주세요.</p><button type="button" class="pm-btn" data-feed-close>닫기</button></div>';
+    return;
+  }
+  const base = new URL('feeds/', location.href).href;
+  const p = store.profile;
+  const codes = ownedIndustries(p).codes;
+  const region = String(p.region || '').slice(0, 2);
+  const mine = idx.feeds.filter((f) => (f.code && codes.includes(f.code)) || (f.region && f.region === region));
+  const row = (f) => {
+    const rss = base + f.key + '.xml', ics = base + f.key + '.ics', webcal = ics.replace(/^https?:/, 'webcal:');
+    return `<div class="feed-row"><div><b>${escH(f.code && f.name ? `업종 ${window.shortIndustry ? window.shortIndustry(f.name) : f.name} (${f.code})` : f.title.replace(/^입찰노트 · /, ''))}</b><small>진행 중 ${window.countText(f.count)}건</small></div>
+      <div class="feed-acts">
+        <button type="button" data-copy="${escH(rss)}" data-label="RSS 주소 복사">RSS 주소 복사</button>
+        <a href="${escH(webcal)}" title="아이폰·맥·아웃룩 캘린더에 구독으로 추가">캘린더 구독</a>
+        <a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener">구글 캘린더</a>
+      </div></div>`;
+  };
+  const all = idx.feeds.find((f) => f.key === 'all');
+  const others = idx.feeds.filter((f) => f.key !== 'all' && !mine.includes(f));
+  feedDlg.innerHTML = `<div class="feed-body">
+    <button type="button" class="feed-x" data-feed-close aria-label="닫기">×</button>
+    <h2>새 공고 받아보기</h2>
+    <p>사이트에 들어오지 않아도 새 공고와 마감 일정을 받아볼 수 있어요. <b>RSS</b>는 뉴스 앱·슬랙·메일 구독기에, <b>캘린더 구독</b>은 휴대폰·구글 캘린더에 넣으면 6시간마다 저절로 새로 고쳐져요.</p>
+    ${mine.length ? `<h3>내 조건에 맞는 주소</h3>${mine.map(row).join('')}` : `<div class="feed-hint">'내 회사'에서 회사나 업종을 고르면 내 업종에 맞는 주소를 먼저 보여 드려요. <button type="button" class="chip" data-open-profile>내 회사 설정</button></div>`}
+    <h3>전체</h3>${all ? row(all) : ''}
+    ${others.length ? `<details class="feed-more"><summary>다른 업종·지역 ${others.length}개</summary>${others.map(row).join('')}</details>` : ''}
+  </div>`;
+}
+
 // ---------- 전역 클릭/입력 위임 ----------
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-retry-analysis]')) {
@@ -1287,7 +1421,9 @@ document.addEventListener('click', (e) => {
     e.target.textContent = '다시 불러오는 중…';
     return;
   }
+  if (e.target.closest('#feedBtn')) { openFeedsDialog(); return; }
   if (e.target.closest('#profileBtn') || e.target.closest('[data-open-profile]')) {
+    feedDlg?.open && feedDlg.close();
     openProfileModal();
     return;
   }
@@ -1319,6 +1455,8 @@ window.BidStrategy = {
   evaluateFit,
   getSaved,
   getSavedEntries: () => Object.entries(store.saved),
+  savedChanges,
+  ackSaved,
   toggleSave,
   setSaveStage,
   setSaveMemo,

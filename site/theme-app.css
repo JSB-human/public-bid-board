@@ -281,3 +281,82 @@ body.gx-page:not(.space) .gx-state { color: var(--muted); }
 body.gx-page:not(.space) .gx-state b { color: var(--text); }
 body.space .theme-btn { display: grid; color: #c3cad8; }
 body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
+
+/* 발주 예측 · 달별 막대와 '얼마나 믿을 만한가요' */
+.fc-months { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 14px 12px 10px; border-radius: 16px; background: var(--card); }
+.fc-m { display: grid; justify-items: center; gap: 2px; min-width: 0; }
+.fc-m-bar { display: flex; align-items: flex-end; width: 100%; max-width: 34px; height: 56px; }
+.fc-m-bar i { display: block; width: 100%; min-height: 3px; border-radius: 6px 6px 2px 2px; background: var(--blue); opacity: .85; }
+.fc-m:first-child .fc-m-bar i { opacity: 1; }
+.fc-m b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.fc-m small { font-size: 12px; color: var(--muted); }
+.fc-m small.fc-m-amt { font-size: 11px; color: var(--faint); min-height: 1em; }
+.fc-acc { display: grid; gap: 6px; margin: 14px 0 4px; padding: 14px 16px; border-radius: 16px; background: var(--field); font-size: 14px; line-height: 1.55; color: var(--sub); }
+.fc-acc b { color: var(--text); font-size: 14px; }
+.fc-acc strong { color: var(--blue-text); }
+.fc-late { color: var(--orange); font-weight: 600; }
+
+/* 진행 중 공고 · 해마다 나오는 사업 */
+.annual { display: grid; gap: 10px; padding: 16px; border-radius: 18px; background: var(--field); margin-bottom: 12px; }
+.annual-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.annual-h b { font-size: 15px; color: var(--text); }
+.annual-h span { font-size: 13px; font-weight: 700; color: var(--blue-text); }
+.annual-years { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; }
+.annual-y { display: grid; gap: 1px; padding: 10px 11px; border-radius: 13px; background: var(--card); text-decoration: none; color: var(--text); min-width: 0; }
+.annual-y:hover { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.annual-y small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.annual-y b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.annual-y span { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.annual-y em { font-style: normal; font-size: 12px; color: var(--muted); }
+.annual-meta { font-size: 13px; color: var(--muted); }
+
+/* 관심 공고 · 저장한 뒤 바뀐 내용 */
+.saved-changed-banner { margin: 0 0 10px; padding: 12px 16px; border-radius: 14px; background: light-dark(#fff4e6, #3a2a17); color: var(--orange); font-size: 14px; }
+.saved-changed-banner b { color: inherit; }
+.saved-entry.changed { box-shadow: inset 3px 0 0 light-dark(#e8590c, #ffa94d); }
+.saved-changes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-size: 13px; }
+.saved-changes b { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: light-dark(#e8590c, #ffa94d); color: var(--card); }
+.saved-changes span { color: var(--orange); font-weight: 600; }
+.saved-changes span + span::before { content: '·'; margin-right: 6px; color: var(--faint); }
+.saved-changes button { margin-left: 4px; border: 0; border-radius: 999px; padding: 3px 10px; background: var(--field); color: var(--sub); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.saved-changes button:hover { color: var(--text); }
+#savedCount.has-change { position: relative; }
+#savedCount.has-change::after { content: ''; position: absolute; top: -2px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: light-dark(#e8590c, #ffa94d); box-shadow: 0 0 0 2px var(--card); }
+
+/* 새 공고 구독 창 */
+.feed-dlg { width: min(560px, calc(100vw - 24px)); max-height: min(80vh, 720px); padding: 0; border: 0; border-radius: 22px; background: var(--card); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.feed-dlg::backdrop { background: rgba(0, 0, 0, .4); }
+.feed-body { position: relative; padding: 24px 22px 20px; display: grid; gap: 10px; }
+.feed-body h2 { margin: 0; font-size: 21px; letter-spacing: -.03em; }
+.feed-body h3 { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.feed-body p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.6; }
+.feed-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+.feed-x:hover { background: var(--field); color: var(--text); }
+.feed-row { display: grid; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--field); }
+.feed-row > div:first-child { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.feed-row b { font-size: 14px; }
+.feed-row small { flex: none; font-size: 12px; color: var(--muted); }
+.feed-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.feed-acts :is(button, a) { border: 0; border-radius: 10px; padding: 7px 11px; background: var(--card); color: var(--blue-text); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.feed-acts :is(button, a):hover { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.feed-hint { padding: 12px 14px; border-radius: 14px; background: var(--blue-weak); font-size: 14px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.feed-more summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--muted); padding: 8px 0; }
+.feed-more .feed-row + .feed-row { margin-top: 6px; }
+
+/* 제안요청서 분석 · 제안 준비 숫자 */
+.rfp-prep { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin-bottom: 10px; }
+.rfp-prep div { display: grid; gap: 2px; padding: 11px 13px; border-radius: 14px; background: var(--field); min-width: 0; }
+.rfp-prep small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.rfp-prep b { font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+
+/* 관계도: 고른 별 카드(오른쪽)가 열려 있으면 범례가 카드 밑으로 들어가지 않게 */
+@media (min-width: 781px) {
+  #view-galaxy.has-panel .gx-legend { max-width: calc(100% - 330px - 48px); }
+  #view-galaxy.has-panel .gx-hint { left: calc((100% - 346px) / 2); }
+}
+@media (max-width: 780px) {
+  .gx-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px 4px; width: calc(100% + 20px); }
+  .gx-tools::-webkit-scrollbar { display: none; }
+  .gx-tools > * { flex: none; }
+  .gx-btn { height: 40px; }
+}

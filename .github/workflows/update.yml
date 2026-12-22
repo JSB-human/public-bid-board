@@ -134,6 +134,9 @@ jobs:
       - name: 첨부 보관본 만들기 (나라장터가 막혀도 문서 글자를 보여 준다)
         continue-on-error: true
         run: node scripts/publish-docs.mjs
+      - name: 새 공고 구독 주소 만들기 (RSS·캘린더)
+        continue-on-error: true
+        run: node scripts/feeds.mjs
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -152,6 +155,9 @@ jobs:
       - name: 첨부 보관본 만들기 (나라장터가 막혀도 문서 글자를 보여 준다)
         continue-on-error: true
         run: node scripts/publish-docs.mjs
+      - name: 새 공고 구독 주소 만들기 (RSS·캘린더)
+        continue-on-error: true
+        run: node scripts/feeds.mjs
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

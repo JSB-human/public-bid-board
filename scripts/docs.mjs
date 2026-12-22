@@ -297,6 +297,24 @@ const TECH_RULES = [
   ['드론/LiDAR', /\b(?:LiDAR|MMS)\b|드론\s*(?:촬영|영상)|항공\s*(?:사진|라이다)/i],
 ];
 
+// 제안 준비에 바로 쓰는 숫자: 상주 인원, 사업책임자(PM) 등급·경력, 제안서 분량, 발표 시간.
+function practical(flat) {
+  const out = {};
+  const n = flat.match(/(?:상주|투입)\s*(?:인력|인원)[^.。]{0,30}?(?<![-\d])(\d{1,2})\s*(?:명|인)(?![가-힣]{0,2}분)/);
+  if (n && Number(n[1]) >= 1 && Number(n[1]) <= 50) out.onsiteN = Number(n[1]);
+  const pm = flat.match(/(?:사업\s*책임자|사업\s*관리자|\bPM\b)[^.。]{0,60}?(특급|고급|중급)(?:\s*(?:기술자|기술인|이상))?/);
+  if (pm) out.pmGrade = pm[1];
+  const py = flat.match(/(?:사업\s*책임자|\bPM\b)[^.。]{0,40}?경력\s*(\d{1,2})\s*년/);
+  if (py && Number(py[1]) >= 3 && Number(py[1]) <= 30) out.pmYears = Number(py[1]);
+  // 본문 분량을 먼저 찾고, 없으면 '요약서'가 아닌 제안서 분량
+  const pg = flat.match(/제안\s*서\s*(?:의\s*)?본문[^.。]{0,40}?(\d{2,3})\s*(?:쪽|페이지|매|page)/i)
+    || flat.match(/제안\s*서(?![^.。]{0,10}요약)[^.。]{0,40}?(?<!요약[^.。]{0,20})(\d{2,3})\s*(?:쪽|페이지|매|page)/i);
+  if (pg && Number(pg[1]) >= 10 && Number(pg[1]) <= 500) out.pages = Number(pg[1]);
+  const pr = flat.match(/(?:제안\s*)?(?:발표|설명)\s*(?:시간)?\s*[:：]?\s*(\d{1,2})\s*분/);
+  if (pr && Number(pr[1]) >= 5 && Number(pr[1]) <= 60) out.presentMin = Number(pr[1]);
+  return out;
+}
+
 function deepAnalyze(text) {
   const flat = clean(text).replace(/\n/g, ' ');
   const lines = clean(text).split('\n').map((l) => l.trim()).filter(Boolean);
@@ -373,7 +391,9 @@ function deepAnalyze(text) {
       }
     : null;
 
+  const prep = practical(flat);
   return {
+    ...(Object.keys(prep).length ? { prep } : {}),
     ...(evalInfo ? { eval: evalInfo } : {}),
     ...(Object.keys(checks).length ? { checks } : {}),
     ...(reqs ? { reqs } : {}),

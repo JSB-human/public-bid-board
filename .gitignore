@@ -6,3 +6,5 @@ node_modules/
 
 # 첨부 보관본(배포 때 cache/text 로 만든다)
 site/docs/
+# 구독 주소(배포 때 bids.json 으로 만든다)
+site/feeds/
