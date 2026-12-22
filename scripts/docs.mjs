@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { unzip, unwrap, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
-import { companySize, subcontract } from './rfp-rules.mjs';
+import { bigFirms, companySize, jointRule, onsiteCount, pmGrade, quantScore, subcontract } from './rfp-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
@@ -316,10 +316,10 @@ const TECH_RULES = [
 // 제안 준비에 바로 쓰는 숫자: 상주 인원, 사업책임자(PM) 등급·경력, 제안서 분량, 발표 시간.
 function practical(flat) {
   const out = {};
-  const n = flat.match(/(?:상주|투입)\s*(?:인력|인원)[^.。]{0,30}?(?<![-\d])(\d{1,2})\s*(?:명|인)(?![가-힣]{0,2}분)/);
-  if (n && Number(n[1]) >= 1 && Number(n[1]) <= 50) out.onsiteN = Number(n[1]);
-  const pm = flat.match(/(?:사업\s*책임자|사업\s*관리자|\bPM\b)[^.。]{0,60}?(특급|고급|중급)(?:\s*(?:기술자|기술인|이상))?/);
-  if (pm) out.pmGrade = pm[1];
+  const n = onsiteCount(flat);
+  if (n) out.onsiteN = n;
+  const pm = pmGrade(flat);
+  if (pm) out.pmGrade = pm;
   const py = flat.match(/(?:사업\s*책임자|\bPM\b)[^.。]{0,40}?경력\s*(\d{1,2})\s*년/);
   if (py && Number(py[1]) >= 3 && Number(py[1]) <= 30) out.pmYears = Number(py[1]);
   // 본문 분량을 먼저 찾고, 없으면 '요약서'가 아닌 제안서 분량
@@ -341,11 +341,12 @@ function deepAnalyze(text) {
     if (l.length > 130) continue;
     if (quant == null) {
       const m = l.match(/정량(?:적)?\s*(?:평가|지표|제안서)?(?:\s*기준)?\s*[:：((\[]?\s*(\d{1,2})\s*점?/);
-      if (m) { const v = Number(m[1]); if (v >= 5 && v <= 40) quant = v; }
+      if (m) { const v = Number(m[1]); if (v >= 5 && v <= 40 && v % 5 === 0) quant = v; /* 나머지는 목차 쪽 번호였다 */ }
+      if (quant == null) quant = quantScore(l);
     }
     if (qual == null) {
       const m = l.match(/정성(?:적)?\s*(?:평가|지표|제안서)?(?:\s*기준)?\s*[:：((\[]?\s*(\d{1,2})\s*점?/);
-      if (m) { const v = Number(m[1]); if (v >= 40 && v <= 90) qual = v; }
+      if (m) { const v = Number(m[1]); if (v >= 40 && v <= 90 && v % 5 === 0) qual = v; }
     }
     if (cutoff == null) {
       const m = l.match(/(?:기술능력\s*평가\s*점수|배점\s*한도)[^.\n]{0,25}?(\d{2})\s*%\s*(?:이상|미만)/);
@@ -359,7 +360,9 @@ function deepAnalyze(text) {
   const checks = {};
   const size = companySize(flat);
   if (size) checks.smeOnly = size;
-  if (/대기업(?:인\s*소프트웨어사업자)?[^.。]{0,50}?(?:참여\s*(?:제한|불가|제외)|사업금액의\s*하한)/.test(flat)) checks.noLarge = true;
+  const big = bigFirms(flat);
+  if (big.large) checks.noLarge = true;
+  if (big.mid) checks.noMid = true;
   const sub = subcontract(flat);
   if (sub) checks.subcontract = sub;
   const war = flat.match(/하자\s*(?:보수|담보|책임)\s*(?:기간)?[^.。]{0,24}?(\d{1,2})\s*(년|개월)/);
@@ -368,12 +371,8 @@ function deepAnalyze(text) {
     if ((war[2] === '년' && n >= 1 && n <= 5) || (war[2] === '개월' && n >= 3 && n <= 60)) checks.warranty = `${n}${war[2]}`;
   }
   if (/(?:상주\s*(?:인력|근무|수행|운영)|전담\s*상주|현장\s*상주|상주\s*투입)/.test(flat)) checks.onsite = true;
-  const jointParts = [];
-  const jm = flat.match(/공동수급체[^.。]{0,35}?(\d)\s*개사\s*이내/);
-  if (jm && Number(jm[1]) >= 2 && Number(jm[1]) <= 10) jointParts.push(`${jm[1]}개사 이내`);
-  const jmin = flat.match(/최소\s*지분율[^.。]{0,16}?(\d{1,2})\s*%/);
-  if (jmin && Number(jmin[1]) >= 5 && Number(jmin[1]) <= 50) jointParts.push(`최소 ${jmin[1]}%`);
-  if (jointParts.length) checks.jointLimit = jointParts.join(' · ');
+  const joint = jointRule(flat);
+  if (joint) checks.jointLimit = joint;
 
   // 3) 요구사항 코드 집계 (SFR-001, SER-001 등 공공 SW 표준 코드)
   const seenReq = new Set();

@@ -33,3 +33,53 @@ export function subcontract(flat) {
   if (SUB_OK.test(flat)) return '가능';
   return null;
 }
+
+// 대기업·중견기업 참여 제한. mid 는 중견기업도 막는 공고.
+const BIG_BAN = String.raw`(?:(?:참여|참가)(?:가|를|는)?\s*(?:제한|불가|제외|할\s*수\s*없)|입찰\s*대상\s*제한|사업금액의\s*하한)`;
+const LARGE = new RegExp(`대기업[^.。]{0,60}?${BIG_BAN}`);
+const MID = new RegExp(`(?:대기업\\s*(?:및|과|[·ㆍ,/]|또는)\\s*중견\\s*기업|중견\\s*기업\\s*(?:및|과|[·ㆍ,/]|또는)\\s*대기업)[^.。]{0,60}?${BIG_BAN}`);
+export function bigFirms(flat) {
+  const mid = MID.test(flat);
+  return { large: mid || LARGE.test(flat), mid };
+}
+
+// 공동수급. 구성원 변경·중복 결성 금지는 공동수급 금지가 아니다.
+const JOINT_BAN = [
+  /공동\s*(?:수급|계약|도급)(?:\s*체)?\s*(?:방식|여부|구성)?\s*(?:\([^)]{0,20}\))?\s*(?:[:：]|은|는|을|를|이)?\s*(?:불허(?!가)|불가(?!피|\s*시)|허용하지\s*(?:않|아니)(?!는\s*경우)|허용\s*안)/,
+  /공동\s*(?:수급|계약|도급)\s*(?:및|과|[·ㆍ,])\s*하도급\s*(?:은|을|이)?\s*(?:불허(?!가)|불가(?!피)|허용하지\s*(?:않|아니))/,
+];
+const JOINT_OK = /공동\s*(?:수급|계약|도급|이행)(?:\s*체)?\s*(?:방식)?(?:의\s*공동수급)?\s*(?:\([^)]{0,20}\))?\s*(?:[:：]|은|을|이|를)?\s*(?:허용(?!하지|\s*안)|가능(?!\s*여부))/;
+export function jointRule(flat) {
+  if (JOINT_BAN.some((re) => re.test(flat)) && !JOINT_OK.test(flat)) return '불가';
+  const parts = [];
+  const m = /공동\s*수급체[^.。]{0,45}?(\d{1,2})\s*(?:개\s*사|개\s*업체|인|개)\s*(?:이내|이하)/.exec(flat);
+  if (m && Number(m[1]) >= 2 && Number(m[1]) <= 10) parts.push(`${m[1]}개사 이내`);
+  const s = /최소\s*(?:지분율|지분|참여\s*비율|출자\s*비율)[^.。]{0,16}?(\d{1,2})\s*%/.exec(flat);
+  if (s && Number(s[1]) >= 5 && Number(s[1]) <= 50) parts.push(`최소 ${s[1]}%`);
+  return parts.join(' · ') || null;
+}
+
+// PM 등급. 빈 서식의 '□특급 □고급 □중급'과 '특급 명 고급 명' 표는 요건이 아니다.
+export function pmGrade(flat) {
+  for (const m of flat.matchAll(/(?:사업\s*책임자|사업\s*관리자|(?<![A-Za-z])PM(?![A-Za-z]))[^.。]{0,60}?(특급|고급|중급)/g)) {
+    const around = m[0].slice(-14) + flat.slice(m.index + m[0].length, m.index + m[0].length + 24);
+    if (/[□■☐▢]/.test(around) || /특급[^가-힣]{0,4}(?:명\s*)?[^가-힣]{0,4}(?:책\s*임\s*)?.{0,6}고급/.test(around)) continue;
+    return m[1];
+  }
+  return null;
+}
+
+// 상주 인원. '비상주 1명'이나 '상주인력 중 1명을 보안책임자로'는 상주 인원이 아니다.
+export function onsiteCount(flat) {
+  const m = /(?<!비\s*)상주\s*(?:인력|인원)(?!\s*중)(?:[^.。/중]|중급){0,34}?(?<![-~\d.])(\d{1,2})\s*(?:명|인)(?![가-힣]{0,2}분)(?!\s*(?:당|이내))/.exec(flat);
+  const n = m ? Number(m[1]) : 0;
+  return n >= 1 && n <= 50 ? n : null;
+}
+
+// '정량적 평가점수(20점)', '정량적 평가항목 및 배점한도(5점)' 같은 합계 표기. 한 줄 안에서만 본다.
+export function quantScore(line) {
+  const m = /정량(?:적)?\s*(?:기술능력\s*)?(?:평가|지표)?\s*(?:점수|항목|지표|기준|세부기준|의\s*평가\s*기준)?(?:\s*및\s*배점\s*(?:한도)?)?\s*[:：]?\s*[(\[（]\s*(?:총\s*)?(\d{1,2})\s*점\s*[)\]）]/.exec(line)
+    || /정량(?:적)?\s*(?:평가|배점)?[^\d]{0,24}소\s*계\s*[(:]?\s*(\d{1,2})(?!\d)/.exec(line);
+  const v = m ? Number(m[1]) : 0;
+  return v >= 5 && v <= 40 && v % 5 === 0 ? v : null;
+}

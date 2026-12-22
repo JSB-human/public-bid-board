@@ -232,13 +232,13 @@ function evaluateFit(bid, now = Date.now()) {
   if (!bid.doc) add('warn', '첨부 문서', '자격 조건을 추출하지 못했습니다. 공고문 확인');
   else if (bid.doc.skipped?.some(name => /공고|제안요청|참가자격/.test(name))) add('warn', '첨부 문서', '분석하지 못한 공고문 또는 첨부 조건 확인');
 
-  const { smeOnly, noLarge } = bid.doc?.checks || {};
+  const { smeOnly, noLarge, noMid } = bid.doc?.checks || {};
   if (smeOnly || noLarge) {
-    const restriction = smeOnly || '대기업 참여 제한';
+    const restriction = smeOnly || (noMid ? '대기업·중견기업 참여 제한' : '대기업 참여 제한');
     if (!p.size) add('warn', '기업 규모', restriction + ' · 규모 미입력');
     else {
       const size = COMPANY_SIZES[p.size];
-      const mismatch = p.size === 'large' || (smeOnly && (p.size === 'midsize' || (p.size === 'medium' && smeOnly.startsWith('소기업'))));
+      const mismatch = p.size === 'large' || (noMid && p.size === 'midsize') || (smeOnly && (p.size === 'midsize' || (p.size === 'medium' && smeOnly.startsWith('소기업'))));
       if (mismatch) add('bad', '기업 규모', restriction + ' · 우리 회사 ' + size);
       else if (p.size === 'midsize') add('warn', '기업 규모', '중견기업 참여 조건 원문 확인');
       else add('ok', '기업 규모', size + ' 일치');
@@ -820,11 +820,15 @@ function renderRfpDeepSection(bid) {
   if (ev.cutoff != null) pills.push({ cls: 'info', text: `협상적격 기술 ${ev.cutoff}% 이상` });
   if (ev.priceFloor80) pills.push({ cls: 'blue', text: '가격평가 80% 기준 확인' });
   if (ch.smeOnly) pills.push({ cls: 'warn', text: `${ch.smeOnly} 제한` });
-  if (ch.noLarge) pills.push({ cls: 'warn', text: '대기업 참여 제한' });
+  if (ch.noLarge) pills.push({ cls: 'warn', text: ch.noMid ? '대기업·중견기업 참여 제한' : '대기업 참여 제한' });
   if (ch.subcontract) pills.push({ cls: ch.subcontract === '불가' ? 'bad' : 'info', text: `하도급 ${ch.subcontract}` });
   if (ch.onsite) pills.push({ cls: 'warn', text: '상주 인력 요구 언급' });
   if (ch.warranty) pills.push({ cls: 'info', text: `하자보수 ${ch.warranty}` });
-  if (ch.jointLimit) pills.push({ cls: 'info', text: `공동수급 ${ch.jointLimit}` });
+  // 나라장터에 등록된 공동수급 여부가 먼저다. 문서와 다르면 단정하지 않는다.
+  const portal = bid.detail?.joint ? (/불허|불가/.test(bid.detail.joint) ? '불가' : '허용') : '';
+  if (portal === '불가' || (ch.jointLimit === '불가' && !portal)) pills.push({ cls: 'bad', text: '공동수급 불가' });
+  else if (ch.jointLimit === '불가') pills.push({ cls: 'warn', text: '공동수급 여부 원문 확인' });
+  else if (ch.jointLimit) pills.push({ cls: 'info', text: `공동수급 ${ch.jointLimit}` });
 
   // 제안 준비에 바로 쓰는 숫자(문서에서 찾은 것만)
   const pr = doc.prep || {};
