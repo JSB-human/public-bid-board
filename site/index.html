@@ -1606,7 +1606,7 @@
 <main class="wrap" id="view-companies" hidden></main>
 <main id="view-galaxy" hidden></main>
 
-<script type="module" src="viewer.js?v=20261221-stored"></script>
+<script type="module" src="viewer.js?v=20261222-unwrap"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
 <script type="module" src="strategy-ui.js?v=20261222-rate"></script>
 <script type="module" src="insights.js?v=20261222-fast"></script>
@@ -2080,7 +2080,9 @@ function detailHtml(x, now) {
   };
   const [bidD, bidAt, bidTone] = ddayOf(x._dl);
   const [regD, regAt, regTone] = ddayOf(x._regDeadline);
-  const rfpIdx = (d.files || []).findIndex((f) => (/제안\s*요청|과업|규격/.test(f.kind || '') || /제안\s*요청|과업\s*(지시|내용)|규격서/.test(f.name)) && /\.(pdf|hwpx?|zip)$/i.test(f.name));
+  // 제안요청서로 분류된 파일 > 이름이 제안요청서 > 과업지시서·규격서 순으로 고른다.
+  const rfpIdx = [(f) => /제안\s*요청/.test(f.kind || ''), (f) => /제안\s*요청/.test(f.name), (f) => /과업|규격/.test(f.kind || '') || /과업\s*(지시|내용)|규격서/.test(f.name)]
+    .map((t) => (d.files || []).findIndex((f) => t(f) && /\.(pdf|hwpx?|zip)$/i.test(f.name))).find((i) => i >= 0) ?? -1;
   const keyrow = `<div class="keyrow">
       <div class="kf kf-amt"><small>추정가격</small><b>${won(x.amount)}</b>${d.budget != null ? `<span>배정예산 ${eokS(d.budget)}</span>` : ''}</div>
       <div class="kf ${regTone}"><small>참가등록 마감</small><b>${regAt || '일시 미확인'}</b><span>${regAt ? regD : ''}</span></div>

@@ -63,6 +63,19 @@ export function unzip(buf) {
   return out.filter((e) => !e.name.endsWith('/'));
 }
 
+// 이름과 속이 다른 파일을 가려낸다. 나라장터 제안요청서 첨부는 이름이 .hwp 인데 ZIP 으로 한 번 싸여 오는 일이 있다.
+// → { ext: 진짜 형식, data: 꺼낸 내용 }. 문서가 여러 개 든 묶음이면 ext 는 'zip'.
+export async function unwrap(buf, ext, depth = 0) {
+  if (u32(buf, 0) === 0x46445025) return { ext: 'pdf', data: buf };
+  if (u32(buf, 0) === 0xe011cfd0) return { ext: 'hwp', data: buf };
+  if (u32(buf, 0) !== 0x04034b50) return { ext, data: buf };
+  const entries = unzip(buf);
+  if (entries.some((e) => /^Contents\/section\d+\.xml$/i.test(e.name))) return { ext: 'hwpx', data: buf };
+  const docs = entries.filter((e) => ['pdf', 'hwp', 'hwpx'].includes(extOf(e.name)));
+  if (docs.length === 1 && depth < 2) return unwrap(await docs[0].read(), extOf(docs[0].name), depth + 1);
+  return { ext: 'zip', data: buf };
+}
+
 // ---------- HWPX ----------
 function unescapeXml(s) {
   return s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');

@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { unzip, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
+import { unzip, unwrap, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
@@ -120,7 +120,9 @@ function chooseFiles(item) {
   const files = item.detail?.files || [];
   const zipped = files.find((f) => extOf(f.name) === 'zip' && (/제안|과업|규격/.test(f.name) || rfpFile(f)));
   const rfps = files.filter((f) => rfpFile(f) && readable(f.name) && extOf(f.name) !== 'zip');
-  const rfp = rfps.sort((a, b) => rank(a.name) - rank(b.name))[0] || null;
+  // 나라장터가 '제안요청서'로 분류한 것 > 이름이 제안요청서 > 과업지시서·규격서 > 그 밖
+  const kindRank = (f) => (/제안\s*요청/.test(f.kind || '') ? 0 : /제안\s*요청/.test(f.name) ? 1 : isRfp(f.name) ? 2 : 3);
+  const rfp = rfps.sort((a, b) => kindRank(a) - kindRank(b) || rank(a.name) - rank(b.name))[0] || null;
   const chosen = [pick(files.filter((f) => !rfpFile(f)), isNotice), rfp || zipped].filter(Boolean);
   // 공고문·제안요청서라는 이름이 없으면 읽을 수 있는 첫 파일
   if (!chosen.length) { const f = files.find((f) => readable(f.name)); if (f) chosen.push(f); }
@@ -137,27 +139,40 @@ async function download(url, file) {
 
 async function textOf(item, work) {
   const { files, zipped, chosen } = chooseFiles(item);
-  const parts = [];
+  const parts = [], errors = [];
+  let n = 0;
   for (const f of chosen) {
-    const local = path.join(work, `${item.id}-${parts.length}.${extOf(f.name)}`);
-    const buf = await download(f.url, local);
+    // 한 파일이 안 읽혀도 나머지(공고문 등)는 살린다.
+    try {
+    const local = path.join(work, `${item.id}-${n++}.${extOf(f.name)}`);
+    let buf = await download(f.url, local);
+    let ext = extOf(f.name);
+    if (ext !== 'zip') {
+      const u = await unwrap(new Uint8Array(buf), ext); // 이름은 .hwp 인데 ZIP 으로 싸인 파일
+      if (u.data.length !== buf.length) { buf = Buffer.from(u.data); await writeFile(local, buf); }
+      ext = u.ext;
+    }
     // 화면은 이름에 "제안/과업/규격" 이 있는지로 제안요청서를 알아본다. 이름에 없으면 앞에 붙인다.
     let name = rfpFile(f) && !/제안|과업|규격/.test(f.name) ? `[제안요청서] ${f.name}` : f.name, text = '';
-    if (extOf(f.name) === 'zip') {
+    if (ext === 'zip') {
       // 묶음 파일이면 안에서 제안요청서(없으면 첫 문서)를 꺼낸다.
       const inner = unzip(new Uint8Array(buf)).filter((e) => DOC_EXT.includes(extOf(e.name))).sort((a, b) => rank(a.name) - rank(b.name));
-      const e = inner.find((e) => isRfp(e.name)) || inner[0];
+      const e = inner.find((e) => isRfp(e.name)) || (extOf(f.name) === 'zip' ? inner[0] : null);
+      if (!e && extOf(f.name) !== 'zip') throw new Error(`묶음 안에 제안요청서가 없음 (${inner.map((x) => x.name).join(', ').slice(0, 80)})`);
       const data = e && (await e.read());
       if (!data) continue;
       name = f.name + ' › ' + e.name.split('/').pop();
       if (extOf(e.name) === 'pdf') await writeFile(local + '.pdf', data);
       text = await textFromBuffer(extOf(e.name), data, local + '.pdf');
     } else {
-      text = await textFromBuffer(extOf(f.name), buf, local);
+      text = await textFromBuffer(ext, buf, local);
     }
     parts.push(`\n<<<${isRfp(name) || rfpFile(f) || f === zipped ? 'RFP' : 'NOTICE'}:${name}>>>\n` + text);
+    } catch (e) { errors.push(`${f.name}: ${String(e.message).slice(0, 120)}`); }
   }
-  return { src: sourceKey(item), text: parts.join('\n'), files: parts.map((p) => p.match(/<<<[A-Z]+:(.*)>>>/)[1]), skipped: files.filter((f) => !readable(f.name)).map((f) => f.name) };
+  if (errors.length && !parts.length) throw new Error(errors.join(' / '));
+  if (errors.length) console.warn(`첨부 일부만 읽음 ${item.id}: ${errors.join(' / ')}`);
+  return { ...(errors.length ? { partial: true } : {}), src: sourceKey(item), text: parts.join('\n'), files: parts.map((p) => p.match(/<<<[A-Z]+:(.*)>>>/)[1]), skipped: files.filter((f) => !readable(f.name)).map((f) => f.name) };
 }
 
 // ---------- 글자에서 정보 뽑기 ----------
@@ -469,17 +484,22 @@ for (const item of data.items) {
   if (raw && (raw.v || 1) < TEXT_VERSION) raw = null;
   // 읽을 파일이 바뀌었으면(나중에 제안요청서가 붙은 경우 등) 다시 읽는다.
   if (raw && raw.src !== undefined && raw.src !== sourceKey(item)) raw = null;
+  // 일부만 읽힌 것은 세 번까지 다시 받아 본다.
+  const before = raw;
+  if (raw?.partial && (raw.tries || 1) < 3) raw = null;
   if (!raw && item.detail?.files?.length && !process.argv.includes('--cache-only')) {
     try {
-      raw = { v: TEXT_VERSION, ...(await textOf(item, work)) };
+      raw = { v: TEXT_VERSION, tries: (before?.tries || (before?.partial ? 1 : 0)) + 1, ...(await textOf(item, work)) };
       await writeFile(textFile, JSON.stringify(raw));
       downloaded++;
     } catch (e) {
       failed++;
       console.warn(`첨부 읽기 실패 ${item.id}: ${e.message}`);
-      continue;
+      if (!before?.partial) continue;
+      raw = before;
     }
   }
+  raw ??= before?.partial ? before : null;
   if (!raw) continue;
   const doc = raw.text.trim() ? parse(raw.text) : { scope: [], background: [], regionReq: [], direct: [], period: '' };
   doc.files = raw.files;

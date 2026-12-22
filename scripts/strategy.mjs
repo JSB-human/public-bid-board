@@ -668,7 +668,8 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = []) 
     }
 
     // 근거 높음/보통은 '비슷한 이력의 사업을 시험해 보니 2주 안에 맞은 비율'로 정한다.
-    const confidence = cycles.length >= 2 && a.hit14 >= 58 ? 'high' : cycles.length >= 2 && a.hit14 >= 45 ? 'medium' : 'low';
+    // 경계 바로 옆 묶음이 자료가 조금 늘 때마다 오르내리지 않게, 2주·한 달 적중을 함께 본다(2026-12-22: 67/91, 57/93, 48/79, 37/56).
+    const confidence = cycles.length < 2 ? 'low' : a.hit14 >= 52 && a.hit30 >= 85 ? 'high' : a.hit14 >= 42 && a.hit30 >= 68 ? 'medium' : 'low';
 
     // 예상 사업명: 연말(10~12월) 공고는 보통 다음 연도 사업이므로 사업연도를 자연스럽게 맞춘다.
     const expectedDate = fmtKstDate(expectedMs);

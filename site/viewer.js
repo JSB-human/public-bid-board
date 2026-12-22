@@ -1,6 +1,6 @@
 // 첨부파일 뷰어. 나라장터 파일을 브라우저에서 직접 받아(나라장터가 다른 사이트의 요청을 허용한다)
 // PDF 는 PDF.js 로 그리고, 한글(HWP·HWPX)은 글자를 꺼내 보여 준다. ZIP 은 안의 파일 목록을 보여 준다.
-import { unzip, hwpText, hwpxText, extOf } from './hwp.js';
+import { unzip, unwrap, hwpText, hwpxText, extOf } from './hwp.js?v=20261222-unwrap';
 
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174';
 const MAX_BYTES = 40 * 1024 * 1024;
@@ -177,7 +177,7 @@ async function show(file, dl, data) {
   lastFile = file;
   lastDl = dl;
   setHead(file, dl);
-  const ext = extOf(file.name);
+  let ext = extOf(file.name);
   if (!['pdf', 'hwp', 'hwpx', 'zip'].includes(ext)) {
     body(failed('이 형식은 미리 볼 수 없어요. 내려받아 확인하세요.', dl.href));
     return;
@@ -197,6 +197,9 @@ async function show(file, dl, data) {
   try {
     if (!data) data = await download(file.url, my);
     clearTimeout(early);
+    if (my !== token) return;
+    // 이름은 .hwp 인데 속은 ZIP·PDF 인 파일이 있다. 묶음 파일(.zip)은 목록을 그대로 보여 준다.
+    if (ext !== 'zip') ({ ext, data } = await unwrap(data, ext));
     if (my !== token) return;
     if (ext === 'pdf') await showPdf(data, my);
     else if (ext === 'hwp' || ext === 'hwpx') await showHwp(data, ext, my);
