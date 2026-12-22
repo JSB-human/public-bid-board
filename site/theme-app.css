@@ -360,3 +360,29 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
   .gx-tools > * { flex: none; }
   .gx-btn { height: 40px; }
 }
+
+/* 수주 가능성 어림 */
+.winc { display: grid; gap: 10px; padding: 16px; border-radius: 18px; background: var(--field); margin-bottom: 12px; }
+.winc-h { display: flex; align-items: center; gap: 14px; }
+.winc-h > div:last-child { display: grid; gap: 2px; min-width: 0; }
+.winc-h strong { font-size: 17px; }
+.winc-h span { font-size: 12px; color: var(--muted); }
+.winc-score { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 5px var(--wc, var(--faint)); }
+.winc-score b { font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+.winc-score small { font-size: 10px; color: var(--muted); margin-top: -10px; }
+.winc.good { --wc: var(--green); } .winc.good strong { color: var(--green); }
+.winc.mid { --wc: light-dark(#e08a00, #ffc857); } .winc.mid strong { color: var(--orange); }
+.winc.low { --wc: var(--red); } .winc.low strong { color: var(--red); }
+.winc-f { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; color: var(--sub); }
+.winc-f li { display: flex; gap: 8px; align-items: baseline; }
+.winc-f li b { flex: none; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.winc-f li.up b { color: var(--green); } .winc-f li.down b { color: var(--red); } .winc-f li.stop b { color: var(--red); }
+.winc-note { margin: 0; font-size: 12px; color: var(--faint); }
+
+/* 발주 예측 · 사전규격 공개 */
+.fc-spec { color: var(--blue-text) !important; font-weight: 700; }
+.fc-spec-box { display: grid; gap: 4px; margin: 0 0 16px; padding: 16px 18px; border-radius: 16px; background: var(--blue-weak); border: 1px solid color-mix(in srgb, var(--blue) 25%, transparent); }
+.fc-spec-box .fc-posted-k { color: var(--blue-text); }
+.fc-spec-box b { font-size: 16px; line-height: 1.4; }
+.fc-spec-box small { color: var(--muted); font-size: 13px; }
+.fc-spec-tip { font-size: 13px; color: var(--sub); margin-top: 2px; }

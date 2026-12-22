@@ -61,6 +61,14 @@ assert.equal(pred.acc.bucket, 'tight');
 assert.ok(pred.rangeFrom < pred.expectedDate && pred.expectedDate < pred.rangeTo);
 assert.equal(pred.trend, 2); // 4.2억 → 4.3억
 assert.ok(fc.accuracy.all.n > 0);
+// 4-0. 사전규격이 뜨면 '곧 공고'(prespec)로 이어 붙고 '늦어지는 중'은 아니다
+const fcSpec = buildForecast(bids, resultsForForecast, Date.parse('2026-12-18T09:00:00+09:00'), [
+  { no: 'S-1', title: '2027년 도시계획정보시스템 유지관리 용역', org: '예측시', openedAt: '2026-12-10 10:00', closeAt: '2026-12-15 18:00' },
+  { no: 'S-2', title: '전혀 다른 사업', org: '예측시', openedAt: '2026-12-10 10:00' },
+]);
+const predSpec = fcSpec.items.find((x) => x.org === '예측시');
+assert.equal(predSpec.prespec?.no, 'S-1');
+assert.equal(predSpec.late, false);
 
 // 4-1. 예상 사업명: 앞의 연도·연도 범위를 떼고 예상 연도를 붙인다
 assert.equal(predictTitle('2026년-2027년 홈페이지 유지보수', 2027), '2027년 홈페이지 유지보수');

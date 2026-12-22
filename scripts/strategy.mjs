@@ -490,8 +490,15 @@ export function backtestForecast(cycleLists) {
   return out;
 }
 
-export function buildForecast(bids, results, nowMs = Date.now()) {
+export function buildForecast(bids, results, nowMs = Date.now(), prespecs = []) {
   const leads = postingLeads(bids);
+  // 사전규격: 기관별로 묶어 두고, 아직 공고가 안 뜬 예측과 이름이 비슷하면 '곧 공고'로 표시한다.
+  const specByOrg = new Map();
+  for (const x of prespecs) {
+    const at = Date.parse(String(x.openedAt || '').replace(' ', 'T') + '+09:00');
+    if (Number.isFinite(at) && at < nowMs - 120 * DAY) continue;
+    for (const o of new Set([x.org, x.orderOrg].filter(Boolean))) (specByOrg.get(o) || specByOrg.set(o, []).get(o)).push(x);
+  }
   // 현재 진행 중(마감 전) 공고 목록 — 이미 뜬 사업은 예측에서 제외한다.
   const openByOrg = new Map();
   for (const b of bids) {
@@ -574,6 +581,10 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
       .map((b) => ({ b, sim: titleSim(b.title, latestSample.title) }))
       .filter((x) => x.sim >= 0.65 && !g.rows.some((row) => row.r.id === x.b.id))
       .sort((a, c) => c.sim - a.sim)[0]?.b;
+    const spec = postedBid ? null : (specByOrg.get(g.org) || [])
+      .map((x) => ({ x, sim: titleSim(x.title, latestSample.title) }))
+      .filter((m) => m.sim >= 0.55)
+      .sort((a, c) => c.sim - a.sim)[0]?.x;
 
     // 사이클별 대표(낙찰 우선) 기록 정리
     const history = cycles.map((c) => {
@@ -638,7 +649,8 @@ export function buildForecast(bids, results, nowMs = Date.now()) {
       rangeTo: fmtKstDate(expectedMs + win * DAY),
       lead,
       daysUntil,
-      late: !postedBid && daysUntil < -win,
+      late: !postedBid && !spec && daysUntil < -win,
+      ...(spec ? { prespec: { no: spec.no, title: spec.title, openedAt: spec.openedAt, closeAt: spec.closeAt, budget: spec.budget || null } } : {}),
       acc: { bucket, hit14: a.hit14, hit30: a.hit30, p50: a.p50, n: a.n },
       spreadDays: Math.round(spread),
       confidence,
@@ -763,7 +775,8 @@ async function main() {
   ]);
 
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
-  const forecast = buildForecast(bids.items || [], results.items || []);
+  const prespec = await read('prespec.json').catch(() => ({ items: [] }));
+  const forecast = buildForecast(bids.items || [], results.items || [], Date.now(), prespec.items || []);
   const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []));
   attachAnnual(strategy, forecast);
 

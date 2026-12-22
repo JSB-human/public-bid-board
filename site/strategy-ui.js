@@ -118,7 +118,7 @@ window.addEventListener('storage', event => {
 async function fetchJson(key, path) {
   if (store[key]) return store[key];
   store.errors.delete(key);
-  store.pending[key] ??= fetch(path, { cache: 'no-store' })
+  store.pending[key] ??= fetch(path, { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((data) => {
       store[key] = data;
@@ -156,7 +156,12 @@ function ensureOpenData() {
     if (changed) saveStorage(SAVED_KEY, store.saved);
   }
   fetchJson('strategy', 'data/strategy.json');
-  fetchJson('companyIndex', 'data/company-index.json');
+  // 업체 색인(1.8MB)은 회사 정보 칩·추천·검색에만 쓰여서, 내 회사를 고른 게 아니면 화면이 한가할 때 받는다.
+  const loadIndex = () => fetchJson('companyIndex', 'data/company-index.json');
+  if (store.companyIndex || store.pending.companyIndex) return;
+  if (store.profile.bizno) loadIndex();
+  else if (window.requestIdleCallback) requestIdleCallback(loadIndex, { timeout: 2500 });
+  else setTimeout(loadIndex, 1200);
 }
 
 // ---------- 우리 회사 프로필 · 적합도 판정 ----------
@@ -522,10 +527,76 @@ function renderRowBadges(bid) {
     const message = fit.issue.tone === 'info' ? '관심 조건 외' : fit.issue.label + ' 확인';
     out.push(`<span class="flag ${fit.status === 'no' ? 'bad' : 'fit-check'}">${escH(message)}</span>`);
   }
+  const wc = winChance(bid);
+  if (wc && wc.tone === 'good' && wc.label === '해볼 만함') out.push(`<span class="flag fit-ok" title="수주 가능성 어림 ${wc.score}점">해볼 만함 ${wc.score}</span>`);
   const inc = store.strategy?.byBid?.[bid.id]?.incumbent;
   if (inc?.type === 'prev') out.push(`<span class="flag inc" title="유사 사업 수주사 ${escH(inc.name)}">유사 수주 ${escH(shortCo(inc.name))}</span>`);
   if (bid.doc?.eval?.briefingMandatory && fit.issue?.label !== '설명회') out.push('<span class="flag bad">설명회 확인</span>');
   return out.join('');
+}
+
+// ---------- 수주 가능성 점수 ----------
+// 참가 자격(evaluateFit)과 별개로, 모아 둔 이력으로 '해볼 만한가'를 0~100점으로 어림한다.
+// 점수마다 근거(+/−)를 함께 돌려줘서 화면에서 왜 그런지 보여 준다. 회사를 고르지 않으면 우리 회사 항목은 빼고 계산한다.
+function winChance(bid) {
+  const st = store.strategy?.byBid?.[bid.id];
+  if (!st) return null;
+  const end = bid._bidDeadline ?? window.parseDeadline?.(bid.deadline);
+  if (end != null && end < Date.now()) return null; // 마감된 공고는 어림하지 않는다
+  const p = store.profile;
+  const me = p.bizno ? store.coByBiz?.get(p.bizno) : null;
+  const f = [];
+  const add = (pts, text) => f.push({ pts, text });
+  const inc = st.incumbent, an = st.annual, pr = st.pricing;
+  const streak = an?.incumbent?.streak || (inc?.type === 'prev' ? 1 : 0);
+  const iAmInc = me && inc?.bizno === me.b;
+  const method = `${bid.method || ''} ${bid.detail?.award || ''}`;
+  const sole = /수의/.test(method);
+
+  if (iAmInc) add(30, '직전 유사 사업을 우리 회사가 수행');
+  else if (inc?.type === 'prev') {
+    add(-Math.min(30, 10 * streak + 5), streak >= 2 ? `${shortCo(inc.name)}가 ${streak}년 연속 수주` : `직전 수행사 ${shortCo(inc.name)} 있음`);
+    if (inc.prevParticipants === 1) add(-10, '지난번 1곳만 응찰(사실상 단독)');
+  } else if (!inc) add(10, '같은 사업을 따낸 업체가 아직 없음');
+  if (sole && !iAmInc) add(-15, '수의계약 · 보통 이미 정해진 업체와 계약');
+
+  const avgP = pr?.avgParticipants;
+  if (avgP != null) {
+    if (avgP <= 2) add(8, `참여 업체가 적음(평균 ${avgP}곳)`);
+    else if (avgP >= 6) add(-10, `경쟁이 많음(평균 ${avgP}곳)`);
+  }
+  if (pr?.failRate >= 40) add(5, `유찰이 잦음(${Math.round(pr.failRate)}%) · 재공고 기회`);
+  const strong = (st.rivals || []).filter((r) => r.orgWins >= 3 && r.bizno !== me?.b).length;
+  if (strong >= 2) add(-5, `이 기관에서 3번 넘게 따낸 업체 ${strong}곳`);
+
+  if (me) {
+    if ((me.o || []).includes(bid.org)) add(15, '이 기관에서 수주한 적 있음');
+    const kind = window.kindOf?.(bid);
+    if (kind && (me.k || []).includes(kind)) add(5, '같은 분야 수주 실적 있음');
+    if (me.w >= 10) add(5, `누적 수주 ${me.w}건`);
+    else if (!me.w) add(-5, '조달 수주 이력 없음');
+  }
+
+  const fit = evaluateFit(bid);
+  let score = Math.round(50 + f.reduce((a, x) => a + x.pts, 0));
+  if (fit.active && fit.status === 'no') { score = Math.min(score, 5); f.unshift({ pts: 0, text: `참가 자격 문제: ${fit.issue?.text || ''}` }); }
+  score = Math.max(3, Math.min(95, score));
+  const tone = score >= 65 ? 'good' : score >= 40 ? 'mid' : 'low';
+  const label = fit.active && fit.status === 'no' ? '참가 어려움' : tone === 'good' ? '해볼 만함' : tone === 'mid' ? '경쟁 보통' : '어려움';
+  return { score, tone, label, factors: f, mine: !!me };
+}
+
+function winChanceHtml(bid) {
+  const w = winChance(bid);
+  if (!w) return '';
+  const fx = w.factors.filter((x) => x.pts || x.text.startsWith('참가'))
+    .sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts))
+    .map((x) => `<li class="${x.pts > 0 ? 'up' : x.pts < 0 ? 'down' : 'stop'}"><b>${x.pts > 0 ? '+' + x.pts : x.pts < 0 ? x.pts : '!'}</b>${escH(x.text)}</li>`).join('');
+  return `<div class="winc ${w.tone}">
+    <div class="winc-h"><div class="winc-score"><b>${w.score}</b><small>/100</small></div><div><strong>${escH(w.label)}</strong><span>수주 가능성 어림 · ${w.mine ? '우리 회사 이력 포함' : "'내 회사'를 고르면 우리 회사 이력도 반영해요"}</span></div></div>
+    ${fx ? `<ul class="winc-f">${fx}</ul>` : ''}
+    <p class="winc-note">모아 둔 개찰·수주 이력으로 어림한 참고 점수예요. 기술 평가·가격은 반영하지 않아요.</p>
+  </div>`;
 }
 
 // ---------- 공고별 관심 저장과 검토 단계 ----------
@@ -602,6 +673,8 @@ function renderStrategySection(bid) {
   if (!st) return '<h3 class="psec">과거 입찰 분석</h3><div class="note">이 공고의 분석 자료가 아직 없습니다.</div>';
 
   const blocks = [];
+  const wcHtml = winChanceHtml(bid);
+  if (wcHtml) blocks.push(wcHtml);
 
   // 해마다 나오는 사업이면 지난 해들의 낙찰 흐름을 맨 위에 한눈에 보여 준다.
   if (st.annual?.history?.length >= 2) {
@@ -1059,6 +1132,7 @@ async function renderForecastView() {
                 <div class="filter-fields board-primary-filters">
                   <label>예상 시기 <select id="fcWindow">
                     <option value="">전체 시기</option>
+                    <option value="spec">사전규격 뜬 것 · 곧 공고</option>
                     <option value="posted">공고 뜬 것</option>
                     <option value="past">예상일 지남 · 아직 공고 전</option>
                     <option value="30">30일 이내</option>
@@ -1157,14 +1231,16 @@ function drawForecast() {
     ['예측 공고', `${window.countText(all.length)}<small>건</small>`],
     ['예측대로 공고 뜸', `${window.countText(gaps.length)}<small>건${avgGap != null ? ` · 보통 ±${avgGap}일` : ''}</small>`],
     ['반복 근거 높음', `${window.countText(highN)}<small>건</small>`],
+    ['사전규격 공개', `${window.countText(all.filter((x) => x.prespec && !x.posted).length)}<small>건</small>`],
     ['늦어지는 중', `${window.countText(all.filter((x) => x.late).length)}<small>건</small>`],
   ].map(([k, v, cls = '']) => `<div class="stat ${cls}" role="presentation"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('') + monthStripHtml(all);
 
   const rows = all.filter((x) => {
     if (win === 'posted' && !x.posted) return false;
+    if (win === 'spec' && !x.prespec) return false;
     if (win === 'past' && (x.daysUntil >= 0 || x.posted)) return false;
     // 시기 필터는 '아직 안 뜬 것'을 고르는 용도라 이미 공고된 것은 '공고 뜬 것'에서만 보여 준다.
-    if (Number(win) && (x.posted || x.daysUntil < 0 || x.daysUntil > Number(win))) return false;
+    if (Number(win) && (x.posted || (!x.prespec && (x.daysUntil < 0 || x.daysUntil > Number(win))))) return false;
     if (kind && x.kind !== kind) return false;
     if (highOnly && x.confidence !== 'high') return false;
     if (conf === 'high' && x.confidence !== 'high') return false;
@@ -1196,7 +1272,7 @@ function drawForecast() {
 
   const active = !!(q || win || kind || moreN || highOnly);
   $('fcCount').hidden = !active;
-  const period = win === 'posted' ? '실제 공고가 뜬 예측' : win === 'past' ? '예상일 지남 · 아직 공고 전' : win ? `${win}일 이내 예상` : '';
+  const period = win === 'spec' ? '사전규격이 공개된 예측' : win === 'posted' ? '실제 공고가 뜬 예측' : win === 'past' ? '예상일 지남 · 아직 공고 전' : win ? `${win}일 이내 예상` : '';
   $('fcCount').innerHTML = `<span>${period}</span>${active ? '<button class="chip" id="fcReset">조건 초기화</button>' : ''}`;
 
   const W = !!window.wide?.();
@@ -1264,6 +1340,7 @@ function forecastWhen(x) {
   const diff = y * 12 + (m - 1) - nowIdx;
   const month = `${m}월`;
   if (x.posted) return { month, rel: '공고 떴어요', long: `공고 떴어요${x.posted.postedAt ? ` · ${fmtMd(x.posted.postedAt)} 게시` : ''}` };
+  if (x.prespec) return { month, rel: '사전규격 공개', long: `사전규격이 ${x.prespec.openedAt ? fmtMd(x.prespec.openedAt) + '에 ' : ''}공개됐어요 · 곧 공고` };
   if (x.late) return { month, rel: '늦어지는 중', long: '예상 범위를 지났는데 아직 공고 전이에요' };
   if (x.daysUntil < 0) return { month, rel: '곧 나올 듯', long: '예상일이 지났지만 아직 오차 범위 안이에요' };
   if (diff <= 0) return { month, rel: '이번 달', long: '이번 달 중 공고 예상' };
@@ -1274,12 +1351,13 @@ function forecastWhen(x) {
 function forecastRowHtml(x, W) {
   const on = W ? fsState.sel === x.id : fsState.open.has(x.id);
   const fw = forecastWhen(x);
-  const when = x.posted ? `<b>${fw.month}</b><small class="fc-posted">공고 뜸</small>` : `<b>${fw.month}</b><small>${fw.rel}</small>`;
+  const when = x.prespec && !x.posted ? `<b>${fw.month}</b><small class="fc-spec">곧 공고</small>` : x.posted ? `<b>${fw.month}</b><small class="fc-posted">공고 뜸</small>` : `<b>${fw.month}</b><small>${fw.rel}</small>`;
   const whenCls = ''; // 예측은 마감이 아니므로 급함(빨강·주황) 색을 쓰지 않는다
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
     `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}" title="이력이 비슷한 사업을 지난 자료로 시험해 2주 안에 맞힌 비율">${x.cycles}회 반복 · 적중 ${x.acc?.hit14 ?? '-'}%</span>`,
     x.late ? '<span class="flag warn">늦어지는 중</span>' : '',
+    x.prespec ? '<span class="flag fit-ok">사전규격 공개</span>' : '',
     x.trend != null && Math.abs(x.trend) >= 5 ? `<span class="flag">${x.trend > 0 ? '규모 +' : '규모 '}${x.trend}%</span>` : '',
     x.incumbent ? `<span class="flag inc">${escH(shortCo(x.incumbent.name))}${x.incumbent.streak >= 2 ? ` ${x.incumbent.streak}회 수주` : ''}</span>` : '',
   ].filter(Boolean).join('');
@@ -1328,6 +1406,12 @@ function showForecastPane(cur) {
 function forecastDetailHtml(x) {
   const dueText = forecastWhen(x).long;
   const gap = postedGap(x);
+  const specBox = x.prespec && !x.posted ? `<div class="fc-spec-box">
+      <span class="fc-posted-k">사전규격이 공개됐어요 · 보통 몇 주 안에 본 공고</span>
+      <b>${escH(x.prespec.title)}</b>
+      <small>${[x.prespec.openedAt && `${fmtMd(x.prespec.openedAt)} 공개`, x.prespec.closeAt && `의견 마감 ${fmtMd(x.prespec.closeAt)}`, x.prespec.budget && `배정예산 ${eokF(x.prespec.budget)}`, x.prespec.no && `등록번호 ${x.prespec.no}`].filter(Boolean).map(escH).join(' · ')}</small>
+      <span class="fc-spec-tip">규격서에 의견을 내면 요구사항에 반영될 수 있어요. 나라장터 '사전규격'에서 등록번호로 찾을 수 있어요.</span>
+    </div>` : '';
   const postedBox = x.posted ? `<a class="fc-posted-box" href="#?bid=${encodeURIComponent(x.posted.id)}">
       <span class="fc-posted-k">예측했던 공고가 실제로 올라왔어요${gap != null ? ` · ${gap === 0 ? '예상일 그대로' : `예상보다 ${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`}` : ''}</span>
       <b>${escH(x.posted.title)}</b>
@@ -1344,7 +1428,7 @@ function forecastDetailHtml(x) {
       <span class="ha">${eokF(h.amount)}</span>
     </a>`).join('');
   return `<div class="detail">
-    ${postedBox}
+    ${postedBox}${specBox}
     <div class="keyrow">
       <div class="kf kf-amt"><small>예상 공고일</small><b>${escH(mdKo(x.expectedDate))}쯤</b><span>${escH(dueText)}</span></div>
       <div class="kf"><small>공고될 만한 범위</small><b>${x.rangeFrom ? `${escH(fmtMd(x.rangeFrom))} ~ ${escH(fmtMd(x.rangeTo))}` : '-'}</b><span>${x.expectedOpen ? `개찰은 보통 ${x.lead}일 뒤(${escH(fmtMd(x.expectedOpen))}쯤)` : ''}</span></div>
@@ -1383,7 +1467,7 @@ async function openFeedsDialog() {
   feedDlg.innerHTML = '<div class="feed-body"><div class="v-spin"></div></div>';
   feedDlg.showModal();
   let idx = null;
-  try { idx = await (await fetch('feeds/index.json', { cache: 'no-store' })).json(); } catch {}
+  try { idx = await (await fetch('feeds/index.json', { cache: 'no-cache' })).json(); } catch {}
   if (!idx?.feeds?.length) {
     feedDlg.innerHTML = '<div class="feed-body"><h2>새 공고 받아보기</h2><p>구독 주소를 아직 만들지 못했어요. 잠시 뒤 다시 열어 주세요.</p><button type="button" class="pm-btn" data-feed-close>닫기</button></div>';
     return;
@@ -1468,6 +1552,7 @@ window.BidStrategy = {
   renderSaveBar,
   renderFitBanner,
   renderStrategySection,
+  winChance,
   renderRfpDeepSection,
   renderForecastView,
   exportCsv,
@@ -1476,4 +1561,8 @@ window.BidStrategy = {
 };
 
 updateHeaderProfileBtn();
-if (!$('view-open')?.hidden) ensureOpenData();
+// 첫 화면은 공고 목록(bids.json)이 먼저 다 받아지게 하고, 분석 자료는 그 뒤에 받는다(휴대폰에서 서로 대역을 나눠 쓰지 않게).
+if (!$('view-open')?.hidden) {
+  if (window.state?.loaded) ensureOpenData();
+  else window.addEventListener('bids:ready', ensureOpenData, { once: true });
+}

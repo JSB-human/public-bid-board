@@ -8,7 +8,7 @@
 
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ROOT, config, API, apiKey as key, kstStamp, callApi as call, wanted, regionOk, regionsOf, normalizeNotice as normalize, saveUsage } from './lib.mjs';
+import { ROOT, config, API, apiKey as key, kstStamp, callApi as call, wanted, regionOk, regionsOf, normalizeNotice as normalize, saveUsage, industryCodes } from './lib.mjs';
 
 const OUT = path.join(ROOT, 'site', 'data', 'bids.json');
 const REGION_CACHE = path.join(ROOT, 'site', 'data', 'regions.json');
@@ -26,16 +26,17 @@ const end = new Date();
 // API 조회기간 한도는 7일인데 꼭 7일을 채우면 "입력범위값 초과"가 나서 6일까지만 본다.
 const begin = new Date(end.getTime() - Math.min(config.lookbackDays || 6, 6) * 86400 * 1000);
 const range = { inqryDiv: '1', inqryBgnDt: kstStamp(begin), inqryEndDt: kstStamp(end) };
-// config.industryCode 를 채우면 그 업종으로 제한된 공고만 받는다. 예: "1468" = 소프트웨어사업자(컴퓨터관련서비스사업)
-if (config.industryCode) range.indstrytyCd = String(config.industryCode);
+// config.industryCodes 의 업종으로 제한된 공고만 받는다. 예: "1468" = 소프트웨어사업자(컴퓨터관련서비스사업)
+const CODES = industryCodes();
 
 const fetched = new Map();
 let checkedShape = false;
-for (const keyword of key ? config.keywords : []) {
+for (const code of CODES.length ? CODES : ['']) for (const keyword of key ? config.keywords : []) {
   let page = 1;
   let count = 0;
+  const byCode = code ? { indstrytyCd: code } : {};
   while (true) {
-    const { items, total } = await callApi({ ...range, bidNtceNm: keyword, numOfRows: String(ROWS), pageNo: String(page) });
+    const { items, total } = await callApi({ ...range, ...byCode, bidNtceNm: keyword, numOfRows: String(ROWS), pageNo: String(page) });
     if (!checkedShape && items.length) {
       if (!items[0].bidNtceNo || !items[0].bidNtceNm) {
         console.error('응답 필드가 예상과 다릅니다. 실제 필드:', Object.keys(items[0]).join(', '));
@@ -58,7 +59,7 @@ for (const keyword of key ? config.keywords : []) {
     if (page * ROWS >= total || !items.length) break;
     page++;
   }
-  console.log(`${keyword}: ${count}건`);
+  if (count) console.log(`${code ? code + ' · ' : ''}${keyword}: ${count}건`);
 }
 
 // 기존 데이터와 합친다. 새로 받은 것이 우선.

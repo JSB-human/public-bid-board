@@ -1482,7 +1482,7 @@
 <link rel="stylesheet" href="criteria.css?v=20261218-review">
 <link rel="stylesheet" href="result-evidence.css?v=20261218-review">
 <link rel="stylesheet" href="company-performance.css?v=20261221-ux">
-<link rel="stylesheet" href="theme-app.css?v=20261222-a12">
+<link rel="stylesheet" href="theme-app.css?v=20261222-a13">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
   try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
@@ -1536,7 +1536,7 @@
                 <label>참가 지역 제한 <select id="openRegion"><option value="">전체 지역</option></select></label>
                 <label>참가등록 마감 <select id="openRegistration"><option value="">전체</option><option value="soon">3일 이내</option><option value="upcoming">마감 전</option><option value="past">마감 지남</option><option value="unknown">일시 정보 없음</option></select></label>
                 <label>추정가격 <select id="openMin"><option value="">전체 금액</option><option value="100000000">1억 이상</option><option value="300000000">3억 이상</option></select></label>
-                <label>정렬 <select id="openSort"><option value="deadline">입찰 마감 빠른 순</option><option value="registration">참가등록 마감 빠른 순</option><option value="amount">금액 높은 순</option></select></label>
+                <label>정렬 <select id="openSort"><option value="deadline">입찰 마감 빠른 순</option><option value="registration">참가등록 마감 빠른 순</option><option value="amount">금액 높은 순</option><option value="chance">수주 가능성 높은 순</option></select></label>
               </div>
             </details>
             <button type="button" class="quick-pill" id="openFitOnly" aria-pressed="false" hidden>입력 조건 일치</button>
@@ -1608,8 +1608,8 @@
 
 <script type="module" src="viewer.js?v=20261221-stored"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261222-all"></script>
-<script type="module" src="insights.js?v=20261222-chg"></script>
+<script type="module" src="strategy-ui.js?v=20261222-win"></script>
+<script type="module" src="insights.js?v=20261222-fast"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
@@ -1750,7 +1750,7 @@ function renderStats(open, now) {
 
 function loadOrgHistory() {
   if (pastRequest || past || !state.items.length || $('view-open').hidden) return;
-  pastRequest = fetch('data/org-history.json', { cache: 'no-store' })
+  pastRequest = fetch('data/org-history.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((entries) => {
       past = new Map(entries);
@@ -1817,8 +1817,10 @@ function render() {
     return t != null && t >= now && dayKey(t) === state.day;
   }) : matched;
   renderStats(state.day ? rows : upcoming, now);
+  const chanceMemo = new Map();
+  const chance = (x) => { if (!chanceMemo.has(x.id)) chanceMemo.set(x.id, window.BidStrategy?.winChance?.(x)?.score ?? null); return chanceMemo.get(x.id); };
   rows.sort((a, b) => {
-    const [av, bv, dir] = sort === 'amount' ? [a.amount, b.amount, -1]
+    const [av, bv, dir] = sort === 'chance' ? [chance(a), chance(b), -1] : sort === 'amount' ? [a.amount, b.amount, -1]
       : sort === 'registration' ? [a._regDeadline, b._regDeadline, 1] : [a._bidDeadline, b._bidDeadline, 1];
     if (av == null && bv == null) return 0;
     if (av == null) return 1;
@@ -2329,7 +2331,7 @@ function refreshDeadlines() {
 setInterval(refreshDeadlines, 30000);
 document.addEventListener('visibilitychange', refreshDeadlines);
 
-fetch('data/bids.json', { cache: 'no-store' })
+fetch('data/bids.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then((data) => {
     // 입찰 마감 시각이 비어 있는 공고는 개찰 시각을 대신 쓴다.

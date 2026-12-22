@@ -50,7 +50,7 @@ bindSearchLibrary($('openLibrary'), {
 // ---------- 공용 ----------
 async function load(name) {
   if (data[name]) return data[name];
-  pending[name] ??= fetch(`data/${name}.json`, { cache: 'no-store' })
+  pending[name] ??= fetch(`data/${name}.json`, { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((payload) => {
       if (name === 'companies') {

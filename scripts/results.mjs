@@ -8,7 +8,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { ROOT, config, API, apiKey, kstStamp, parseKst, num, stats, callApi, wanted, regionOk, regionsOf, normalizeNotice } from './lib.mjs';
+import { ROOT, config, API, apiKey, kstStamp, parseKst, num, stats, callApi, wanted, regionOk, regionsOf, normalizeNotice, isDailyQuota, industryCodes } from './lib.mjs';
 
 const OUT = path.join(ROOT, 'site', 'data', 'results.json');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
@@ -66,7 +66,7 @@ state.pending ||= {};
 for (const [id, v] of Object.entries(state.pending)) add(id, v);
 // 하루 호출 한도를 넘으면 이번 실행의 조회를 멈춘다
 let quotaHit = false;
-const isQuota = (m) => /요청제한|LIMITED_NUMBER|오류 22/.test(m);
+const isQuota = isDailyQuota; // 초당 제한(23)은 lib 에서 쉬었다 다시 부른다
 
 async function fetchResultRows(operation, params) {
   const items = [];
@@ -173,12 +173,22 @@ const BACKFILL_BUDGET = config.backfillCallsPerRun ?? 600;
 let scanned = 0;
 // 한 기간의 개찰 결과를 업종으로만 걸러 한 번에 받고, 키워드는 여기서 맞춘다(키워드마다 부르면 호출이 14배).
 const kwMatch = (title) => config.keywords.find((k) => String(title || '').toLowerCase().includes(k.toLowerCase()));
-async function scanWindow(b, e) {
+const CODES = industryCodes();
+async function scanWindow(b, e, codes = CODES) {
+  let rows = 0;
+  for (const code of codes.length ? codes : ['']) {
+    const r = await scanWindowCode(b, e, code);
+    if (r === null) return null;
+    rows += r;
+  }
+  return rows;
+}
+async function scanWindowCode(b, e, code) {
   let rows = 0;
   for (let page = 1; ; page++) {
     if (!budgetLeft() || quotaHit) return null;
     const params = { inqryDiv: '1', inqryBgnDt: kstStamp(new Date(b)), inqryEndDt: kstStamp(new Date(e)), numOfRows: '100', pageNo: String(page) };
-    if (config.industryCode) params.indstrytyCd = String(config.industryCode);
+    if (code) params.indstrytyCd = code;
     let r;
     try { r = await callApi(API.scsbid, 'getOpengResultListInfoServcPPSSrch', params); } catch (err) { console.warn('개찰 목록 실패:', err.message); if (isQuota(err.message)) { quotaHit = true; return null; } return null; }
     rows += r.items.length;
@@ -194,7 +204,7 @@ async function scanWindow(b, e) {
   for (let page = 1; ; page++) {
     if (!budgetLeft() || quotaHit) break;
     const params = { inqryDiv: '1', inqryBgnDt: kstStamp(new Date(b)), inqryEndDt: kstStamp(new Date(e)), numOfRows: '100', pageNo: String(page) };
-    if (config.industryCode) params.indstrytyCd = String(config.industryCode);
+    if (code) params.indstrytyCd = code;
     let r;
     try { r = await callApi(API.scsbid, 'getScsbidListSttusServcPPSSrch', params); } catch (err) { if (isQuota(err.message)) quotaHit = true; break; }
     for (const w of r.items) if (candidates.has(w.bidNtceNo) && w.bidwinnrNm) add(w.bidNtceNo, { win: { name: w.bidwinnrNm.trim(), bizno: (w.bidwinnrBizno || '').replace(/D/g, ''), ceo: (w.bidwinnrCeoNm || '').trim(), amount: num(w.sucsfbidAmt), rate: num(w.sucsfbidRate), date: w.fnlSucsfDate || null } });
@@ -223,6 +233,22 @@ while (state.backfilledFrom > target && stats.calls < backfillLimit && budgetLef
   if (emptyRun >= 10) { state.dataStart = b; console.log('이보다 오래된 개찰 결과는 API 에 없어 보여 거슬러 가기를 멈춥니다:', new Date(b).toISOString().slice(0, 10)); break; }
 }
 state.emptyRun = emptyRun;
+// 나중에 더한 업종은 따로 거슬러 간다(처음 업종은 이미 끝까지 훑었으니 같은 기간을 다시 부르지 않는다).
+state.codeBackfill ??= {};
+const firstCode = String(config.industryCode || CODES[0] || '');
+for (const code of CODES.filter((c) => c !== firstCode)) {
+  let from = state.codeBackfill[code] ?? state.scannedTo ?? now;
+  const goal = Math.max(now - BACKFILL_DAYS * DAY, state.dataStart || 0);
+  const limit = stats.calls + Math.floor(BACKFILL_BUDGET / 2);
+  let windows = 0;
+  while (from > goal && stats.calls < limit && budgetLeft()) {
+    const b = Math.max(goal, from - 6 * DAY);
+    if ((await scanWindow(b, from, [code])) === null) break;
+    from = b; windows++;
+  }
+  state.codeBackfill[code] = from;
+  if (windows) console.log(`업종 ${code} 과거 훑기: ${new Date(from).toISOString().slice(0, 10)}까지`);
+}
 console.log(`과거 훑기: ${new Date(state.backfilledFrom).toISOString().slice(0, 10)}까지 (목표 ${new Date(target).toISOString().slice(0, 10)})`);
 console.log(`개찰 목록 훑기: ${scanned}줄, 후보 ${candidates.size}건 (호출 ${stats.calls})`);
 
@@ -310,7 +336,7 @@ async function processOne(id, c) {
     console.warn(`결과 조회 실패 ${id}: ${e.message}`);
     // 하루 한도를 넘겼으면 남은 공고도 모두 실패하니 여기서 멈추고 다음 실행에 잇는다
     if (isQuota(e.message)) { quotaHit = true; stop = true; return; }
-    if (/등록되지 않은|게이트웨이/.test(e.message)) stop = true;
+    if (/등록되지 않은|게이트웨이/.test(e.message) && !/초당|오류 23/.test(e.message)) stop = true;
   }
 }
 const queue = [...order];

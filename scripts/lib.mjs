@@ -12,6 +12,7 @@ export const API = {
   cntrct: 'https://apis.data.go.kr/1230000/ao/CntrctInfoService', // 계약
   usr: 'https://apis.data.go.kr/1230000/ao/UsrInfoService02', // 조달업체 정보
   nps: 'https://apis.data.go.kr/B552015/NpsBplcInfoInqireServiceV2', // 국민연금 가입 사업장
+  prespec: 'https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService', // 사전규격(공고 전 규격 공개)
 };
 
 // 포털은 인코딩된 키와 디코딩된 키를 둘 다 준다. 인코딩된 키면 풀어서 쓴다.
@@ -38,8 +39,8 @@ export const stats = { calls: 0 };
 // 하루 한도(한국시간 자정 초기화). 입찰공고·낙찰·계약은 2026-11-20 운영계정(하루 10만 회)으로 신청했다.
 // 승인 전에 한도를 넘으면 포털이 "요청제한" 오류를 내고, 그날은 그 API 를 멈춘다(아래 callApi).
 // 조달업체·국민연금은 개발계정 10,000회. 바뀌면 config.dailyLimits 로 덮는다.
-const NAMES = { [API.bid]: 'bid', [API.scsbid]: 'scsbid', [API.cntrct]: 'cntrct', [API.usr]: 'usr', [API.nps]: 'nps' };
-const LIMITS = { bid: 100000, scsbid: 100000, cntrct: 100000, usr: 10000, nps: 10000, ...(config.dailyLimits || {}) };
+const NAMES = { [API.bid]: 'bid', [API.scsbid]: 'scsbid', [API.cntrct]: 'cntrct', [API.usr]: 'usr', [API.nps]: 'nps', [API.prespec]: 'prespec' };
+const LIMITS = { bid: 100000, scsbid: 100000, cntrct: 100000, usr: 10000, nps: 10000, prespec: 1000, ...(config.dailyLimits || {}) };
 const USAGE = path.join(ROOT, 'cache', 'api-usage.json');
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 let usage = { date: today, calls: {} };
@@ -59,6 +60,10 @@ export async function saveUsage() {
 // 그래도 안 되면 포털이 내려간 것으로 보고, 이번 실행의 나머지 호출은 기다리지 않고 바로 실패시킨다.
 const isNetErr = (e) => e instanceof TypeError || e?.name === 'TimeoutError' || /fetch failed|ECONN|ETIMEDOUT|UND_ERR/.test(String(e?.message) + String(e?.cause?.code));
 let portalDown = false;
+export const isPerSecondLimit = (m) => /초당|오류 23:|PER_SECOND/i.test(String(m));
+// 하루 호출 한도를 다 썼을 때(오류 22). 초당 제한은 여기에 들지 않는다.
+export const isDailyQuota = (m) => !isPerSecondLimit(m) && /요청제한|LIMITED_NUMBER|오류 22|22:/.test(String(m));
+
 export async function callApi(base, operation, params, { allowNoData = false } = {}) {
   // 이미 5분을 기다려도 닿지 않았으면 남은 호출은 연결 시간 초과(10초)도 기다리지 않는다.
   if (portalDown) throw new TypeError('fetch failed (공공데이터포털 연결 안 됨: 이번 실행에서는 더 부르지 않음)');
@@ -76,9 +81,15 @@ export async function callApi(base, operation, params, { allowNoData = false } =
         continue;
       }
       if (allowNoData && /^API 오류 0?3:/.test(e.message)) return { items: [], total: 0 };
+      // '초당' 요청 제한(오류 23)은 잠깐 쉬었다 다시 부르면 된다. 하루 한도(22)와 헷갈리면 수집 전체가 멈춘다.
+      if (isPerSecondLimit(e.message)) {
+        if (attempt >= 8) throw e;
+        await new Promise((r) => setTimeout(r, 700 * attempt + Math.random() * 500));
+        continue;
+      }
       // 하루 한도를 넘었으면 오늘은 이 API 를 더 부르지 않는다.
       // 원래 메시지("요청제한…")는 그대로 둔다. results.mjs 가 이 글자로 한도 초과를 알아챈다.
-      if (/요청제한|LIMITED_NUMBER|22:/.test(e.message)) { usage.calls[apiName(base)] = LIMITS[apiName(base)]; throw e; }
+      if (isDailyQuota(e.message)) { usage.calls[apiName(base)] = LIMITS[apiName(base)]; throw e; }
       if (attempt >= 4 || /API 오류 (06|07|08)|등록되지 않은/.test(e.message)) throw e;
       await new Promise((r) => setTimeout(r, attempt * 3000));
     }
@@ -118,6 +129,9 @@ const exclude = config.excludePattern ? new RegExp(config.excludePattern, 'i') :
 const excludeOrg = config.excludeOrgPattern ? new RegExp(config.excludeOrgPattern, 'i') : null;
 
 // 분야와 먼 공고, 너무 큰 공고를 걸러낸다.
+// 공고를 받을 참가 자격 업종 코드들. industryCodes 가 없으면 예전 설정(industryCode 하나)을 쓴다. 비면 업종 제한 없이 받는다.
+export const industryCodes = () => [...new Set((config.industryCodes?.length ? config.industryCodes : config.industryCode ? [config.industryCode] : []).map(String))];
+
 export function wanted(row) {
   if (exclude && exclude.test(row.title || '')) return false;
   if (excludeOrg && excludeOrg.test(row.org || '')) return false;

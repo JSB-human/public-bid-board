@@ -99,6 +99,12 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: node scripts/results.mjs
 
+      - name: 사전규격 수집 (공고 전 규격 공개 → 발주 예측 '곧 공고')
+        continue-on-error: true
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: node scripts/prespec.mjs
+
       - name: 발주기관 이력 요약 생성
         continue-on-error: true
         run: node scripts/org-history.mjs
