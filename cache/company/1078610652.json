@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "엘비텍(주)",
+  "ceo": "김정택",
+  "opened": "2002-01-04",
+  "region": "서울특별시 성동구",
+  "address": "서울특별시 성동구 성수이로 66 서울숲드림타워 201호~209호",
+  "employees": 62,
+  "homepage": "lvtek.co.kr",
+  "kinds": "물품,외자,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:49:47.349Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:49:47.518Z",
+ "nps": {
+  "months": {
+   "202512": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:49:47.882Z"
+ },
+ "dart": {
+  "corpCode": "01156175",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:49:49.262Z"
+ }
+}

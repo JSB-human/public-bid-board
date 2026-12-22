@@ -1,0 +1,85 @@
+{
+ "basic": {
+  "name": "(주)반디컴",
+  "ceo": "홍영선",
+  "opened": "2023-04-25",
+  "region": "서울특별시 중구",
+  "address": "서울특별시 중구 필동로 15-0 (필동2가) 2층",
+  "employees": 23,
+  "homepage": "www.bandicom.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:49:55.332Z"
+ },
+ "industries": [
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "정기간행물사업자(잡지)",
+   "code": "3258",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "정기간행물사업자(정보간행물)",
+   "code": "6467",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:49:55.494Z",
+ "nps": {
+  "months": {
+   "202610": 30
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:49:55.845Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:49:55.845Z"
+ }
+}

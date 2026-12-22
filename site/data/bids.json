@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T06:36:28.166Z",
+ "updatedAt": "2026-12-22T06:47:37.343Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -66295,15 +66295,15 @@
    }
   },
   {
-   "id": "R26BK01869377",
+   "id": "R26BK01919597",
    "ord": "000",
    "title": "2027년 재외공관 회계행정시스템 운영관리 및 개선",
    "org": "외교부",
    "amount": 1654545455,
-   "deadline": "2026-12-15 10:00:00",
-   "posted": "2026-12-02 08:50:18",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869377&bidPbancOrd=000",
+   "deadline": "2026-12-24 11:00:00",
+   "posted": "2026-12-22 15:43:49",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919597&bidPbancOrd=000",
    "keywords": [
     "시스템"
    ],
@@ -66315,34 +66315,38 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 1831846000,
-    "regDeadline": "2026-12-14 18:00",
-    "bidBegin": "2026-12-11 10:00:00",
-    "opening": "2026-12-15 11:00:00",
+    "regDeadline": "2026-12-23 18:00",
+    "bidBegin": "2026-12-24 10:00:00",
+    "opening": "2026-12-24 12:00:00",
     "refNo": "",
     "files": [
      {
       "name": "261019 제안요청서(재외공관 회계행정시스템 운영관리 및 개선).hwpx",
       "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066243&rfpOrd=000&rfpUntyAtchFileNo=2",
-      "kind": "제안요청서"
+      "kind": "제안요청서",
+      "from": "R26BK01869377"
      },
      {
       "name": "[별첨] 서비스수준협약서(표준안).hwpx",
       "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066243&rfpOrd=000&rfpUntyAtchFileNo=3",
-      "kind": "기타문서"
+      "kind": "기타문서",
+      "from": "R26BK01869377"
      },
      {
       "name": "R26BK01869377-000 재공고서(국가_1468_중기간_공동_수평_유지관리_차등).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869377&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869377&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01869377"
      },
      {
       "name": "R26BK01869377-000 재공고서(국가_1468_중기간_공동_수평_유지관리_차등).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869377&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869377&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01869377"
      }
     ]
    },
@@ -66353,6 +66357,35 @@
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
    ],
+   "prior": {
+    "id": "R26BK01869377",
+    "posted": "2026-12-02 08:50:18",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869377&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "261019 제안요청서(재외공관 회계행정시스템 운영관리 및 개선).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066243&rfpOrd=000&rfpUntyAtchFileNo=2",
+      "kind": "제안요청서",
+      "from": "R26BK01869377"
+     },
+     {
+      "name": "[별첨] 서비스수준협약서(표준안).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066243&rfpOrd=000&rfpUntyAtchFileNo=3",
+      "kind": "기타문서",
+      "from": "R26BK01869377"
+     },
+     {
+      "name": "R26BK01869377-000 재공고서(국가_1468_중기간_공동_수평_유지관리_차등).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869377&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01869377"
+     },
+     {
+      "name": "R26BK01869377-000 재공고서(국가_1468_중기간_공동_수평_유지관리_차등).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869377&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01869377"
+     }
+    ]
+   },
    "doc": {
     "scope": [
      " 재외공관 회계행정시스템 운영․유지관리 및 사용자 이용 편의성 제고",

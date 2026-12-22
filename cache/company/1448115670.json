@@ -1,0 +1,70 @@
+{
+ "basic": {
+  "name": "주식회사 모모팩토리",
+  "ceo": "편경애",
+  "opened": "2013-07-15",
+  "region": "경기도 성남시 분당구",
+  "address": "경기도 성남시 분당구 서판교로 154-0 (판교동) 낙생빌딩 403호",
+  "employees": 6,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:49:56.684Z"
+ },
+ "industries": [
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:49:56.847Z",
+ "nps": {
+  "months": {
+   "202610": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:49:57.215Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:49:57.215Z"
+ }
+}

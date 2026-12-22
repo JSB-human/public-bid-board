@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 위슨테크놀로지",
+  "ceo": "김기만",
+  "opened": "2012-09-17",
+  "region": "서울특별시 금천구",
+  "address": "서울특별시 금천구 디지털로 178, 비동 908-910호(가산동, 가산퍼블릭)",
+  "employees": 12,
+  "homepage": "www.wison.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:50:11.665Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:50:11.826Z",
+ "nps": {
+  "months": {
+   "202610": 10
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:50:12.199Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:50:12.199Z"
+ }
+}

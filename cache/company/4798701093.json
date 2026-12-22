@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 피닉스스튜디오",
+  "ceo": "김준우",
+  "opened": "2018-07-19",
+  "region": "경기도 안양시 동안구",
+  "address": "경기도 안양시 동안구 시민대로248번길 25 (관양동) 경기창조산업안양센터 1105호",
+  "employees": 6,
+  "homepage": "https://www.phoenixstudio.co.kr/",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:50:06.564Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "영화상영업",
+   "code": "3210",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:50:07.038Z",
+ "nps": {
+  "months": {
+   "202512": 0
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:50:07.396Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:50:07.396Z"
+ }
+}

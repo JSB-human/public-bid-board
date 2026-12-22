@@ -11,7 +11,33 @@
   "hq": "본사",
   "fetchedAt": "2026-12-17T09:56:02.435Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +48,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-17T09:56:02.875Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:50:16.973Z"
 }

@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-17T09:56:01.059Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "부가통신사업",
+   "code": "1460",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "음반·음악영상물제작업",
+   "code": "3243",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "게임제작업",
+   "code": "3245",
+   "main": false
+  },
+  {
+   "name": "음반·음악영상물배급업",
+   "code": "3246",
+   "main": false
+  },
+  {
+   "name": "게임배급업",
+   "code": "3248",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 11
@@ -24,5 +70,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-17T09:56:01.656Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:50:16.640Z"
 }
