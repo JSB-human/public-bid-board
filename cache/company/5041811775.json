@@ -11,7 +11,83 @@
   "hq": "본사",
   "fetchedAt": "2026-12-17T02:55:41.790Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "정기간행물사업자(잡지)",
+   "code": "3258",
+   "main": false
+  },
+  {
+   "name": "기업부설연구소",
+   "code": "3554",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(종합디자인분야)",
+   "code": "4444",
+   "main": false
+  },
+  {
+   "name": "국제회의기획업",
+   "code": "5720",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 24
@@ -24,5 +100,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-17T02:55:42.303Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:00:52.067Z"
 }

@@ -1,0 +1,63 @@
+{
+ "basic": {
+  "name": "주식회사 비큐에이아이 (BECU AI Inc.)",
+  "ceo": "임경환",
+  "opened": "1998-08-25",
+  "region": "서울특별시 중구",
+  "address": "서울특별시 중구 퇴계로 385 (흥인동) 5,6,9층",
+  "employees": 83,
+  "homepage": "www.becuai.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:00:29.723Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  },
+  {
+   "name": "저작권위탁관리업(저작권대리중개업)",
+   "code": "3224",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:00:29.901Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:00:30.107Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:00:30.107Z"
+ }
+}

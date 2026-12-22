@@ -1,0 +1,47 @@
+{
+ "basic": {
+  "name": "레트로미디어 주식회사",
+  "ceo": "옥광명",
+  "opened": "2017-03-09",
+  "region": "서울특별시 강남구 신사동",
+  "address": "서울특별시 강남구 도산대로15길 12 (신사동), 2층",
+  "employees": 5,
+  "homepage": "retrolab.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:01:45.650Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:01:45.823Z",
+ "nps": {
+  "months": {},
+  "found": true,
+  "fetchedAt": "2026-12-22T06:01:46.013Z"
+ }
+}

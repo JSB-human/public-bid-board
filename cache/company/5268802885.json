@@ -1,0 +1,60 @@
+{
+ "basic": {
+  "name": "주식회사 유니온더블유앤피",
+  "ceo": "이은경",
+  "opened": "2023-04-20",
+  "region": "경기도 김포시",
+  "address": "경기도 김포시 통진읍 율마로223번길 115 가동 1호",
+  "employees": 1,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:00:22.681Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:00:22.861Z",
+ "nps": {
+  "months": {
+   "202602": 0
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:00:23.258Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:00:23.258Z"
+ }
+}
