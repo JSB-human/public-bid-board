@@ -4,21 +4,12 @@
 // 과거 공고의 조건은 그 공고 '이전' 이력만으로 만든다(나중 결과가 섞이면 성적이 부풀려진다).
 // 수의시담은 이미 정해진 한 곳과 협의하는 절차라 확률을 내지 않는다.
 
-import { titleSim, pickPrevious, amountBand, awardKeyOf, kindOf } from './strategy.mjs';
+import { titleSim, pickPrevious, amountBand, kindOf, contestType } from './strategy.mjs';
+export { contestType };
 
 const DAY = 86400e3;
 const dayOf = (r) => String(r.openedAt || r.deadline || '').slice(0, 10);
 const sigmoid = (z) => 1 / (1 + Math.exp(-z));
-
-export function contestType(x) {
-  const award = String(x.detail?.award || x.award || '');
-  if (/소액수의|2인 이상/.test(award)) return 'small';
-  if (/수의시담/.test(award)) return 'sole';
-  if (/협상/.test(award)) return 'nego';
-  if (/적격|최저가|규격가격/.test(award)) return 'price';
-  if (awardKeyOf(x) === '수의계약') return 'sole';
-  return 'ref'; // 공고서참조 등 방식이 적혀 있지 않은 것
-}
 
 // 공고 쪽 조건(기관 이력·직전 수행사). hist 는 같은 기관의 앞선 결과.
 export function marketFeatures(x, hist) {

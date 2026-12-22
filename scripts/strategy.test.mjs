@@ -45,6 +45,14 @@ assert.equal(rivalEvidence('2027년 교통정보 고도화 용역', results.slic
 // 참여율은 그 개찰 '전' 이력으로만 센다: R-2026 개찰 시점에 후보는 에이아이 하나, 실제로 참여
 assert.deepEqual(rivalRates(results, Date.parse('2026-06-01')), { wh1: [1, 1] });
 
+// 3-1. 투찰률: 소액 견적(여러 곳 경쟁)에 수의시담(한 곳과 협의) 투찰률이 섞이면 안 된다
+const rateRow = (i, award, rate) => ({ id: `Q${i}`, title: `사업 ${i}`, org: '섞인시', amount: 50000000, openedAt: '2025-05-01 11:00:00', method: '수의계약', award, status: '개찰완료', participants: rate > 95 ? 1 : 15, winner: { bizno: '3333333333', name: '다', rate } });
+const mixed = [...Array(10)].flatMap((_, i) => [rateRow(i, '소액수의견적-소액수의견적(2인 이상 견적 제출)', 88), rateRow(100 + i, '수의시담-일반경쟁->수의', 99)]);
+const small = buildStrategy([{ id: 'S', title: '새 용역', org: '섞인시', amount: 50000000, deadline: '2026-12-28 10:00:00', method: '수의계약', detail: { award: '소액수의견적-소액수의견적(2인 이상 견적 제출)' } }], mixed, []).byBid.S.pricing;
+assert.equal(small.median, 88);
+assert.equal(small.max, 88);
+assert.equal(small.avgParticipants, 15);
+
 // 4. 연례 공고 예측: 이미 진행 중인 사업은 빼지 않고 실제 공고(posted)를 붙이고, 2년 반복된 다른 사업은 예측
 const resultsForForecast = [
   ...results,

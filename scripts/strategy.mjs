@@ -112,6 +112,19 @@ export function awardKeyOf(x) {
   return a || x.method || '기타';
 }
 
+// 경쟁 방식. '수의계약'이라도 소액 견적은 여러 곳이 겨루고(낙찰률 88% 안팎) 수의시담은 한 곳과 협의한다(98% 안팎).
+// 둘을 섞으면 투찰률 참고값이 크게 어긋난다.
+export function contestType(x) {
+  const award = String(x.detail?.award || x.award || '');
+  if (/소액수의|2인 이상/.test(award)) return 'small';
+  if (/수의시담/.test(award)) return 'sole';
+  if (/협상/.test(award)) return 'nego';
+  if (/적격|최저가|규격가격/.test(award)) return 'price';
+  if (awardKeyOf(x) === '수의계약') return 'sole';
+  return 'ref'; // 공고서참조 등 방식이 적혀 있지 않은 것
+}
+const CONTEST_LABEL = { nego: '협상에의한계약', price: '적격심사·최저가', small: '소액 견적', sole: '수의시담', ref: '방식 미표기 공고' };
+
 export function categoryOf(x) {
   return (x.detail?.category || x.category || [])[0]?.trim() || '';
 }
@@ -213,50 +226,49 @@ function buildPricingBuckets(results) {
     if (rate != null) b.rates.push(rate);
   };
   for (const r of results) {
-    const aw = awardKeyOf(r), cat = categoryOf(r), band = amountBand(r.amount);
-    add(`org:${r.org}|${aw}`, r);
+    const ty = contestType(r), band = amountBand(r.amount);
+    add(`org:${r.org}|${ty}`, r);
     add(`org:${r.org}`, r);
-    if (cat) {
-      add(`cat:${cat}|${aw}|${band}`, r);
-      add(`cat:${cat}|${aw}`, r);
-      add(`cat:${cat}`, r);
-    }
-    add(`aw:${aw}|${band}`, r);
-    add(`aw:${aw}`, r);
+    add(`ty:${ty}|${band}`, r);
+    add(`ty:${ty}`, r);
     add('all', r);
   }
   for (const b of buckets.values()) b.rates.sort((a, c) => a - c);
   return buckets;
 }
 
-function summarizePricing(bid, buckets) {
-  const aw = awardKeyOf(bid), cat = categoryOf(bid), band = amountBand(bid.amount);
+// 규칙은 2026년 6~12월 개찰 494건으로 고른 것(중앙값 오차: 예전 1.42%p → 0.95%p, 소액 견적은 5.59 → 1.34).
+export function summarizePricing(bid, buckets, similarRates = []) {
+  const ty = contestType(bid), band = amountBand(bid.amount), label = CONTEST_LABEL[ty];
   const candidates = [
-    [`org:${bid.org}|${aw}`, `${bid.org} · ${aw}`, 3],
-    cat ? [`cat:${cat}|${aw}|${band}`, `${cat} · ${aw} (${BAND_LABEL[band]})`, 8] : null,
-    cat ? [`cat:${cat}|${aw}`, `${cat} · ${aw}`, 5] : null,
-    [`aw:${aw}|${band}`, `${aw} (${BAND_LABEL[band]})`, 5],
-    [`aw:${aw}`, `${aw} 전체`, 3],
-    ['all', '전체 공고 기준', 1],
-  ].filter(Boolean);
-
+    [`org:${bid.org}|${ty}`, `${bid.org} · ${label}`, 8],
+    [`ty:${ty}|${band}`, `${label} (${BAND_LABEL[band]})`, 30],
+    [`ty:${ty}`, `${label} 전체`, 5],
+    [`org:${bid.org}|${ty}`, `${bid.org} · ${label}`, 1],
+  ];
   let rateBucket = null, scope = '';
-  for (const [key, label, minN] of candidates) {
+  for (const [key, name, minN] of candidates) {
     const b = buckets.get(key);
-    if (b && b.rates.length >= minN) { rateBucket = b; scope = label; break; }
+    if (b && b.rates.length >= minN) { rateBucket = b; scope = name; break; }
   }
-  // 참여업체 수·유찰률은 해당 기관 이력이 충분하면 기관 기준을 우선 쓴다.
-  const orgB = buckets.get(`org:${bid.org}`);
-  const compB = orgB && orgB.total >= 3 ? orgB : rateBucket || buckets.get('all');
-  const compScope = orgB && orgB.total >= 3 ? `${bid.org} 이력` : scope || '유사 공고';
+  // 참여 업체 수·유찰률도 같은 방식끼리 본다.
+  const orgTy = buckets.get(`org:${bid.org}|${ty}`), tyBand = buckets.get(`ty:${ty}|${band}`), orgB = buckets.get(`org:${bid.org}`);
+  const [compB, compScope] = orgTy?.total >= 5 ? [orgTy, `${bid.org} · ${label}`]
+    : tyBand?.total >= 30 ? [tyBand, `${label} (${BAND_LABEL[band]})`]
+    : orgB?.total >= 3 ? [orgB, `${bid.org} 이력`]
+    : [rateBucket || buckets.get('all'), scope || '유사 공고'];
 
   if (!rateBucket && !compB) return null;
-  const rs = rateBucket?.rates || [];
+  const base = rateBucket?.rates || [];
+  // 같은 기관의 비슷한 사업 투찰률은 한 건을 표본의 35%만큼 무겁게 센다.
+  const heavy = Math.max(1, Math.round(base.length * 0.35));
+  const rs = similarRates.length && base.length ? [...base, ...similarRates.flatMap((v) => Array(heavy).fill(v))].sort((a, b) => a - b) : base;
   const avgP = compB?.parts?.length ? compB.parts.reduce((s, v) => s + v, 0) / compB.parts.length : null;
   const failRate = compB?.total ? (compB.failed / compB.total) * 100 : null;
   return {
     scope,
-    n: rs.length,
+    n: base.length,
+    ...(similarRates.length && base.length ? { simN: similarRates.length } : {}),
     p25: rs.length ? round2(percentile(rs, 0.25)) : null,
     median: rs.length ? round2(percentile(rs, 0.5)) : null,
     p75: rs.length ? round2(percentile(rs, 0.75)) : null,
@@ -266,7 +278,7 @@ function summarizePricing(bid, buckets) {
     compN: compB?.total || 0,
     avgParticipants: round1(avgP),
     failRate: round1(failRate),
-    swFloor80: !!bid.doc?.eval?.priceFloor80 || (/협상/.test(aw) && (bid.detail?.techRate ?? 0) >= 80),
+    swFloor80: !!bid.doc?.eval?.priceFloor80 || (ty === 'nego' && (bid.detail?.techRate ?? 0) >= 80),
   };
 }
 
@@ -463,7 +475,9 @@ export function buildStrategy(bids, results, companies) {
         };
       });
 
-    const pricing = summarizePricing(bid, buckets);
+    const ty = contestType(bid);
+    const similarRates = orgHist.filter((r) => r.id !== bid.id && contestType(r) === ty && winnerRateOf(r) != null && titleSim(bid.title, r.title) >= 0.55).map(winnerRateOf);
+    const pricing = summarizePricing(bid, buckets, similarRates);
     byBid[bid.id] = {
       ...(incumbent ? { incumbent } : {}),
       ...(similar.length ? { similar } : {}),

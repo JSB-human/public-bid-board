@@ -730,7 +730,7 @@ function renderStrategySection(bid) {
     const pos = (v) => Math.max(0, Math.min(100, ((v - low) / (high - low)) * 100));
     const bandBar = hasRates ? `<div class="rate-band">
       <div class="rate-band-head">
-        <span>과거 낙찰자 투찰률 <small>(${escH(pr.scope)} · ${pr.n}건)</small></span>
+        <span>과거 낙찰자 투찰률 <small>(${escH(pr.scope)} · ${pr.n}건${pr.simN ? ` · 비슷한 사업 ${pr.simN}건을 더 무겁게` : ''})</small></span>
         <b>중앙값 ${pct2(pr.median)}</b>
       </div>
       <div class="rate-track" role="img" aria-label="투찰률 사분위 ${pct2(pr.p25)}에서 ${pct2(pr.p75)}, 중앙값 ${pct2(pr.median)}">
