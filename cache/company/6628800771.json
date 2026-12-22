@@ -1,0 +1,75 @@
+{
+ "basic": {
+  "name": "주식회사 차이",
+  "ceo": "김태형",
+  "opened": "2017-09-01",
+  "region": "대전광역시 동구",
+  "address": "대전광역시 동구 대전로867번길 36-0 (삼성동) 2층",
+  "employees": 8,
+  "homepage": "www.chai.re.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:42:04.585Z"
+ },
+ "industries": [
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "공공디자인 전문회사",
+   "code": "6484",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:42:05.910Z",
+ "nps": {
+  "months": {
+   "202610": 11
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:42:06.366Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:42:06.366Z"
+ }
+}

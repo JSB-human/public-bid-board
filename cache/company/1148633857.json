@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-16T03:52:30.074Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "전문소방시설관리업",
+   "code": "2841",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "전문소방시설공사업",
+   "code": "0040",
+   "main": false
+  },
+  {
+   "name": "감리업(전문감리)",
+   "code": "1109",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "전문소방공사감리업",
+   "code": "1492",
+   "main": false
+  },
+  {
+   "name": "일반소방시설관리업",
+   "code": "1508",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보통신)",
+   "code": "3572",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 15
@@ -24,5 +70,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-16T03:52:31.529Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:39:13.157Z"
 }

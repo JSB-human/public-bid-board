@@ -1,0 +1,80 @@
+{
+ "basic": {
+  "name": "주식회사 피플리",
+  "ceo": "이민재",
+  "opened": "2016-06-24",
+  "region": "서울특별시 마포구 상암동",
+  "address": "서울특별시 마포구 월드컵북로58길 10 (상암동)",
+  "employees": 60,
+  "homepage": "www.peopulley.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:41:39.525Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "음반·음악영상물제작업",
+   "code": "3243",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(환경디자인분야)",
+   "code": "4442",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(멀티미디어디자인분야)",
+   "code": "4443",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(종합디자인분야)",
+   "code": "4444",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:41:39.740Z",
+ "nps": {
+  "months": {
+   "202610": 18
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:41:40.191Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:41:40.191Z"
+ }
+}

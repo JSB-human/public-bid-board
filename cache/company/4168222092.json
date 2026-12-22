@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-16T22:43:17.107Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +33,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-16T22:43:17.485Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:41:29.749Z"
 }

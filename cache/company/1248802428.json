@@ -11,7 +11,28 @@
   "hq": "본사",
   "fetchedAt": "2026-12-16T15:04:37.106Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "초경량비행장치사용사업",
+   "code": "6039",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 10
@@ -24,5 +45,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-16T15:04:37.714Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:40:54.613Z"
 }

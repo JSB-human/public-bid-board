@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "주식회사 피씨엔씨",
+  "ceo": "김덕기",
+  "opened": "2018-12-04",
+  "region": "경기도 성남시 분당구 삼평동",
+  "address": "경기도 성남시 분당구 판교로289번길 20 (삼평동) 2동 8층 4호",
+  "employees": 9,
+  "homepage": "https://pcnc.re.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:40:29.303Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:40:29.519Z",
+ "nps": {
+  "months": {
+   "202610": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:40:29.970Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:40:29.970Z"
+ }
+}

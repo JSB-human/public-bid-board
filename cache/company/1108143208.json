@@ -11,7 +11,38 @@
   "hq": "본사",
   "fetchedAt": "2026-12-16T03:53:49.582Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "정보보호 전문서비스 기업",
+   "code": "1542",
+   "main": false
+  },
+  {
+   "name": "보안관제전문업체",
+   "code": "6526",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 136
@@ -24,5 +55,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-16T03:53:50.888Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:40:28.380Z"
 }

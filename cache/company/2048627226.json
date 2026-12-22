@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "(주)씨엔씨",
+  "ceo": "김철훈",
+  "opened": "2011-05-01",
+  "region": "서울특별시 동대문구",
+  "address": "서울특별시 동대문구 전농동 38-3, 태영빌딩3층",
+  "employees": 3,
+  "homepage": "https://www.yescnc.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:43:54.429Z"
+ },
+ "industries": [
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:43:54.642Z",
+ "nps": {
+  "months": {
+   "202610": 3
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:43:55.107Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:43:56.732Z"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 화목커뮤니케이션즈",
+  "ceo": "강지연",
+  "opened": "2015-04-01",
+  "region": "서울특별시 종로구",
+  "address": "서울특별시 종로구 율곡로 191-1 (연건동) 디그낙빌딩 3층",
+  "employees": 10,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:43:45.625Z"
+ },
+ "industries": [
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:43:45.835Z",
+ "nps": {
+  "months": {
+   "202610": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:43:46.298Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:43:46.298Z"
+ }
+}

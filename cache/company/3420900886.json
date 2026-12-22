@@ -1,0 +1,53 @@
+{
+ "basic": {
+  "name": "에프터엔터테인먼트",
+  "ceo": "홍금표",
+  "opened": "2017-11-22",
+  "region": "대구광역시 북구",
+  "address": "대구광역시 북구 매전로4길 20-41 (매천동)",
+  "employees": 2,
+  "homepage": "",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:40:57.866Z"
+ },
+ "industries": [
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": true
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(멀티미디어디자인분야)",
+   "code": "4443",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:40:58.090Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:40:58.298Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:40:58.298Z"
+ }
+}

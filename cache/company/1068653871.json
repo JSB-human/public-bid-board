@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "(주)오픈컴",
+  "ceo": "차희덕",
+  "opened": "2007-10-08",
+  "region": "서울특별시 강서구",
+  "address": "서울특별시 강서구 공항대로 212 (마곡동) 1125,1126호",
+  "employees": 18,
+  "homepage": "www.opencom.com",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:43:50.106Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:43:50.325Z",
+ "nps": {
+  "months": {
+   "202610": 17
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:43:50.797Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:43:50.797Z"
+ }
+}

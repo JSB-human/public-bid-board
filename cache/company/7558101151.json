@@ -11,7 +11,33 @@
   "hq": "본사",
   "fetchedAt": "2026-12-17T02:55:12.596Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "건물(시설)관리용역",
+   "code": "1260",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 26
@@ -24,5 +50,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-17T02:55:13.117Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:43:52.330Z"
 }

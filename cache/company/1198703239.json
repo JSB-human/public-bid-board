@@ -11,7 +11,13 @@
   "hq": "본사",
   "fetchedAt": "2026-12-16T22:45:12.859Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "실내건축공사업",
+   "code": "4990",
+   "main": true
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +28,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-16T22:45:13.223Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:42:09.574Z"
 }

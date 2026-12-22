@@ -1,0 +1,63 @@
+{
+ "basic": {
+  "name": "주식회사 팀메타",
+  "ceo": "이용민",
+  "opened": "2021-12-01",
+  "region": "서울특별시 금천구",
+  "address": "서울특별시 금천구 가산디지털1로 196, 303호(가산동, 에이스테크노타워10차)",
+  "employees": 12,
+  "homepage": "teammeta.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:41:12.481Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "평생교육시설(원격)",
+   "code": "3156",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": false
+  },
+  {
+   "name": "애니메이션 제작업",
+   "code": "6490",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:41:12.689Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:41:12.906Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:41:12.906Z"
+ }
+}

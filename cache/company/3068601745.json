@@ -11,7 +11,23 @@
   "hq": "본사",
   "fetchedAt": "2026-12-15T08:26:32.183Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 376
@@ -24,5 +40,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-15T08:26:33.309Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:39:08.090Z"
 }

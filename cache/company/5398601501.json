@@ -11,7 +11,13 @@
   "hq": "본사",
   "fetchedAt": "2026-12-15T08:26:24.712Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": true
+  }
+ ],
  "nps": {
   "months": {
    "202610": 3
@@ -24,5 +30,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-15T08:26:25.230Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:39:06.115Z"
 }

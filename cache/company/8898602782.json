@@ -11,7 +11,28 @@
   "hq": "본사",
   "fetchedAt": "2026-12-16T22:44:39.664Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "수질오염측정기기 관리대행업",
+   "code": "7466",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "시약판매업",
+   "code": "7468",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +43,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-16T22:44:40.014Z"
- }
+ },
+ "industriesOk": "2026-12-22T06:41:56.517Z"
 }

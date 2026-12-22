@@ -1,0 +1,53 @@
+{
+ "basic": {
+  "name": "지디엘테크 주식회사",
+  "ceo": "김완중",
+  "opened": "2018-09-21",
+  "region": "서울특별시 금천구",
+  "address": "서울특별시 금천구 가산디지털1로 204, 813호(가산동, 반도아이비밸리)",
+  "employees": 3,
+  "homepage": "http://www.gdltech.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:43:46.914Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:43:47.165Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:43:47.379Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:43:47.379Z"
+ }
+}

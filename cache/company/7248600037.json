@@ -1,0 +1,60 @@
+{
+ "basic": {
+  "name": "(주)제이에스플럭스",
+  "ceo": "권오준",
+  "opened": "2015-04-10",
+  "region": "서울특별시 구로구",
+  "address": "서울특별시 구로구 디지털로 288-0 (구로동) 1703호",
+  "employees": 10,
+  "homepage": "www.jsflux.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:40:50.049Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "게임제작업",
+   "code": "3245",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:40:50.684Z",
+ "nps": {
+  "months": {
+   "202610": 14
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:40:51.133Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:40:51.133Z"
+ }
+}

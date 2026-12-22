@@ -1,0 +1,65 @@
+{
+ "basic": {
+  "name": "주식회사 페이도커뮤니케이션즈",
+  "ceo": "남상훈",
+  "opened": "2010-08-09",
+  "region": "서울특별시 금천구",
+  "address": "서울특별시 금천구 디지털로 178-0, A동 1201호 (가산동, 현대지식산업센터 가산퍼블릭)",
+  "employees": 15,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:41:59.284Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "이러닝콘텐츠업",
+   "code": "6527",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:41:59.518Z",
+ "nps": {
+  "months": {
+   "202610": 38
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:41:59.989Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:41:59.989Z"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "basic": {
+  "name": "자헌문화유산",
+  "ceo": "이신아",
+  "opened": "2022-01-07",
+  "region": "경기도 화성시 동탄구 영천동",
+  "address": "경기도 화성시 동탄구 동탄대로 683, 10층 1004호 (영천동)",
+  "employees": 6,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:41:14.152Z"
+ },
+ "industries": [
+  {
+   "name": "전문국가유산수리업(보존과학업)",
+   "code": "1127",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:41:14.382Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:41:14.591Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:41:14.591Z"
+ }
+}
