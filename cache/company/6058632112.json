@@ -11,7 +11,33 @@
   "hq": "본사",
   "fetchedAt": "2026-12-03T13:34:29.633Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "해양정보간행물 판매대행업(디지털 형태)",
+   "code": "5020",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 64,
@@ -35,5 +61,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-03T13:34:32.602Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:28:55.831Z"
 }

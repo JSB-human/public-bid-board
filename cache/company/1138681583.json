@@ -11,7 +11,23 @@
   "hq": "본사",
   "fetchedAt": "2026-12-05T16:45:33.731Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "통합허가대행업",
+   "code": "7476",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 10,
@@ -35,5 +51,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-05T16:45:36.871Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:29:53.226Z"
 }

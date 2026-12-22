@@ -11,7 +11,13 @@
   "hq": "본사",
   "fetchedAt": "2026-12-05T22:57:19.986Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +28,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-05T22:57:20.373Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:30:02.692Z"
 }

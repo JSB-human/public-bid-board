@@ -11,7 +11,28 @@
   "hq": "본사",
   "fetchedAt": "2026-12-04T17:35:18.680Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "기상장비업",
+   "code": "3562",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 3,
@@ -35,5 +56,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-04T17:35:21.979Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:29:14.438Z"
 }

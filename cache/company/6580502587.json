@@ -11,7 +11,28 @@
   "hq": "본사",
   "fetchedAt": "2026-12-06T13:33:56.085Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +43,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-06T13:33:56.399Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:30:28.953Z"
 }

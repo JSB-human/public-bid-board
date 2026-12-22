@@ -11,7 +11,63 @@
   "hq": "본사",
   "fetchedAt": "2026-12-05T16:44:00.115Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "토목공사업",
+   "code": "0001",
+   "main": false
+  },
+  {
+   "name": "건축공사업",
+   "code": "0002",
+   "main": false
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "지하수개발·이용시공업",
+   "code": "0041",
+   "main": false
+  },
+  {
+   "name": "환경전문공사업(대기분야)",
+   "code": "0044",
+   "main": false
+  },
+  {
+   "name": "환경전문공사업(소음진동분야)",
+   "code": "0045",
+   "main": false
+  },
+  {
+   "name": "환경전문공사업(수질분야)",
+   "code": "0046",
+   "main": false
+  },
+  {
+   "name": "설계업(전문설계1종)",
+   "code": "1106",
+   "main": false
+  },
+  {
+   "name": "감리업(종합감리)",
+   "code": "1108",
+   "main": false
+  },
+  {
+   "name": "교통영향평가대행자",
+   "code": "1132",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 1506,
@@ -63,5 +119,6 @@
    }
   ],
   "fetchedAt": "2026-12-05T16:44:06.895Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:29:47.962Z"
 }

@@ -1,0 +1,60 @@
+{
+ "basic": {
+  "name": "주식회사 인사이트온",
+  "ceo": "박승래",
+  "opened": "2015-06-15",
+  "region": "울산광역시 중구",
+  "address": "울산광역시 중구 종가5길 21-0 (유곡동) 팍스빌딩 3층",
+  "employees": 44,
+  "homepage": "https://insighton.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T01:31:20.479Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T01:31:20.686Z",
+ "nps": {
+  "months": {
+   "202610": 84
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T01:31:21.185Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T01:31:21.958Z"
+ }
+}

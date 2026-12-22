@@ -11,7 +11,28 @@
   "hq": "본사",
   "fetchedAt": "2026-12-04T08:39:19.739Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "제1종 환경영향평가업",
+   "code": "7413",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "산림사업법인(산림경영계획 및 산림조사)",
+   "code": "1474",
+   "main": false
+  },
+  {
+   "name": "제2종 환경영향평가업",
+   "code": "7414",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 20,
@@ -35,5 +56,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-04T08:39:23.283Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:29:08.406Z"
 }

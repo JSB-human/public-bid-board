@@ -11,7 +11,58 @@
   "hq": "본사",
   "fetchedAt": "2026-12-06T21:34:00.579Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "식육포장처리업",
+   "code": "4007",
+   "main": false
+  },
+  {
+   "name": "축산물판매업(축산물유통전문판매업)",
+   "code": "4041",
+   "main": false
+  },
+  {
+   "name": "해외건설업(정보통신공사업)",
+   "code": "4921",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 4,
@@ -35,5 +86,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-06T21:34:02.883Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:30:39.280Z"
 }

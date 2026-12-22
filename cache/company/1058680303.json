@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-05T07:51:54.891Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "방사선발생장치 판매허가자",
+   "code": "3520",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(일반산업기계)",
+   "code": "3563",
+   "main": false
+  },
+  {
+   "name": "기계설비ㆍ가스공사업",
+   "code": "6202",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 28,
@@ -35,5 +81,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-05T07:51:58.038Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:29:37.982Z"
 }

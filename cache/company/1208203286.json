@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-06T04:03:01.738Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "엔지니어링사업(도로, 공항)",
+   "code": "3578",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(교통)",
+   "code": "3581",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(도시계획)",
+   "code": "3583",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(조경)",
+   "code": "3584",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(수자원개발)",
+   "code": "3586",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(상하수도)",
+   "code": "3587",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(토질, 지질)",
+   "code": "3588",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202511": 377,
@@ -35,5 +81,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-06T04:03:04.783Z"
- }
+ },
+ "industriesOk": "2026-12-22T01:30:17.953Z"
 }
