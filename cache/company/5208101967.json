@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 지방자치정책연구원",
+  "ceo": "이강호",
+  "opened": "2021-08-19",
+  "region": "전남광주통합특별시 서구 풍암동",
+  "address": "전남광주통합특별시 서구 풍암2로 12, 4층 (풍암동, 풍암동리빙프런티어)",
+  "employees": 6,
+  "homepage": "",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:16:15.422Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:16:15.597Z",
+ "nps": {
+  "months": {
+   "202610": 4
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:16:15.988Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:16:15.988Z"
+ }
+}

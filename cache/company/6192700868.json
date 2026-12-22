@@ -1,0 +1,53 @@
+{
+ "basic": {
+  "name": "컨텍스트디자인",
+  "ceo": "박재원",
+  "opened": "2020-01-01",
+  "region": "대전광역시 유성구 하기동",
+  "address": "대전광역시 유성구 노은로426번길 15 (하기동, 송림마을6단지아파트) 603-1602",
+  "employees": 1,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:40.041Z"
+ },
+ "industries": [
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:40.213Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:15:40.391Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:40.391Z"
+ }
+}

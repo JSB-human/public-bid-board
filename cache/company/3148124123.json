@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 대영에스텍",
+  "ceo": "강원구",
+  "opened": "1999-01-06",
+  "region": "대전광역시 유성구",
+  "address": "대전광역시 유성구 국제과학3로 23-0 (신동)",
+  "employees": 60,
+  "homepage": "syyim@dy-st.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:16.899Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:17.078Z",
+ "nps": {
+  "months": {
+   "202610": 62
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:17.515Z"
+ },
+ "dart": {
+  "corpCode": "00867308",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:19.086Z"
+ }
+}

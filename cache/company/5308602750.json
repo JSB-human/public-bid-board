@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "라이프멘토스 주식회사",
+  "ceo": "추병조",
+  "opened": "2022-10-06",
+  "region": "서울특별시 마포구 공덕동",
+  "address": "서울특별시 마포구 마포대로8길 35 (공덕동), 흥전빌딩 4층 401호",
+  "employees": 9,
+  "homepage": "https://lifementors.co.kr/",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:14:49.786Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:14:49.970Z",
+ "nps": {
+  "months": {
+   "202610": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:14:50.366Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:14:50.366Z"
+ }
+}

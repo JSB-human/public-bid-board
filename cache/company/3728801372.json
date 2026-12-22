@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 지냅스",
+  "ceo": "김현철",
+  "opened": "2019-10-01",
+  "region": "경기도 성남시 분당구 구미동",
+  "address": "경기도 성남시 분당구 성남대로 69, 705호(구미동, 로드랜드EZ타워)",
+  "employees": 27,
+  "homepage": "https://www.gnapse.co.kr/",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:01.597Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:01.777Z",
+ "nps": {
+  "months": {
+   "202610": 28
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:02.184Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:02.184Z"
+ }
+}

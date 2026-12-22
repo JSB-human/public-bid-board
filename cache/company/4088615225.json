@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "(주)에이아이트릭스",
+  "ceo": "김광준",
+  "opened": "2016-11-03",
+  "region": "서울특별시 강남구",
+  "address": "서울특별시 강남구 테헤란로 218, 13층(역삼동)",
+  "employees": 180,
+  "homepage": "www.aitrics.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:16:06.796Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "의료기기제조업",
+   "code": "5309",
+   "main": false
+  },
+  {
+   "name": "의료기기판매업",
+   "code": "5312",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:16:06.972Z",
+ "nps": {
+  "months": {
+   "202610": 194
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:16:07.358Z"
+ },
+ "dart": {
+  "corpCode": "01919802",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:16:08.731Z"
+ }
+}

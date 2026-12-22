@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 비온디소프트",
+  "ceo": "서광용",
+  "opened": "2012-09-12",
+  "region": "서울특별시 서초구 방배동",
+  "address": "서울특별시 서초구 방배천로24길 11 (방배동), 명림빌딩 3층",
+  "employees": 10,
+  "homepage": "www.beyondisoft.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:26.598Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:26.780Z",
+ "nps": {
+  "months": {
+   "202610": 7
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:27.180Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:27.180Z"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "주식회사 아이즈온",
+  "ceo": "김민영",
+  "opened": "2021-10-14",
+  "region": "대전광역시 중구",
+  "address": "대전광역시 중구 중앙로 126, 202호 (대흥동, 청정빌딩)",
+  "employees": 3,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:25.851Z"
+ },
+ "industries": [
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:26.031Z",
+ "nps": {
+  "months": {
+   "202610": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:26.423Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:26.423Z"
+ }
+}

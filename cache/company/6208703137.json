@@ -1,0 +1,70 @@
+{
+ "basic": {
+  "name": "주식회사 도향",
+  "ceo": "송효순",
+  "opened": "2024-01-01",
+  "region": "전남광주통합특별시 해남군",
+  "address": "전남광주통합특별시 해남군 북평면 용수길 55-12",
+  "employees": 1,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:16:14.672Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "종합여행업",
+   "code": "1261",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "환경컨설팅회사",
+   "code": "5578",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:16:14.851Z",
+ "nps": {
+  "months": {
+   "202607": 3
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:16:15.245Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:16:15.245Z"
+ }
+}

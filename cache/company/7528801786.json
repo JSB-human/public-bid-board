@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 하비비커뮤니케이션",
+  "ceo": "강동구",
+  "opened": "2020-08-05",
+  "region": "서울특별시 마포구",
+  "address": "서울특별시 마포구 연남로 45-0 (연남동) 공명빌딩 3층",
+  "employees": 13,
+  "homepage": "http://about.thankqcamping.com/",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:13.171Z"
+ },
+ "industries": [
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:13.347Z",
+ "nps": {
+  "months": {
+   "202610": 13
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:13.751Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:13.751Z"
+ }
+}

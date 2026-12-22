@@ -1,0 +1,85 @@
+{
+ "basic": {
+  "name": "(주)제이지비퍼블릭",
+  "ceo": "김재관",
+  "opened": "2021-07-01",
+  "region": "서울특별시 서초구",
+  "address": "서울특별시 서초구 강남대로 311, 906호, 907호, 918호(서초동)",
+  "employees": 13,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:39.273Z"
+ },
+ "industries": [
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "게임제작업",
+   "code": "3245",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(멀티미디어디자인분야)",
+   "code": "4443",
+   "main": false
+  },
+  {
+   "name": "애니메이션 제작업",
+   "code": "6490",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:39.470Z",
+ "nps": {
+  "months": {
+   "202610": 12
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:39.861Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:39.861Z"
+ }
+}

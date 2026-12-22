@@ -1,0 +1,60 @@
+{
+ "basic": {
+  "name": "(주)국제비엠에스",
+  "ceo": "김주택",
+  "opened": "1992-09-01",
+  "region": "서울특별시 구로구",
+  "address": "서울특별시 구로구 디지털로27길 36, 312호(구로동, 이스페이스)",
+  "employees": 30,
+  "homepage": "http://www.kjbms.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:55.208Z"
+ },
+ "industries": [
+  {
+   "name": "기계설비ㆍ가스공사업",
+   "code": "6202",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "전문소방시설공사업",
+   "code": "0040",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:55.385Z",
+ "nps": {
+  "months": {
+   "202610": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:55.911Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:55.911Z"
+ }
+}

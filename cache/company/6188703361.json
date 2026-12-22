@@ -1,0 +1,58 @@
+{
+ "basic": {
+  "name": "주식회사 팀포크",
+  "ceo": "최동후",
+  "opened": "2025-05-07",
+  "region": "서울특별시 강남구 역삼동",
+  "address": "서울특별시 강남구 도곡로7길 12, 201호(역삼동) ",
+  "employees": 3,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:46.890Z"
+ },
+ "industries": [
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:47.062Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:15:47.254Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:47.254Z"
+ }
+}

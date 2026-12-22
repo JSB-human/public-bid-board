@@ -1,0 +1,65 @@
+{
+ "basic": {
+  "name": "(주)그래픽코리아",
+  "ceo": "이홍택",
+  "opened": "1991-07-20",
+  "region": "서울특별시 중구",
+  "address": "서울특별시 중구 퇴계로48길 25 (묵정동) 송정빌딩 3층",
+  "employees": 9,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:14:47.521Z"
+ },
+ "industries": [
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:14:47.700Z",
+ "nps": {
+  "months": {
+   "202610": 3
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:14:48.088Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:14:48.088Z"
+ }
+}

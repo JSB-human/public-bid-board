@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 씨인플러스",
+  "ceo": "김찬호",
+  "opened": "2017-01-26",
+  "region": "서울특별시 금천구 가산동",
+  "address": "서울특별시 금천구 가산디지털1로 168 (가산동) 우림라이온스밸리B동 1210호",
+  "employees": 14,
+  "homepage": "www.cinplus.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:04.741Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:04.929Z",
+ "nps": {
+  "months": {
+   "202610": 12
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:05.321Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:05.321Z"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "basic": {
+  "name": "(재)한국산업경제정책연구원",
+  "ceo": "이영만",
+  "opened": "2008-01-01",
+  "region": "대구광역시 수성구",
+  "address": "대구광역시 수성구 지범로 45-2 (지산동)",
+  "employees": 5,
+  "homepage": "www.kiiep.or.kr",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:16:10.987Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "원가계산용역기관(행안부 기준)",
+   "code": "2609",
+   "main": false
+  },
+  {
+   "name": "원가검토기관(행안부 기준)",
+   "code": "2610",
+   "main": false
+  },
+  {
+   "name": "원가계산용역기관(기재부기준)",
+   "code": "3612",
+   "main": false
+  },
+  {
+   "name": "개발비용산정기관(국토교통부기준)",
+   "code": "5011",
+   "main": false
+  },
+  {
+   "name": "개발비용검토기관(국토교통부기준)",
+   "code": "5039",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:16:11.159Z",
+ "nps": {
+  "months": {
+   "202610": 3
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:16:11.557Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:16:11.557Z"
+ }
+}

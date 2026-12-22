@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "(주)그래피직스",
+  "ceo": "홍성욱",
+  "opened": "2002-06-04",
+  "region": "전남광주통합특별시 순천시 중앙동",
+  "address": "전남광주통합특별시 순천시 중앙6길 15-2 (중앙동)",
+  "employees": 13,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:31.718Z"
+ },
+ "industries": [
+  {
+   "name": "방송영상독립제작자",
+   "code": "3230",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:31.899Z",
+ "nps": {
+  "months": {
+   "202610": 15
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:32.312Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:32.312Z"
+ }
+}

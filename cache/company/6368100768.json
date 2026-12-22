@@ -1,0 +1,95 @@
+{
+ "basic": {
+  "name": "주식회사 칸미디어",
+  "ceo": "이영수",
+  "opened": "2017-07-01",
+  "region": "서울특별시 서초구",
+  "address": "서울특별시 서초구 바우뫼로 179-0 (양재동)",
+  "employees": 11,
+  "homepage": "www.kanmedia.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:57.980Z"
+ },
+ "industries": [
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "국내여행업",
+   "code": "1263",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "방송영상독립제작자",
+   "code": "3230",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(종합디자인분야)",
+   "code": "4444",
+   "main": false
+  },
+  {
+   "name": "애니메이션 제작업",
+   "code": "6490",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:58.162Z",
+ "nps": {
+  "months": {
+   "202610": 13
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:58.554Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:58.554Z"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "basic": {
+  "name": "(주)애트워스",
+  "ceo": "박영석",
+  "opened": "1996-09-17",
+  "region": "서울특별시 용산구",
+  "address": "서울특별시 용산구 한강대로102길 11-24 (동자동)",
+  "employees": 3,
+  "homepage": "www.atworth.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:52.698Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:52.877Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:15:53.068Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:53.068Z"
+ }
+}

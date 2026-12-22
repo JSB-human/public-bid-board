@@ -1,0 +1,75 @@
+{
+ "basic": {
+  "name": "주식회사 한누리",
+  "ceo": "이태호",
+  "opened": "2010-06-18",
+  "region": "서울특별시 강동구",
+  "address": "서울특별시 강동구 천중로15길 36, 201호(천호동, 도원빌딩)",
+  "employees": 48,
+  "homepage": "www.okhannuri.com",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:16:01.956Z"
+ },
+ "industries": [
+  {
+   "name": "건물위생관리업",
+   "code": "1162",
+   "main": true
+  },
+  {
+   "name": "소독업",
+   "code": "1192",
+   "main": false
+  },
+  {
+   "name": "건물(시설)관리용역",
+   "code": "1260",
+   "main": false
+  },
+  {
+   "name": "종합여행업",
+   "code": "1261",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  },
+  {
+   "name": "실내건축공사업",
+   "code": "4990",
+   "main": false
+  },
+  {
+   "name": "금속창호ㆍ지붕건축물조립공사업",
+   "code": "4991",
+   "main": false
+  },
+  {
+   "name": "사회적기업",
+   "code": "5660",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:16:02.133Z",
+ "nps": {
+  "months": {
+   "202610": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:16:02.553Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:16:03.032Z"
+ }
+}

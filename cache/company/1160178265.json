@@ -1,0 +1,95 @@
+{
+ "basic": {
+  "name": "경성문화사",
+  "ceo": "박진태",
+  "opened": "1991-10-02",
+  "region": "서울특별시 영등포구",
+  "address": "서울특별시 영등포구 국회대로66길 11, 퍼스텍빌딩 1층 (여의도동)",
+  "employees": 220,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:14:56.386Z"
+ },
+ "industries": [
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "정기간행물사업자(잡지)",
+   "code": "3258",
+   "main": false
+  },
+  {
+   "name": "정기간행물사업자(기타간행물)",
+   "code": "3259",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "정기간행물사업자(정보간행물)",
+   "code": "6467",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:14:56.564Z",
+ "nps": {
+  "months": {
+   "202610": 227
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:14:56.940Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:14:56.941Z"
+ }
+}

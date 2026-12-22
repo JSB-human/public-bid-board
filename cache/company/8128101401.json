@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 아도아",
+  "ceo": "이세희",
+  "opened": "2019-01-29",
+  "region": "서울특별시 강남구",
+  "address": "서울특별시 강남구 강남대로124길 60 (논현동) 2층",
+  "employees": 10,
+  "homepage": "www.adoa.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:48.029Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": true
+  },
+  {
+   "name": "방송영상독립제작자",
+   "code": "3230",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "대중문화예술기획업",
+   "code": "6481",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:48.203Z",
+ "nps": {
+  "months": {
+   "202610": 9
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:48.592Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:48.592Z"
+ }
+}

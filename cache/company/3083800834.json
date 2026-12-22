@@ -1,0 +1,68 @@
+{
+ "basic": {
+  "name": "위고디자인",
+  "ceo": "김영준",
+  "opened": "2020-08-11",
+  "region": "서울특별시 송파구",
+  "address": "서울특별시 송파구 법원로 92-0 (문정동) 파트너스1, 11층 1111호",
+  "employees": 4,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:14:46.935Z"
+ },
+ "industries": [
+  {
+   "name": "정기간행물사업자(잡지)",
+   "code": "3258",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "정기간행물사업자(기타간행물)",
+   "code": "3259",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:14:47.112Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T06:14:47.291Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:14:47.292Z"
+ }
+}

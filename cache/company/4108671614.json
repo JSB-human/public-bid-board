@@ -1,0 +1,90 @@
+{
+ "basic": {
+  "name": "주식회사 미즈커뮤니케이션",
+  "ceo": "조정아",
+  "opened": "2013-03-04",
+  "region": "전남광주통합특별시 서구",
+  "address": "전남광주통합특별시 서구 내방로343번길 19, 309호(화정동,금호하이빌)",
+  "employees": 9,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:49.537Z"
+ },
+ "industries": [
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "국내여행업",
+   "code": "1263",
+   "main": false
+  },
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": false
+  },
+  {
+   "name": "인쇄사",
+   "code": "1518",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "게임제작업",
+   "code": "3245",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(환경디자인분야)",
+   "code": "4442",
+   "main": false
+  },
+  {
+   "name": "국제회의기획업",
+   "code": "5720",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:49.707Z",
+ "nps": {
+  "months": {
+   "202610": 9
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:50.118Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:50.118Z"
+ }
+}

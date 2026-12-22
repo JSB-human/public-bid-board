@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "(주)디스엔지니어링",
+  "ceo": "남병단",
+  "opened": "2001-08-29",
+  "region": "경기도 성남시 중원구",
+  "address": "경기도 성남시 중원구 사기막골로 124-0 (상대원동)sk테크노파크 테크동411호",
+  "employees": 7,
+  "homepage": "www.dhiseng.com",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T06:15:51.941Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T06:15:52.121Z",
+ "nps": {
+  "months": {
+   "202610": 7
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T06:15:52.510Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T06:15:52.510Z"
+ }
+}
