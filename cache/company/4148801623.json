@@ -11,7 +11,73 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T14:31:54.586Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "영화수입업",
+   "code": "3208",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "영화제작업",
+   "code": "3207",
+   "main": false
+  },
+  {
+   "name": "영화배급업",
+   "code": "3209",
+   "main": false
+  },
+  {
+   "name": "방송영상독립제작자",
+   "code": "3230",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(환경디자인분야)",
+   "code": "4442",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(멀티미디어디자인분야)",
+   "code": "4443",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(종합디자인분야)",
+   "code": "4444",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 114
@@ -24,5 +90,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T14:31:55.087Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:17.708Z"
 }

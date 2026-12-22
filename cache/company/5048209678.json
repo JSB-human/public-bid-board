@@ -11,7 +11,63 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T14:33:06.116Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "원가계산용역기관(행안부 기준)",
+   "code": "2609",
+   "main": false
+  },
+  {
+   "name": "원가검토기관(행안부 기준)",
+   "code": "2610",
+   "main": false
+  },
+  {
+   "name": "산학협력단",
+   "code": "3178",
+   "main": false
+  },
+  {
+   "name": "기상컨설팅업",
+   "code": "3561",
+   "main": false
+  },
+  {
+   "name": "기상장비업",
+   "code": "3562",
+   "main": false
+  },
+  {
+   "name": "원가계산용역기관(기재부기준)",
+   "code": "3612",
+   "main": false
+  },
+  {
+   "name": "가축병성감정실시기관",
+   "code": "4040",
+   "main": false
+  },
+  {
+   "name": "제1종 환경영향평가업",
+   "code": "7413",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +78,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T14:33:06.476Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:35.688Z"
 }

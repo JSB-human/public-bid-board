@@ -11,7 +11,13 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T14:32:41.443Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  }
+ ],
  "nps": {
   "months": {
    "202610": 71
@@ -24,5 +30,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T14:32:42.617Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:28.410Z"
 }

@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-10T19:09:13.618Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 25
@@ -24,5 +35,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-10T19:09:14.208Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:09:10.760Z"
 }

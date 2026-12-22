@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T01:26:58.805Z",
+ "updatedAt": "2026-12-22T05:07:41.326Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -145,6 +145,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -300,6 +304,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(장기계속계약, 2년)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -403,6 +410,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -546,6 +557,10 @@
      }
     ],
     "period": "2027. 1. 1.~ 2027. 12. 31.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -696,6 +711,10 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 12. 31.",
+    "prep": {
+     "pages": 80,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -812,6 +831,9 @@
      }
     ],
     "period": "계약일 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 50
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -1393,6 +1415,11 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -1587,6 +1614,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -1738,6 +1769,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "pmYears": 3,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -1881,6 +1916,9 @@
      }
     ],
     "period": "2027.01.01. ~ 2027.12.31. (12개월)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -2009,6 +2047,10 @@
      }
     ],
     "period": "착수일로부터 9개월(시험운영 2개월 포함)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -2148,6 +2190,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -2281,6 +2326,11 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "qual": 70,
      "cutoff": 85,
@@ -2545,6 +2595,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(2년)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -2678,6 +2733,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일 ~ 2028. 12. 31.",
+    "prep": {
+     "onsiteN": 11
+    },
     "checks": {
      "noLarge": true,
      "onsite": true
@@ -2810,6 +2868,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31. (2년, 장기계속계약)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -2963,6 +3025,11 @@
      }
     ],
     "period": "2027.1.1. ~ 12.31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -3112,6 +3179,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -3392,6 +3462,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31. (12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -3542,6 +3615,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "특급",
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -3838,6 +3916,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pages": 300,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -4030,6 +4112,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -4169,6 +4255,10 @@
      }
     ],
     "period": "ˈ27.1.(계약일로부터) ˈ28.12.18일 까지",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -4319,6 +4409,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -4471,6 +4564,9 @@
      }
     ],
     "period": "2027년 1월 1일 ∼ 2027년 12월 31일",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -4666,6 +4762,11 @@
      }
     ],
     "period": "’27. 1. 1. ~ '27. 12.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -4809,6 +4910,9 @@
      }
     ],
     "period": "2027. 01. 01. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "qual": 70,
      "cutoff": 85,
@@ -4945,6 +5049,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(1년)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 90,
@@ -5112,6 +5219,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12 개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -5257,6 +5368,9 @@
      }
     ],
     "period": "2027. 1. ~ 2028. 12.(24개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -5397,6 +5511,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 12월 31일",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85
     },
@@ -5502,6 +5619,9 @@
      }
     ],
     "period": "2027. 1. 1 ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -5610,6 +5730,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31. (1년, 181,000,000원)",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -5867,6 +5990,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -6002,6 +6128,9 @@
      }
     ],
     "period": "2027년 1월 1일 ∼ 12월 31일",
+    "prep": {
+     "pages": 250
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -6168,6 +6297,10 @@
      }
     ],
     "period": "2027. 1. 1.~2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -6328,6 +6461,10 @@
      }
     ],
     "period": "계약일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 250,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -6471,6 +6608,9 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "qual": 90,
      "cutoff": 85,
@@ -6631,6 +6771,10 @@
      }
     ],
     "period": "착수일로부터 ~ 2027. 12. 31.",
+    "prep": {
+     "pmYears": 12,
+     "pages": 100
+    },
     "eval": {
      "quant": 10,
      "cutoff": 85,
@@ -6774,6 +6918,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31.",
+    "prep": {
+     "pages": 150,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -7226,6 +7374,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 2
+    },
     "eval": {
      "cutoff": 85
     },
@@ -7330,6 +7481,9 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31.(12개월)",
+    "prep": {
+     "pages": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -7465,6 +7619,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -7617,6 +7775,9 @@
      }
     ],
     "period": "계약일로부터 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "checks": {
      "noLarge": true,
      "subcontract": "불가"
@@ -7907,6 +8068,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(24개월)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -8045,6 +8210,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -8435,6 +8605,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -8710,6 +8883,9 @@
      }
     ],
     "period": "2027.01.01. ~ 2029.12.31.(3년 장기계속)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -8904,6 +9080,10 @@
      }
     ],
     "period": "계약체결일로부터~’27.11.30.",
+    "prep": {
+     "pmGrade": "중급",
+     "pages": 100
+    },
     "eval": {
      "quant": 10,
      "qual": 70,
@@ -9174,6 +9354,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일부터 2027년 12월 31일",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 10,
      "qual": 80
@@ -9314,6 +9497,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -9468,6 +9655,11 @@
      }
     ],
     "period": "2027. 1. 1 ~ 2027. 12. 31(12개월)",
+    "prep": {
+     "pmGrade": "중급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -9605,6 +9797,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31. (12개월)",
+    "prep": {
+     "onsiteN": 3,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -9716,6 +9912,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -10196,6 +10395,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 120,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -10333,6 +10536,10 @@
      }
     ],
     "period": "2027. 1. 1 ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -10487,6 +10694,9 @@
      }
     ],
     "period": "2027.1.1 ~ 2027.12.31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -10753,6 +10963,9 @@
      }
     ],
     "period": "20 년 월 일 ~ 20 년 월 일 제5조",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -10869,6 +11082,11 @@
      }
     ],
     "period": "’27. 1. 1. ~ '27. 12.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -11119,6 +11337,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -11262,6 +11484,10 @@
      }
     ],
     "period": "2027.1.1.~2027.12.31.(전체 사업기간을 기준으로 투찰)",
+    "prep": {
+     "pmYears": 8,
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -11367,6 +11593,9 @@
      }
     ],
     "period": "계약일로부터 720일 이내",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "quant": 15,
      "qual": 75,
@@ -11548,6 +11777,9 @@
      }
     ],
     "period": "‘27. 1. 1. ～ ‘27. 12. 31.(12개월) * 단,",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -11692,6 +11924,10 @@
      }
     ],
     "period": "2027.01.01. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 23,
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -11826,6 +12062,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027. 1. 1.~2027. 12. 31.",
+    "prep": {
+     "onsiteN": 4
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -11935,6 +12174,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(1년간)",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "quant": 20,
      "cutoff": 85,
@@ -12074,6 +12316,9 @@
      }
     ],
     "period": "2027.1.1 ~ 2027.12.31 (1년)",
+    "prep": {
+     "pages": 50
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -12173,6 +12418,9 @@
      }
     ],
     "period": "2027.1.1. ~ 12.31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -12270,6 +12518,9 @@
      }
     ],
     "period": "계약일로부터 6개월",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -12383,6 +12634,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(1년간)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -12526,6 +12782,11 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31. (24개월)",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -12667,6 +12928,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -12781,6 +13045,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31. (12개월)",
+    "prep": {
+     "onsiteN": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -12926,6 +13193,11 @@
      }
     ],
     "period": "2027. 1. 1.~12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -13201,6 +13473,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가",
@@ -13303,6 +13578,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 10
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -13617,6 +13896,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 10
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -13903,6 +14186,9 @@
      }
     ],
     "period": "계약 착수일로부터 6개월 ⑤",
+    "prep": {
+     "pmYears": 10
+    },
     "eval": {
      "quant": 20,
      "qual": 60
@@ -14158,6 +14444,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -14389,6 +14680,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(1년간)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -14506,6 +14800,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31. (2년, 장기계속계약)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -14753,6 +15051,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 30
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -14897,6 +15198,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -15046,6 +15350,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -15198,6 +15505,12 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmYears": 5,
+     "pages": 300,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -15514,6 +15827,9 @@
      }
     ],
     "period": "2027. 1. 1 ~ 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -15710,6 +16026,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -15878,6 +16197,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 12. 31.(1년)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -16026,6 +16348,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31. (2년, 장기계속계약)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -16167,6 +16493,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -16313,6 +16643,11 @@
      }
     ],
     "period": "2027. 1. 1.~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -16468,6 +16803,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(24개월)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -16689,6 +17027,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -16884,6 +17227,10 @@
      }
     ],
     "period": "2027. 1. 1. ～ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -17176,6 +17523,9 @@
      }
     ],
     "period": "계약일로부터 2027년 12월 31일까지",
+    "prep": {
+     "pmGrade": "특급"
+    },
     "eval": {
      "cutoff": 85
     },
@@ -17308,6 +17658,9 @@
      }
     ],
     "period": "2027. 01. 01. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85
     },
@@ -17495,6 +17848,9 @@
      }
     ],
     "period": "20 년 월 일 ~ 20 년 월 일 제5조",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -17742,6 +18098,10 @@
      }
     ],
     "period": "2027. 1. 1. ～ 12. 31.(12개월)",
+    "prep": {
+     "pages": 300,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -17943,6 +18303,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pmGrade": "중급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -18040,6 +18405,10 @@
      }
     ],
     "period": "2027.1.1. ∼ 2027.12.31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -18143,6 +18512,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "onsiteN": 4,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -18361,6 +18734,10 @@
      }
     ],
     "period": "2027년 1월 1일부터 2027년 12월 31일까지",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -18621,6 +18998,9 @@
      }
     ],
     "period": "2027년 1월 1일부터 2027년 12월 31일까지(12개월)",
+    "prep": {
+     "onsiteN": 4
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -18797,6 +19177,9 @@
      }
     ],
     "period": "’27. 1. 1. ~ ’27. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -18950,6 +19333,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 3,
+     "pmGrade": "중급",
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -19083,6 +19471,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200,
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가",
@@ -19210,6 +19603,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "pmYears": 5,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -19361,6 +19758,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "onsiteN": 5,
+     "pages": 200
+    },
     "eval": {
      "quant": 32,
      "qual": 70,
@@ -19512,6 +19913,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -19564,15 +19969,15 @@
    }
   },
   {
-   "id": "R26BK01873858",
+   "id": "R26BK01917709",
    "ord": "000",
    "title": "2027년 종합상황실 유지 관리 용역",
    "org": "해양경찰청",
    "amount": 700000000,
-   "deadline": "2026-12-15 10:00:00",
-   "posted": "2026-12-02 16:14:59",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01873858&bidPbancOrd=000",
+   "deadline": "2026-12-28 15:00:00",
+   "posted": "2026-12-22 12:54:09",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917709&bidPbancOrd=000",
    "keywords": [
     "유지관리"
    ],
@@ -19584,31 +19989,17 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청 인천지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 776162000,
-    "regDeadline": "2026-12-14 18:00",
-    "bidBegin": "2026-12-11 10:00:00",
-    "opening": "2026-12-15 11:00:00",
+    "regDeadline": "2026-12-27 18:00",
+    "bidBegin": "2026-12-28 14:00:00",
+    "opening": "2026-12-28 16:00:00",
     "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서(27년 종합상황실 유지 관리).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066423&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "R26BK01873858_재공고서(2027년 종합상황실 유지 관리 용역).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01873858&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "R26BK01873858_재공고서(2027년 종합상황실 유지 관리 용역).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01873858&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
+    "files": []
    },
    "regions": [],
    "licenses": [
@@ -19620,93 +20011,7 @@
      "group": "1",
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
-   ],
-   "doc": {
-    "scope": [
-     "1) 유지관리 대상 시스템 최적의 상태 유지",
-     "2) 유지관리 대상 시스템에 대해 예방 차원의 수시 및 정기 점검 등",
-     "3) 장애 발생시 신속한 지원인력 투입 및 복구 등 안정적 운용 지원",
-     "4) 각종 시스템 운영자 교육(운영, 고장 대처 등) 및 관련 기술 이전",
-     "5) 각종 시스템 업그레이드 및 성능 최적화 유지 지원",
-     "6) 체계적 상황관리를 위해 타 시스템 연계 등 시스템 연동 지원",
-     "7) 수요기관 요청(비상상황 등)시 안정적인 운영을 위해 상주인원 필수 지원",
-     "8) 그외 시스템의 원활한 운용을 위하여 수요기관이 요청 하는 사항",
-     "다. 사업개요",
-     "3) 추진방법 : 제한경쟁입찰(협상에 의한 계약)",
-     "5) 사업대상 : 본청 종합상황실 포함 28개 소속기관 종합상황실에서 운용 중인 H/W 및 상용･개발 S/W, 기타 장비 등",
-     "6) 대금지급 : 분기별 지급",
-     "7) 계약효력 : 본 사업의 효력은 국가를 당사자를 하는 계약에 관한 법률 시행령 제67조에 따라 2027년 회계연도 개시일 이후 발생"
-    ],
-    "background": [
-     "1) 종합상황실 업무 특성상 365일 24시간 연중 무중단 운영 필요",
-     "2) 원활한 상황관리를 위한 각종 시스템 연계 등 체계적인 유지관리",
-     "3) 시스템의 안정적인 운영을 위한 사전 및 정기예방 점검 체계 필요",
-     "4) 장애 발생시 신속한 보수 및 대처 등 무중단 상황관리 체계 유지"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027년 1월 1일 ~ 12월 31일",
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "noLarge": true,
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "최소 10%"
-    },
-    "reqs": {
-     "total": 23,
-     "groups": [
-      [
-       "MAR",
-       6
-      ],
-      [
-       "PMR",
-       6
-      ],
-      [
-       "SER",
-       5
-      ],
-      [
-       "MHR",
-       2
-      ],
-      [
-       "PSR",
-       2
-      ],
-      [
-       "QUR",
-       1
-      ],
-      [
-       "COR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "Oracle",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "R26BK01873858_재공고서(2027년 종합상황실 유지 관리 용역).pdf",
-     "제안요청서(27년 종합상황실 유지 관리).hwpx"
-    ],
-    "skipped": []
-   }
+   ]
   },
   {
    "id": "R26BK01881565",
@@ -19795,6 +20100,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -19917,6 +20226,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 300,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 90,
@@ -20103,6 +20416,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(24개월, 장기계속 계약)",
+    "prep": {
+     "onsiteN": 4,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -20241,6 +20559,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "중급",
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -20378,6 +20701,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(단년도계약)",
+    "prep": {
+     "pmYears": 10,
+     "pages": 50
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -20477,6 +20804,10 @@
      }
     ],
     "period": "2027. 1.",
+    "prep": {
+     "onsiteN": 1,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 60,
@@ -20773,6 +21104,10 @@
      }
     ],
     "period": "’27. 1. 1. ~ ’27. 12. 31.",
+    "prep": {
+     "pages": 150,
+     "presentMin": 25
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -21246,6 +21581,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2029. 12. 31.",
+    "prep": {
+     "onsiteN": 5,
+     "pages": 300
+    },
     "eval": {
      "quant": 5,
      "cutoff": 85,
@@ -21397,6 +21736,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -21529,6 +21872,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 37,
      "qual": 70,
@@ -21719,6 +22066,10 @@
      }
     ],
     "period": "2차계약 종료 후 360일) * 제안서(발표자료, 증빙서류 등 포함)에",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -21879,6 +22230,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 2,
+     "pmGrade": "특급",
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -22002,6 +22358,9 @@
      }
     ],
     "period": "계약일로부터 3개월",
+    "prep": {
+     "pages": 50
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -22095,6 +22454,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -22232,6 +22594,9 @@
      }
     ],
     "period": "2027.1.1.~2027.12.31.",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "qual": 70,
      "cutoff": 85,
@@ -22428,6 +22793,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 4. 30.",
+    "prep": {
+     "pmYears": 15
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가"
@@ -22564,6 +22932,11 @@
      }
     ],
     "period": "착수일 ~ 2026. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 30,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -22719,6 +23092,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가"
@@ -22989,6 +23365,12 @@
      }
     ],
     "period": "2027. 1. 1.~2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -23131,6 +23513,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027.01.01.~2028.12.31.(2년/장기계속계약)",
+    "prep": {
+     "onsiteN": 6,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 60,
@@ -23374,6 +23760,10 @@
      }
     ],
     "period": "2027. 1. 1.~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -23509,6 +23899,9 @@
      }
     ],
     "period": "계약 후 ~ 150일(약 5개월)",
+    "prep": {
+     "onsiteN": 2
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -23651,6 +24044,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pmYears": 7,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -23945,6 +24342,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 2027. 10.",
+    "prep": {
+     "pages": 30
+    },
     "eval": {
      "cutoff": 85
     },
@@ -24149,6 +24549,10 @@
      }
     ],
     "period": "2027년 1월 1일부터 2028년 12월 31일",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 100
+    },
     "eval": {
      "quant": 10,
      "qual": 80
@@ -24303,6 +24707,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 3,
+     "pages": 300,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 30,
      "qual": 60,
@@ -24552,6 +24961,9 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85
     },
@@ -24710,6 +25122,9 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -24855,6 +25270,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmYears": 7,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -25013,6 +25433,11 @@
      }
     ],
     "period": "2027년 01월 01일 ~ 2027년 12월 31일",
+    "prep": {
+     "onsiteN": 10,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -25138,6 +25563,10 @@
      }
     ],
     "period": "2027. 1. 1. ～ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "중급"
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가",
@@ -25240,6 +25669,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(2년, 장기계속계약)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -25370,6 +25803,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 150,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -25515,6 +25952,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 10
+    },
     "eval": {
      "quant": 20,
      "qual": 48,
@@ -25662,6 +26102,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2029. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -25798,6 +26241,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2029. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -25986,308 +26432,6 @@
    }
   },
   {
-   "id": "R26BK01849786",
-   "ord": "000",
-   "title": "2027년 대테러센터 홈페이지 유지관리 사업",
-   "org": "국무조정실",
-   "amount": 45454545,
-   "deadline": "2026-12-08 14:00:00",
-   "posted": "2026-11-23 17:05:08",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01849786&bidPbancOrd=000",
-   "keywords": [
-    "홈페이지",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "국무조정실",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 50000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-24 10:00:00",
-    "opening": "2026-12-08 15:00:00",
-    "refNo": "계약 2027-18호",
-    "files": [
-     {
-      "name": "[2026-242호] 입찰공고(2027-18호, 2027년 대테러센터 홈페이지 유지관리 사업).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01849786&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "[2026-242호] 입찰공고(2027-18호, 2027년 대테러센터 홈페이지 유지관리 사업).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01849786&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "3. 제안요청서_2027년 대테러센터 홈페이지 유지관리 사업.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01849786&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "4. 산출내역서_2027년 대테러센터 홈페이지 유지관리 사업.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01849786&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     },
-     {
-      "name": "5. 긴급입찰 사유서(대테러센터).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01849786&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
-     },
-     {
-      "name": "6. (양식)청렴계약이행서약서,서약서(계약상대방용).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01849786&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=03"
-     },
-     {
-      "name": "계약조건(경쟁).zip",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01849786&bidPbancOrd=000&fileType=&fileSeq=7&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "◦ 홈페이지 운영 및 유지보수",
-     "- 상시 홈페이지 모니터링, 장애 예방 및 장애 발생 시 신속 처리",
-     "- 서버 등 각종 인프라에 대해 국가정보자원관리원과 긴밀한 협조",
-     "- 보안취약점 점검, 웹 접근성·호환성 지침 준수 및 관련 평가결과에 대한 조치 수행",
-     "- 홈페이지 응답속도 및 검색엔진 최적화 유지",
-     "- 이용자의 질의, 불만, 개선의견 등 요청사항에 대한 신속한 대응",
-     "- 서버 이관 등 서비스 변경 시 기술 지원",
-     "◦ 대테러 정책 홍보 활동 지원 및 관련기관 정보 연계",
-     "- 대테러센터 주요 활동상 및 최근 동향에 대한 카드뉴스·배너 등 제작 지원, 웹 콘텐츠 현행화",
-     "- 대테러센터 공식 유튜브 채널 콘텐츠 배포 등 운영 관리 지원",
-     "◦ 대내·외 정책변화에 따른 시스템 개선 요구사항 반영",
-     "- 홈페이지 메인 및 서브 메뉴의 일관성 있는 디자인 및 기능 유지",
-     "- 홈페이지에 대한 대국민 만족도 및 개선사항 조사",
-     "- 운영상 필요에 의해 발생하는 기능(웹페이지, 게시판)에 대해 지원"
-    ],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     },
-     {
-      "name": "운영위탁서비스",
-      "code": "8111181101"
-     }
-    ],
-    "period": "계약일로부터 ’27. 12. 31. * 단,",
-    "eval": {
-     "quant": 5,
-     "qual": 85,
-     "cutoff": 85
-    },
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "subcontract": "불가",
-     "warranty": "12개월"
-    },
-    "reqs": {
-     "total": 40,
-     "groups": [
-      [
-       "SFR",
-       7
-      ],
-      [
-       "COR",
-       7
-      ],
-      [
-       "PMR",
-       6
-      ],
-      [
-       "MAR",
-       5
-      ],
-      [
-       "SER",
-       5
-      ],
-      [
-       "PER",
-       3
-      ],
-      [
-       "PSR",
-       3
-      ],
-      [
-       "SIR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "[2026-242호] 입찰공고(2027-18호, 2027년 대테러센터 홈페이지 유지관리 사업).pdf",
-     "3. 제안요청서_2027년 대테러센터 홈페이지 유지관리 사업.hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01845616",
-   "ord": "000",
-   "title": "인문사회 통합성과확산센터 성과 DB 이관 및 AI 기반 성과분석·추적조사 PoC 용역사업",
-   "org": "한국연구재단",
-   "amount": 136172727,
-   "deadline": "2026-12-08 11:00:00",
-   "posted": "2026-11-23 17:26:48",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01845616&bidPbancOrd=000",
-   "keywords": [
-    "AI",
-    "DB"
-   ],
-   "detail": {
-    "category": [
-     "SW 및 시스템 개발",
-     "정보시스템개발서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "한국연구재단",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 149790000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-12-04 10:00:00",
-    "opening": "2026-12-08 12:00:00",
-    "refNo": "인문사회연구진흥TF-760",
-    "files": [
-     {
-      "name": "제안요청서(인문사회 통합성과확산센터).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065237&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "입찰공고문(인문사회 통합성과확산센터).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01845616&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "입찰공고문(인문사회 통합성과확산센터).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01845616&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "구분 주요내용 기초학문자료센터(KRM) 고도화를 통한 인문사회통합성과확산센터 홈페이지 개설 센터 정체성을 반영한 홈페이지*, 공지·행사·우수성과·홍보자료 게시, 관리자 기능, KRM 성과정보 연결, 계약기간 내 운영·안정화",
-     "* 홈페이지는 기초학문자료센터(KRM) 내 디렉토리 방식(krm.or.kr/astra)으로 구축 성과 데이터 이관 및 아카이브 구축 대상 자료 현황조사, 원본 확보, 중복·오류 정비, 메타데이터 표준화, 공개·이용권한 구분, 기초학문자료센터 이관 및 정합성 검증 AI 기반 성과분석· 메가트렌드 선정·연구성과 매칭, 수요자별 정보 제공 시범 기능, 성능·근거 검증, 종료과제 기반 성과추적조사, PoC 결과를 반영한 분석자료 및 보고서 작성·제출 추적조사 PoC",
-     "4. 수행 범위 및 시스템별 역할",
-     "ㅇ 통합성과확산센터 홈페이지는 대국민 정보 제공·성과확산 창구, 기초학문자료센터(KRM)는 이관 대상 성과자료의 저장·관리 기반, AI 분석환경은 승인된 데이터에 대한 분석·검증 환경으로 역할 구분",
-     "ㅇ 홈페이지에는 홍보 콘텐츠 및 KRM 등에 축적된 성과를 찾기 위한 메타데이터·연결 정보를 제공",
-     "ㅇ 연구과제 결과 기반 연구성과 추적조사는 일회성으로 추진하나, 향후 반복조사를 수행하기 위한 데이터 구조와 운영·확장 방안 제시 등 추적관리 체계 마련은 필수 과업임.",
-     "ㅇ 이관 대상·자료량, 분석 규모, 조사 표본, 시스템 제공조건, 개설일 및 검사기준은 입찰공고 전에 확정함. 계약 후 범위 변경이 필요한 경우에는 정해진 변경관리 절차를 따름."
-    ],
-    "background": [
-     "ㅇ 뉴스레터·카드뉴스 등 성과 홍보물과 성과발표회·컨퍼런스 관련 정보를 적시에 게시하고, 국민과 연구자가 PC·모바일 등 다양한 환경에서 활용할 수 있는 정보 제공 기반 마련 필요",
-     "ㅇ 개별 센터·사업단 홈페이지 및 관련 SNS 등에 분산된 연구성과물을 수집·정제하고 기초학문자료센터(KRM)로 이관하여, 자료 유실 예방 및 표준화된 성과 아카이브 구축 필요성 증대",
-     "ㅇ 연구성과와 주요 사회적 의제 간 연관성을 분석하고, 연구자·정책입안자·국민 등 수요자별 활용 가능성을 확인하기 위한 AI 기반 성과분석 시범 검증 필요",
-     "ㅇ 연구과제 종료 이후 후속 연구와 성과 활용을 파악할 수 있는 추적조사 기반을 마련하고, 확인된 성과를 분석보고서와 대국민 소개자료로 재구성할 필요"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템개발서비스",
-      "code": "8111159901"
-     }
-    ],
-    "period": "계약일로부터 9개월",
-    "eval": {
-     "cutoff": 85
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "최소 10%"
-    },
-    "reqs": {
-     "total": 81,
-     "groups": [
-      [
-       "DAR",
-       15
-      ],
-      [
-       "SER",
-       14
-      ],
-      [
-       "SFR",
-       11
-      ],
-      [
-       "PMR",
-       11
-      ],
-      [
-       "PER",
-       6
-      ],
-      [
-       "SIR",
-       5
-      ],
-      [
-       "TER",
-       5
-      ],
-      [
-       "COR",
-       5
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "클라우드",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "입찰공고문(인문사회 통합성과확산센터).pdf",
-     "제안요청서(인문사회 통합성과확산센터).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01881337",
    "ord": "000",
    "title": "2027년 강서구 정보시스템 통합 유지관리 용역(긴급)",
@@ -26375,6 +26519,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -26524,6 +26672,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027.01.01. ~ 2027.12.31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -26676,6 +26828,9 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -26822,6 +26977,9 @@
      }
     ],
     "period": "2027. 1. 1. ~2027. 12. 31. (12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -26974,6 +27132,9 @@
      }
     ],
     "period": "착수일로부터 2026년 12월 31일까지",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -27092,6 +27253,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "1.2.2.",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "checks": {
      "subcontract": "불가"
     },
@@ -27195,6 +27359,9 @@
      }
     ],
     "period": "2027. 01. 01. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "qual": 70,
      "cutoff": 85,
@@ -27341,6 +27508,11 @@
      }
     ],
     "period": "2027. 1. 1.(또는",
+    "prep": {
+     "pmGrade": "고급",
+     "pmYears": 10,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -27542,6 +27714,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 3,
+     "pages": 200,
+     "presentMin": 30
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -27731,6 +27908,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85
     },
@@ -27885,6 +28065,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31. (1년)",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -28063,6 +28247,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -28430,6 +28617,11 @@
      }
     ],
     "period": "",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -28689,6 +28881,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -28827,6 +29023,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027. 1. 1.～ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -28962,6 +29161,11 @@
      }
     ],
     "period": "2027년 1월 1일 ～ 2027년 12월 31일",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 15,
      "qual": 75,
@@ -29019,139 +29223,6 @@
     "files": [
      "1. 용역입찰재공고.pdf",
      "2. 과업 및 제안요청서.hwp"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01868078",
-   "ord": "000",
-   "title": "2027년 원자력안전 특별사법경찰 수사업무시스템 유지보수 사업",
-   "org": "원자력안전위원회",
-   "amount": 68181818,
-   "deadline": "2026-12-08 11:00:00",
-   "posted": "2026-12-01 10:34:58",
-   "method": "일반경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01868078&bidPbancOrd=000",
-   "keywords": [
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "기타",
-     "기타기술용역"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "원자력안전위원회",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(엔지니어링)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 75000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-12-01 11:00:00",
-    "opening": "2026-12-08 12:00:00",
-    "refNo": "공고번호 제2026-114호",
-    "files": [
-     {
-      "name": "재공고문(2027년 원자력안전 특별사법경찰 수사업무시스템 유지보수 사업).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01868078&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
-     },
-     {
-      "name": "재공고문(2027년 원자력안전 특별사법경찰 수사업무시스템 유지보수 사업).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01868078&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
-     },
-     {
-      "name": "2027년 원자력안전 특별사법경찰 수사업무시스템 유지보수 사업 제안요청서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01868078&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "가. 시스템의 안정적인 운영",
-     "1) 정기적인 장애 예방 활동을 통한 시스템 장애 방지",
-     "2) 장애 발생에 대한 신속한 대응체제 마련으로 장애시간 최소화",
-     "3) 신속하고 지속적인 기술지원 체계 확립으로 시스템 관리 능력 제고",
-     "나. 시스템 장애 대비",
-     "1) 장애 발생 등의 비상 상황에 대한 비상 대응 체제 마련",
-     "2) 유사시 발생할 수 있는 각종 장애에 대한 피해복구 및 보상 방안 수립",
-     "다. 시스템 이전 설치",
-     "1) 발주자 청사 이전 시, 시스템 이전 지원",
-     "2) 이전된 시스템의 재설치 및 정상구동 보장"
-    ],
-    "background": [
-     "가. 수사업무 전산시스템의 안정적 서비스를 위한 지원체계 구축",
-     "1) 사건 접수 및 배당 등 특별사법경찰 수사의 기초자료를 운영하는 전산시스템의 안정적인 서비스를 위한 전문인력 투입 및 지원 체계 필요",
-     "나. 수사 업무 환경에 따른 각 시스템 기능 개선ㆍ개발 지원",
-     "1) 법ㆍ제도 개선 등 대내ㆍ외 정책 변화에 따른 시스템 기능개선 요구사항을 반영하여 기능 관리 등 시스템 최적화"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "’27.1.1.∼’27.12.31.",
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "noLarge": true,
-     "subcontract": "불가",
-     "jointLimit": "최소 10%"
-    },
-    "reqs": {
-     "total": 37,
-     "groups": [
-      [
-       "MPR",
-       21
-      ],
-      [
-       "SER",
-       4
-      ],
-      [
-       "COR",
-       4
-      ],
-      [
-       "PMR",
-       3
-      ],
-      [
-       "PSR",
-       3
-      ],
-      [
-       "QUR",
-       2
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "Oracle",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "재공고문(2027년 원자력안전 특별사법경찰 수사업무시스템 유지보수 사업).pdf",
-     "2027년 원자력안전 특별사법경찰 수사업무시스템 유지보수 사업 제안요청서.hwpx"
     ],
     "skipped": []
    }
@@ -29234,6 +29305,9 @@
      }
     ],
     "period": "~ 2027. 6. 4.",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -29374,6 +29448,9 @@
      }
     ],
     "period": "2027. 1. 1.~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -29516,6 +29593,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 12월 31일(12개월 간)",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85
     },
@@ -29663,6 +29743,9 @@
      }
     ],
     "period": "계약 체결 후부터 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -29849,6 +29932,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pmGrade": "중급",
+     "presentMin": 25
+    },
     "eval": {
      "cutoff": 85
     },
@@ -30007,6 +30094,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027.12.31.",
+    "prep": {
+     "pmYears": 7,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -30144,6 +30236,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "qual": 70,
      "priceFloor80": true
@@ -30283,6 +30378,10 @@
      }
     ],
     "period": "2027. 1. 1.～2028. 12. 31.(24개월, 장기계속계약)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -30417,6 +30516,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -30567,6 +30670,10 @@
      }
     ],
     "period": "2027. 1. 1.~2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -30810,6 +30917,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31.(총 24개월)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200
+    },
     "eval": {
      "qual": 85,
      "cutoff": 85,
@@ -31178,6 +31289,9 @@
      }
     ],
     "period": "계약체결일 ~ 2027년 5월 31일",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85
     },
@@ -31324,6 +31438,9 @@
      }
     ],
     "period": "2027년 1월 1일 ～ 2027년 12월 31일",
+    "prep": {
+     "pages": 250
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -31472,6 +31589,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -32032,6 +32153,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (연간)",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -32218,6 +32342,10 @@
      }
     ],
     "period": "2027.01.01. ~ 2028.12.31.(2년)",
+    "prep": {
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -32498,6 +32626,10 @@
      }
     ],
     "period": "2027.1.1.∼2028.12.31.",
+    "prep": {
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -32673,6 +32805,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "onsiteN": 1,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -32823,6 +32959,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -33039,6 +33178,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -33321,6 +33463,10 @@
      }
     ],
     "period": "2027년 1월 1일 ∼ 2027년 12월31일",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -33391,7 +33537,7 @@
    "title": "2027년 클라우드시스템 통합유지보수 용역",
    "org": "경기도 성남시",
    "amount": 549689091,
-   "deadline": "2026-12-22 15:00:00",
+   "deadline": "2026-12-22 11:30:00",
    "posted": "2026-12-21 09:02:11",
    "method": "수의계약",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01914188&bidPbancOrd=000",
@@ -33413,8 +33559,8 @@
     "priceRate": null,
     "budget": 610053940,
     "regDeadline": "2026-12-21 18:00",
-    "bidBegin": "2026-12-22 14:00:00",
-    "opening": "2026-12-22 16:00:00",
+    "bidBegin": "2026-12-22 10:30:00",
+    "opening": "2026-12-22 12:30:00",
     "refNo": "",
     "files": []
    },
@@ -33776,6 +33922,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -33823,156 +33972,6 @@
     "files": [
      "재공고문_2027년 용산구 노후·위험시설물 스마트 안전관리시스템 유지관리 용역.pdf",
      "2-1. 제안요청서(최종수정).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01853784",
-   "ord": "000",
-   "title": "환자안전 보고학습시스템 정보기반 유지관리 사업(재공고)",
-   "org": "의료기관평가인증원",
-   "amount": 1512727273,
-   "deadline": "2026-12-08 11:00:00",
-   "posted": "2026-11-25 16:15:30",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853784&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "전산장비유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "의료기관평가인증원",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 1664000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-30 09:00:00",
-    "opening": "2026-12-08 13:00:00",
-    "refNo": "경영지원본부-9888",
-    "files": [
-     {
-      "name": "붙임1. 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065607&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "붙임1. 입찰공고문(재공고).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01853784&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임2. 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01853784&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임1. 입찰공고문(재공고).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01853784&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "○ 일상운영 : 예방점검, 장애처리 및 원인분석, 유형별 이력관리",
-     "- 정기점검은 월 1회 이상을 기준으로 하며, 필요 시 조정 가능",
-     "- PC 및 노트북은 정기(예방)점검 제외하며 문제시에만 대응 (단위 : 대) 자원 구분 총계 하드웨어 소프트웨어 기타장비 (121) (38) (153) 서버 스토리지 네트워크 부대시설 보안장비 시스템 응용 PC/OA SW SW 수량 312 32 10 33 8 38 32 6 153",
-     "○ 장비관리 : 현황관리, 장비 추가설치, 보안관리, 상용S/W 모니터링",
-     "○ 비상대책 : 백업, 모의훈련 지원, 이전배치 및 장비연계 기술지원",
-     "○ 교육지원 : 운영자 교육, 최신 정보기술 이전, 산출물 현행화 등",
-     "○ 기술지원 : 보안․웹표준 준수, 오류 및 요구 시 기술 지원",
-     "○ 네트워크 : 정보보호 및 서비스 연속성에 입각한 네트워크 재설계",
-     "○ 전산장비(H/W) 및 소프트웨어(S/W) 등에 대해 정상적인 기능 및 성능 유지",
-     "○ 정보통신실 부대시설 및 랙 캐비닛 유지관리",
-     "○ 장애 및 기술지원을 위한 전담인력 지정 및 신속한 업무처리를 위한 상주인력 운영 가능",
-     "○ 기타 전산업무 관련된 소프트웨어, 하드웨어, 제반장비 일체 포함"
-    ],
-    "background": [
-     "○ 정보관리시스템을 총괄적․체계적으로 관리할 수 있는 통합 유지관리체계를 구축하여 급격히 늘어나고 있는 정보시스템에 대한 유지관리의 효율성 증대 필요",
-     "○ 전문기술 인력의 정기적 점검을 통해 서버 및 부대장비, 시스템 운영 소프트웨어(OS), 응용 프로그램의 긴급 장애 조치 및 예방과 신속한 유지관리 지원 필요",
-     "○ 우리 원에서 운영하는 보안시스템의 하드웨어와 소프트웨어에 대한 정기적인 전문 유지관리를 통해 안정적 서비스 기반 및 업무환경 유지",
-     "○ 개인정보보호 및 정보보호의 필요성이 대두됨에 따라 전문 업체 유지관리를 통한 안전성 확보"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027.01.01.~2028.12.31.(24개월)",
-    "eval": {
-     "qual": 70,
-     "cutoff": 85
-    },
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "subcontract": "불가",
-     "onsite": true
-    },
-    "reqs": {
-     "total": 30,
-     "groups": [
-      [
-       "MPR",
-       9
-      ],
-      [
-       "COR",
-       6
-      ],
-      [
-       "PMR",
-       5
-      ],
-      [
-       "MHR",
-       3
-      ],
-      [
-       "SER",
-       3
-      ],
-      [
-       "QUR",
-       2
-      ],
-      [
-       "PSR",
-       2
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "Oracle",
-     "클라우드",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "붙임1. 입찰공고문(재공고).pdf",
-     "붙임1. 제안요청서.hwp"
     ],
     "skipped": []
    }
@@ -34066,6 +34065,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12.31.(12개월)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -34227,6 +34230,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2029. 12. 31.(36개월, 장기계속계약)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -34372,6 +34379,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 90,
@@ -34393,143 +34403,6 @@
     "files": [
      "R26BK01853543_입찰공고서_소방청.pdf",
      "협의2차_제안요청서(구매업무협의 반영).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01856806",
-   "ord": "000",
-   "title": "2027년 임산물교역시스템 운영 및 유지관리",
-   "org": "산림청",
-   "amount": 75454545,
-   "deadline": "2026-12-08 11:00:00",
-   "posted": "2026-11-25 17:29:41",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856806&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "산림청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 83000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-25 17:50:00",
-    "opening": "2026-12-08 12:00:00",
-    "refNo": "임업수출교역팀-3386",
-    "files": [
-     {
-      "name": "입찰재공고서(안)_2027년 임산물교역시스템 운영 및 유지관리.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01856806&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "과업지시서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01856806&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "제안요청서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01856806&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "1. 과업 개요",
-     "1) 정보시스템의 안정적인 운영 및 최적화",
-     " OS 및 웹/모바일 환경(버전) 변화에 따른 안정화 및 속도 개선",
-     " 정책변동, 업무절차 개선 및 사용자 요구사항의 신속 반영을 위한 기능개선",
-     " 시스템 부하 감소 및 애플리케이션 응답속도 등 성능 향상을 위한 최적화",
-     " 수입임산물 통관요건 신고·검사의 정상 운영을 위한 장애 예방·복구 조치",
-     " 수입임산물 신고·검사 통계 데이터 및 이력 관리를 위한 기능 향상",
-     " 목재수입통계 및 종자수입통계의 안정적 운영 및 데이터 정합성 관리",
-     " 他시스템과의 연계 취약점 점검 및 안정성 개선",
-     " 他시스템과의 안정적·효율적 연계를 위한 방안 제시 및 제반 장비 등의 원활한 운영을 위한 他기관(부서)와의 유기적인 협력체계 구축",
-     " 그 밖에 발주처가 요구하는 사항",
-     "2) 대민서비스 이용 현황 점검 및 개선",
-     " 콘텐츠 현행화를 위한 화면 보완·개선(신규 기능 추가는 MAR-004에 따라 협의)",
-     " 누리집 안정화 및 서비스 정확성·속도 개선 조치"
-    ],
-    "background": [
-     " 수입임산물(목재·산림종자)의 통관요건 확인을 위한 임산물교역시스템의 안정적인 운영 및 대민서비스 품질관리를 위한 전문 유지관리 필요",
-     " 관세청 통관시스템과의 안정적인 연계를 위한 조치 및 정책 변경, 이용자 요구에 따른 즉각적인 기능 향상, 장애 대응 및 높은 수준의 보안관리 필요"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027년 1월 1일 ∼ 2027년 12월 31일",
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "subcontract": "불가",
-     "warranty": "1년",
-     "onsite": true
-    },
-    "reqs": {
-     "total": 45,
-     "groups": [
-      [
-       "PMR",
-       13
-      ],
-      [
-       "SER",
-       10
-      ],
-      [
-       "COR",
-       8
-      ],
-      [
-       "MAR",
-       5
-      ],
-      [
-       "DAR",
-       5
-      ],
-      [
-       "PSR",
-       3
-      ],
-      [
-       "QUR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "클라우드",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "입찰재공고서(안)_2027년 임산물교역시스템 운영 및 유지관리.pdf",
-     "과업지시서.hwpx"
     ],
     "skipped": []
    }
@@ -34621,6 +34494,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -34781,6 +34657,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 7,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -34941,6 +34822,11 @@
      }
     ],
     "period": "2027.1.1 ~ 2027.12.31 (12개월)",
+    "prep": {
+     "pmYears": 5,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -35086,6 +34972,9 @@
      }
     ],
     "period": "2027.1.1.∼2028.12.31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -35230,6 +35119,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pmYears": 5,
+     "pages": 200,
+     "presentMin": 10
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -35382,6 +35276,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmYears": 7,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -35533,6 +35432,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "noLarge": true,
@@ -35821,6 +35723,10 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2029. 12. 31. (36개월, 장기계속계약)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200
+    },
     "checks": {
      "noLarge": true,
      "onsite": true,
@@ -35913,6 +35819,9 @@
      }
     ],
     "period": "2027. 1. 1.(또는",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 5,
      "qual": 85,
@@ -36049,6 +35958,10 @@
      }
     ],
     "period": "2027. 1. 1 ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -36262,6 +36175,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 12월 31일(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -36411,6 +36328,11 @@
      }
     ],
     "period": "2027년 1월 ~ 2027년 12월 (12개월)",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -36569,6 +36491,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -36713,6 +36639,11 @@
      }
     ],
     "period": "착수일로부터 2028. 2.",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -36819,6 +36750,9 @@
      }
     ],
     "period": "계약일 ∼ 2029. 12. 21.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -37121,6 +37055,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -37305,6 +37242,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 32,
      "qual": 70,
@@ -37445,6 +37385,11 @@
      }
     ],
     "period": "2027. 1. 1.~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "pmYears": 8,
+     "pages": 250
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -37695,6 +37640,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pmGrade": "중급",
+     "pages": 50
+    },
     "eval": {
      "quant": 20,
      "cutoff": 85
@@ -37851,6 +37800,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -37999,6 +37952,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -38262,6 +38218,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -38512,6 +38471,9 @@
      }
     ],
     "period": "’27. 1. 1. ∼ ’28. 12. 31.",
+    "prep": {
+     "onsiteN": 4
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "noLarge": true,
@@ -38707,6 +38669,10 @@
      }
     ],
     "period": "2027.01.01.~2027.12.31.",
+    "prep": {
+     "onsiteN": 5,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -38823,6 +38789,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -39065,6 +39035,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -39204,6 +39178,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -39651,6 +39629,11 @@
      }
     ],
     "period": "2027. 1. 1.~ 2027.12.31.",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -39775,6 +39758,9 @@
      }
     ],
     "period": "20 년 월 일 ~ 20 년 월 일 제5조",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -39891,6 +39877,9 @@
      }
     ],
     "period": "계약일로부터 150일 이내",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -40045,6 +40034,11 @@
      }
     ],
     "period": "2027. 1. 1.~2027. 12. 31.",
+    "prep": {
+     "onsiteN": 3,
+     "pages": 120,
+     "presentMin": 20
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "subcontract": "불가",
@@ -40189,6 +40183,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(1년간)",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 30
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -40440,6 +40438,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -40603,6 +40605,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -40757,6 +40763,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 12월 31일(12개월)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -40893,6 +40902,10 @@
      }
     ],
     "period": "착수일 ～ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -40956,15 +40969,15 @@
    }
   },
   {
-   "id": "R26BK01888441",
+   "id": "R26BK01919143",
    "ord": "000",
    "title": "데이터 연동관리시스템 유지관리 용역",
    "org": "나노종합기술원",
    "amount": 63954545,
-   "deadline": "2026-12-21 10:00:00",
-   "posted": "2026-12-08 16:13:46",
+   "deadline": "2027-01-04 10:00:00",
+   "posted": "2026-12-22 13:34:49",
    "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888441&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919143&bidPbancOrd=000",
    "keywords": [
     "시스템",
     "데이터",
@@ -40984,26 +40997,26 @@
     "techRate": 90,
     "priceRate": 10,
     "budget": 70350000,
-    "regDeadline": "2026-12-20 18:00",
-    "bidBegin": "2026-12-09 10:00:00",
-    "opening": "2026-12-21 11:00:00",
-    "refNo": "공고 제2026-080호",
+    "regDeadline": "2027-01-03 18:00",
+    "bidBegin": "2026-12-24 10:00:00",
+    "opening": "2027-01-04 11:00:00",
+    "refNo": "공고 제2026-081호",
     "files": [
      {
       "name": "1. (재)입찰공고서_데이터 연동관리시스템 유지관리.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01888441&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919143&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
      },
      {
       "name": "1. (재)입찰공고서_데이터 연동관리시스템 유지관리.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01888441&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919143&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
      },
      {
       "name": "2. 입찰 및 제안평가안내서_데이터연동관리시스템 유지관리.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01888441&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919143&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
      },
      {
       "name": "3. 제안요청서_데이터연동관리시스템 유지관리.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01888441&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919143&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
      }
     ]
    },
@@ -41173,6 +41186,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -41311,6 +41328,10 @@
      }
     ],
     "period": "계약일로부터 240일 1.4.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 50
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -41452,6 +41473,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -41874,6 +41898,10 @@
      }
     ],
     "period": "2027. 2. 1 ∼ 2027. 12. 31",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 5,
      "cutoff": 85
@@ -42157,6 +42185,9 @@
      }
     ],
     "period": "2027. 1. 1 ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -42253,6 +42284,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 30
+    },
     "eval": {
      "cutoff": 85
     },
@@ -42382,6 +42416,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 12월 31일",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -42531,6 +42568,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -42786,6 +42827,11 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pmYears": 7,
+     "pages": 200
+    },
     "eval": {
      "qual": 70,
      "cutoff": 85,
@@ -42944,6 +42990,9 @@
      }
     ],
     "period": "2027.01.01 ~ 2028.12.31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -43173,6 +43222,11 @@
      }
     ],
     "period": "예시) “20 . . . ~ 20 . . .”",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -43324,6 +43378,11 @@
      }
     ],
     "period": "예시) “20 . . . ~ 20 . . .”",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -43465,6 +43524,9 @@
      }
     ],
     "period": "2027. 1. 1.~2027. 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -43519,163 +43581,6 @@
     "files": [
      "(재공고서) 2027년 디지털 인프라 테크센터 운영 용역.pdf",
      "(협의반영) 2027년 디지털 인프라 테크센터 운영 제안요청서(수정).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01860729",
-   "ord": "000",
-   "title": "2027년 서울시 중소기업 워라밸 포인트제 홈페이지 통합 관리 및 유지보수 용역 (협상에 의한 계약)",
-   "org": "서울특별시 여성가족재단",
-   "amount": 90422727,
-   "deadline": "2026-12-08 14:00:00",
-   "posted": "2026-11-27 07:34:01",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860729&bidPbancOrd=000",
-   "keywords": [
-    "홈페이지",
-    "통합관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "서울특별시 여성가족재단",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 99465000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-27 14:00:00",
-    "opening": "2026-12-08 15:00:00",
-    "refNo": "일생활균형사업기획팀-1759호 및 서울특별시여성가족재단 공고 제2026-141호",
-    "files": [
-     {
-      "name": "붙임1. 입찰공고문_제2026-141호.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860729&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임1. 입찰공고문_제2026-141호.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860729&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임2. 제안요청서_제2026-141호.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860729&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [
-    "서울"
-   ],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "가. 운영 및 유지관리 범위",
-     "❍ 「서울시 중소기업 워라밸 포인트제」 홈페이지 운영 및 유지보수",
-     "- 홈페이지 운영 유지 및 오류 수정",
-     "- 홈페이지가 정상적으로 서비스될 수 있도록 데이터베이스 관리 및 백업 대응",
-     "- 포인트제 지표 변경, 신청양식 변경 등 홈페이지 내 사업내용 업데이트 반영",
-     "- 웹 접근성 인증평가를 통한 품질인증 갱신 및 유지",
-     "- 기타 홈페이지 관련 디자인 지원 및 서비스 운영",
-     "❍ 「서울시 중소기업 워라밸 포인트제」관리자페이지 운영 및 유지보수",
-     "- 각종 지표 및 사업관련 데이터의 갱신 및 유지",
-     "- 기업별 포인트 변경 추이 및 인센티브 이용현황, 업종별 데이터 등 통계관리 지원",
-     "- 기능 개선, 오류 수정, 메뉴 변경 등 SR 기반 작업 수행",
-     "- 사업(정책) 홍보 페이지 기능 개선",
-     "- 운영 중 추가되는 기능 개선 및 신규 모듈 추가 지원",
-     "- SR(서비스 요청) 접수·처리 및 헬프데스크 운영(전화 및 이메일 응대)"
-    ],
-    "background": [
-     "❍「서울시 중소기업 워라밸 포인트제」정보시스템을 관리하여 운영의 효율성, 안정성, 신뢰성 향상",
-     "❍「서울시 중소기업 워라밸 포인트제」대상기업의 적극적인 참여를 위한 접근 용이성 강화",
-     "❍ 차년도 사업 규모 확장(기업 컨설팅, 인센티브 등)에 따른 시스템 기능 개선",
-     "❍ 포인트제 및 기업 컨설팅 운영, 서울시 전자이미지의 철저한 관리"
-    ],
-    "regionReq": [
-     "서울"
-    ],
-    "regionEvidence": "서울특별시 내에 본점이 소재한 업체",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     },
-     {
-      "name": "소프트웨어유지및지원서비스",
-      "code": "8111229901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "eval": {
-     "quant": 20,
-     "qual": 70,
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "noLarge": true,
-     "subcontract": "불가",
-     "warranty": "1년",
-     "jointLimit": "최소 5%"
-    },
-    "reqs": {
-     "total": 67,
-     "groups": [
-      [
-       "MAR",
-       13
-      ],
-      [
-       "SER",
-       13
-      ],
-      [
-       "COR",
-       9
-      ],
-      [
-       "PMR",
-       8
-      ],
-      [
-       "SFR",
-       7
-      ],
-      [
-       "PSR",
-       6
-      ],
-      [
-       "QUR",
-       4
-      ],
-      [
-       "DAR",
-       3
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "클라우드",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "붙임1. 입찰공고문_제2026-141호.pdf",
-     "붙임2. 제안요청서_제2026-141호.hwp"
     ],
     "skipped": []
    }
@@ -43760,6 +43665,9 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -43903,6 +43811,10 @@
      }
     ],
     "period": "계약체결일로부터 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 50,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -44187,6 +44099,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 29,
      "qual": 70,
@@ -44236,149 +44153,6 @@
     "files": [
      "[동작구공고 제2026-170호] 2027년 정보통신시스템 통합유지관리 용역.pdf",
      "제안요청서(2027년 정보통신시스템 통합유지관리 용역).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01861012",
-   "ord": "000",
-   "title": "임상학회 자문 관리 전산시스템 기능 고도화 및 유지관리 용역",
-   "org": "재단법인범부처전주기의료기기연구개발사업단",
-   "amount": 181818182,
-   "deadline": "2026-12-08 12:00:00",
-   "posted": "2026-11-27 10:08:39",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861012&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "고도화",
-    "유지관리",
-    "전산"
-   ],
-   "detail": {
-    "category": [
-     "SW 및 시스템 개발",
-     "정보시스템개발서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "재단법인범부처전주기의료기기연구개발사업단",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 200000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-27 13:30:00",
-    "opening": "2026-12-08 13:00:00",
-    "refNo": "PM 1그룹-708 (2026.11.26.)",
-    "files": [
-     {
-      "name": "붙임1. 제안요청서_임상학회 자문 관리 전산시스템 기능 고도화 및 유지관리 용역.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861012&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임2. 입찰공고문_임상학회 자문 관리 전산시스템 기능 고도화 및 유지관리 용역.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861012&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임3. 소프트웨어사업_영향평가_가이드라인_검토결과서.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861012&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임2. 입찰공고문_임상학회 자문 관리 전산시스템 기능 고도화 및 유지관리 용역.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861012&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "과 제 명 : 임상학회 자문 관리 전산시스템 기능 고도화 및 유지관리 용역",
-     "* 본 과업금액은 부가가치세가 포함된 금액임. 따라서 입찰자가 면세사업자인 경우, 입찰금액은 반드시 부가가치세를 포함하여 투찰하여야 하며, 입찰결과 면세사업자가 낙찰자로 결정된 경우 낙찰금액에서 부가가치세 상당액을 차감한 금액을 계약금액으로 함",
-     "•주체: 사업단 •주체: 용역기관",
-     "•공고: 조달청 나라장터 공고",
-     "- 전산시스템 고도화"
-    ],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템개발서비스",
-      "code": "8111159901"
-     },
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "계약체결일로부터 6개월",
-    "eval": {
-     "quant": 20,
-     "qual": 70
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "subcontract": "불가",
-     "warranty": "1년"
-    },
-    "reqs": {
-     "total": 47,
-     "groups": [
-      [
-       "SFR",
-       11
-      ],
-      [
-       "SER",
-       8
-      ],
-      [
-       "ECR",
-       4
-      ],
-      [
-       "SIR",
-       4
-      ],
-      [
-       "PMR",
-       4
-      ],
-      [
-       "PSR",
-       4
-      ],
-      [
-       "PER",
-       3
-      ],
-      [
-       "DAR",
-       3
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "클라우드",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "붙임2. 입찰공고문_임상학회 자문 관리 전산시스템 기능 고도화 및 유지관리 용역.pdf",
-     "붙임1. 제안요청서_임상학회 자문 관리 전산시스템 기능 고도화 및 유지관리 용역.hwp"
     ],
     "skipped": []
    }
@@ -44611,6 +44385,9 @@
      }
     ],
     "period": "2027년 1월1일 ~ 2027년 12월 31일",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -44759,6 +44536,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12.31.(12개월)",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "quant": 5,
      "qual": 85,
@@ -44898,6 +44678,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -45047,6 +44831,10 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31. (1년)",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -45252,127 +45040,6 @@
    }
   },
   {
-   "id": "R26BK01768886",
-   "ord": "000",
-   "title": "(긴급)경기도 교통비 지원 플랫폼 운영 및 유지관리",
-   "org": "경기교통공사",
-   "amount": 436363636,
-   "deadline": "2026-12-08 14:00:00",
-   "posted": "2026-11-27 09:39:29",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01768886&bidPbancOrd=000",
-   "keywords": [
-    "플랫폼",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "SW 및 시스템 개발",
-     "정보시스템개발서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "경기교통공사",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 480000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-28 19:00:00",
-    "opening": "2026-12-08 15:00:00",
-    "refNo": "20261127-002",
-    "files": [
-     {
-      "name": "입찰공고문(경기도 교통비 지원 플랫폼 운영 및 유지관리).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01768886&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "제안요청서(경기도 교통비 지원 플랫폼 운영 및 유지관리).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01768886&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "과업지시서(경기도 교통비 지원 플랫폼 운영 및 유지관리) .pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01768886&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "2",
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)/1426"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "❍ 경기도 교통비 지원 플랫폼의 안정적인 운영 및 유지관리",
-     "- (플랫폼 운영·관리) 교통비 지원포털의 안정적인 운영과 서비스 품질 유지",
-     "- 어린이·청소년, 어르신 업무별 운영관리 체계 연속성 확보",
-     "- (일상점검·관리 지원) 관리자 기능 수정, 사용자 화면 수정, 데이터 수정, 추출, 권한 부여 등 교통비 사업 운영 시 발생하는 일상적 유지관리 지원",
-     "- (데이터 정합성 관리) 회원 정보, 교통비 이용 내역, 지급 데이터 등 시스템 내 데이터 정합성 및 무결성 유지를 위한 주기적 점검 및 보정",
-     "- (대내·외 연계 관리) 대내·외 유관기관 연계 점검 및 안정적 유지 관리",
-     "- (기술지원) 홈페이지 및 플랫폼 운영 매뉴얼 등 기술 자료 제공",
-     "❍ 교통비 정책변화 등 응용프로그램 *연계기능 최신화 유지관리",
-     "- 사업(지자체)추가에 대한 최신 기능 적용 , 기준정보 상시 관리 기능 유지 개발 적용",
-     "- 사업 정산 주기 변동에 대한 요구사항 반영, 정산 연계 개발 적용",
-     "- 위험감지 및 위험제거 장애발생 예방관리",
-     "* 어린이·청소년및어르신 회원관리연( 령및가입유형 변동 등), 유효성검증·지급교( 통카드,지역화폐, 계좌 등)",
-     "* 정산이( 용수단 변동, 수집범위,지원한도, 지원 주기 변경 등),지역범( 위)",
-     "❍ 시스템 장애 예방·대응 관리"
-    ],
-    "background": [
-     "❍ 경기도 교통비 지원 플랫폼 ( 이하“포털”이라한다)의 안정적 운영관리",
-     "- 시스템 연계, 신청 연령및지역체크, 지원금·공유자전거 정산,지자체 특화 교통비정산",
-     "- 교통카드(우대용 카드) 검증, 지역화폐카드/계좌 정보 검증",
-     "- 지원금 지급(계좌,지역화폐) 등 교통비 포털의 체계적 운영 관리 필요"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템개발서비스",
-      "code": "8111159901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31. (착수후 12개월)",
-    "eval": {
-     "quant": 20,
-     "qual": 70,
-     "cutoff": 85
-    },
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "noLarge": true,
-     "subcontract": "불가",
-     "warranty": "1년"
-    },
-    "reqs": {
-     "total": 1,
-     "groups": [
-      [
-       "SER",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "드론/LiDAR"
-    ],
-    "files": [
-     "입찰공고문(경기도 교통비 지원 플랫폼 운영 및 유지관리).pdf",
-     "제안요청서(경기도 교통비 지원 플랫폼 운영 및 유지관리).pdf"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01860770",
    "ord": "000",
    "title": "모두의창업 플랫폼 고도화 용역",
@@ -45439,6 +45106,10 @@
      }
     ],
     "period": "계약일로부터 304일",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -45461,145 +45132,6 @@
     "files": [
      "(공고서) 모두의창업 플랫폼 고도화 용역.pdf",
      "(붙임2) 제안요청서(수정_모두의창업 플랫폼 고도화).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01861519",
-   "ord": "000",
-   "title": "2027년 독립예술영화 공공온라인플랫폼 유지보수 용역",
-   "org": "영화진흥위원회",
-   "amount": 68889091,
-   "deadline": "2026-12-08 14:00:00",
-   "posted": "2026-11-27 13:47:04",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861519&bidPbancOrd=000",
-   "keywords": [
-    "플랫폼"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "영화진흥위원회",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 75778000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-27 15:00:00",
-    "opening": "2026-12-08 15:00:00",
-    "refNo": "입찰2026-12-01",
-    "files": [
-     {
-      "name": "[입찰2026-12-01] 과업지시서 (2027년 독립예술영화 공공온라인플랫폼 유지보수 용역).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861519&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "[입찰2026-12-01] 입찰공고문 (2027년 독립예술영화 공공온라인플랫폼 유지보수 용역).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861519&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "[입찰2026-12-01] 입찰등록 서식 (별지 제1호 - 제9호).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861519&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "[입찰2026-12-01] 제안요청서 (2027년 독립예술영화 공공온라인플랫폼 유지보수 용역).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861519&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     },
-     {
-      "name": "[입찰2026-12-01] 입찰공고문 (2027년 독립예술영화 공공온라인플랫폼 유지보수 용역).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861519&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "가. 독립예술영화 공공온라인플랫폼(인디그라운드 홈페이지) 시스템 운영 및 유지 관리",
-     "나. 클라우드 서버 운영 및 유지보수",
-     "다. 외부 시스템 연계 관리",
-     "라. 정보보안 및 개인정보보호"
-    ],
-    "background": [
-     "가. 추진배경",
-     "ㅇ 독립예술영화 공공온라인플랫폼(이하 ‘인디그라운드 홈페이지’, www.indieground.kr)은 2021년에 구축한 독립예술영화 유통배급 지원센터 ‘인디그라운드’의 서비스를 제공하는 플랫폼으로, 독립예술영화 온라인 상영, 비즈매칭 등의 서비스를 제공하여 독립예술영화 유통배급 선순환을 도모하고자 함",
-     "ㅇ 인디그라운드 홈페이지 및 관리자 페이지, 클라우드 서버 운영 안정성 확보, 강화된 보안기준 준수 등 동 시스템 전반에 대한 상시 유지보수를 통해 안정적인 공공온라인플랫폼 서비스를 제공하고자 함"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "최소 10%"
-    },
-    "reqs": {
-     "total": 36,
-     "groups": [
-      [
-       "MAR",
-       8
-      ],
-      [
-       "COR",
-       7
-      ],
-      [
-       "SER",
-       6
-      ],
-      [
-       "PMR",
-       5
-      ],
-      [
-       "QUR",
-       3
-      ],
-      [
-       "PSR",
-       3
-      ],
-      [
-       "CIR",
-       2
-      ],
-      [
-       "PER",
-       2
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "클라우드",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "[입찰2026-12-01] 입찰공고문 (2027년 독립예술영화 공공온라인플랫폼 유지보수 용역).pdf",
-     "[입찰2026-12-01] 과업지시서 (2027년 독립예술영화 공공온라인플랫폼 유지보수 용역).hwp"
     ],
     "skipped": []
    }
@@ -45825,6 +45357,10 @@
      }
     ],
     "period": "2027. 1. 1.～2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 15,
      "qual": 75,
@@ -45979,6 +45515,12 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "중급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -46139,6 +45681,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -46200,151 +45746,6 @@
     "files": [
      "1. 입찰공고문_서울특별시 재무공고 제2026-2788호.pdf",
      "2. 제안요청서.hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01861918",
-   "ord": "000",
-   "title": "2027년 서울경찰청 교통정보센터 시설·장비 유지관리 용역",
-   "org": "경찰청 서울특별시경찰청",
-   "amount": 842421818,
-   "deadline": "2026-12-08 12:00:00",
-   "posted": "2026-11-27 14:05:47",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861918&bidPbancOrd=000",
-   "keywords": [
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "소프트웨어유지및지원서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "서울특별시",
-    "award": "적격심사제-관리규정외 수기심사(총점입력)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 926664000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-12-04 09:00:00",
-    "opening": "2026-12-08 13:00:00",
-    "refNo": "서울특별시 재무공고 제2026-2798호",
-    "files": [
-     {
-      "name": "1. 입찰공고문.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861918&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "1. 입찰공고문.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861918&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "2. 과업지시서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861918&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "3. 산출내역서(2027년 서울경찰청 교통정보CCTV 시스템 유지보수 용역).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861918&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "사업 수행 방안 및 범위",
-     "유지관리 체계 구축",
-     "서비스데스크 운영방안",
-     "장애 관리 일반 요건",
-     "H/W 장애관리",
-     "대체품 확보 및 지원",
-     "S/W 장애관리",
-     "성능관리",
-     "정기점검 수행 방안",
-     "H/W 및 S/W 개선 지원",
-     "관련 법령 및 절차 준수",
-     "기술지원 방안",
-     "유지관리 조직 구성",
-     "상주인력 구성"
-    ],
-    "background": [
-     "1) 서울경찰청(이하 “서울청”이라 함) 교통관리과에서 운영·관리하고 있는 교통정보용 CCTV의 안정적 운영을 위해 전문용역업체의 유지관리 필요",
-     "2) 전산시스템 운영은 서버, 통신망, 보안, 소프트웨어, 백업 등 다양한 요소기술이 상호 유기적으로 연계되어 작동하므로, 구성요소 장애 발생 시 신속한 조치를 위해 각 분야별 특화된 운영 전문기술이 필수적으로 요구",
-     "3) 시스템의 24시간 365일 무중단 운영 서비스 제공 및 서버, 네트워크, 보안, 웹 등 높은 전문성이 요구되는 분야에 안정적·효율적 운영체계를 지원하기 위한 운영지원 사업의 추진이 필요",
-     "4) 장비별 정상가동 상태를 유지하기 위한 H/W 및 S/W의 정기(수시) 점검, 장애 부품 교체, S/W 패치 및 업그레이드 등 원활한 정보시스템 관리 활동을 위한 운영지원 및 유지관리가 필요"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 5%"
-    },
-    "reqs": {
-     "total": 57,
-     "groups": [
-      [
-       "SER",
-       14
-      ],
-      [
-       "MPR",
-       12
-      ],
-      [
-       "PMR",
-       9
-      ],
-      [
-       "QUR",
-       8
-      ],
-      [
-       "PSR",
-       6
-      ],
-      [
-       "MHR",
-       5
-      ],
-      [
-       "COR",
-       3
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "1. 입찰공고문.pdf",
-     "2. 과업지시서.hwpx"
     ],
     "skipped": []
    }
@@ -46424,6 +45825,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약체결일로부터 270일",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 15
+    },
     "eval": {
      "qual": 90,
      "cutoff": 85
@@ -46562,6 +45967,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(24개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -46707,6 +46116,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -46849,6 +46261,9 @@
      }
     ],
     "period": "2027년 1월 1일 ～ 12월 31일",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 10,
      "cutoff": 85,
@@ -47080,6 +46495,9 @@
      }
     ],
     "period": "착수일 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -47229,6 +46647,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -47377,6 +46799,12 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "고급",
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -47511,6 +46939,11 @@
      }
     ],
     "period": "2027.1.1. ~ 12.31.(1년)",
+    "prep": {
+     "onsiteN": 10,
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -47631,6 +47064,10 @@
      }
     ],
     "period": "2027년 1월 1일 ∼ 2027년 12월 31일",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -47799,6 +47236,12 @@
      }
     ],
     "period": "계약일로부터 2028. 12. 31.(2년, 장기계속계약*) *「지방자치단체를 당사자로 하는",
+    "prep": {
+     "onsiteN": 7,
+     "pmGrade": "고급",
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -47900,103 +47343,6 @@
    ]
   },
   {
-   "id": "R26BK01862539",
-   "ord": "000",
-   "title": "2027년 서울안전통합센터 충무시설 영상·음향시스템 유지관리 용역",
-   "org": "서울특별시",
-   "amount": 54545455,
-   "deadline": "2026-12-08 12:00:00",
-   "posted": "2026-11-27 15:53:38",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862539&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "소프트웨어유지및지원서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "서울특별시",
-    "award": "적격심사제-관리규정외 수기심사(총점입력)",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 60000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-12-04 10:00:00",
-    "opening": "2026-12-08 13:00:00",
-    "refNo": "서울특별시 재무공고 제2026-2805호",
-    "files": [
-     {
-      "name": "1. 입찰공고문.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862539&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "1. 입찰공고문.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862539&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "2. 과업지시서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862539&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "3. 산출내역서.xlsx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862539&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     },
-     {
-      "name": "4. 기술지원협약서 1부.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862539&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [
-    "서울"
-   ],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "",
-    "checks": {
-     "noLarge": true,
-     "onsite": true
-    },
-    "tech": [
-     "드론/LiDAR"
-    ],
-    "files": [
-     "1. 입찰공고문.pdf",
-     "2. 과업지시서.hwpx"
-    ],
-    "skipped": [
-     "3. 산출내역서.xlsx"
-    ]
-   }
-  },
-  {
    "id": "R26BK01861420",
    "ord": "000",
    "title": "2027년도 고정형 불법주정차 단속시스템 유지보수 용역",
@@ -48084,6 +47430,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -48373,6 +47722,9 @@
      }
     ],
     "period": "계약일 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -48617,6 +47969,10 @@
      }
     ],
     "period": "계약체결일로부터 10개월 제6조",
+    "prep": {
+     "pages": 120,
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "noLarge": true,
@@ -48763,6 +48119,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 15,
      "qual": 75,
@@ -48780,96 +48139,6 @@
     "files": [
      "공고서(지방_협상_대행_긴급).pdf",
      "붙임3_2027년 아이북 통합관리시스템 유지관리 용역 제안요청서(구매업무협의반영).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01862876",
-   "ord": "000",
-   "title": "열간 곡가공 멀티센서 데이터 통합 가시화 및 분석 UI 개발",
-   "org": "한국로봇융합연구원",
-   "amount": 68181818,
-   "deadline": "2026-12-08 11:00:00",
-   "posted": "2026-11-27 17:08:59",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862876&bidPbancOrd=000",
-   "keywords": [
-    "데이터"
-   ],
-   "detail": {
-    "category": [
-     "SW 및 시스템 개발",
-     "패키지소프트웨어개발및도입서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "한국로봇융합연구원",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": 80,
-    "priceRate": 20,
-    "budget": 75000000,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-11-27 17:30:00",
-    "opening": "2026-12-08 12:00:00",
-    "refNo": "26P0303",
-    "files": [
-     {
-      "name": "3. 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862876&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "4. 긴급입찰요청사유서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862876&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "5. 입찰공고문(제2026-34호).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862876&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "5. 입찰공고문(제2026-34호).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862876&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "□ 사업목적",
-     " 기 구축된 멀티센서 데이터와 분석 결과의 통합 조회·비교 및 연구 활용성 제고",
-     "□ 내용",
-     " 3D 형상·열화상·토치 경로·RGB 영상의 통합 가시화 및 공통 Timeline 기반 동기 조회",
-     " 공정조건·형상변화·품질지표의 그래프 및 Dashboard 표시와 결과 Export 기능 구현"
-    ],
-    "background": [
-     "□ 열화상·3D·Motion Capture·RGB PTZ 등 센서별로 분산된 데이터를 통합적으로 확인할 수 있는 분석환경 필요",
-     " 기 구축된 시공간 정합 및 분석 결과를 동일 기준으로 조회·비교할 수 있는 연구자용 UI 구축 필요",
-     "□ 반복 실험 및 추가 데이터 수집에 따른 연구데이터의 체계적인 관리·활용 기반 마련 필요",
-     " 세션·가열구간·시점별 데이터를 일관된 방식으로 조회하여 후속 연구 및 결과 검증에 활용"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [],
-    "period": "계약체결일 ~ 2027. 01. 20.",
-    "eval": {
-     "cutoff": 85
-    },
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "warranty": "1년"
-    },
-    "files": [
-     "5. 입찰공고문(제2026-34호).pdf",
-     "3. 제안요청서.hwp"
     ],
     "skipped": []
    }
@@ -48949,6 +48218,10 @@
      }
     ],
     "period": "’27. 1. 1. ~ ‘27. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -49096,6 +48369,10 @@
      }
     ],
     "period": "2027.1.1.~2027.12.31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -49261,6 +48538,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028.12.31.(2년, 장기계속계약)",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -49419,6 +48701,10 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 3,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -49557,6 +48843,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -49720,6 +49009,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(1년)",
+    "prep": {
+     "onsiteN": 4,
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -49844,6 +49138,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pmYears": 10
+    },
     "eval": {
      "quant": 5,
      "cutoff": 85
@@ -49993,6 +49290,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -50570,6 +49870,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -50965,6 +50268,9 @@
      }
     ],
     "period": "2027. 01. 01 ~ 2028. 12. 31",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 80,
@@ -51103,6 +50409,10 @@
      }
     ],
     "period": "2027. 01. 01. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "중급",
+     "pages": 50
+    },
     "eval": {
      "qual": 50,
      "cutoff": 85,
@@ -51378,6 +50688,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "onsiteN": 4,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -51514,6 +50828,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027.12.31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 10,
      "cutoff": 85,
@@ -51724,6 +51041,9 @@
      }
     ],
     "period": "계약체결일로부터 120일 이내 ◦",
+    "prep": {
+     "pmGrade": "특급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -51863,6 +51183,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2029. 12. 31(장기계속)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -51970,6 +51293,10 @@
      }
     ],
     "period": "1년(‘27.1.1. ~ ‘27.12.31.)",
+    "prep": {
+     "onsiteN": 5,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -52100,6 +51427,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 2027년 12월 31일",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -52239,6 +51570,10 @@
      }
     ],
     "period": "2027. 01. 01 ∼ 2027. 12. 31(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -52351,6 +51686,10 @@
      }
     ],
     "period": "2027. 1. 1 ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85
     },
@@ -52489,6 +51828,9 @@
      }
     ],
     "period": "2027.01.01 ~ 2029.12.31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -52637,6 +51979,11 @@
      }
     ],
     "period": "2027. 1. ~ 2027. 12.(12개월)",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -52929,6 +52276,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 50
+    },
     "eval": {
      "cutoff": 85
     },
@@ -53064,6 +52414,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 60,
@@ -53210,6 +52563,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -53363,6 +52719,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -53636,6 +52996,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -53774,6 +53138,9 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31.",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -53902,6 +53269,9 @@
      }
     ],
     "period": "계약체결 후 ~ 2027.12.31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85
     },
@@ -54042,6 +53412,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -54192,6 +53565,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -54476,6 +53852,9 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -54588,6 +53967,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "cutoff": 85,
@@ -54820,6 +54203,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31. (24개월)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85
     },
@@ -54975,6 +54362,12 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "고급",
+     "pmYears": 10,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -55126,6 +54519,11 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일 (12개월)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 160,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -55155,15 +54553,15 @@
    }
   },
   {
-   "id": "R26BK01869644",
+   "id": "R26BK01917694",
    "ord": "000",
    "title": "2027년 의왕시 ITS 통합 교통정보시스템 유지보수용역",
    "org": "경기도 의왕시",
    "amount": 944090909,
-   "deadline": "2026-12-15 10:00:00",
-   "posted": "2026-12-01 15:56:59",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869644&bidPbancOrd=000",
+   "deadline": "2026-12-28 15:00:00",
+   "posted": "2026-12-22 12:54:39",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917694&bidPbancOrd=000",
    "keywords": [
     "정보시스템",
     "시스템"
@@ -55176,36 +54574,17 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청 인천지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 1047404280,
-    "regDeadline": "2026-12-14 18:00",
-    "bidBegin": "2026-12-11 10:00:00",
-    "opening": "2026-12-15 11:00:00",
+    "regDeadline": "2026-12-27 18:00",
+    "bidBegin": "2026-12-28 14:00:00",
+    "opening": "2026-12-28 16:00:00",
     "refNo": "",
-    "files": [
-     {
-      "name": "기술지원협약서.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066258&rfpOrd=000&rfpUntyAtchFileNo=3",
-      "kind": "기타문서"
-     },
-     {
-      "name": "제안요청서(수정).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066258&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "R26BK01869644_재공고서(2027년 의왕시 ITS 통합 교통정보시스템 유지보수용역).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869644&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "R26BK01869644_재공고서(2027년 의왕시 ITS 통합 교통정보시스템 유지보수용역).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869644&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
+    "files": []
    },
    "regions": [],
    "licenses": [
@@ -55217,73 +54596,7 @@
      "group": "1",
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
-   ],
-   "doc": {
-    "scope": [
-     "○ 의왕시 교통정보센터 내 ITS 통합 교통정보시스템 전체 장비의 정상 유지 및 운영.",
-     "○ DBMS(ITS : 티베로, BIS/신호제어시스템 : 오라클), BIS 현장 및 센터시스템, ITS 현장 및 센터시스템, 신호제어시스템 현장 및 센터시스템 운영 및 유지관리",
-     "○ 백신, S/W 라이선스 비용 포함"
-    ],
-    "background": [
-     "○ 교통정보센터에서 운영 중인 버스정보시스템(버스정보안내기, 센터 H/W 및 S/W 등), 지능형교통시스템(CCTV, DSRC-RSE, 스마트교차로, 스마트 횡단보도, 도로전광표지(VMS), 센터 H/W 및 S/W 등), 신호제어시스템(실시간 신호개방시스템, 감응신호시스템, 긴급차량 우선신호 시스템, 무선모뎀, 센터 H/W 및 S/W, 잠금장치 등), 주차정보시스템(센터 연계 H/W, 수집장비, PIS 등), 자가통신망(현장 및 센터 관리시스템)에 대한 우수한 기술능력과 자격을 보유한 전문 유지관리업체를 선정하여 관리하게 함으로써 시스템을 안정적으로 운영 및 유지 관리하는 것을 배경으로 함"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "noLarge": true,
-     "subcontract": "불가",
-     "warranty": "1년",
-     "onsite": true,
-     "jointLimit": "최소 5%"
-    },
-    "reqs": {
-     "total": 5,
-     "groups": [
-      [
-       "MAR",
-       1
-      ],
-      [
-       "CMR",
-       1
-      ],
-      [
-       "LMR",
-       1
-      ],
-      [
-       "SOR",
-       1
-      ],
-      [
-       "COR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "Oracle",
-     "드론/LiDAR"
-    ],
-    "files": [
-     "R26BK01869644_재공고서(2027년 의왕시 ITS 통합 교통정보시스템 유지보수용역).pdf",
-     "제안요청서(수정).hwpx"
-    ],
-    "skipped": []
-   }
+   ]
   },
   {
    "id": "R26BK01869167",
@@ -55368,6 +54681,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -55502,6 +54818,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 455일",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -55643,6 +54963,10 @@
      }
     ],
     "period": "2027.1.1.부터 2029.12.31.까지(장기계속계약)",
+    "prep": {
+     "pmYears": 5,
+     "presentMin": 30
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -55774,6 +55098,10 @@
      }
     ],
     "period": "2027.01.01∼2028.12.31.",
+    "prep": {
+     "onsiteN": 5,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -56029,6 +55357,10 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2029. 12. 31.(3년)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -56137,6 +55469,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "중급",
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -56230,6 +55566,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -56488,6 +55827,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31. (2년, 장기계속계약)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -56638,6 +55981,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 10,
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -56864,6 +56211,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -56962,6 +56312,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -57092,6 +56446,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "특급"
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -57382,6 +56739,9 @@
      }
     ],
     "period": "‘27. 1. 1. ∼ ‘27 12. 31. ",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -57523,6 +56883,9 @@
      }
     ],
     "period": "2027년 01월 01일 ~ 12월 31일",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -57661,6 +57024,9 @@
      }
     ],
     "period": "계약일로부터 1년(365일)",
+    "prep": {
+     "pages": 100
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "noLarge": true,
@@ -57835,6 +57201,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -57976,6 +57345,10 @@
      }
     ],
     "period": "2027.1.1.∼2029.12.31.",
+    "prep": {
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 90,
@@ -58131,6 +57504,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -58394,6 +57770,9 @@
      }
     ],
     "period": "계약체결일로부터 365일 * GPU 입고 시기에 따라 준공일정은 변경 가능",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 10,
      "cutoff": 85
@@ -58524,6 +57903,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmYears": 5,
+     "pages": 50
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -58659,6 +58042,9 @@
      }
     ],
     "period": "2027. 1. 1. ～ 12. 31.",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -58814,6 +58200,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85
     },
@@ -59135,6 +58524,10 @@
      }
     ],
     "period": "2027.1.1. ~ 12.31.(1년)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -59281,6 +58674,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -59402,6 +58798,9 @@
      }
     ],
     "period": "135일",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -59778,6 +59177,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31. (12개월)",
+    "prep": {
+     "onsiteN": 10,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -59924,6 +59327,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -60164,6 +59571,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "onsiteN": 2
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가"
@@ -60263,6 +59673,9 @@
      }
     ],
     "period": "계약체결일로부터 90일 이내",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -60414,6 +59827,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -60561,6 +59978,12 @@
      }
     ],
     "period": "2027. 01. 01. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "중급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -60908,6 +60331,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -61047,6 +60473,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "cutoff": 85,
@@ -61168,6 +60598,12 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일(12개월)",
+    "prep": {
+     "onsiteN": 8,
+     "pmGrade": "고급",
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -61305,6 +60741,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -61433,6 +60872,9 @@
      }
     ],
     "period": "2027. 1. 1.(계약일) ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가",
@@ -61573,6 +61015,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -61860,6 +61305,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -62005,6 +61453,10 @@
      }
     ],
     "period": "착수일로부터 12개월",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -62148,6 +61600,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -62296,6 +61752,9 @@
      }
     ],
     "period": "2027년 0월 00일 ~ 2027년 0월 00일",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -62407,6 +61866,10 @@
      }
     ],
     "period": "2027. 1. 1.~ 2027. 12. 31.",
+    "prep": {
+     "pmYears": 5,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -62622,6 +62085,11 @@
      }
     ],
     "period": "",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -62755,6 +62223,9 @@
      }
     ],
     "period": "2027. 1. 1. ～ 12. 31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가",
@@ -62842,6 +62313,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -63063,6 +62538,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약체결일(또는 착수일)로부터 6.5개월(구축 5.5개월, 안정화·검수 1개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -63212,6 +62690,9 @@
      }
     ],
     "period": "2027년 1월 1일 ∼ 2027년 12월 31일(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -63354,6 +62835,9 @@
      }
     ],
     "period": "2027년 1월 ~ 2029년 12월 31일",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -63595,6 +63079,10 @@
      }
     ],
     "period": "2027. 1. 1.(착수일) ∼2028. 12. 31.",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -63729,6 +63217,11 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "onsiteN": 20,
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -63835,6 +63328,9 @@
      }
     ],
     "period": "2027. 01. 01. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -63969,6 +63465,9 @@
      }
     ],
     "period": "2027.1.1.∼2028.12.31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -64307,6 +63806,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -64534,6 +64036,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -64701,6 +64206,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027.12.31.(12개월)",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -64824,6 +64332,9 @@
      }
     ],
     "period": "착수일 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -64985,6 +64496,9 @@
      }
     ],
     "period": "2027.1.1. ~ 12.31.(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -65264,6 +64778,10 @@
      }
     ],
     "period": "계약일로부터 9개월이내",
+    "prep": {
+     "pages": 50,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -65406,6 +64924,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -65628,6 +65149,9 @@
      }
     ],
     "period": "계약 후 150일 ☐",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -65733,6 +65257,10 @@
      }
     ],
     "period": "2027.01.01.~2027.12.31.",
+    "prep": {
+     "pages": 80,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -65861,6 +65389,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -66043,6 +65574,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2029. 12. 31.",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -66381,6 +65915,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 120
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -66670,6 +66208,10 @@
      }
     ],
     "period": "2027. 1. 1.(또는",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -66832,49 +66374,6 @@
    }
   },
   {
-   "id": "R26BK01878097",
-   "ord": "000",
-   "title": "차세대 통합경영정보시스템 고도화",
-   "org": "한국수산자원공단",
-   "amount": 569090909,
-   "deadline": "2026-12-08 12:00:00",
-   "posted": "2026-12-04 10:00:00",
-   "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01878097&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템",
-    "고도화"
-   ],
-   "detail": {
-    "category": [
-     "SW 및 시스템 개발",
-     "정보시스템개발서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청 부산지방조달청",
-    "award": "수의시담-일반경쟁->수의",
-    "bidMethod": "전자시담",
-    "joint": "(없음)공동수급불허",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 631067600,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-08 13:00:00",
-    "refNo": "",
-    "files": []
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ]
-  },
-  {
    "id": "R26BK01880254",
    "ord": "000",
    "title": "TS 정보시스템 재해 복구 인프라 구축 용역",
@@ -66970,6 +66469,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -67282,6 +66785,10 @@
      }
     ],
     "period": "2027.1.1 ~ 2027. 12. 31일",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 120
+    },
     "eval": {
      "quant": 15,
      "cutoff": 85,
@@ -67599,6 +67106,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31. (24개월)",
+    "prep": {
+     "pmYears": 4
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -67878,6 +67388,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31. (1년)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -68362,6 +67876,9 @@
      }
     ],
     "period": "착수일로부터 365일",
+    "prep": {
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "subcontract": "불가"
@@ -68463,6 +67980,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -68603,6 +68124,10 @@
      }
     ],
     "period": "계약일로부터 ~ ‘27. 12.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -68739,6 +68264,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 50,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -68884,6 +68413,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -69013,6 +68545,9 @@
      }
     ],
     "period": "20 년 월 일 ~ 20 년 월 일 제5조",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -69127,6 +68662,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -69406,6 +68944,9 @@
      }
     ],
     "period": "2027. 1. 1.~2027. 12. 31.",
+    "prep": {
+     "presentMin": 30
+    },
     "eval": {
      "cutoff": 85
     },
@@ -69551,6 +69092,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -69700,6 +69244,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "qual": 90,
      "cutoff": 85,
@@ -69819,6 +69366,10 @@
      }
     ],
     "period": "계약일로부터 ~ `28. 3.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 10,
      "qual": 70,
@@ -69925,6 +69476,9 @@
      }
     ],
     "period": "2027년 01월 01일 ～ 2027년 12월 31일",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -70104,6 +69658,11 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "onsiteN": 8,
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -70417,6 +69976,10 @@
      }
     ],
     "period": "2027년 1 월 1 일부터 2028년 12월 31일까지",
+    "prep": {
+     "pages": 30,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 15,
      "qual": 85,
@@ -71095,6 +70658,9 @@
      }
     ],
     "period": "20 년 월 일 ~ 20 년 월 일 제5조",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -71332,6 +70898,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -71569,6 +71138,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -71691,6 +71265,9 @@
      }
     ],
     "period": "‘27. 1. 1. ~ ’27. 12. 31.",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -71825,6 +71402,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -71959,6 +71540,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일 ~ ‘27. 12. 31",
+    "prep": {
+     "pmGrade": "특급"
+    },
     "eval": {
      "cutoff": 85
     },
@@ -72075,6 +71659,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -72304,67 +71893,6 @@
    ]
   },
   {
-   "id": "R26BK01876765",
-   "ord": "000",
-   "title": "2027-2028년도 정보시스템 통합 운영 및 유지관리 사업",
-   "org": "해양수산과학기술진흥원",
-   "amount": 1712727273,
-   "deadline": "2026-12-08 11:00:00",
-   "posted": "2026-12-07 13:27:49",
-   "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01876765&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청 서울지방조달청",
-    "award": "수의시담-일반경쟁->수의",
-    "bidMethod": "전자시담",
-    "joint": "(전자)공동이행",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 1896153200,
-    "regDeadline": "2026-12-07 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-08 12:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "수의계약체결제한여부확인서.zip",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01876765&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [],
-    "period": "",
-    "files": [
-     "수의계약체결제한여부확인서.zip › [별지 13] 수의계약 체결 제한 여부 확인서(조달청 공직자의 이해충돌 방지제도 운영지침).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01883992",
    "ord": "000",
    "title": "2027년 의성 노지 스마트농업 정보시스템 유지보수 용역",
@@ -72448,6 +71976,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "presentMin": 25
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -72697,6 +72228,10 @@
      }
     ],
     "period": "’27.1.1. ~ ’27.12.31. - ’27.1.1 이후로",
+    "prep": {
+     "onsiteN": 4,
+     "pages": 250
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -72943,6 +72478,9 @@
      }
     ],
     "period": "2027. 1. 1. ～ 2027. 12. 31.",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "quant": 20,
      "qual": 80
@@ -73085,6 +72623,9 @@
      }
     ],
     "period": "2027.1.1.∼2028.12.31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -73525,6 +73066,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85
     },
@@ -73841,6 +73385,10 @@
      }
     ],
     "period": "계약체결일로부터 150일 이내",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -73974,6 +73522,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 60
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -74227,6 +73778,11 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2028년 12월 31일 (2년)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -74371,6 +73927,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027. 1. 1. ~ 2026. 12. 31.(12개월)",
+    "prep": {
+     "pmYears": 3
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -74525,6 +74084,10 @@
      }
     ],
     "period": "착수일 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -74778,6 +74341,13 @@
      }
     ],
     "period": "2027. 1.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "고급",
+     "pmYears": 5,
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -74914,6 +74484,9 @@
      }
     ],
     "period": "계약일로부터 120일",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -75055,6 +74628,9 @@
      }
     ],
     "period": "계약체결일로부터 330일까지) 1차년도",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -75196,6 +74772,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 50
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -75332,6 +74912,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "noLarge": true,
@@ -75599,6 +75182,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -75776,6 +75362,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -75917,6 +75507,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "checks": {
      "subcontract": "불가",
      "onsite": true
@@ -76140,6 +75733,10 @@
      }
     ],
     "period": "2027.1.1 ~ 2027.12.31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 25
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -76282,6 +75879,10 @@
      }
     ],
     "period": "2027.01.01 ~ 2028.12.31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -76704,6 +76305,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31.(24개월, 장기계속계약*)",
+    "prep": {
+     "pmGrade": "특급",
+     "presentMin": 25
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -76841,6 +76446,11 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pmYears": 7,
+     "pages": 50,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 60,
@@ -77130,6 +76740,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027. 1. 1. ∼ 2028. 12. 31.(2년)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 60,
@@ -77251,6 +76864,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2028년 12월 31일",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -77451,6 +77068,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -77922,6 +77542,10 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "onsiteN": 5,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -78056,6 +77680,11 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "pmGrade": "중급",
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -78284,6 +77913,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 5,
+     "pmGrade": "고급",
+     "pages": 50
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -78542,6 +78176,9 @@
      }
     ],
     "period": "2027. 3. 1. ~ 2027. 12. 31.(총 10개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -78916,6 +78553,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -79055,6 +78695,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "pmYears": 5,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -79290,6 +78934,9 @@
      }
     ],
     "period": "‘27. 1. 1. ~ ‘28. 12. 31.",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -79436,6 +79083,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -79579,6 +79229,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일 (12개월)",
+    "prep": {
+     "pmGrade": "고급",
+     "presentMin": 20
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -79837,6 +79491,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 7,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -79974,6 +79632,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31 (12개월)",
+    "prep": {
+     "presentMin": 30
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -80566,6 +80227,11 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 11,
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -80971,6 +80637,9 @@
      }
     ],
     "period": "2027.01.01∼2028.12.31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -81451,6 +81120,9 @@
      }
     ],
     "period": "20oo년 o월 o일 ~ 20oo년 o월 o일 제5조",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -81724,6 +81396,9 @@
      }
     ],
     "period": "2027. 1. 1.∼ 2027. 12. 31.",
+    "prep": {
+     "presentMin": 40
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -81922,6 +81597,9 @@
      }
     ],
     "period": "계약체결일로부터 11개월(355 일)",
+    "prep": {
+     "presentMin": 40
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -82062,6 +81740,9 @@
      }
     ],
     "period": "2027. 1. 1 ~ 2027. 12. 31 (12개월)",
+    "prep": {
+     "onsiteN": 5
+    },
     "checks": {
      "noLarge": true,
      "subcontract": "불가",
@@ -82366,6 +82047,10 @@
      }
     ],
     "period": "2027.1.1 ~ 2027.12.31",
+    "prep": {
+     "pmYears": 3,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -82509,6 +82194,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2028년 12월 31일 (2년)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -82670,6 +82358,11 @@
      }
     ],
     "period": "용역 착수일로부터 1년(12개월)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200,
+     "presentMin": 30
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -83189,6 +82882,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -83360,6 +83056,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85
     },
@@ -83494,6 +83193,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -83617,6 +83320,11 @@
      }
     ],
     "period": "계약일로부터 ~ 2027년 12월",
+    "prep": {
+     "onsiteN": 2,
+     "pmGrade": "고급",
+     "presentMin": 20
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가",
@@ -83756,6 +83464,10 @@
      }
     ],
     "period": "착수일 ～ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -83904,6 +83616,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일(12개월)",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -84013,6 +83728,9 @@
      }
     ],
     "period": "2027.01.01. ~ 2028.12.31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -84152,6 +83870,11 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2028년 12월 31일 (2년)",
+    "prep": {
+     "pmGrade": "중급",
+     "pmYears": 8,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -84300,6 +84023,9 @@
      }
     ],
     "period": "2027. 2. 1. ~ 2028. 1. 31. (12개월)",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -84448,6 +84174,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12 . 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 10
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -84535,6 +84265,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 2,
+     "pmGrade": "중급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -84794,6 +84528,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "중급"
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "noLarge": true,
@@ -84988,6 +84725,10 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -85132,6 +84873,9 @@
      }
     ],
     "period": "계약체결일로부터 7개월 간",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -85400,6 +85144,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -85511,6 +85258,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "중급"
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -85734,6 +85484,9 @@
      }
     ],
     "period": "계약일 ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "qual": 70,
      "cutoff": 85,
@@ -85876,6 +85629,10 @@
      }
     ],
     "period": "계약일로부터 3개월",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "noLarge": true,
@@ -86017,6 +85774,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 10,
      "qual": 90,
@@ -86174,6 +85934,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -86399,6 +86162,10 @@
      }
     ],
     "period": "2027.01.01.∼2028.12.31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "특급"
+    },
     "eval": {
      "quant": 10,
      "qual": 90,
@@ -86552,6 +86319,10 @@
      }
     ],
     "period": "’27. 1. 1. ~ ’27. 12. 31.",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -86790,6 +86561,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -86983,6 +86759,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "onsiteN": 2,
+     "pmGrade": "중급"
+    },
     "eval": {
      "quant": 26,
      "cutoff": 85,
@@ -87124,6 +86904,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 4개월 「 국가를 당사자로 하는",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85
     },
@@ -87226,15 +87009,15 @@
    ]
   },
   {
-   "id": "R26BK01896195",
+   "id": "R26BK01919546",
    "ord": "000",
-   "title": "2027년 정보시스템 부분 통합 유지보수 용역",
+   "title": "2027년 정보시스템 부분 통합 유지보수 용역(재공고)",
    "org": "정보통신정책연구원",
    "amount": 117272727,
-   "deadline": "2026-12-21 10:00:00",
-   "posted": "2026-12-10 17:01:07",
+   "deadline": "2027-01-04 10:00:00",
+   "posted": "2026-12-22 13:48:40",
    "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01896195&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919546&bidPbancOrd=000",
    "keywords": [
     "정보시스템",
     "시스템"
@@ -87244,8 +87027,8 @@
      "운영 및 유지관리",
      "정보시스템유지관리서비스"
     ],
-    "kind": "등록공고",
-    "reNotice": false,
+    "kind": "재공고",
+    "reNotice": true,
     "noticeOrg": "정보통신정책연구원",
     "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
     "bidMethod": "전자입찰",
@@ -87253,22 +87036,22 @@
     "techRate": 90,
     "priceRate": 10,
     "budget": 129000000,
-    "regDeadline": "2026-12-20 18:00",
-    "bidBegin": "2026-12-11 10:00:00",
-    "opening": "2026-12-21 11:00:00",
+    "regDeadline": "2027-01-03 18:00",
+    "bidBegin": "2026-12-23 10:00:00",
+    "opening": "2027-01-04 11:00:00",
     "refNo": "R26BD00311912",
     "files": [
      {
-      "name": "1. 입찰공고.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01896195&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "name": "1. 입찰공고_재공고.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919546&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
      },
      {
       "name": "2. 제안요청서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01896195&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919546&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
      },
      {
-      "name": "1. 입찰공고.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01896195&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+      "name": "1. 입찰공고_재공고.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919546&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
      }
     ]
    },
@@ -87300,6 +87083,11 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일 (1년)",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 200,
+     "presentMin": 20
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "noLarge": true,
@@ -87342,7 +87130,7 @@
      "드론/LiDAR"
     ],
     "files": [
-     "1. 입찰공고.pdf",
+     "1. 입찰공고_재공고.pdf",
      "2. 제안요청서.hwpx"
     ],
     "skipped": []
@@ -87619,6 +87407,9 @@
      }
     ],
     "period": "계약일로부터 11개월",
+    "prep": {
+     "onsiteN": 2
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -87770,6 +87561,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85
     },
@@ -87925,6 +87719,12 @@
      }
     ],
     "period": "2027.02.04. ~ 2029.02.03.(24개월, 2년 장기계속계약)",
+    "prep": {
+     "onsiteN": 6,
+     "pmYears": 10,
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -88202,6 +88002,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "pmYears": 5
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -88586,6 +88389,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(1년)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -88781,6 +88588,9 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "presentMin": 15
+    },
     "checks": {
      "noLarge": true,
      "subcontract": "불가",
@@ -88913,15 +88723,15 @@
    }
   },
   {
-   "id": "R26BK01895696",
+   "id": "R26BK01919466",
    "ord": "000",
-   "title": "2027년 ERP시스템 유지보수 용역",
+   "title": "2027년 ERP시스템 유지보수 용역(재공고)",
    "org": "정보통신정책연구원",
    "amount": 45909090,
-   "deadline": "2026-12-21 10:00:00",
-   "posted": "2026-12-10 15:35:34",
+   "deadline": "2027-01-04 10:00:00",
+   "posted": "2026-12-22 13:29:41",
    "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01895696&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919466&bidPbancOrd=000",
    "keywords": [
     "시스템"
    ],
@@ -88930,8 +88740,8 @@
      "운영 및 유지관리",
      "정보시스템유지관리서비스"
     ],
-    "kind": "등록공고",
-    "reNotice": false,
+    "kind": "재공고",
+    "reNotice": true,
     "noticeOrg": "정보통신정책연구원",
     "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
     "bidMethod": "전자입찰",
@@ -88939,22 +88749,22 @@
     "techRate": 90,
     "priceRate": 10,
     "budget": 50500000,
-    "regDeadline": "2026-12-20 18:00",
-    "bidBegin": "2026-12-11 10:00:00",
-    "opening": "2026-12-21 11:00:00",
+    "regDeadline": "2027-01-03 18:00",
+    "bidBegin": "2026-12-23 10:00:00",
+    "opening": "2027-01-04 11:00:00",
     "refNo": "R26BD00312005",
     "files": [
      {
-      "name": "1. 입찰공고.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895696&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "name": "1. 입찰공고_재공고.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919466&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
      },
      {
       "name": "2. 제안요청서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895696&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919466&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
      },
      {
-      "name": "1. 입찰공고.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895696&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+      "name": "1. 입찰공고_재공고.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919466&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
      }
     ]
    },
@@ -88989,6 +88799,9 @@
      }
     ],
     "period": "년 월 일 ~ 년 월 일 제5조",
+    "prep": {
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "noLarge": true,
@@ -89035,7 +88848,7 @@
      "드론/LiDAR"
     ],
     "files": [
-     "1. 입찰공고.pdf",
+     "1. 입찰공고_재공고.pdf",
      "2. 제안요청서.hwpx"
     ],
     "skipped": []
@@ -89251,6 +89064,11 @@
      }
     ],
     "period": "계약 체결일 ~ 12.31",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "noLarge": true,
@@ -89389,6 +89207,9 @@
      }
     ],
     "period": "2027년 1월1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -89629,6 +89450,10 @@
      }
     ],
     "period": "’27. 1. 1. ~ ’27. 12. 31.",
+    "prep": {
+     "onsiteN": 4,
+     "pages": 200
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -89873,6 +89698,9 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -90533,6 +90361,10 @@
      }
     ],
     "period": "계약일로부터 180일",
+    "prep": {
+     "pages": 150,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 10,
      "qual": 90,
@@ -90822,6 +90654,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -90974,6 +90810,10 @@
      }
     ],
     "period": "’27. 1. 1. ～ ’28.12.31.",
+    "prep": {
+     "onsiteN": 7,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -91120,6 +90960,9 @@
      }
     ],
     "period": "계약일로부터 6개월 「국가를 당사자로 하는",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85
     },
@@ -91275,6 +91118,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 3
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -91626,6 +91472,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "quant": 20,
      "qual": 80
@@ -91898,6 +91747,9 @@
      }
     ],
     "period": "1차년도 3개월, 2차년도 3개월",
+    "prep": {
+     "pages": 50
+    },
     "eval": {
      "cutoff": 85
     },
@@ -92087,6 +91939,9 @@
      }
     ],
     "period": "’27. 1. 1. ~ ’27.12. 31. ◦",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "quant": 25,
      "cutoff": 85
@@ -92437,6 +92292,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "presentMin": 30
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -92686,6 +92545,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 12개월 이내",
+    "prep": {
+     "onsiteN": 1,
+     "presentMin": 30
+    },
     "checks": {
      "subcontract": "불가",
      "onsite": true
@@ -92811,6 +92674,10 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "onsiteN": 4,
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -92930,6 +92797,9 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31.",
+    "prep": {
+     "pages": 40
+    },
     "eval": {
      "cutoff": 85
     },
@@ -93038,6 +92908,9 @@
      }
     ],
     "period": "2027.1.1. ~ 2027.12.31.",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -93134,6 +93007,12 @@
      }
     ],
     "period": "2027.01.01∼2028.12.31.",
+    "prep": {
+     "onsiteN": 11,
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -93294,6 +93173,10 @@
      }
     ],
     "period": "2027. 1. 1.(계약일) ~ 2027. 12. 31.(1년)",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 13
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -93428,6 +93311,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (1년)",
+    "prep": {
+     "onsiteN": 1
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -93611,6 +93497,9 @@
      }
     ],
     "period": "계약 후 365일",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -93761,6 +93650,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(1년)",
+    "prep": {
+     "pages": 60
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -94028,6 +93920,9 @@
      }
     ],
     "period": "계약체결일 ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "presentMin": 10
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -94162,6 +94057,10 @@
      }
     ],
     "period": "2027.1.1. ~ 2028.12.31. (장기계속계약)",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -94259,6 +94158,9 @@
      }
     ],
     "period": "계약체결일 ~ 2027.12.31.",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -94393,6 +94295,9 @@
      }
     ],
     "period": "계약일로부터 2027. 12.",
+    "prep": {
+     "pages": 80
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -94641,6 +94546,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -95094,6 +95002,9 @@
      }
     ],
     "period": "2027.1.1. ~ 12.31.(12개월)",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "noLarge": true,
@@ -95223,6 +95134,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -95382,6 +95296,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -95534,6 +95452,9 @@
      }
     ],
     "period": "계약일~2026.12.31.",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -95909,6 +95830,9 @@
      }
     ],
     "period": "`27. 1. 1. ~ `27. 12. 31. ",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -96048,6 +95972,12 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약체결일로부터 24개월",
+    "prep": {
+     "pmGrade": "특급",
+     "pmYears": 15,
+     "pages": 40,
+     "presentMin": 10
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -96159,6 +96089,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일 ~ 2027. 1. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pmYears": 12
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "사전승인"
@@ -96263,6 +96197,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85
     },
@@ -96442,6 +96379,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 2027. 12.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85
     },
@@ -96933,6 +96874,12 @@
      }
     ],
     "period": "효력발생일부터 2027.12.31. 까지",
+    "prep": {
+     "onsiteN": 1,
+     "pmGrade": "고급",
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -97119,6 +97066,10 @@
      }
     ],
     "period": "20○○년 ○월○일 ∼ 20○○년 ○월○일 제5조",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -97444,6 +97395,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "",
+    "prep": {
+     "pages": 50,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -97677,6 +97632,10 @@
      }
     ],
     "period": "2027.1월 ~ 2027.7월 (7개월)",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -97996,6 +97955,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일 ~ 2027. 1. 31.",
+    "prep": {
+     "pmYears": 12
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "사전승인"
@@ -98135,6 +98097,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약체결일~ 2027.12.31.(금)",
+    "prep": {
+     "pmYears": 10,
+     "pages": 50
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -98294,6 +98260,11 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -98673,6 +98644,10 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 2027. 12. 31.(금)까지",
+    "prep": {
+     "pmYears": 5,
+     "pages": 150
+    },
     "eval": {
      "priceFloor80": true
     },
@@ -98833,6 +98808,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(24개월)",
+    "prep": {
+     "onsiteN": 1,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -98978,6 +98957,9 @@
      }
     ],
     "period": "2027. 1. 1. ~2027. 12. 31.",
+    "prep": {
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85
     },
@@ -99151,6 +99133,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85
     },
@@ -99895,6 +99880,10 @@
      }
     ],
     "period": "2027. 1. 1. ∼ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 16,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -100044,6 +100033,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pmGrade": "특급"
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -100164,6 +100156,11 @@
      }
     ],
     "period": "착수일 ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 50,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -100304,6 +100301,10 @@
      }
     ],
     "period": "YYYY.MM.DD. ～ YYYY.MM.DD. 제5조",
+    "prep": {
+     "pmGrade": "특급",
+     "pages": 400
+    },
     "eval": {
      "quant": 5,
      "cutoff": 85,
@@ -100451,6 +100452,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pmGrade": "고급"
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -100835,6 +100839,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "onsiteN": 3
+    },
     "checks": {
      "subcontract": "불가"
     },
@@ -100949,15 +100956,15 @@
    }
   },
   {
-   "id": "R26BK01908381",
-   "ord": "001",
+   "id": "R26BK01917625",
+   "ord": "000",
    "title": "청약 자격관리 시스템 운영 용역",
    "org": "한국부동산원",
-   "amount": 405363636,
-   "deadline": "2026-12-30 10:00:00",
-   "posted": "2026-12-21 16:11:06",
+   "amount": 304000000,
+   "deadline": "2027-01-06 10:00:00",
+   "posted": "2026-12-22 11:17:26",
    "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01908381&bidPbancOrd=001",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917625&bidPbancOrd=000",
    "keywords": [
     "시스템"
    ],
@@ -100966,18 +100973,18 @@
      "운영 및 유지관리",
      "정보시스템유지관리서비스"
     ],
-    "kind": "취소공고",
-    "reNotice": false,
+    "kind": "등록공고",
+    "reNotice": true,
     "noticeOrg": "조달청 대구지방조달청",
     "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
     "bidMethod": "전자입찰",
     "joint": "(없음)공동수급불허",
     "techRate": 90,
     "priceRate": 10,
-    "budget": 449598840,
-    "regDeadline": "2026-12-29 18:00",
-    "bidBegin": "2026-12-28 10:00:00",
-    "opening": "2026-12-30 11:00:00",
+    "budget": 337251440,
+    "regDeadline": "2027-01-05 18:00",
+    "bidBegin": "2027-01-04 10:00:00",
+    "opening": "2027-01-06 11:00:00",
     "refNo": "",
     "files": [
      {
@@ -100991,8 +100998,12 @@
       "kind": "기타문서"
      },
      {
-      "name": "취소공고서(국가SW,중기간,20억미만,서면,긴급,공동불가,차등,상생결제)청약 자격관리 시스템 운영 용역.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01908381&bidPbancOrd=001&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "name": "공고서(국가SW,중기간,20억미만,서면,긴급,공동불가,차등,상생결제)청약 자격관리 시스템 운영 용역.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917625&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "공고서(국가SW,중기간,20억미만,서면,긴급,공동불가,차등,상생결제)청약 자격관리 시스템 운영 용역.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917625&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
      }
     ]
    },
@@ -101021,8 +101032,12 @@
      }
     ],
     "period": "2027년 4월 1일부터 2027년 12월까지 ◦",
+    "eval": {
+     "cutoff": 85,
+     "priceFloor80": true
+    },
     "checks": {
-     "smeOnly": "중소기업·소상공인",
+     "smeOnly": "소기업·소상공인",
      "noLarge": true,
      "subcontract": "불가",
      "onsite": true
@@ -101072,7 +101087,7 @@
      "드론/LiDAR"
     ],
     "files": [
-     "취소공고서(국가SW,중기간,20억미만,서면,긴급,공동불가,차등,상생결제)청약 자격관리 시스템 운영 용역.hwpx",
+     "공고서(국가SW,중기간,20억미만,서면,긴급,공동불가,차등,상생결제)청약 자격관리 시스템 운영 용역.pdf",
      "붙임2. 제안요청서(수정).hwpx"
     ],
     "skipped": []
@@ -101162,6 +101177,10 @@
      }
     ],
     "period": "계약 체결일로부터 2027. 12.",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -101355,6 +101374,9 @@
      }
     ],
     "period": "계약일로부터 300일 이내",
+    "prep": {
+     "presentMin": 40
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -101508,6 +101530,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 100,
+     "presentMin": 30
+    },
     "checks": {
      "smeOnly": "중소기업·소상공인",
      "noLarge": true,
@@ -101826,6 +101852,9 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 50
+    },
     "eval": {
      "cutoff": 85
     },
@@ -101944,6 +101973,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -102346,7 +102379,7 @@
     "budget": 278000000,
     "regDeadline": "2026-12-21 18:00",
     "bidBegin": "2026-12-22 14:00:00",
-    "opening": "2026-12-22 16:00:00",
+    "opening": "2026-12-22 15:01:00",
     "refNo": "",
     "files": []
    },
@@ -102534,6 +102567,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "pages": 50
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -102931,6 +102967,12 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 14,
+     "pmYears": 5,
+     "pages": 300,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -103073,6 +103115,10 @@
      }
     ],
     "period": "",
+    "prep": {
+     "pages": 100,
+     "presentMin": 20
+    },
     "eval": {
      "cutoff": 85
     },
@@ -103265,6 +103311,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31. (12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -103400,6 +103450,9 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약일로부터 1년",
+    "prep": {
+     "pages": 30
+    },
     "checks": {
      "subcontract": "불가",
      "onsite": true
@@ -103542,6 +103595,10 @@
      }
     ],
     "period": "계약체결일로 부터(`27.1.1 예정) ~ `27. 12. 31(12개월) * 본",
+    "prep": {
+     "onsiteN": 5,
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -103756,6 +103813,11 @@
     "regionDuty": false,
     "direct": [],
     "period": "계약체결일로부터 14개월",
+    "prep": {
+     "pmYears": 10,
+     "pages": 43,
+     "presentMin": 30
+    },
     "eval": {
      "quant": 10,
      "qual": 80,
@@ -104043,6 +104105,9 @@
      }
     ],
     "period": "계약일로부터 ~ 2027년 12월 31일",
+    "prep": {
+     "pages": 300
+    },
     "eval": {
      "cutoff": 85
     },
@@ -104236,6 +104301,9 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2028년 12월 31일(2년)",
+    "prep": {
+     "onsiteN": 4
+    },
     "eval": {
      "cutoff": 85
     },
@@ -104382,6 +104450,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "pages": 100
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -104514,6 +104585,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 12. 31.",
+    "prep": {
+     "pages": 150
+    },
     "eval": {
      "cutoff": 85
     },
@@ -104685,6 +104759,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2027. 12. 20.",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 200
+    },
     "eval": {
      "qual": 80,
      "cutoff": 85,
@@ -104807,6 +104885,10 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2029. 12. 31.(36개월, 장기계속계약)",
+    "prep": {
+     "pmGrade": "고급",
+     "pages": 100
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -105164,6 +105246,10 @@
      }
     ],
     "period": "계약 체결일로부터~2027.12.31.",
+    "prep": {
+     "pages": 120,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -105716,6 +105802,12 @@
      }
     ],
     "period": "2027년 3월 3일 ~ 2029년 3월 2일(24개월)",
+    "prep": {
+     "onsiteN": 11,
+     "pmGrade": "고급",
+     "pmYears": 7,
+     "pages": 400
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -106134,6 +106226,12 @@
      }
     ],
     "period": "2027년 1월 1일 ~ 2027년 12월 31일",
+    "prep": {
+     "onsiteN": 10,
+     "pmGrade": "특급",
+     "pages": 100,
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -106323,6 +106421,9 @@
      }
     ],
     "period": "계약일로부터 300일",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "cutoff": 85,
      "priceFloor80": true
@@ -106483,6 +106584,9 @@
      }
     ],
     "period": "2027. 2. 1. ~ 2028. 1. 31.(착수일로부터 12개월)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70
@@ -106573,6 +106677,11 @@
      }
     ],
     "period": "계약체결일 ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 10,
+     "pages": 50,
+     "presentMin": 10
+    },
     "eval": {
      "quant": 5,
      "cutoff": 85
@@ -106835,6 +106944,9 @@
      }
     ],
     "period": "2027.1.1. ∼ 2027.12.31.(1년)",
+    "prep": {
+     "presentMin": 15
+    },
     "eval": {
      "quant": 20,
      "qual": 70,
@@ -106967,6 +107079,9 @@
      }
     ],
     "period": "2027. 1. 1. ~ 2028. 12. 31.(24개월)",
+    "prep": {
+     "pmGrade": "중급"
+    },
     "checks": {
      "smeOnly": "소기업·소상공인",
      "noLarge": true,
@@ -107196,6 +107311,336 @@
     ],
     "skipped": []
    }
+  },
+  {
+   "id": "R26BK01917670",
+   "ord": "000",
+   "title": "2027년 수원시 정보시스템 통합유지관리 용역",
+   "org": "경기도 수원시",
+   "amount": 839397273,
+   "deadline": "2026-12-28 15:00:00",
+   "posted": "2026-12-22 12:55:56",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917670&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "조달청 인천지방조달청",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(전자)공동이행",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 931397090,
+    "regDeadline": "2026-12-27 18:00",
+    "bidBegin": "2026-12-28 14:00:00",
+    "opening": "2026-12-28 16:00:00",
+    "refNo": "",
+    "files": []
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ]
+  },
+  {
+   "id": "R26BK01917684",
+   "ord": "000",
+   "title": "27년 V-Pass 시스템 유지관리 용역",
+   "org": "해양경찰청",
+   "amount": 523636364,
+   "deadline": "2026-12-28 15:00:00",
+   "posted": "2026-12-22 12:55:23",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917684&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "조달청 인천지방조달청",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(전자)공동이행",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 580687600,
+    "regDeadline": "2026-12-27 18:00",
+    "bidBegin": "2026-12-28 14:00:00",
+    "opening": "2026-12-28 16:00:00",
+    "refNo": "",
+    "files": []
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ]
+  },
+  {
+   "id": "R26BK01917637",
+   "ord": "000",
+   "title": "2027년 방범시스템 연간 유지보수 용역",
+   "org": "경기도 안양시",
+   "amount": 923772000,
+   "deadline": "2026-12-28 15:00:00",
+   "posted": "2026-12-22 12:56:29",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917637&bidPbancOrd=000",
+   "keywords": [
+    "시스템"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "조달청 인천지방조달청",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(전자)공동이행",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 1024935460,
+    "regDeadline": "2026-12-27 18:00",
+    "bidBegin": "2026-12-28 14:00:00",
+    "opening": "2026-12-28 16:00:00",
+    "refNo": "",
+    "files": []
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ]
+  },
+  {
+   "id": "R26BK01917098",
+   "ord": "000",
+   "title": "맞춤형 정보제공을 위한 i-Tube 서비스 기능 고도화",
+   "org": "한국산업기술진흥원",
+   "amount": 218181818,
+   "deadline": "2027-01-06 10:00:00",
+   "posted": "2026-12-22 12:47:13",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917098&bidPbancOrd=000",
+   "keywords": [
+    "고도화"
+   ],
+   "detail": {
+    "category": [
+     "SW 및 시스템 개발",
+     "정보시스템개발서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "조달청 서울지방조달청",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(전자)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 242347400,
+    "regDeadline": "2027-01-05 18:00",
+    "bidBegin": "2027-01-04 10:00:00",
+    "opening": "2027-01-06 11:00:00",
+    "refNo": "",
+    "files": [
+     {
+      "name": "261217 수정제안요청서.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00063863&rfpOrd=000&rfpUntyAtchFileNo=5",
+      "kind": "제안요청서"
+     },
+     {
+      "name": "R26BK01917098-00 입찰공고서(국가+1468+중기간+공동+온라인서면).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917098&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "R26BK01917098-00 입찰공고서(국가+1468+중기간+공동+온라인서면).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917098&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "□ 생성형 언어모델 서비스 환경 고도화",
+     "ㅇ 기구축된 생성형 언어모델 서비스 고도화",
+     "- 장비세부정보(매뉴얼, 카달로그, 장비일지, 심의정보 등), GOI 연계정보(국·내외기관 전문가, 인증, 최신 기술 등)를 연동해 정보제공 기능 고도화",
+     "ㅇ 생성형 언어모델 기반 사용자 행동 기반 로깅 기능 개발",
+     "- 장비·서비스·장비지원기관 등 사용자 행동 기반 관련 데이터 로깅 기능 개발",
+     "ㅇ 연구기반 자체점검 기능 고도화",
+     "- 연구기반 자체점검 기능 고도화(이해관계자별(연구기반·전문가·관리자)자체점검 기능 개선, 결과 이력관리, 후속조치 등)",
+     "- 연구기반 미니홈 기능 고도화(대상사업 매칭, 등록장비·기업지원 실적 연계, 활용성과 모니터링 기능 개선 등)",
+     "□ 사용자 편의기능 강화",
+     "ㅇ 추천기능 개선",
+     "- 기구축된 장비 추천 기능을 사용자 행동 기반 관련 데이터 로깅 및 연계를 활용하여 추천 할 수 있도록 기능 고도화",
+     "□ 기타",
+     "ㅇ 외부 시스템 연계",
+     "- 타 기관 시스템(ZEUS, IRIS)과 심의신청, 심의결과, 처분정보 등 장비정보 연계를 위해 시스템 연계"
+    ],
+    "background": [
+     "□ 기업지원 기능을 강화하고 i-Tube 운영을 통해 도출된 보완사항을 시스템에 반영하여 장비 활용 및 관리 편의성 향상 필요",
+     "□ 업무 프로세스 개선 및 서비스 강화를 위한 기능 고도화와 수요자 맞춤형 서비스 제공을 위해 i-Tube 시스템 고도화 필요",
+     "□ 장비 전주기에 대한 시스템 기반 관리체계를 완성하고 장비 보유기관, 기업 등의 사용편의성을 위한 i-Tube 시스템 고도화 추진"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "직접생산확인 필요(품목은 원문 확인)",
+      "code": ""
+     }
+    ],
+    "period": "",
+    "eval": {
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "소기업·소상공인",
+     "noLarge": true,
+     "subcontract": "불가",
+     "warranty": "1년",
+     "onsite": true,
+     "jointLimit": "최소 10%"
+    },
+    "reqs": {
+     "total": 71,
+     "groups": [
+      [
+       "DAR",
+       10
+      ],
+      [
+       "SER",
+       10
+      ],
+      [
+       "PMR",
+       9
+      ],
+      [
+       "SFR",
+       8
+      ],
+      [
+       "QUR",
+       8
+      ],
+      [
+       "TER",
+       7
+      ],
+      [
+       "COR",
+       7
+      ],
+      [
+       "PER",
+       5
+      ]
+     ]
+    },
+    "tech": [
+     "전자정부프레임워크",
+     "Java/Spring",
+     "Python",
+     "클라우드",
+     "LLM/생성형AI",
+     "RAG",
+     "드론/LiDAR"
+    ],
+    "files": [
+     "R26BK01917098-00 입찰공고서(국가+1468+중기간+공동+온라인서면).pdf",
+     "261217 수정제안요청서.hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01917236",
+   "ord": "000",
+   "title": "2027년 국립현대미술관 정보서비스 유지관리",
+   "org": "문화체육관광부 국립현대미술관",
+   "amount": 356363636,
+   "deadline": "2026-12-24 15:00:00",
+   "posted": "2026-12-22 12:32:19",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917236&bidPbancOrd=000",
+   "keywords": [
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "조달청 서울지방조달청",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(전자)공동이행",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 395618120,
+    "regDeadline": "2026-12-23 18:00",
+    "bidBegin": "2026-12-24 14:00:00",
+    "opening": "2026-12-24 16:00:00",
+    "refNo": "",
+    "files": []
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ]
   }
  ]
 }

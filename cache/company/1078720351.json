@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "(주)윈지코리아컨설팅",
+  "ceo": "정주현",
+  "opened": "2009-05-15",
+  "region": "서울특별시 영등포구",
+  "address": "서울특별시 영등포구 은행로 29 (여의도동)",
+  "employees": 20,
+  "homepage": "www.wgk.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T05:09:29.176Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T05:09:29.421Z",
+ "nps": {
+  "months": {
+   "202610": 11
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T05:09:29.907Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T05:09:29.907Z"
+ }
+}

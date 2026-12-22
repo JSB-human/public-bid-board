@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "교보디티에스 주식회사",
+  "ceo": "권창기",
+  "opened": "1972-07-24",
+  "region": "서울특별시 종로구",
+  "address": "서울특별시 종로구 새문안로3길 23, 12층(내수동, 교보문고빌딩)",
+  "employees": 432,
+  "homepage": "www.kyobodts.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T05:09:03.362Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "기간통신사업",
+   "code": "1458",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T05:09:04.426Z",
+ "nps": {
+  "months": {
+   "202610": 405
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T05:09:04.876Z"
+ },
+ "dart": {
+  "corpCode": "00159227",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T05:09:06.736Z"
+ }
+}

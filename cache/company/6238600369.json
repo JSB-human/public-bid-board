@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T03:20:52.109Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": true
+  },
+  {
+   "name": "국내여행업",
+   "code": "1263",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "국제회의기획업",
+   "code": "5720",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 17
@@ -24,5 +70,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T03:20:52.976Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:09:55.056Z"
 }

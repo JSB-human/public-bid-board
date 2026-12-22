@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-09T01:27:36.823Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 26
@@ -24,5 +35,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-09T01:27:37.505Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:11:18.886Z"
 }

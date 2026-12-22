@@ -11,7 +11,13 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T03:21:17.330Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "출판사",
+   "code": "1517",
+   "main": true
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +28,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T03:21:17.769Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:00.016Z"
 }

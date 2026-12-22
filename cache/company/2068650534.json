@@ -11,7 +11,38 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T03:20:51.227Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "종합여행업",
+   "code": "1261",
+   "main": false
+  },
+  {
+   "name": "기업부설연구소",
+   "code": "3554",
+   "main": false
+  },
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 12
@@ -24,5 +55,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T03:20:51.899Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:09:54.855Z"
 }

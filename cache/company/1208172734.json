@@ -11,7 +11,33 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T03:21:13.303Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "원가계산용역기관(행안부 기준)",
+   "code": "2609",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "회계법인",
+   "code": "1200",
+   "main": false
+  },
+  {
+   "name": "원가계산용역기관(기재부기준)",
+   "code": "3612",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 298
@@ -24,5 +50,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T03:21:14.759Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:09:59.376Z"
 }

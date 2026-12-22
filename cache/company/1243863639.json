@@ -11,7 +11,13 @@
   "hq": "본사",
   "fetchedAt": "2026-12-20T08:51:02.530Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "제작자 등(자동차-국내 제작·조립)",
+   "code": "5898",
+   "main": true
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +28,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-20T08:51:03.006Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:09:38.939Z"
 }

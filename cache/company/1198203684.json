@@ -11,7 +11,93 @@
   "hq": "본사",
   "fetchedAt": "2026-12-09T01:27:14.907Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "지하수영향조사기관",
+   "code": "1177",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "토양관련전문기관(토양오염조사)",
+   "code": "1503",
+   "main": false
+  },
+  {
+   "name": "대학",
+   "code": "3145",
+   "main": false
+  },
+  {
+   "name": "산학협력단",
+   "code": "3178",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(자연,토양환경)",
+   "code": "3596",
+   "main": false
+  },
+  {
+   "name": "가축병성감정실시기관",
+   "code": "4040",
+   "main": false
+  },
+  {
+   "name": "유전자검사기관",
+   "code": "5331",
+   "main": false
+  },
+  {
+   "name": "측정대행업(실내공기질분야)",
+   "code": "5590",
+   "main": false
+  },
+  {
+   "name": "적합성평가 시험·검사기관(공인시험기관)",
+   "code": "6819",
+   "main": false
+  },
+  {
+   "name": "표준물질생산기관",
+   "code": "6821",
+   "main": false
+  },
+  {
+   "name": "농산물 안전성검사기관",
+   "code": "7236",
+   "main": false
+  },
+  {
+   "name": "토양관련전문기관(토양환경평가)",
+   "code": "7403",
+   "main": false
+  },
+  {
+   "name": "토양관련전문기관(위해성평가)",
+   "code": "7404",
+   "main": false
+  },
+  {
+   "name": "먹는물수질검사기관(일반)",
+   "code": "7405",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +108,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-09T01:27:15.361Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:11:15.935Z"
 }

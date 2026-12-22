@@ -11,7 +11,53 @@
   "hq": "본사",
   "fetchedAt": "2026-12-09T01:27:01.148Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "화물자동차운송주선사업",
+   "code": "7605",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "건물위생관리업",
+   "code": "1162",
+   "main": false
+  },
+  {
+   "name": "폐기물수집·운반업(사업장비배출시설계폐기물)",
+   "code": "1227",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": false
+  },
+  {
+   "name": "위생용품제조업",
+   "code": "5292",
+   "main": false
+  },
+  {
+   "name": "화물자동차운송사업(일반)",
+   "code": "7603",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202608": 6
@@ -24,5 +70,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-09T01:27:01.861Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:11:13.410Z"
 }

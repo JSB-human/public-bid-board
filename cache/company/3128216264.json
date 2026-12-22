@@ -11,7 +11,23 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T14:32:13.268Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "산학협력단",
+   "code": "3178",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +38,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T14:32:13.611Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:21.665Z"
 }

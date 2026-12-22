@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T03:21:51.839Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "제2종 환경영향평가업",
+   "code": "7414",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 32
@@ -24,5 +35,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T03:21:52.511Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:06.106Z"
 }

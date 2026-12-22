@@ -11,7 +11,18 @@
   "hq": "본사",
   "fetchedAt": "2026-12-08T03:21:49.229Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {
    "202610": 5
@@ -24,5 +35,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-08T03:21:49.883Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:05.433Z"
 }

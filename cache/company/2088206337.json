@@ -1,0 +1,38 @@
+{
+ "basic": {
+  "name": "사단법인 한국교육연구소",
+  "ceo": "이인규",
+  "opened": "1989-04-01",
+  "region": "서울특별시 마포구 도화동",
+  "address": "서울특별시 마포구 마포대로 92, A동 3층(도화동, 효성해링턴 스퀘어)",
+  "employees": 4,
+  "homepage": "http://keri21.kr",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T05:09:30.120Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T05:09:30.331Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-22T05:09:30.564Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T05:09:30.564Z"
+ }
+}

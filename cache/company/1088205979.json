@@ -11,7 +11,43 @@
   "hq": "본사",
   "fetchedAt": "2026-12-09T01:24:31.136Z"
  },
- "industries": [],
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "원가계산용역기관(행안부 기준)",
+   "code": "2609",
+   "main": false
+  },
+  {
+   "name": "원가검토기관(행안부 기준)",
+   "code": "2610",
+   "main": false
+  },
+  {
+   "name": "산학협력단",
+   "code": "3178",
+   "main": false
+  },
+  {
+   "name": "원가계산용역기관(기재부기준)",
+   "code": "3612",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
  "nps": {
   "months": {},
   "found": false,
@@ -22,5 +58,6 @@
   "listed": false,
   "years": [],
   "fetchedAt": "2026-12-09T01:24:33.436Z"
- }
+ },
+ "industriesOk": "2026-12-22T05:10:51.996Z"
 }
