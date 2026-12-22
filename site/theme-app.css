@@ -391,3 +391,9 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .winc-f li b { min-width: 52px; }
 .winc.none .winc-h strong { color: var(--sub); }
 .files-from { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--field); font-size: 13px; line-height: 1.5; color: var(--sub); }
+.rv-p { flex: none; display: grid; justify-items: end; gap: 1px; }
+.rv-p small { font-size: 11px; color: var(--muted); }
+.rv-p b { font-size: 16px; font-variant-numeric: tabular-nums; color: var(--sub); }
+.rv-p.hi b { color: var(--blue-text); }
+.winc-h .winc-set { margin-left: auto; flex: none; padding: 9px 13px; border: 0; border-radius: 10px; background: var(--card); color: var(--blue-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+@media (max-width: 480px) { .winc-h { flex-wrap: wrap; } .winc-h .winc-set { margin-left: 0; width: 100%; } }

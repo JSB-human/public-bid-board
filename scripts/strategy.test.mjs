@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, buildCompanyIndex } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -37,6 +37,13 @@ assert.equal(s.pricing.n, 3);
 assert.equal(s.pricing.median, 89.5);
 assert.equal(s.pricing.swFloor80, true);
 assert.equal(s.rivals[0].bizno, '1111111111');
+assert.equal(s.rivals[0].times, 2);
+assert.equal(s.rivals[0].won, 2);
+assert.ok(s.rivals[0].p > s.rivals[1].p, '비슷한 사업을 땄던 업체가 참여만 한 업체보다 확률이 높다');
+// 비슷한 사업에 나온 적 없는 업체는 이 기관에 이력이 있어도 후보가 아니다
+assert.equal(rivalEvidence('2027년 교통정보 고도화 용역', results.slice(0, 2)).size, 0);
+// 참여율은 그 개찰 '전' 이력으로만 센다: R-2026 개찰 시점에 후보는 에이아이 하나, 실제로 참여
+assert.deepEqual(rivalRates(results, Date.parse('2026-06-01')), { wh1: [1, 1] });
 
 // 4. 연례 공고 예측: 이미 진행 중인 사업은 빼지 않고 실제 공고(posted)를 붙이고, 2년 반복된 다른 사업은 예측
 const resultsForForecast = [

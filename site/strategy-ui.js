@@ -543,7 +543,7 @@ function winChance(bid) {
   const model = store.strategy?.chance;
   const ch = store.strategy?.byBid?.[bid.id]?.ch;
   if (!model || !ch) return null;
-  const end = bid._bidDeadline ?? window.parseDeadline?.(bid.deadline);
+  const end = bid._dl ?? window.parseDeadline?.(bid.deadline || bid.detail?.opening); // 입찰 마감일이 없으면 개찰일
   if (end != null && end < Date.now()) return null; // 마감된 공고는 어림하지 않는다
   if (ch.type === 'sole') return { score: null, tone: 'none', label: '수의시담', factors: [], sole: true };
   const p = store.profile;
@@ -600,7 +600,7 @@ function winChanceHtml(bid) {
   const fx = w.factors.slice().sort((a, b) => (a.pts === 0 ? -1 : b.pts === 0 ? 1 : Math.abs(b.pts) - Math.abs(a.pts)))
     .map((x) => `<li class="${x.pts > 0 ? 'up' : x.pts < 0 ? 'down' : 'stop'}"><b>${x.pts ? `${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}%p` : '!'}</b>${escH(x.text)}</li>`).join('');
   return `<div class="winc ${w.tone}">
-    <div class="winc-h"><div class="winc-score"><b>${w.score}<small>%</small></b></div><div><strong>${escH(w.label)}</strong><span>${w.mine ? '우리 회사가 참여하면 낙찰될 확률' : "보통 업체가 참여하면 낙찰될 확률 · '내 회사'를 고르면 우리 이력으로 계산해요"}</span></div></div>
+    <div class="winc-h"><div class="winc-score"><b>${w.score}<small>%</small></b></div><div><strong>${escH(w.label)}</strong><span>${w.mine ? '우리 회사가 참여하면 낙찰될 확률' : '보통 업체가 참여하면 낙찰될 확률'}</span></div>${w.mine ? '' : '<button type="button" class="winc-set" data-open-profile>우리 회사로 계산</button>'}</div>
     ${fx ? `<ul class="winc-f">${fx}</ul>` : ''}
     <p class="winc-note">과거 응찰 ${window.countText(store.strategy.chance.n)}건으로 계산했어요.${bin.n >= 50 ? ` 최근 6개월에 ${bin.from}~${bin.to}%로 계산된 응찰은 실제로 ${bin.real}%가 낙찰됐어요.` : ''} 제안서 품질과 투찰 가격은 반영하지 않아요.</p>
   </div>`;
@@ -771,16 +771,16 @@ function renderStrategySection(bid) {
   if (rivals.length) {
     const rivalRows = rivals.map((r) => {
       const detail = [
-        r.orgBids ? `이 기관 참여 ${r.orgBids}건 · 수주 ${r.orgWins}건` : r.catWins ? `같은 분야 수주 ${r.catWins}건` : '',
+        r.p != null ? `비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}` : r.orgBids ? `이 기관 참여 ${r.orgBids}건 · 수주 ${r.orgWins}건` : '',
         r.winRate != null ? `전체 수주율 ${r.winRate}%` : '',
         r.region || '',
       ].filter(Boolean).join(' · ');
       return `<a class="strat-co" href="#company/${escH(r.bizno)}">
         <span class="strat-co-n"><b>${escH(r.name)}</b><small>${escH(detail)}</small>${coFactsHtml(r.bizno)}</span>
-        <span class="strat-co-go">상세 →</span>
+        ${r.p != null ? `<span class="rv-p${r.p >= 40 ? ' hi' : ''}" title="과거에 같은 조건이던 업체가 실제로 다시 참여한 비율"><small>참여 확률</small><b>${r.p}%</b></span>` : '<span class="strat-co-go">상세 →</span>'}
       </a>`;
     }).join('');
-    blocks.push(`<div class="strat-sub">경쟁사 후보 <small>같은 기관 참여·동종 분야 수주 이력 기준</small></div><div class="strat-cos">${rivalRows}</div>`);
+    blocks.push(`<div class="strat-sub">경쟁사 후보 <small>비슷한 사업에 참여했던 업체 · 확률은 최근 1년에 실제로 다시 참여한 비율</small></div><div class="strat-cos">${rivalRows}</div>`);
   }
 
   const partners = recommendPartners(bid);

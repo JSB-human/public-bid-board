@@ -270,6 +270,54 @@ function summarizePricing(bid, buckets) {
   };
 }
 
+// ---------- 예상 경쟁사의 실제 참여율 ----------
+const dayOfResult = (r) => String(r.openedAt || r.deadline || '').slice(0, 10);
+// 같은 기관의 비슷한 사업(제목 유사도 0.55 이상)에 참여했던 업체 → { sim: 가장 비슷한 정도, times: 참여 횟수, won: 수주 횟수 }
+export function rivalEvidence(title, orgHist, selfId) {
+  const out = new Map();
+  for (const r of orgHist) {
+    if (r.id === selfId || !(r.bidders?.length || r.winner?.bizno)) continue;
+    const sim = titleSim(title, r.title);
+    if (sim < 0.55) continue;
+    const names = new Map((r.bidders || []).filter((b) => b.bizno).map((b) => [b.bizno, b.name]));
+    if (r.winner?.bizno) names.set(r.winner.bizno, r.winner.name);
+    for (const [bizno, name] of names) {
+      const e = out.get(bizno) || { bizno, name, sim: 0, times: 0, won: 0 };
+      e.times++;
+      if (r.winner?.bizno === bizno) e.won++;
+      e.sim = Math.max(e.sim, sim);
+      out.set(bizno, e);
+    }
+  }
+  return out;
+}
+const rivalCell = (e) => `${e.won ? 'w' : 'l'}${e.sim >= 0.8 ? 'h' : 'm'}${e.times >= 2 ? 2 : 1}`;
+// 표본이 모자랄 때 쓰는 값(2026-12-22 에 최근 1년으로 잰 비율)
+const RIVAL_DEFAULT = { wh2: 0.8, wh1: 0.8, wm2: 0.5, wm1: 0.48, lh2: 0.45, lh1: 0.25, lm2: 0.15, lm1: 0.08 };
+// 최근 1년의 개찰마다 '그 전 이력'으로 후보를 뽑아 실제로 참여한 비율을 센다.
+export function rivalRates(results, nowMs = Date.now()) {
+  const from = new Date(nowMs - 365 * DAY).toISOString().slice(0, 10);
+  const list = results.filter(dayOfResult).sort((a, b) => dayOfResult(a).localeCompare(dayOfResult(b)));
+  const byOrg = new Map(), cells = {};
+  for (const r of list) {
+    const hist = byOrg.get(r.org) || byOrg.set(r.org, []).get(r.org);
+    if (dayOfResult(r) >= from && r.winner?.bizno && r.bidders?.length) {
+      const came = new Set(r.bidders.map((b) => b.bizno));
+      const before = hist.filter((h) => dayOfResult(h) < dayOfResult(r));
+      for (const e of rivalEvidence(r.title, before, r.id).values()) {
+        const c = (cells[rivalCell(e)] ??= [0, 0]);
+        c[0]++; if (came.has(e.bizno)) c[1]++;
+      }
+    }
+    hist.push(r);
+  }
+  return cells;
+}
+const rivalRate = (cells, e) => {
+  const k = rivalCell(e), c = cells[k];
+  return Math.round((c?.[0] >= 50 ? c[1] / c[0] : RIVAL_DEFAULT[k]) * 100);
+};
+
 // ---------- 2. 진행 중 공고별 전략 (전작 매칭 · 안방 경보 · 예상 경쟁사 · 파트너 후보) ----------
 export function buildStrategy(bids, results, companies) {
   const byOrg = new Map();
@@ -317,6 +365,7 @@ export function buildStrategy(bids, results, companies) {
   }
 
   const buckets = buildPricingBuckets(results);
+  const rates = rivalRates(results);
   const byBid = {};
 
   for (const bid of bids) {
@@ -394,51 +443,23 @@ export function buildStrategy(bids, results, companies) {
       }
     }
 
-    // 2-3. 예상 경쟁사 TOP 5 (해당 발주기관 실적을 최우선, 동종 분야·금액대 상위사로 보강)
-    const rivalScores = new Map();
-    for (const [bizno, oe] of om) {
-      rivalScores.set(bizno, {
-        bizno,
-        name: coByBiz.get(bizno)?.name || oe.name,
-        orgWins: oe.wins,
-        orgBids: oe.bids,
-        catWins: 0,
-        score: oe.wins * 14 + oe.bids * 5 + (incumbent?.bizno === bizno ? 20 : 0),
-      });
-    }
-    const cm = cat ? byCatCompany.get(cat) : null;
-    if (cm) {
-      // 동일 분야 상위 수주사 보강 (기관 이력이 적을 때 유용하되, 해당 기관 실적 업체를 덮지 않도록 상한을 둔다)
-      const topCat = [...cm.values()].filter((e) => e.wins >= 2).sort((a, b) => b.wins - a.wins).slice(0, 25);
-      for (const ce of topCat) {
-        const bandWins = ce.bands.get(band) || 0;
-        const cur = rivalScores.get(ce.bizno) || {
-          bizno: ce.bizno,
-          name: coByBiz.get(ce.bizno)?.name || ce.name,
-          orgWins: 0,
-          orgBids: 0,
-          catWins: 0,
-          score: 0,
-        };
-        cur.catWins = ce.wins;
-        cur.score += Math.min(14, Math.sqrt(ce.wins) * 1.8 + Math.sqrt(bandWins) * 1.4);
-        rivalScores.set(ce.bizno, cur);
-      }
-    }
-    const rivals = [...rivalScores.values()]
-      .sort((a, b) => b.score - a.score)
+    // 2-3. 예상 경쟁사: 비슷한 사업에 참여했던 업체만, 과거에 실제로 다시 참여한 비율(p)과 함께.
+    // 예전에는 기관·분야 상위 업체로 다섯 자리를 채웠는데 실제 참여율이 12%뿐이었다(2026-12-22 확인).
+    const rivals = [...rivalEvidence(bid.title, orgHist, bid.id).values()]
+      .map((e) => ({ e, p: rivalRate(rates, e) }))
+      .sort((a, b) => b.p - a.p || b.e.sim - a.e.sim || b.e.times - a.e.times)
       .slice(0, 5)
-      .map((r) => {
-        const co = coByBiz.get(r.bizno);
-        const winRate = co?.stats?.bids ? Math.round((co.stats.wins / co.stats.bids) * 100) : null;
+      .map(({ e, p }) => {
+        const co = coByBiz.get(e.bizno);
+        const oe = om.get(e.bizno);
         return {
-          bizno: r.bizno,
-          name: r.name,
+          bizno: e.bizno,
+          name: co?.name || e.name,
           region: shortRegion(co?.basic?.region),
-          orgWins: r.orgWins,
-          orgBids: r.orgBids,
-          catWins: r.catWins,
-          winRate,
+          p, times: e.times, won: e.won,
+          orgWins: oe?.wins || 0,
+          orgBids: oe?.bids || 0,
+          winRate: co?.stats?.bids ? Math.round((co.stats.wins / co.stats.bids) * 100) : null,
         };
       });
 
