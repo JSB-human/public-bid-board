@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bigFirms, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
+import { bigFirms, briefingRequired, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, presentationAbsent, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
+import { techTags } from './tech-tags.mjs';
 
 // 문장은 실제 공고에서 옮긴 것이다.
 test('기업 규모: 중·소기업·소상공인 확인서는 중기업도 된다', () => {
@@ -91,4 +92,20 @@ test('사업기간: 빈 서식과 잘린 값은 다시 찾는다', () => {
   assert.equal(pickPeriod('1.2.2.', ''), '');
   assert.equal(pickPeriod('계약일로부터 2028. 12. 31.(2년, 장기계속계약*) *「지방', ''), '계약일로부터 2028. 12. 31.(2년, 장기계속계약)');
   assert.equal(pickPeriod('효력발생일부터 2027.12.31. 까지', '사업기간 : 2027. 1. 1. ~ 2027. 6. 30.'), '효력발생일부터 2027.12.31. 까지');
+});
+
+test('발표 불참과 설명회 참석 의무', () => {
+  assert.equal(presentationAbsent('제안설명회 불참업체는 가격입찰 여부와 무관하게 기술능력 평가점수의 정성적 평가항목을 0점 처리한다'), 'zero');
+  assert.equal(presentationAbsent('정해진 제안 설명회에 참석하지 않은 업체는 평가 대상에서 제외한다.'), 'out');
+  assert.equal(presentationAbsent('발표에 참석하지 않는 경우, 제출한 제안서만으로 기술평가 실시'), 'paper');
+  assert.equal(presentationAbsent('제안서 평가에 참석한다.'), null);
+  assert.equal(briefingRequired('현장설명회는 개최하지 않으며, 제안요청서로 갈음합니다.'), false);
+  assert.equal(briefingRequired('제안설명회 불참하는 경우는 제안발표를 제외하고 서류만으로 평가합니다.'), false);
+  assert.equal(briefingRequired('현장설명회에 참석하지 않은 업체는 입찰에 참가할 수 없음'), true);
+});
+test('기술 태그: 서식에 든 말은 세지 않는다', () => {
+  assert.deepEqual(techTags('나. 개인정보·신상정보 목록 유출 다. 비공개 항공사진·공간정보 등 비공개 정보 유출'), []);
+  assert.deepEqual(techTags('ｏ 개발프레임워크: 전자정부 표준프레임워크 ○ 프로그래밍 - C ○ - C++ ○ - Java ○ - C# ｏ 동적표현 - JSP 2.x ○ - ASP.net'), []);
+  assert.deepEqual(techTags('클라우드 서비스 보안인증(CSAP)을 받은 서비스 / 상용 생성형AI 입력·전송 금지 / JAVA 시큐어코딩 가이드'), []);
+  assert.deepEqual(techTags('프레임워크 전자정부 표준프레임워크 4.3(Spring Boot 2.7), 드론 촬영 영상 DB 처리'), ['전자정부프레임워크', 'Java/Spring', '드론/LiDAR']);
 });

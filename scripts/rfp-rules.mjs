@@ -145,3 +145,20 @@ export function pickPeriod(first, flat) {
   if (blank || !(ranged || term)) return projectPeriod(flat);
   return v.lastIndexOf('(') > v.lastIndexOf(')') ? `${v})` : v;
 }
+
+// 입찰 전 설명회에 꼭 가야 하는가. 제안서를 발표하는 '제안설명회'와는 다르다.
+export function briefingRequired(flat) {
+  return /(?:현장|사업|과업|제안\s*요청)\s*설명회[^.。]{0,55}?(?:(?:불참|미참[석가]|참[석가]하지\s*(?:않|아니))[^.。]{0,40}?(?:입찰[^.。]{0,12}(?:불가|제한|무효|없)|참가[^.。]{0,8}(?:불가|제한|없)|제출[^.。]{0,8}(?:불가|없))|필수\s*참석|반드시\s*참석|참석\s*필수)/.test(flat);
+}
+
+// 제안 발표에 빠지면 어떻게 되는가: 'out' 평가 제외, 'zero' 정성평가 0점, 'paper' 서면으로만 평가
+export function presentationAbsent(flat) {
+  const re = /(?:제안\s*(?:서\s*)?)?(?:설명회|평가회|발표회?|설명)[^.。]{0,45}?(?:불참|미참[석여가]|참[석여]하지\s*(?:않|아니|못))([^.。]{0,90})/g;
+  let paper = false;
+  for (const m of flat.matchAll(re)) {
+    if (/평가\s*(?:대상)?\s*에서\s*제외|실격|포기하는\s*것으로|포기한\s*것으로/.test(m[1])) return 'out';
+    if (/['‘’]?0['‘’]?\s*점/.test(m[1])) return 'zero';
+    if (/서면|서류만|제안서만|제안서로만/.test(m[1])) paper = true;
+  }
+  return paper ? 'paper' : null;
+}

@@ -75,7 +75,7 @@ const deep = deepAnalyze([
   'SFR-001 지도 시각화 SFR-002 검색 SFR-001 중복 SER-001 암호화 DAR-001 적재 SHA-256 무시',
   '전자정부표준프레임워크, React, PostGIS, PostgreSQL, LLM 기반 RAG 적용',
 ].join('\n'));
-assert.deepEqual(deep.eval, { quant: 20, qual: 70, cutoff: 85, priceFloor80: true, briefingMandatory: true });
+assert.deepEqual(deep.eval, { quant: 20, qual: 70, cutoff: 85, priceFloor80: true, absent: 'zero' });
 assert.equal(deep.checks.smeOnly, '중소기업·소상공인');
 assert.equal(deep.checks.noLarge, true);
 assert.equal(deep.checks.subcontract, '사전승인');

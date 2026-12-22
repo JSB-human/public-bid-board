@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { unzip, unwrap, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
-import { bigFirms, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
+import { bigFirms, briefingRequired, companySize, jointRule, onsiteCount, pickPeriod, pmGrade, presentationAbsent, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
+import { techTags } from './tech-tags.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
@@ -204,6 +205,8 @@ const NEXT_RE = /^((사업|과업|용역|서비스)\s*(개요|범위|내용|대�
 const NOISE_RE = /^(그림입니다|원본 그림의|※)|^(사\s*업\s*명|용\s*역\s*명|사업\s*기간|용역\s*기간|과업\s*기간|사업\s*예산|소요\s*예산|용역\s*금액|사업\s*금액|용역\s*장소|사업\s*장소|계약\s*방법|구축\s*장소)\s*[:：]/;
 const STOP_RE = /^(기대\s*효과|추진\s*(방안|일정|체계|목표|전략)|사업\s*추진|제안\s*요청|입찰|평가|사업\s*관리|일반\s*사항|요구\s*사항\s*(상세|세부)|과업\s*수행\s*(지침|방법)|산출물|보안|하자)/;
 
+const JUNK_FIRST = /^(?:기대\s*효과|입찰\s*참가\s*자격|주요\s*사업\s*실적|제안\s*(?:배경|개요)|사\s*업\s*실\s*적|회\s*사\s*명\s*:|사업의\s*중요사항|추진\s*(?:일정|체계))/;
+
 function section(lines, re, maxLines, maxChars, loose = false) {
   // 목차를 지나 본문에 나온 제목을 쓰려고, 뒤쪽에서 내용이 붙어 있는 첫 제목을 찾는다.
   for (let i = 0; i < lines.length; i++) {
@@ -228,7 +231,9 @@ function section(lines, re, maxLines, maxChars, loose = false) {
     }
     // 목차(쪽 번호로 끝나는 줄이 절반 이상)나 요구사항 표 머리글만 잡혔으면 다음 제목을 본다.
     const toc = out.filter((l) => /\s\d{1,3}$/.test(l)).length;
-    if (toc * 2 >= out.length || (out.length <= 2 && /^요구\s*사항\s*분류/.test(out[0]))) continue;
+    if (toc * 2 >= out.length || (out.length <= 2 && /^(?:\d+\.\s*)?(?:요구\s*사항\s*(?:분류|구분|총괄|구성)|구\s*분\s)/.test(out[0]))) continue;
+    // 제목 바로 뒤가 다른 절이면(기대효과, 입찰 참가자격, 사업실적 서식) 이 제목에는 내용이 없는 것이다.
+    if (JUNK_FIRST.test(out[0].replace(HEAD_PREFIX, '').trim())) continue;
     if (out.join('').length >= 20) return out;
   }
   return [];
@@ -304,25 +309,6 @@ const REQ_PREFIX_KNOWN = new Set([
   'BPR', 'DTR', 'AVR', 'IAR', 'CLR', 'AIR', 'GSR', 'OPR', 'MTR', 'CSR',
 ]);
 
-const TECH_RULES = [
-  ['전자정부프레임워크', /전자정부\s*(?:표준)?\s*프레임워크|eGovFrame/i],
-  ['Java/Spring', /\b(?:Java|Spring\s*Boot|Spring\s*Framework|JSP|JPA)\b/i],
-  ['Python', /\bPython\b|파이썬|\bFastAPI\b|\bDjango\b|\bPyTorch\b/i],
-  ['React', /\bReact(?:\.js|JS)?\b|\bNext\.js\b/i],
-  ['Vue', /\bVue(?:\.js|JS)?\b|\bNuxt\b/i],
-  ['TypeScript', /\bTypeScript\b/i],
-  ['PostgreSQL', /\bPostgreSQL\b|\bPostgres\b/i],
-  ['PostGIS', /\bPostGIS\b/i],
-  ['Oracle', /\bOracle\b|오라클/i],
-  ['MySQL/MariaDB', /\b(?:MySQL|MariaDB)\b/i],
-  ['Docker/K8s', /\b(?:Docker|Kubernetes|K8s)\b|컨테이너\s*기반|쿠버네티스/i],
-  ['클라우드', /\b(?:AWS|NCP|KT\s*Cloud|Azure|GCP|CSP|CSAP)\b|클라우드\s*(?:네이티브|전환|구축|이관)/i],
-  ['LLM/생성형AI', /\b(?:LLM|sLLM|GPT|vLLM|LangChain)\b|생성형\s*AI|초거대\s*AI|거대언어모델/i],
-  ['RAG', /\bRAG\b|검색\s*증강\s*생성|벡터\s*(?:DB|데이터베이스)/i],
-  ['GIS/QGIS', /\b(?:QGIS|ArcGIS|GeoServer|OpenLayers|Leaflet)\b|공간정보\s*(?:엔진|DB)/i],
-  ['3D/디지털트윈', /\b(?:Cesium|Three\.js|Unreal|Unity|WebGL|3D\s*Tiles)\b|디지털\s*트윈/i],
-  ['드론/LiDAR', /\b(?:LiDAR|MMS)\b|드론\s*(?:촬영|영상)|항공\s*(?:사진|라이다)/i],
-];
 
 // 제안 준비에 바로 쓰는 숫자: 상주 인원, 사업책임자(PM) 등급·경력, 제안서 분량, 발표 시간.
 function practical(flat) {
@@ -365,7 +351,8 @@ function deepAnalyze(text) {
     }
   }
   const priceFloor80 = /(?:100분의\s*80\s*미만|(?:예정가격|사업금액|추정가격)의?\s*80\s*%\s*미만)/.test(flat);
-  const briefingMandatory = /(?:제안|현장|사업)\s*설명회[^.。]{0,55}?(?:불참[^.。]{0,40}?(?:0점|제외|불가|제한|무효)|필수\s*참석|반드시\s*참석)/.test(flat);
+  const briefingMandatory = briefingRequired(flat);
+  const absent = presentationAbsent(flat);
 
   // 2) 실무 체크 · 주의 조건
   const checks = {};
@@ -401,19 +388,16 @@ function deepAnalyze(text) {
 
   // 4) 기술 스택 감지 (RFP 본문 우선)
   const rfpPart = text.split(/<<<RFP:/)[1] || text;
-  const tech = [];
-  for (const [label, re] of TECH_RULES) {
-    if (re.test(rfpPart)) tech.push(label);
-    if (tech.length >= 10) break;
-  }
+  const tech = techTags(rfpPart.replace(/\s+/g, ' '));
 
-  const evalInfo = (quant != null || qual != null || cutoff != null || priceFloor80 || briefingMandatory)
+  const evalInfo = (quant != null || qual != null || cutoff != null || priceFloor80 || briefingMandatory || absent)
     ? {
         ...(quant != null ? { quant } : {}),
         ...(qual != null ? { qual } : {}),
         ...(cutoff != null ? { cutoff } : {}),
         ...(priceFloor80 ? { priceFloor80: true } : {}),
         ...(briefingMandatory ? { briefingMandatory: true } : {}),
+        ...(absent ? { absent } : {}),
       }
     : null;
 

@@ -815,6 +815,7 @@ function renderRfpDeepSection(bid) {
 
   const pills = [];
   if (ev.briefingMandatory) pills.push({ cls: 'bad', text: '설명회 참석 의무 확인' });
+  if (ev.absent) pills.push({ out: { cls: 'bad', text: '발표 불참 시 평가 제외' }, zero: { cls: 'bad', text: '발표 불참 시 정성평가 0점' }, paper: { cls: 'info', text: '발표 불참 시 서면 평가' } }[ev.absent]);
   if (ev.quant != null && ev.qual != null) pills.push({ cls: 'blue', text: `기술 세부: 정량 ${ev.quant}점 · 정성 ${ev.qual}점` });
   else if (ev.quant != null) pills.push({ cls: 'blue', text: `정량평가 ${ev.quant}점` });
   if (ev.cutoff != null) pills.push({ cls: 'info', text: `협상적격 기술 ${ev.cutoff}% 이상` });
