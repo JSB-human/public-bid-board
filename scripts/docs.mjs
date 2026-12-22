@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { unzip, unwrap, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
+import { companySize, subcontract } from './rfp-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
@@ -356,11 +357,11 @@ function deepAnalyze(text) {
 
   // 2) 실무 체크 · 주의 조건
   const checks = {};
-  if (/(?<!중)소기업\s*[ㆍ·및,]\s*소상공인\s*확인서|(?<!중)소기업\s*또는\s*소상공인/.test(flat)) checks.smeOnly = '소기업·소상공인';
-  else if (/중소기업\s*[ㆍ·및,]\s*소상공인\s*확인서|중소기업자\s*간\s*경쟁|중소기업기본법[^.。]{0,40}?중소기업자/.test(flat)) checks.smeOnly = '중소기업·소상공인';
+  const size = companySize(flat);
+  if (size) checks.smeOnly = size;
   if (/대기업(?:인\s*소프트웨어사업자)?[^.。]{0,50}?(?:참여\s*(?:제한|불가|제외)|사업금액의\s*하한)/.test(flat)) checks.noLarge = true;
-  if (/하도급[^.。]{0,30}?(?:불가|불허|금지|허용하지\s*않)/.test(flat)) checks.subcontract = '불가';
-  else if (/하도급[^.。]{0,30}?(?:사전\s*승인|승인을\s*받|승인\s*후)/.test(flat)) checks.subcontract = '사전승인';
+  const sub = subcontract(flat);
+  if (sub) checks.subcontract = sub;
   const war = flat.match(/하자\s*(?:보수|담보|책임)\s*(?:기간)?[^.。]{0,24}?(\d{1,2})\s*(년|개월)/);
   if (war) {
     const n = Number(war[1]);
