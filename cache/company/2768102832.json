@@ -1,0 +1,35 @@
+{
+ "basic": {
+  "name": "주식회사 더백",
+  "ceo": "김태호",
+  "opened": "2024-01-11",
+  "region": "경기도 용인시 기흥구 영덕동",
+  "address": "경기도 용인시 기흥구 흥덕2로117번길 19, 404호(영덕동)",
+  "employees": 2,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T16:00:08.574Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  }
+ ],
+ "industriesOk": "2026-12-22T16:00:08.779Z",
+ "nps": {
+  "months": {
+   "202603": 3
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T16:00:09.223Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T16:00:09.223Z"
+ }
+}

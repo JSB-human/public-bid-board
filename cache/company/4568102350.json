@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 브로제이",
+  "ceo": "정광",
+  "opened": "2021-11-10",
+  "region": "인천광역시 연수구 송도동",
+  "address": "인천광역시 연수구 송도문화로 119, 지원센터동 비1006호 (송도동, 인천글로벌캠퍼스)",
+  "employees": 45,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-22T16:00:09.430Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-22T16:00:09.889Z",
+ "nps": {
+  "months": {
+   "202610": 41
+  },
+  "found": true,
+  "fetchedAt": "2026-12-22T16:00:10.318Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-22T16:00:10.318Z"
+ }
+}
