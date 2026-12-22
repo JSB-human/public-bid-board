@@ -186,24 +186,28 @@ function linesOf(text) {
 }
 
 // 번호나 기호로 시작하는 짧은 줄을 제목으로 본다.
-const HEAD_PREFIX = /^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.?|(?:I{1,3}|IV|V|VI{1,3}|IX|X)\.?(?=\s)|\d{1,2}(?:\.\d{1,2})*[.)]?|[가-하][.)]|[①-⑳]|[□■◇◆○●▶▣❍]|제\s*\d+\s*[장절조])\s*/;
-function headingMatch(line, re) {
+const HEAD_PREFIX = /^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.?|(?:I{1,3}|IV|V|VI{1,3}|IX|X)\.?(?=\s)|\d{1,2}(?:\.\d{1,2})*[.)]?|[가-하][.)]|[①-⑳]|[□■◇◆○●▶▣❍]|\p{Co}|제\s*\d+\s*[장절조])\s*/u;
+function headingMatch(raw, re, loose = false) {
+  // '3. 사업 범위 ※ 세부내용은 …참조' 처럼 제목 뒤에 붙은 안내는 뗀다.
+  const line = !loose ? raw : raw.replace(/(?<=\S)\s*(?:※.*|\((?:세부|상세|요약)[^)]*\))$/, '');
   if (line.length > 40) return false;
   const body = line.replace(HEAD_PREFIX, '').replace(/[:：]\s*$/, '').trim();
   return re.test(body) && body.length <= 22;
 }
 
 const SCOPE_RE = /^(사업|과업|용역)\s*(범위|내용|개요\s*및\s*범위)$|^주요\s*(과업|사업|용역)\s*(내용|범위)?$|^(세부\s*)?과업\s*(내용|범위|목록)$|^추진\s*내용$|^요구\s*사항\s*(목록|총괄)$/;
-const BACK_RE = /^((추진|사업|용역)\s*)?(배경|목적|필요성)(\s*및\s*(배경|필요성|목적))*$/;
+// 위에서 못 찾았을 때만 쓰는 느슨한 제목('사업 범위 및 내용', '용역사업 내용')
+const SCOPE_LOOSE_RE = /^(사업|과업|용역|용역\s*사업)\s*(범위|내용|개요\s*및\s*범위|(범위|내용)\s*및\s*(내용|범위|대상)|대상\s*및\s*(범위|내용))$|^주요\s*(과업|사업|용역)\s*(내용|범위)?(\s*및\s*(범위|내용))?$|^(세부\s*)?과업\s*(내용|범위|목록)$|^추진\s*내용$|^요구\s*사항\s*(목록|총괄)$/;
+const BACK_RE = /^((추진|사업|용역|과업|용역\s*사업)\s*)?(배경|목적|필요성)(\s*및\s*(배경|필요성|목적))*$/;
 // 줄이 길어도 번호로 시작하고 이런 말로 시작하면 다음 절로 본다.
 const NEXT_RE = /^((사업|과업|용역|서비스)\s*(개요|범위|내용|대상|현황)|주요\s*(과업|사업|용역)|추진\s*(배경|목적|방안|일정|체계|내용)|기대\s*효과|제안\s*요청|요구\s*사항|입찰|평가|공고)/;
 const NOISE_RE = /^(그림입니다|원본 그림의|※)|^(사\s*업\s*명|용\s*역\s*명|사업\s*기간|용역\s*기간|과업\s*기간|사업\s*예산|소요\s*예산|용역\s*금액|사업\s*금액|용역\s*장소|사업\s*장소|계약\s*방법|구축\s*장소)\s*[:：]/;
 const STOP_RE = /^(기대\s*효과|추진\s*(방안|일정|체계|목표|전략)|사업\s*추진|제안\s*요청|입찰|평가|사업\s*관리|일반\s*사항|요구\s*사항\s*(상세|세부)|과업\s*수행\s*(지침|방법)|산출물|보안|하자)/;
 
-function section(lines, re, maxLines, maxChars) {
+function section(lines, re, maxLines, maxChars, loose = false) {
   // 목차를 지나 본문에 나온 제목을 쓰려고, 뒤쪽에서 내용이 붙어 있는 첫 제목을 찾는다.
   for (let i = 0; i < lines.length; i++) {
-    if (!headingMatch(lines[i], re)) continue;
+    if (!headingMatch(lines[i], re, loose)) continue;
     const out = [];
     let chars = 0, skipping = false;
     for (let j = i + 1; j < lines.length && out.length < maxLines; j++) {
@@ -222,6 +226,9 @@ function section(lines, re, maxLines, maxChars) {
       chars += l.length;
       if (chars > maxChars) break;
     }
+    // 목차(쪽 번호로 끝나는 줄이 절반 이상)나 요구사항 표 머리글만 잡혔으면 다음 제목을 본다.
+    const toc = out.filter((l) => /\s\d{1,3}$/.test(l)).length;
+    if (toc * 2 >= out.length || (out.length <= 2 && /^요구\s*사항\s*분류/.test(out[0]))) continue;
     if (out.join('').length >= 20) return out;
   }
   return [];
@@ -443,6 +450,15 @@ function mergeContinuations(lines) {
   return out;
 }
 
+function inlineScope(lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].replace(HEAD_PREFIX, '').replace(/^[^\p{L}\p{N}(]+/u, '').match(/^(?:주요\s*)?(?:사업|과업|용역)\s*(?:범위|내용)\s*[:：]\s*(.{8,400})$/);
+    if (!m || /^(제안|과업|첨부|붙임|별첨|별도|공고)[^.]{0,20}(참조|참고)/.test(m[1])) continue;
+    return [m[1].trim()];
+  }
+  return [];
+}
+
 function parse(text) {
   const rfpPart = text.split(/<<<RFP:/)[1];
   const scopeSource = linesOf(rfpPart ? rfpPart : text);
@@ -450,9 +466,13 @@ function parse(text) {
   let scope = section(scopeSource, SCOPE_RE, 40, 1200);
   if (!scope.length) scope = section(allLines, SCOPE_RE, 40, 1200);
   const req = requirementList(scope);
-  scope = (req !== scope ? req : mergeContinuations(scope)).slice(0, 14);
+  // 요구사항 표에서 개수만 뽑힌 줄('14', '3')은 버린다.
+  scope = (req !== scope ? req : mergeContinuations(scope)).filter((l) => /[가-힣A-Za-z]{2}/.test(l)).slice(0, 14);
+  if (!scope.length) scope = section(scopeSource, SCOPE_LOOSE_RE, 40, 1200, true).filter((l) => /[가-힣A-Za-z]{2}/.test(l)).slice(0, 14);
   let background = section(scopeSource, BACK_RE, 4, 320);
   if (!background.length) background = section(allLines, BACK_RE, 4, 320);
+  // 제목 없이 '○ 사업범위 : …' 한 줄로만 적은 문서
+  if (!scope.length) scope = inlineScope(scopeSource);
   // 공고문에만 있는 "용역내용 : …" 한 줄
   if (!scope.length) {
     const m = clean(text).replace(/\n/g, ' ').match(/(?:용역|과업|사업)\s*(?:내용|개요)\s*[:：]\s*([^:：]{6,200}?)(?=\s+(?:[다라마바사아]\s*[.)]|※|기초|추정|배정|용역기간|사업기간|$))/);

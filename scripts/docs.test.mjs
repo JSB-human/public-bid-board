@@ -85,4 +85,10 @@ assert.equal(deep.checks.jointLimit, '5개사 이내 · 최소 10%');
 assert.deepEqual(deep.reqs, { total: 4, groups: [['SFR', 2], ['SER', 1], ['DAR', 1]] });
 assert.ok(deep.tech.includes('전자정부프레임워크') && deep.tech.includes('React') && deep.tech.includes('PostGIS') && deep.tech.includes('RAG'));
 
+// 사업 내용: 제목 뒤 안내를 떼고 읽고, 목차·표 머리글은 건너뛴다
+const scopeOf = (t) => parse('<<<RFP:제안요청서.hwp>>>\n' + t).scope;
+assert.deepEqual(scopeOf('3. 사업 범위 ※ 세부내용은 ‘Ⅳ. 제안요청내용’ 참조\n○ 홈페이지 운영 및 유지관리 지원\n○ 노후 서버 교체 및 이전'), ['○ 홈페이지 운영 및 유지관리 지원', '○ 노후 서버 교체 및 이전']);
+assert.deepEqual(scopeOf('2. 과업내용\n1. 시스템 유지관리 4\n2. 시스템 상시 모니터링 및 점검 5\n3. 시스템 현행화 6\nⅡ. 과업개요\n2. 과업내용\n○ 시스템 장애 조치 및 관리\n○ 기술지원을 통한 성능 최적화'), ['○ 시스템 장애 조치 및 관리', '○ 기술지원을 통한 성능 최적화']);
+assert.deepEqual(scopeOf('○ 사업범위 : 지진화산정보시스템 유지관리, 운영 및 개선'), ['지진화산정보시스템 유지관리, 운영 및 개선']);
+
 console.log('모든 시험 통과');
