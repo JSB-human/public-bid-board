@@ -72,15 +72,28 @@ const failText = (f) => [
 ].filter(Boolean).join(' ');
 // 유찰되면 어떻게 되나(scripts/after-fail.mjs). 유찰 가능성이 낮거나 값만 써내는 입찰이면 적지 않는다
 const isReBid = (b) => !!b?.detail?.reNotice || /재공고/.test(b?.title || '');
-function afterText(org, fail, type, re) {
+// 재공고에 들어간 업체가 실제로 딴 비율을 처음 공고와 견준다(scripts/chance.mjs reRates)
+function reWinText(inc) {
+  const v = store.strategy?.chance?.re;
+  if (!v || (inc && inc === store.profile.bizno)) return '';
+  const k = inc ? 'inc' : 'none';
+  return `직전 수행사가 ${inc ? '따로 있는' : '확인되지 않는'} 재공고에서는 참여한 업체의 ${v.again[k][1]}%가 땄어요(처음 공고는 ${v.first[k][1]}%). 유찰된 입찰은 빼고 셌어요.`;
+}
+// { head: 제목, lines: [한 줄씩] } 또는 null
+function afterFail(org, fail, type, re, inc) {
   const a = store.strategy?.after, g = a?.orgs?.[org], r = a?.rounds;
-  if (!a || !(fail?.p >= 20) || !['nego', 'ref'].includes(type)) return '';
-  const next = !r ? '' : re ? `이번이 마지막 경쟁일 수 있어요. 올해 재공고까지 유찰된 ${window.countText(r.again.n)}건 중 다시 경쟁에 부친 것은 ${r.again.re}%뿐이고, ${r.again.sole}%는 보통 ${r.again.soleDays}일 뒤 한 곳과 수의로 계약했어요.`
-    : `유찰되면: 올해 처음 유찰된 ${window.countText(r.first.n)}건 중 ${r.first.re}%는 보통 ${r.first.reDays}일 뒤 재공고로 다시 개찰했어요.${r.again.re <= 25 ? ' 재공고까지 유찰되면 다시 경쟁하는 일은 드물어요.' : ''}`;
-  if (!g) return next;
-  const [n, sole, comp, p] = g;
-  return [next, p < 20 ? `이 기관은 지난 유찰 사업 ${n}건 중 ${n - sole - comp}건의 최종 결과가 넉 달 안에 나라장터에 보이지 않았어요. 기관에 직접 확인하는 편이 좋아요.`
-    : `이 기관은 지난 유찰 사업 ${n}건 중 ${sole}건을 결국 한 곳과 수의로 계약했어요.${sole ? ` 수의계약 상대는 전체로 보면 ${a.same}%가 직전 수행사였어요.` : ''}`].filter(Boolean).join(' ');
+  if (!a || !(fail?.p >= 20) || !['nego', 'ref'].includes(type)) return null;
+  const lines = !r ? [] : re
+    ? [`올해 재공고까지 유찰된 ${window.countText(r.again.n)}건 중 ${r.again.re}%만 다시 경쟁에 부쳤고, ${r.again.sole}%는 보통 ${r.again.soleDays}일 뒤 한 곳과 수의로 계약했어요.`, reWinText(inc)]
+    : [`올해 처음 유찰된 ${window.countText(r.first.n)}건 중 ${r.first.re}%는 보통 ${r.first.reDays}일 뒤 재공고로 다시 개찰했어요. 재공고까지 유찰되면 다시 경쟁하는 일은 드물어요.`];
+  if (g) {
+    const [n, sole, comp, p] = g;
+    lines.push(p < 20 ? `이 기관은 지난 유찰 사업 ${n}건 중 ${n - sole - comp}건의 최종 결과가 나라장터에 보이지 않아요. 기관에 직접 확인하는 편이 좋아요.`
+      : sole ? `이 기관은 지난 유찰 사업 ${n}건 중 ${sole}건을 결국 한 곳과 수의로 계약했어요. 전체로 보면 상대의 ${a.same}%가 직전 수행사였어요.`
+        : `이 기관은 지난 유찰 사업 ${n}건 중 수의계약으로 끝난 기록이 없어요.`);
+  }
+  const list = lines.filter(Boolean);
+  return list.length ? { head: r && re ? '이번이 마지막 경쟁일 수 있어요' : '유찰되면 어떻게 되나요', lines: list } : null;
 }
 const sizeAmt = (x) => x.size?.v || x.lastAmount || x.avgAmount || 0; // 다음 규모(예상)
 const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
@@ -764,7 +777,7 @@ function renderStrategySection(bid) {
       <div class="checks strat-kpis">
         <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
         <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
-      </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<p class="note">${escH(t)}</p>` : ''))(afterText(bid.org, st.fail, st.ch?.type, isReBid(bid)))}` : '';
+      </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<div class="strat-sub">${t.head}</div><ul class="after-list">${t.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''))(afterFail(bid.org, st.fail, st.ch?.type, isReBid(bid), st.ch?.inc))}` : '';
     blocks.push(floorBox + bandBar + kpis);
   }
 
@@ -1796,8 +1809,8 @@ function targetBriefHtml(x) {
   const price = [
     pr?.floor ? `낙찰하한율은 ${pctF(pr.floor.rate)}예요. ${floorText(pr.floor).replace(/<\/?b>/g, '')}` : pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
     src?.fail ? `유찰될 가능성은 ${src.fail.p}%예요. ${failText(src.fail)}` : '',
-    afterText(x.org, src?.fail, src?.ch?.type || x.type, x.re),
   ].filter(Boolean);
+  const after = afterFail(x.org, src?.fail, src?.ch?.type || x.type, x.re, x.incNo);
   const sl = store.forecast?.specLead;
   const spec = x.spec ? `<p class="tg-spec">사전규격이 ${fmtMd(x.spec)}에 공개됐어요.${sl ? ` 규격이 뜨면 10건 중 8건은 ${sl.p10}~${sl.p90}일 뒤에 공고가 나와요.` : ''}</p>` : '';
   return `<p class="tg-lead">${lead}</p>${spec}${x.come != null ? `<p class="tg-spec">${comeText(x)}</p>` : ''}${x.specNo ? specDocHtml(x.specNo) : ''}
@@ -1806,6 +1819,7 @@ function targetBriefHtml(x) {
     ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno)].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
     ${past ? `<h3>이 기관의 지난 사업</h3><ul class="tg-past">${past}</ul>` : ''}
     ${price.length ? `<h3>가격과 유찰</h3><p>${price.map(escH).join('<br>')}</p>` : ''}
+    ${after ? `<h3>${after.head}</h3><ul class="after-list">${after.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''}
     <a class="chip tg-go" href="${escH(x.href)}"${x.specOnly ? ' target="_blank" rel="noopener"' : ''}>${x.id ? '공고 자세히 보기' : x.specOnly ? '나라장터에서 규격 보기' : '발주 예측에서 보기'}</a>`;
 }
 async function openTargetBrief(el) {

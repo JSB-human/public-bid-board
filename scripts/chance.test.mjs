@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contestType, marketFeatures, vector, chanceRows, fitLogistic, predict, evaluate, FEATURES } from './chance.mjs';
+import { contestType, marketFeatures, vector, chanceRows, fitLogistic, predict, evaluate, reRates, FEATURES } from './chance.mjs';
 
 import { pickPrevious } from './strategy.mjs';
 test('계약 방식: 소액 견적(2인 이상)은 경쟁, 수의시담은 한 곳과 협의', () => {
@@ -47,6 +47,14 @@ test('평소보다 큰 사업인지는 이력이 쌓일수록 뚜렷이 본다',
   assert.ok(v(4e8, { lm, ln: 8 }) > v(4e8, { lm, ln: 1 }) && v(4e8, { lm, ln: 1 }) > 0);
   assert.ok(v(2e7, { lm, ln: 8 }) < 0);
   assert.deepEqual([v(null, { lm, ln: 8 }), v(4e8, null), v(4e8, {})], [0, 0, 0]);
+});
+
+test('재공고 수주율은 직전 수행사 본인과 값만 써내는 입찰을 빼고, 자료가 적으면 내지 않는다', () => {
+  const row = (on, y) => ({ day: '2026-05-01', y, x: FEATURES.map((f) => +on.includes(f)) });
+  const many = (on, wins) => Array.from({ length: 100 }, (_, i) => row(on, +(i < wins)));
+  const rows = [...many([], 25), ...many(['otherInc'], 15), ...many(['re'], 40), ...many(['re', 'otherInc'], 18), ...many(['re', 'meInc'], 90), ...many(['price'], 1)];
+  assert.deepEqual(reRates(rows, '2026-01-01'), { first: { inc: [100, 15], none: [100, 25] }, again: { inc: [100, 18], none: [100, 40] } });
+  assert.equal(reRates(rows, '2026-06-01'), null);
 });
 
 test('직전 사업: 비슷하면 최근 것, 넉 달 안의 것은 다른 후보가 있으면 미룬다', () => {

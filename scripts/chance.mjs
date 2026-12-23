@@ -157,6 +157,18 @@ export function evaluate(w, rows) {
   return { n: s.length, auc: pos && neg ? (rank - (pos * (pos + 1)) / 2) / (pos * neg) : null, bins };
 }
 
+// 재공고에 들어간 업체가 처음 공고보다 더 땄나. 지난 1년, 값만 써내는 입찰과 직전 수행사 본인은 빼고 '다른 직전 수행사가 있나'로 나눈다.
+// 확률 식에는 재공고가 이미 들어 있고(예상 34%, 실제 33%), 이 구분을 더 넣어도 오차가 줄지 않아 비율만 보여 준다(2026-12-23)
+export function reRates(rows, fromDay) {
+  const at = (k) => FEATURES.indexOf(k), out = { first: {}, again: {} };
+  for (const [key, re] of [['first', 0], ['again', 1]]) for (const [who, inc] of [['inc', 1], ['none', 0]]) {
+    const z = rows.filter((r) => r.day >= fromDay && !r.x[at('price')] && !r.x[at('small')] && !r.x[at('meInc')] && r.x[at('re')] === re && r.x[at('otherInc')] === inc);
+    if (z.length < 100) return null;
+    out[key][who] = [z.length, Math.round((z.reduce((a, r) => a + r.y, 0) / z.length) * 100)];
+  }
+  return out;
+}
+
 const HOLDOUT_DAYS = 180;
 export function buildChanceModel(results, nowMs = Date.now()) {
   const days = results.map(dayOf).filter(Boolean).sort();
@@ -174,6 +186,7 @@ export function buildChanceModel(results, nowMs = Date.now()) {
     base: Math.round((rows.reduce((a, r) => a + r.y, 0) / rows.length) * 1000) / 10,
     // 회사를 고르지 않았을 때 쓰는 '보통 참여 업체'. 직전 수행사가 아닌 참여 업체의 평균 조건.
     typical: FEATURES.map((f, i) => { if (!f.startsWith('me') || f.startsWith('meInc')) return 0; const q = rows.filter((r) => !r.x[FEATURES.indexOf('meInc')]); return Math.round((q.reduce((a, r) => a + r.x[i], 0) / q.length) * 1e4) / 1e4; }),
+    ...((v) => (v ? { re: v } : {}))(reRates(rows, new Date(nowMs - 365 * DAY).toISOString().slice(0, 10))),
     check: { from: cut, n: check.n, auc: Math.round(check.auc * 1000) / 1000, bins: check.bins },
   };
 }

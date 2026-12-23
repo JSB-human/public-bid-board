@@ -565,3 +565,6 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
   .sht-groups section { padding: 7px 0; break-inside: avoid; }
   .sht-sign { min-height: 52px; }
 }
+/* 유찰되면 어떻게 되나: 짧은 줄 두셋 */
+ul.after-list { margin: 6px 0 16px; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.6; }
+ul.after-list li { display: list-item; padding: 0; margin: 4px 0; border: 0; background: none; }
