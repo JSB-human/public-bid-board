@@ -536,6 +536,9 @@ export function buildStrategy(bids, results, companies) {
         orgTotal: orgWonTotal,
         sim: bestPrev.sim,
       };
+    } else if (bid.before) {
+      const c = bid.before;
+      incumbent = { type: 'contract', bizno: c.b, name: c.w, reason: '지난 계약 업체', prevTitle: c.n, prevDate: c.d, method: c.m, amount: c.a, sim: c.sim, ...(c.k ? { k: c.k } : {}) };
     } else if (orgWonTotal >= 3) {
       const topRegular = [...om.values()]
         .filter((e) => e.wins >= 2 && e.wins / orgWonTotal >= 0.4)
@@ -1141,6 +1144,13 @@ async function main() {
     read('companies.json'),
   ]);
 
+  // 개찰 기록에 없는 직전 수행사(공고 없이 맺은 수의계약 등)는 계약 기록에서 찾아 붙인다.
+  const cm = await import('./contract-match.mjs');
+  const contracts = await cm.loadContracts(), cIndex = cm.contractIndex(contracts);
+  const at = (x) => Date.parse(String(x.openedAt || x.deadline || x.detail?.opening || x.posted || '').slice(0, 10)) || Date.now();
+  const found = [bids, results].map((l) => cm.attachBefore(l.items || [], cIndex, at));
+  console.log(`계약 기록 ${contracts.length}건: 앞선 계약을 찾은 진행 중 공고 ${found[0]}건 · 지난 개찰 ${found[1]}건`);
+
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
   const prespec = await read('prespec.json').catch(() => ({ items: [] }));
   const specDocs = (await read('spec-docs.json').catch(() => null))?.items || {}; // 지난 수집에서 읽은 것
@@ -1202,7 +1212,8 @@ async function main() {
       const award = f.prespec?.award || (prev && contestType(prev) !== 'sole' ? prev.award : '');
       f.ch = chanceFor({ title: f.baseTitle, org: f.org, amount: f.lastAmount || f.avgAmount, award }, hist.get(f.org) || []);
     }
-    for (const x of forecast.specs) x.ch = chanceFor({ title: x.title, org: x.org, amount: x.amount, award: x.award }, hist.get(x.org) || []);
+    cm.attachBefore(forecast.specs, cIndex, () => Date.now());
+    for (const x of forecast.specs) x.ch = chanceFor({ title: x.title, org: x.org, amount: x.amount, award: x.award, before: x.before }, hist.get(x.org) || []);
     console.log(`수주 가능성 모델: 응찰 ${model.n}건으로 학습 · 최근 ${model.check.n}건 검증 AUC ${model.check.auc}`);
     const { outlookCheck, outlookOk } = await import('./outlook.mjs');
     const check = outlookCheck(results.items || [], chance);

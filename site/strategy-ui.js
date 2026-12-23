@@ -446,7 +446,7 @@ function exportCsv(rows, filename = 'public-bids.csv') {
       x.detail?.regDeadline || '', x.deadline || '', x.method || '',
       x.detail?.award || '', regions || (x.regions ? '제한 정보 없음' : '미수집'),
       sv ? (STAGES[sv.stage]?.label || sv.stage) : '', sv?.memo || '',
-      st?.incumbent ? `${st.incumbent.name} (${st.incumbent.type === 'prev' ? '유사 사업' : '동일 기관'})` : '',
+      st?.incumbent ? `${st.incumbent.name} (${st.incumbent.type !== 'regular' ? '유사 사업' : '동일 기관'})` : '',
       st?.pricing?.median != null ? `${st.pricing.median}%` : '',
       st?.pricing?.scope || '', st?.pricing?.n ?? '',
       x.url || '',
@@ -546,7 +546,7 @@ function renderRowBadges(bid) {
   const wc = winChance(bid);
   if (wc?.mine && wc.tone === 'good') out.push(`<span class="flag fit-ok" title="우리 회사가 참여하면 낙찰될 확률">낙찰 확률 ${wc.score}%</span>`);
   const inc = store.strategy?.byBid?.[bid.id]?.incumbent;
-  if (inc?.type === 'prev') out.push(`<span class="flag inc" title="유사 사업 수주사 ${escH(inc.name)}">유사 수주 ${escH(shortCo(inc.name))}</span>`);
+  if (inc && inc.type !== 'regular') out.push(`<span class="flag inc" title="유사 사업 수주사 ${escH(inc.name)}">유사 수주 ${escH(shortCo(inc.name))}</span>`);
   if (bid.doc?.eval?.briefingMandatory && fit.issue?.label !== '설명회') out.push('<span class="flag bad">설명회 확인</span>');
   return out.join('');
 }
@@ -726,18 +726,21 @@ function renderStrategySection(bid) {
   // 유사도 순위가 가장 높은 사업은 시간상 직전 사업과 다를 수 있다.
   if (st.incumbent) {
     const inc = st.incumbent;
-    const isPrev = inc.type === 'prev';
+    const byContract = inc.type === 'contract', isPrev = inc.type === 'prev' || byContract; // contract: 개찰 기록에 없어 나라장터 계약 기록에서 찾은 업체
+    const [cNo, cOrd, cDiv] = String(inc.k || '').split('/');
     const meta = [
-      inc.prevDate && `${inc.prevDate} 개찰`,
+      inc.prevDate && `${inc.prevDate} ${byContract ? '계약' : '개찰'}`,
+      inc.method, inc.amount && eokF(inc.amount),
       inc.prevParticipants && `${inc.prevParticipants}곳 참여`,
       inc.prevRate != null && `투찰률 ${pct2(inc.prevRate)}`,
       inc.orgTotal ? `이 기관 ${inc.orgTotal}건 중 ${inc.orgWins}건 수주` : '',
     ].filter(Boolean).join(' · ');
     blocks.push(`<div class="strat-alert ${isPrev ? 'warn' : 'info'}">
-      <div class="strat-alert-k">${isPrev ? '같은 기관의 유사 사업 수주사' : '이 기관에서 여러 번 수주한 업체'}</div>
+      <div class="strat-alert-k">${byContract ? '지난번에 이 사업을 맡은 업체 · 계약 기록' : isPrev ? '같은 기관의 유사 사업 수주사' : '이 기관에서 여러 번 수주한 업체'}</div>
       <div class="strat-alert-v">
-        <a class="co" href="#company/${escH(inc.bizno)}">${escH(inc.name)}</a>
+        ${byContract && store.coByBiz && !store.coByBiz.has(inc.bizno) ? `<b>${escH(inc.name)}</b>` : `<a class="co" href="#company/${escH(inc.bizno)}">${escH(inc.name)}</a>`}
         ${inc.prevId ? `<a class="strat-link" href="#results" data-goto="${escH(inc.prevId)}">개찰 결과 보기 →</a>` : ''}
+        ${cDiv ? `<a class="strat-link" href="https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=${escH(cNo)}&ctrtChgOrd=${escH(cOrd)}&prcmBsneSeCd=${encodeURIComponent('조')}${escH(cDiv)}&srchName=ctrtCrst&openUrl=Y" target="_blank" rel="noopener">나라장터 계약 보기 →</a>` : ''}
       </div>
       ${inc.prevTitle ? `<div class="strat-alert-sub">${escH(inc.prevTitle)}</div>` : ''}
       ${meta ? `<div class="strat-alert-meta">${escH(meta)}</div>` : ''}
@@ -1902,7 +1905,7 @@ function sheetData(bid, ins, brief) {
   const pts = (x) => `${x.text} (${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}%p)`;
   const good = f.filter((x) => x.pts > 0).map(pts), bad = f.filter((x) => x.pts < 0).map(pts);
   const rec = (b) => (me && b && b !== me ? recordOf(ins?.items, me, b, brief?.vs) : null);
-  const inc = st.incumbent?.type === 'prev' ? st.incumbent : null, theirs = inc && inc.bizno !== me;
+  const inc = st.incumbent && st.incumbent.type !== 'regular' ? st.incumbent : null, theirs = inc && inc.bizno !== me;
   const swap = st.annual?.takeover;
   if (theirs) {
     const r = rec(inc.bizno), keep = ins?.items?.[inc.bizno]?.keep;

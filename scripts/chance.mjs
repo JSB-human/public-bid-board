@@ -24,16 +24,17 @@ export function marketFeatures(x, hist) {
   }
   const pick = pickPrevious(cands, Date.parse(dayOf(x)) || Date.now());
   const prev = pick?.p;
+  const ext = prev ? null : x.before; // 개찰 기록에 없을 때만 계약 기록에서 찾은 직전 수행사(contract-match.mjs)
   const last = hist.slice(-60);
   const parts = last.filter((p) => p.participants > 0);
   return {
     type: contestType(x),
     amount: x.amount || null,
     joined,
-    incumbent: prev?.winner.bizno || null,
-    incumbentName: prev?.winner.name || null,
+    incumbent: prev?.winner.bizno || ext?.b || null,
+    incumbentName: prev?.winner.name || ext?.w || null,
     prevN: prev?.participants ?? null,
-    sim: pick?.sim ?? 0,
+    sim: pick?.sim ?? ext?.sim ?? 0,
     avg: parts.length >= 3 ? parts.reduce((a, p) => a + p.participants, 0) / parts.length : null,
     band: amountBand(x.amount),
     re: isRenotice(x),
