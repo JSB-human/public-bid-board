@@ -71,12 +71,16 @@ const failText = (f) => [
   !f.past && f.org ? `이 기관은 같은 방식의 공고 ${f.org[0]}건 중 ${f.org[1]}건이 유찰됐어요.` : '',
 ].filter(Boolean).join(' ');
 // 유찰되면 어떻게 되나(scripts/after-fail.mjs). 유찰 가능성이 낮거나 값만 써내는 입찰이면 적지 않는다
-function afterText(org, fail, type) {
-  const a = store.strategy?.after, g = a?.orgs?.[org];
-  if (!g || !(fail?.p >= 20) || !['nego', 'ref'].includes(type)) return '';
+const isReBid = (b) => !!b?.detail?.reNotice || /재공고/.test(b?.title || '');
+function afterText(org, fail, type, re) {
+  const a = store.strategy?.after, g = a?.orgs?.[org], r = a?.rounds;
+  if (!a || !(fail?.p >= 20) || !['nego', 'ref'].includes(type)) return '';
+  const next = !r ? '' : re ? `이번이 마지막 경쟁일 수 있어요. 올해 재공고까지 유찰된 ${window.countText(r.again.n)}건 중 다시 경쟁에 부친 것은 ${r.again.re}%뿐이고, ${r.again.sole}%는 보통 ${r.again.soleDays}일 뒤 한 곳과 수의로 계약했어요.`
+    : `유찰되면: 올해 처음 유찰된 ${window.countText(r.first.n)}건 중 ${r.first.re}%는 보통 ${r.first.reDays}일 뒤 재공고로 다시 개찰했어요.${r.again.re <= 25 ? ' 재공고까지 유찰되면 다시 경쟁하는 일은 드물어요.' : ''}`;
+  if (!g) return next;
   const [n, sole, comp, p] = g;
-  if (p < 20) return `유찰되면: 이 기관은 지난 유찰 사업 ${n}건 중 ${n - sole - comp}건의 다음 결과가 넉 달 안에 나라장터에 보이지 않았어요. 기관에 직접 확인하는 편이 좋아요.`;
-  return `유찰되면: 이 기관은 지난 유찰 사업 ${n}건 중 ${sole}건을 넉 달 안에 한 곳과 수의로 계약했어요.${comp ? ` 다시 겨뤄 낙찰된 것은 ${comp}건이에요.` : ''}${sole ? ` 전체로 보면 수의계약은 보통 유찰 ${a.days}일 뒤에 맺고, 상대의 ${a.same}%가 직전 수행사였어요.` : ''}`;
+  return [next, p < 20 ? `이 기관은 지난 유찰 사업 ${n}건 중 ${n - sole - comp}건의 최종 결과가 넉 달 안에 나라장터에 보이지 않았어요. 기관에 직접 확인하는 편이 좋아요.`
+    : `이 기관은 지난 유찰 사업 ${n}건 중 ${sole}건을 결국 한 곳과 수의로 계약했어요.${sole ? ` 수의계약 상대는 전체로 보면 ${a.same}%가 직전 수행사였어요.` : ''}`].filter(Boolean).join(' ');
 }
 const sizeAmt = (x) => x.size?.v || x.lastAmount || x.avgAmount || 0; // 다음 규모(예상)
 const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
@@ -760,7 +764,7 @@ function renderStrategySection(bid) {
       <div class="checks strat-kpis">
         <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
         <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
-      </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<p class="note">${escH(t)}</p>` : ''))(afterText(bid.org, st.fail, st.ch?.type))}` : '';
+      </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<p class="note">${escH(t)}</p>` : ''))(afterText(bid.org, st.fail, st.ch?.type, isReBid(bid)))}` : '';
     blocks.push(floorBox + bandBar + kpis);
   }
 
@@ -1556,7 +1560,7 @@ function targetRows(shape, model) {
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
     const st = store.strategy.byBid?.[b.id];
-    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, ...dueOf(b), ym: ymFrom(b._dl ?? window.parseDeadline?.(b.deadline)), size: b.amount ? { v: b.amount * EST_TO_WON } : null, tier: st?.annual?.takeover?.tier }, { regions: b.regions, codes: (b.licenses || []).map((l) => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]).filter(Boolean) });
+    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, ...dueOf(b), re: isReBid(b), ym: ymFrom(b._dl ?? window.parseDeadline?.(b.deadline)), size: b.amount ? { v: b.amount * EST_TO_WON } : null, tier: st?.annual?.takeover?.tier }, { regions: b.regions, codes: (b.licenses || []).map((l) => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]).filter(Boolean) });
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
@@ -1730,6 +1734,7 @@ function toggleOutlook(id, on) {
 function targetRowHtml(x) {
   const why = [
     x.isNew && x.mine ? '지난번에 우리 회사가 맡은 사업' : '',
+    x.re && store.strategy?.after?.rounds && ['nego', 'ref'].includes(x.type) ? '재공고 · 마지막 경쟁일 수 있음' : '',
     x.lost ? '비슷한 지난 사업에 참여했던 곳' : '',
     x.orgN ? `이 기관 ${x.orgN[0]}번 참여${x.orgN[1] ? ` · ${x.orgN[1]}번 수주` : ''}` : '',
     x.words.length ? `자주 하는 일: ${x.words.slice(0, 3).join(', ')}` : '해 온 일과 다를 수 있음',
@@ -1791,7 +1796,7 @@ function targetBriefHtml(x) {
   const price = [
     pr?.floor ? `낙찰하한율은 ${pctF(pr.floor.rate)}예요. ${floorText(pr.floor).replace(/<\/?b>/g, '')}` : pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
     src?.fail ? `유찰될 가능성은 ${src.fail.p}%예요. ${failText(src.fail)}` : '',
-    afterText(x.org, src?.fail, src?.ch?.type || x.type),
+    afterText(x.org, src?.fail, src?.ch?.type || x.type, x.re),
   ].filter(Boolean);
   const sl = store.forecast?.specLead;
   const spec = x.spec ? `<p class="tg-spec">사전규격이 ${fmtMd(x.spec)}에 공개됐어요.${sl ? ` 규격이 뜨면 10건 중 8건은 ${sl.p10}~${sl.p90}일 뒤에 공고가 나와요.` : ''}</p>` : '';
@@ -1911,7 +1916,7 @@ function sheetData(bid, ins, brief) {
     tiles: [
       ['수주 가능성', sole ? '내지 않음' : w?.score != null ? `${w.score}%` : '', sole ? '한 곳과 협의하는 수의시담' : w?.mine ? '우리 회사가 참여하면' : '보통 업체가 참여하면'],
       ['추정가격', bid.amount != null ? eokF(bid.amount) : '', d.budget != null ? `배정예산 ${eokF(d.budget)}` : ''],
-      ['유찰 가능성', !sole && st.fail ? `${st.fail.p}%` : '', st.fail?.re ? '한 번 유찰된 공고' : ''],
+      ['유찰 가능성', !sole && st.fail ? `${st.fail.p}%` : '', st.fail?.re ? (store.strategy?.after?.rounds && ['nego', 'ref'].includes(st.ch?.type) ? '재공고 · 마지막 경쟁일 수 있음' : '한 번 유찰된 공고') : ''],
       ['예상 참여', !sole && pr.parts ? `${pr.parts.mid}곳` : '', pr.parts && pr.parts.hi > pr.parts.lo ? `대개 ${pr.parts.lo}~${pr.parts.hi}곳` : ''],
       pr.floor ? ['낙찰하한율', pctF(pr.floor.rate), `낙찰은 대개 ${pct2(pr.floor.p25)}~${pct2(pr.floor.p75)}`]
         : ['과거 투찰률', pr.n > 0 && pr.median != null ? pct2(pr.median) : '', pr.n > 0 && pr.median != null ? `가운데 절반 ${pct2(pr.p25)}~${pct2(pr.p75)}` : ''],

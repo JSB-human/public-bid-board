@@ -1215,7 +1215,7 @@ async function main() {
   console.log(`회사 분석: ${Object.keys(insight.items).length}곳`);
   const { buildAfterFail } = await import('./after-fail.mjs');
   const after = buildAfterFail(results.items || []);
-  if (after.orgs) strategy.after = after;
+  if (after.orgs || after.rounds) strategy.after = after;
   console.log(`유찰되면: ${JSON.stringify({ ...after, orgs: Object.keys(after.orgs || {}).length })}`);
   const { buildAgencyInsight } = await import('./agency-insight.mjs');
   const agencies = buildAgencyInsight(results.items || [], bids.items || [], forecast);
