@@ -51,3 +51,18 @@ export function markPicks(rec, openIds, unseen, now, view) {
   for (const id of unseen) fresh[id] = now;
   return { seen, fresh };
 }
+
+// ---------- 참가할 수 없는 사업 ----------
+// 과거 참여로 확인(2026-12-23): 지역 제한 공고에 다른 지역 업체가 들어온 것은 4,212건 중 70건(1.7%),
+// 필요한 업종이 하나도 없는 회사가 들어온 것은 945건 중 0건. 공동수급이어도 지역 제한은 구성원 모두에게 걸린다.
+const LICENSE_CODE = { '소프트웨어사업자': '1468', '소프트웨어사업자(패키지)': '1426', '소프트웨어사업자(디지털콘텐츠)': '1469', '소프트웨어사업자(데이터베이스)': '1470', '정보통신공사업': '0036' };
+export const licenseCodesOf = (names) => (names || []).map((n) => LICENSE_CODE[n]).filter(Boolean);
+// me: {region, codes, size} · need: {regions, codes, size, noLarge, noMid}. 모르는 것은 막지 않는다. 막히면 까닭을, 아니면 '' 를 돌려준다.
+export function cannotJoin(me, need) {
+  if (me.region && need.regions?.length && !need.regions.includes(me.region)) return `${need.regions.join('·')} 업체만 참가 (우리 회사 ${me.region})`;
+  if (me.codes?.length && need.codes?.length && !need.codes.some((c) => me.codes.includes(c))) return `필요한 업종 미등록 (${need.codes.map((c) => Object.keys(LICENSE_CODE).find((k) => LICENSE_CODE[k] === c) || c).join('·')})`;
+  if (me.size === 'large' && (need.size || need.noLarge)) return '대기업 참여 제한';
+  if (me.size === 'midsize' && (need.size || need.noMid)) return '중견기업 참여 제한';
+  if (me.size === 'medium' && need.size?.startsWith('소기업')) return '소기업·소상공인만 참가';
+  return '';
+}

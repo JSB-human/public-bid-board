@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { titleWords, flatTitle, matchVector, matchScore, MATCH_FEATURES, newPicks, markPicks } from '../site/match.js';
+import { titleWords, flatTitle, matchVector, matchScore, MATCH_FEATURES, newPicks, markPicks, cannotJoin, licenseCodesOf } from '../site/match.js';
 import { buildShapes, companyShape } from './match.mjs';
 
 test('제목에서 흔한 말과 연도를 빼고 붙여 쓴 꼬리를 뗀다', () => {
@@ -37,4 +37,20 @@ test('새로 뜬 추천만 알리고, 본 뒤에는 하루만 더 보여 준다'
   assert.deepEqual(newPicks(seen, ['b', 'c'], t + 3 * D).shown, []);
   const gone = markPicks(seen, ['b'], [], t + 3 * D, true);
   assert.deepEqual(newPicks(gone, ['c'], t + 4 * D).unseen, []); // 잠깐 빠졌다 돌아온 공고
+});
+
+test('참가할 수 없는 사업: 확실할 때만 막고, 모르면 막지 않는다', () => {
+  const me = { region: '서울', codes: ['1468', '0036'], size: 'medium' };
+  assert.match(cannotJoin(me, { regions: ['경북'] }), /경북 업체만/);
+  assert.equal(cannotJoin(me, { regions: ['서울', '경기'] }), '');
+  assert.equal(cannotJoin({ ...me, region: '' }, { regions: ['경북'] }), '');
+  assert.match(cannotJoin({ ...me, codes: ['1169'] }, { codes: ['1468'] }), /소프트웨어사업자/);
+  assert.equal(cannotJoin({ ...me, codes: ['0036'] }, { codes: ['1468', '0036'] }), ''); // 하나라도 있으면 원문 확인에 맡긴다
+  assert.equal(cannotJoin({ ...me, codes: [] }, { codes: ['1468'] }), '');
+  assert.match(cannotJoin(me, { size: '소기업·소상공인' }), /소기업/);
+  assert.equal(cannotJoin(me, { size: '중소기업·소상공인' }), '');
+  assert.equal(cannotJoin({ ...me, size: '' }, { size: '소기업·소상공인' }), '');
+  assert.match(cannotJoin({ ...me, size: 'midsize' }, { noMid: true }), /중견기업/);
+  assert.equal(cannotJoin({ ...me, size: 'midsize' }, { noLarge: true }), '');
+  assert.deepEqual(licenseCodesOf(['소프트웨어사업자', '모르는 업종']), ['1468']);
 });

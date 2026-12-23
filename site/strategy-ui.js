@@ -1,7 +1,7 @@
 // 과거 입찰 분석, 제안요청서, 회사별 조건 대조, 관심 공고·내보내기, 연례 공고 예측.
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
-import { flatTitle, matchVector, targetRank, newPicks, markPicks } from './match.js?v=20261223d';
+import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf } from './match.js?v=20261223-join';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
@@ -1522,9 +1522,9 @@ const tgState = { mode: 'all', rows: new Map() };
 const openNow = (b) => { const t = b._dl ?? window.parseDeadline?.(b.deadline); return t != null && t > Date.now(); };
 
 function targetRows(shape, model) {
-  const p = store.profile, rows = [];
-  let blocked = 0;
-  const push = (x, bid, ch, extra) => {
+  const p = store.profile, rows = [], out = [];
+  const me = joinProfile();
+  const push = (x, bid, ch, extra, need) => {
     if (!ch || ch.type === 'sole') return;
     if ((p.minAmount && x.amount && x.amount < p.minAmount) || (p.maxAmount && x.amount > p.maxAmount)) return;
     const w = winChance(bid, ch);
@@ -1534,25 +1534,32 @@ function targetRows(shape, model) {
     const words = Object.entries(shape.words).filter(([k]) => flat.includes(k)).sort((a, b) => b[1] - a[1]).map(([k]) => k);
     const org = shape.orgs[x.org];
     if (!mine && !words.length && !org) return; // 가깝다고 말할 근거가 없으면 권하지 않는다
-    if (w.blocked) { blocked++; return; }
+    // 지난번에 우리 회사가 맡은 사업이면 자격을 잘못 읽었을 가능성이 커서 빼지 않는다
+    const why = w.blocked ? evaluateFit(bid).issue?.text || '참가 자격이 맞지 않음' : mine || !need ? '' : cannotJoin(me, need);
     const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc });
-    rows.push({ ...x, ...extra, mine, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) });
+    (why ? out : rows).push({ ...x, ...extra, why, mine, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) });
   };
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
     const st = store.strategy.byBid?.[b.id];
-    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, tier: st?.annual?.takeover?.tier });
+    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, tier: st?.annual?.takeover?.tier }, { regions: b.regions, codes: (b.licenses || []).map((l) => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]).filter(Boolean) });
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
-    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no });
+    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no }, specNeed(f.prespec?.no));
   }
   // 이력에는 없지만 사전규격이 뜬 사업
   for (const s of store.forecast?.specs || []) {
-    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specNo: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, spec: s.openedAt });
+    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specNo: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, spec: s.openedAt }, specNeed(s.no));
   }
-  rows.sort((a, b) => b.rank - a.rank);
-  return { rows, blocked };
+  const byRank = (a, b) => b.rank - a.rank;
+  return { rows: rows.sort(byRank), out: out.sort(byRank) };
+}
+const joinProfile = () => ({ region: store.profile.region, size: store.profile.size, codes: ownedIndustries().codes });
+// 규격서에서 읽은 참가 조건
+function specNeed(no) {
+  const d = no && store.specDocs?.items?.[no];
+  return d ? { regions: d.regions, codes: licenseCodesOf(d.licenses), size: d.size, noLarge: d.noLarge, noMid: d.noMid } : null;
 }
 
 const newKey = (x) => x.id || x.specNo;
@@ -1584,7 +1591,7 @@ async function updateTargetCount() {
   const p = store.profile;
   if (!p.bizno) return setTargetCount(0);
   if (!window.state?.items?.length || !$('view-targets')?.hidden) return;
-  const [shapes, strategy, index, forecast] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json')]);
+  const [shapes, strategy, index, forecast] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json'), fetchJson('specDocs', 'data/spec-docs.json')]);
   if (p !== store.profile || !$('view-targets')?.hidden) return;
   const shape = shapes?.items?.[p.bizno];
   if (!shape || !shapes.model || !strategy || !index || !forecast) return setTargetCount(0);
@@ -1630,10 +1637,9 @@ function specDocHtml(no) {
   ].map(([k, v]) => [k, v.filter(Boolean)]).filter(([, v]) => v.length);
   const scope = (d.scope || []).slice(0, 3).map((l) => l.replace(/^[^가-힣A-Za-z0-9(「]+/, ''));
   if (!rows.length && !scope.length) return '<h3>규격서 요약</h3><p>규격서에서 자격·기간·평가 내용을 찾지 못했어요.</p>';
-  const home = store.profile?.region;
-  const away = home && d.regions?.length && !d.regions.includes(home);
+  const away = cannotJoin(joinProfile(), specNeed(no));
   return `<h3>규격서 요약 <small>자동으로 읽은 내용이라 원문 확인이 필요해요</small></h3>
-    ${away ? `<p class="sd-away">${escH(d.regions.join('·'))} 업체만 참가할 수 있어요. 우리 회사는 ${escH(home)}로 등록돼 있어요.</p>` : ''}
+    ${away ? `<p class="sd-away">우리 회사는 참가하기 어려워요 · ${escH(away)}</p>` : ''}
     <dl class="spec-doc">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.map(escH).join(' · ')}</dd></div>`).join('')}${scope.length ? `<div><dt>사업 내용</dt><dd><ul>${scope.map((l) => `<li>${escH(l)}</li>`).join('')}</ul></dd></div>` : ''}</dl>`;
 }
 
@@ -1697,7 +1703,7 @@ async function renderTargetsView() {
     return;
   }
   if (!ready || !store.shapes || !store.strategy || !store.companyIndex || !store.forecast) root.innerHTML = head(escH(p.name)) + '<div class="empty"><div class="v-spin"></div></div>';
-  const [shapes, strategy, index] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json')]);
+  const [shapes, strategy, index] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json'), fetchJson('specDocs', 'data/spec-docs.json')]);
   if (p !== store.profile) return; // 받는 사이 회사를 바꿨으면 새로 그리는 쪽에 맡긴다
   if (!shapes?.model || !strategy || !index) { root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천 자료를 불러오지 못했습니다.</b>잠시 뒤 다시 열어 주세요.</div>'; return; }
   const shape = shapes.items[p.bizno];
@@ -1705,7 +1711,7 @@ async function renderTargetsView() {
     root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천하기엔 최근 입찰 기록이 적어요.</b>최근 1년 안에 입찰했고 모은 기록이 5건 이상인 회사만 골라 드려요. <a href="#">진행 중 공고 보기</a></div>';
     return;
   }
-  const { rows, blocked } = targetRows(shape, shapes.model);
+  const { rows, out } = targetRows(shape, shapes.model);
   const news = freshTargets(rows, true);
   for (const x of rows) x.isNew = news.has(newKey(x));
   tgState.rows = new Map(rows.map((x) => [x.id || x.fc, x]));
@@ -1718,10 +1724,13 @@ async function renderTargetsView() {
     ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라온 ${[['공고', newRows.filter((x) => x.id).length], ['사전규격', newRows.filter((x) => !x.id).length]].filter(([, n]) => n).map(([k, n]) => `${k} ${n}건`).join(' · ')}</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
     <section class="tg-card"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
       ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
-      ${blocked ? `<p class="note">참가 자격이 맞지 않는 공고 ${blocked}건은 뺐어요.</p>` : ''}
     </section>
+    ${out.length ? `<details class="tg-card tg-out"><summary>참가할 수 없어 뺀 사업 ${out.length}건</summary>
+      <ul>${out.map((x) => `<li><a href="${escH(x.href)}"${x.specOnly ? ' target="_blank" rel="noopener"' : ''}>${escH(x.title)}</a><small>${escH(x.org)} · ${escH(x.why)}</small></li>`).join('')}</ul>
+      <p class="note">공고와 규격서에 적힌 지역·업종·기업 규모를 회사 정보와 견줬어요. 회사 정보가 다르면 '회사 바꾸기'에서 고쳐 주세요.</p></details>` : ''}
+    ${p.size ? '' : '<p class="note">기업 규모를 입력하면 규모 때문에 참가할 수 없는 사업도 빼 드려요. <button type="button" class="linkish" data-tg-profile>규모 입력하기</button></p>'}
     ${keep.length ? `<section class="tg-card"><div class="tg-h"><h2>지켜야 할 사업</h2><span>지난번에 우리 회사가 맡은 사업</span></div><ol class="tg-list">${keep.slice(0, TG_TOP).map(targetRowHtml).join('')}</ol></section>` : ''}
-    <p class="note tg-note">해 온 일·기관·금액이 얼마나 가까운지와 수주 가능성을 함께 봐서 줄 세웠어요. 지난 ${c.months}개월을 석 달씩 모른다고 치고 시험해 보니, 회사들이 새로 딴 사업 ${window.countText(c.won)}건 중 ${c.hit}%가 추천 ${c.top}건 안에 들어 있었어요(석 달 후보 평균 ${window.countText(c.pool)}건). 수주 가능성은 참여했을 때 기준이고 제안서 품질과 투찰 가격은 반영하지 않아요. 앞으로 나올 사업의 참가 자격은 공고가 떠야 알 수 있어요.</p>`;
+    <p class="note tg-note">해 온 일·기관·금액이 얼마나 가까운지와 수주 가능성을 함께 봐서 줄 세웠어요. 지난 ${c.months}개월을 석 달씩 모른다고 치고 시험해 보니, 회사들이 새로 딴 사업 ${window.countText(c.won)}건 중 ${c.hit}%가 추천 ${c.top}건 안에 들어 있었어요(석 달 후보 평균 ${window.countText(c.pool)}건). 수주 가능성은 참여했을 때 기준이고 제안서 품질과 투찰 가격은 반영하지 않아요. 사전규격도 안 뜬 사업의 참가 자격은 공고가 떠야 알 수 있어요.</p>`;
 }
 
 // ---------- 새 공고 구독(RSS·캘린더) ----------

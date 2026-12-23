@@ -466,3 +466,8 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .fc-spec-doc p { margin: 0 0 6px; font-size: 14px; }
 .fc-spec-doc:empty { display: none; }
 .fc-spec-tip a { color: var(--blue-text); }
+.tg-out summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.tg-out ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.tg-out li a { color: var(--text); font-weight: 600; }
+.tg-out li small { display: block; margin-top: 2px; color: var(--sub); font-size: 13px; }
+.linkish { padding: 0; border: 0; background: none; color: var(--blue-text); font: inherit; font-weight: 600; cursor: pointer; }
