@@ -2093,6 +2093,9 @@ window.BidStrategy = {
   renderFitBanner,
   renderStrategySection,
   winChance,
+  analysisReady: () => !!store.strategy,
+  // 비슷한 지난 사업을 맡은 곳이 기록에 없는 공고(한 곳과 협의하는 수의시담은 뺀다)
+  noKnownIncumbent: (bid) => { const ch = store.strategy?.byBid?.[bid.id]?.ch; return !!ch && ch.type !== 'sole' && !ch.inc; },
   renderRfpDeepSection,
   renderForecastView,
   renderTargetsView,

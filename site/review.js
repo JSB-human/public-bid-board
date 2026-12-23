@@ -229,11 +229,11 @@ export function bindSearchLibrary(button, { scope, query, selects, extra, apply 
       row.innerHTML = `<button type="button" data-apply><b>${esc(item.name)}</b>${item.name !== item.text ? '<span>' + esc(item.text) + '</span>' : ''}</button>
         <button type="button" data-remove aria-label="${esc(item.name)} 검색 삭제">삭제</button>`;
       row.querySelector('[data-apply]').onclick = () => {
-        const missing = selects.find(s => ![...s.options].some(o => o.value === item.filters[s.id]));
+        const missing = selects.find(s => ![...s.options].some(o => o.value === (item.filters[s.id] ?? '')));
         if (missing) return message.textContent = '현재 수집본에 없는 조건이 포함되어 있습니다.';
         if (item.extra.fitOnly && !window.BidStrategy?.hasProfile()) return message.textContent = '먼저 내 회사 조건을 설정하세요.';
         if (item.extra.savedOnly && !window.BidStrategy?.savedCount()) return message.textContent = '먼저 관심 공고를 저장하세요.';
-        for (const s of selects) s.value = item.filters[s.id];
+        for (const s of selects) s.value = item.filters[s.id] ?? ''; // 저장한 뒤에 새로 생긴 조건은 '전체'
         query.value = item.terms || '';
         dialog.close();
         apply(item.extra);

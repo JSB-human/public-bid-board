@@ -1,7 +1,7 @@
 // "마감·결과"와 "업체" 화면. 진행 중 공고 화면(index.html 안 스크립트)의 공용 함수
 // (esc, won, svg, ICONS, kindOf, parseDeadline, dueLabel …)를 같이 쓴다.
 
-import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261222-chg';
+import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261223-round';
 import { companyHistoryStats, companyWinSource } from './company-stats.js?v=20261218-amount';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
@@ -35,10 +35,11 @@ bindSearchLibrary($('openLibrary'), {
   scope: 'open', query: $('q'), selects: openFilters,
   extra: () => ({
     values: { only: state.only, day: state.day, calendarBasis: state.calendarBasis, savedOnly: state.savedOnly, fitOnly: state.fitOnly, openOnly: $('open').checked },
-    labels: [state.only === 'soon' && '입찰 3일 이내', state.only === 're' && '재공고',
+    labels: [state.only === 'soon' && '입찰 3일 이내',
       state.day && (state.day + (state.calendarBasis === 'registration' ? ' 참가등록 마감' : ' 입찰 마감')), state.savedOnly && '관심만', state.fitOnly && '입력 조건 일치', !$('open').checked && '마감 포함'],
   }),
   apply: ({ only, day, calendarBasis = 'bid', savedOnly, fitOnly, openOnly }) => {
+    if (only === 're') { $('openRound').value = 're'; only = null; } // 예전에 저장한 '재공고' 조건
     Object.assign(state, { only, day, calendarBasis, savedOnly, fitOnly });
     $('open').checked = openOnly;
     $('openMore').open = false;

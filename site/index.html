@@ -1536,6 +1536,7 @@
                 <label>낙찰 방법 <select id="openAward"><option value="">전체 낙찰 방법</option></select></label>
                 <label>참가 지역 제한 <select id="openRegion"><option value="">전체 지역</option></select></label>
                 <label>참가등록 마감 <select id="openRegistration"><option value="">전체</option><option value="soon">3일 이내</option><option value="upcoming">마감 전</option><option value="past">마감 지남</option><option value="unknown">일시 정보 없음</option></select></label>
+                <label>공고 회차 <select id="openRound"><option value="">전체</option><option value="first">처음 공고</option><option value="re">재공고</option><option value="free">재공고 · 직전 수행사 확인 안 됨</option></select></label>
                 <label>추정가격 <select id="openMin"><option value="">전체 금액</option><option value="100000000">1억 이상</option><option value="300000000">3억 이상</option></select></label>
                 <label>정렬 <select id="openSort"><option value="deadline">입찰 마감 빠른 순</option><option value="registration">참가등록 마감 빠른 순</option><option value="amount">금액 높은 순</option><option value="chance">수주 가능성 높은 순</option></select></label>
               </div>
@@ -1549,7 +1550,7 @@
               <div class="board-overview-content">
                 <section class="stats" aria-label="진행 중 공고 통계">
                   <button class="stat" disabled><div class="label">추정가격 합계</div><div class="value" id="sSum">-</div></button>
-                  <button class="stat" data-only="re" aria-pressed="false"><div class="label">재공고</div><div class="value" id="sRe">-</div></button>
+                  <button class="stat" data-quick="re" aria-pressed="false"><div class="label">재공고</div><div class="value" id="sRe">-</div></button>
                   <button class="stat red" data-only="soon" aria-pressed="false"><div class="label">입찰 3일 이내</div><div class="value" id="sSoon">-</div></button>
                   <button class="stat orange" data-quick="reg" aria-pressed="false"><div class="label">등록 3일 이내</div><div class="value" id="sReg">-</div></button>
                   <button class="stat" data-quick="past" aria-pressed="false"><div class="label">등록 종료</div><div class="value" id="sPast">-</div></button>
@@ -1610,8 +1611,8 @@
 
 <script type="module" src="viewer.js?v=20261222-unwrap"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261223-rewin"></script>
-<script type="module" src="insights.js?v=20261223-after"></script>
+<script type="module" src="strategy-ui.js?v=20261223-round"></script>
+<script type="module" src="insights.js?v=20261223-round"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
@@ -1716,7 +1717,7 @@ function daysLeft(t, now) {
 const isOpen = (x, now) => x._dl === null || x._dl >= now;
 const imminent = (t, now) => t !== null && t >= now && t - now <= 3 * DAY;
 const isSoon = (x, now) => imminent(x._bidDeadline, now);
-const isRe = (x) => !!(x.detail && x.detail.reNotice);
+const isRe = (x) => !!x.detail?.reNotice || /재공고/.test(x.title || '');
 const dayKey = (t) => { const d = kst(t); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
 
 
@@ -1741,6 +1742,7 @@ function renderStats(open, now) {
   $('sPast').innerHTML = countText(open.filter(x => x._regDeadline != null && x._regDeadline < now).length) + '<small>건</small>';
   $('sReg').closest('button').setAttribute('aria-pressed', $('openRegistration').value === 'soon');
   $('sPast').closest('button').setAttribute('aria-pressed', $('openRegistration').value === 'past');
+  $('sRe').closest('button').setAttribute('aria-pressed', ['re', 'free'].includes($('openRound').value));
   $('sSum').innerHTML = (sumEok >= 10000 ? `${Math.floor(sumEok / 10000)}<small>조</small> ${(sumEok % 10000).toLocaleString('ko-KR')}` : sumEok.toLocaleString('ko-KR')) + '<small>억</small>';
   $('sSoon').innerHTML = soonN + '<small>건</small>';
   $('sRe').innerHTML = reN + '<small>건</small>';
@@ -1768,9 +1770,9 @@ function render() {
   const now = Date.now();
   const kind = $('openKind').value, category = $('openCategory').value;
   const method = $('openMethod').value, award = $('openAward').value, region = $('openRegion').value;
-  const registration = $('openRegistration').value, min = Number($('openMin').value), sort = $('openSort').value;
+  const registration = $('openRegistration').value, round = $('openRound').value, min = Number($('openMin').value), sort = $('openSort').value;
   const list = $('list');
-  const criteria = JSON.stringify([terms, openOnly, kind, category, method, award, region, registration, min, sort, state.only, state.day, state.calendarBasis, state.savedOnly, state.fitOnly]);
+  const criteria = JSON.stringify([terms, openOnly, kind, category, method, award, region, registration, round, min, sort, state.only, state.day, state.calendarBasis, state.savedOnly, state.fitOnly]);
   if (list.dataset.criteria !== criteria) {
     list.dataset.criteria = criteria;
     if (wide()) state.sel = null;
@@ -1795,7 +1797,8 @@ function render() {
     if (min && (x.amount ?? 0) < min) return false;
     if (openOnly && !isOpen(x, now)) return false;
     if (state.only === 'soon' && !isSoon(x, now)) return false;
-    if (state.only === 're' && !isRe(x)) return false;
+    if (round && (round === 'first') === isRe(x)) return false;
+    if (round === 'free' && !bs?.noKnownIncumbent?.(x)) return false;
     if (state.savedOnly && !bs?.getSaved?.(x.id)) return false;
     if (state.fitOnly && bs?.evaluateFit?.(x, now)?.status !== 'fit') return false;
     if (kind && kindOf(x) !== kind || category && categoryOf(x) !== category) return false;
@@ -1833,19 +1836,19 @@ function render() {
   const label = [
     ...[...$('openMore').querySelectorAll('select')].filter(s => s.selectedIndex > 0)
       .map(s => (s.id === 'openRegistration' ? '등록 ' : '') + s.selectedOptions[0].text),
-    state.only === 'soon' ? '3일 안에 마감' : state.only === 're' ? '재공고' : '',
+    state.only === 'soon' ? '3일 안에 마감' : '',
     state.savedOnly ? '관심 공고' : '',
     state.fitOnly ? '입력 조건 일치' : '',
     state.day ? Number(state.day.slice(5, 7)) + '월 ' + Number(state.day.slice(8)) + (byReg ? '일 참가등록 마감' : '일 입찰 마감') : '',
     !openOnly ? '마감 포함' : '',
   ].filter(Boolean).join(' · ');
-  const moreCount = [method, award, region, registration, min, sort !== 'deadline'].filter(Boolean).length;
+  const moreCount = [method, award, region, registration, round, min, sort !== 'deadline'].filter(Boolean).length;
   $('openMore').querySelector('summary').textContent = moreCount ? `상세 조건 (${moreCount})` : '상세 조건';
   $('openListCount').textContent = `${countText(rows.length)}건`;
   const shortcuts = [
     ['soon', '입찰 3일 이내', rows.filter(x => isSoon(x, now)).length, state.only === 'soon'],
     ['reg', '등록 3일 이내', rows.filter(x => imminent(x._regDeadline, now)).length, registration === 'soon'],
-    ['past', '등록 종료', rows.filter(x => x._regDeadline !== null && x._regDeadline < now).length, registration === 'past'],
+    ['re', '재공고', rows.filter(isRe).length, round === 're' || round === 'free'],
   ];
   $('openSummary').innerHTML = '<div class="list-metrics">' + shortcuts.map(([key, name, n, selected]) =>
     `<button type="button" data-quick="${key}" class="${n ? '' : 'no-matches'}" aria-pressed="${selected}"><span>${name}</span><strong>${countText(n)}건</strong></button>`
@@ -1853,12 +1856,13 @@ function render() {
   const active = label || kind || category || moreCount || terms.length || !openOnly || state.savedOnly || state.fitOnly;
   $('count').hidden = !active;
   $('count').innerHTML = `<span>${esc(label || (active ? '검색 결과 ' + countText(rows.length) + '건' : ''))}</span>` +
+    (round === 're' && bs?.analysisReady?.() ? `<button type="button" class="chip" id="roundFree" style="height:28px;font-size:13px">직전 수행사 확인 안 됨 ${countText(rows.filter((x) => bs.noKnownIncumbent(x)).length)}건</button>` : '') +
     (active ? '<button class="chip" id="clearOnly" style="height:28px;font-size:13px">검색 조건 초기화</button>' : '');
 
   const W = wide();
   state.rows = rows;
   if (!rows.length) {
-    $('list').innerHTML = '<div class="empty"><b>조건에 맞는 공고가 없습니다.</b>검색어나 필터를 바꿔 보세요.</div>';
+    $('list').innerHTML = '<div class="empty">' + (round === 'free' && !bs?.analysisReady?.() ? '<b>분석 자료를 불러오는 중이에요.</b>계속 이대로면 새로고침해 주세요.' : '<b>조건에 맞는 공고가 없습니다.</b>검색어나 필터를 바꿔 보세요.') + '</div>';
     $('pane').innerHTML = '';
     $('pane').dataset.id = '';
     return;
@@ -2273,6 +2277,7 @@ function showOpenRoute() {
   render();
 }
 $('count').addEventListener('click', (e) => {
+  if (e.target.id === 'roundFree') { $('openRound').value = 'free'; render(); return; }
   if (e.target.id !== 'clearOnly') return;
   resetOpenFilters();
   history.replaceState(null, '', location.pathname + location.search);
@@ -2285,6 +2290,7 @@ $('openSplit').addEventListener('click', (e) => {
   const filter = button.dataset.quick;
   const active = button.getAttribute('aria-pressed') === 'true';
   if (filter === 'soon') state.only = active ? null : 'soon';
+  else if (filter === 're') $('openRound').value = active ? '' : 're';
   else $('openRegistration').value = active ? '' : filter === 'reg' ? 'soon' : 'past';
   render();
 });
