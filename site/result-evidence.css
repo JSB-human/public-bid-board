@@ -79,7 +79,6 @@
 .result-detail .rank-wrap {
   max-height: min(46vh, 435px);
   overflow: auto;
-  scrollbar-width: thin;
   background: var(--card);
   border-radius: 9px;
 }

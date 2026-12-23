@@ -31,7 +31,7 @@ document.addEventListener('click', async (event) => {
   const url = new URL(location.pathname + button.dataset.shareBid, location.origin).href;
   try {
     await navigator.clipboard.writeText(url);
-    notifyUser('링크를 복사했습니다.');
+    notifyUser('링크를 복사했어요.');
   } catch {
     window.prompt('이 주소를 복사하세요.', url);
   }
@@ -56,7 +56,7 @@ function savedRow({ x, saved, archived, closed }, now) {
   const date = (ms, label) => {
     if (ms == null) return '';
     const tone = ms < now ? 'ended' : imminent(ms, now) ? 'near' : '';
-    return `<span class="${tone}">${label} ${dayKey(ms).slice(2).replaceAll('-', '.')} ${shortDate(ms).split(' ')[1]}</span>`;
+    return `<span class="${tone}">${label} ${dayKey(ms).slice(0, 4) === dayKey(now).slice(0, 4) ? '' : dayKey(ms).slice(0, 4) + '.'}${shortDate(ms)}</span>`;
   };
   const changes = archived ? [] : window.BidStrategy.savedChanges(x.id);
   return `<article class="saved-entry${changes.length ? ' changed' : ''}">
@@ -83,11 +83,12 @@ export function renderSaved() {
   if (entries.length && !state.loaded) {
     byId('savedCsv').disabled = true;
     byId('savedRows').innerHTML = state.loadFailed
-      ? '<div class="empty">공고를 불러오지 못했습니다. 저장된 메모는 유지됩니다.<button type="button" class="mini-act">다시 불러오기</button></div>'
-      : '<div class="empty">저장한 공고의 마감 일정을 확인하고 있습니다.</div>';
+      ? '<div class="empty">공고를 불러오지 못했어요. 저장한 메모는 그대로 있어요.<button type="button" class="mini-act">다시 불러오기</button></div>'
+      : '<div class="empty">저장한 공고의 마감 일정을 확인하고 있어요.</div>';
     if (state.loadFailed) byId('savedRows').querySelector('button').onclick = () => location.reload();
     return;
   }
+  byId('view-saved').classList.toggle('none', !entries.length); // 저장한 공고가 없으면 찾기 도구를 숨긴다
   const now = Date.now();
   const period = byId('savedPeriod').value;
   const terms = searchTerms(byId('savedQuery').value);
@@ -119,8 +120,8 @@ export function renderSaved() {
   displayed = selected.map(({x}) => x);
   byId('savedCsv').disabled = !selected.length;
   const empty = entries.length
-    ? '<div class="empty"><b>조건에 맞는 관심 공고가 없습니다.</b><button class="mini-act" data-reset-saved>조건 초기화</button></div>'
-    : '<div class="empty"><b>다시 볼 공고에 별표를 눌러 두세요.</b>마감 일정과 검토 메모를 한곳에서 확인할 수 있습니다.<a href="#">진행 중 공고 보기 ›</a></div>';
+    ? '<div class="empty"><b>조건에 맞는 관심 공고가 없어요.</b><button class="mini-act" data-reset-saved>조건 초기화</button></div>'
+    : '<div class="empty"><b>다시 볼 공고에 별표를 눌러 두세요.</b>마감 일정과 검토 메모를 한곳에서 볼 수 있어요.<a href="#">진행 중 공고 보기 ›</a></div>';
   byId('savedRows').innerHTML = (changedN ? `<div class="saved-changed-banner">저장한 뒤 내용이 바뀐 공고가 <b>${changedN}건</b> 있어요. 마감일·첨부를 다시 확인하세요.</div>` : '')
     + (selected.map(row => savedRow(row, now)).join('') || empty);
 }
@@ -175,7 +176,7 @@ export function bindSearchLibrary(button, { scope, query, selects, extra, apply 
   window.addEventListener('storage', e => { if (!e.key || e.key === key) syncCount(); });
   button.addEventListener('click', () => {
     const entries = read();
-    if (!entries) return notifyUser('저장한 검색 조건을 읽지 못했습니다. 브라우저 저장 설정을 확인하세요.');
+    if (!entries) return notifyUser('저장한 검색 조건을 읽지 못했어요. 브라우저 저장 설정을 확인하세요.');
     const { values, labels } = extra();
     const terms = query.value.trim();
     const text = [terms, ...selects.filter(s => s.selectedIndex > 0).map(s => s.selectedOptions[0].text), ...labels].filter(Boolean).join(' · ');
@@ -185,11 +186,11 @@ export function bindSearchLibrary(button, { scope, query, selects, extra, apply 
     dialog.setAttribute('aria-labelledby', 'searchLibraryTitle');
     dialog.innerHTML = `<div class="library-title"><h2 id="searchLibraryTitle">${scope === 'open' ? '진행 중' : '마감·결과'} · 내 검색</h2>
       <button type="button" data-close aria-label="닫기">×</button></div>
-      <p>${text ? esc(text) : '목록에서 검색어나 필터를 선택한 뒤 저장할 수 있습니다.'}</p>
+      <p>${text ? esc(text) : '목록에서 검색어나 필터를 선택한 뒤 저장할 수 있어요.'}</p>
       ${text ? '<form><input type="text" required maxlength="60" aria-label="검색 이름" placeholder="검색 이름"><button type="submit">저장</button></form>' : ''}
       <div class="library-entries"></div>
       <div class="library-message" role="status"></div>
-      <small>이 브라우저에 저장되며, 선택하면 최신 수집본에서 다시 검색합니다.</small>`;
+      <small>이 브라우저에 저장되며, 선택하면 최신 수집본에서 다시 검색해요.</small>`;
     const message = dialog.querySelector('.library-message');
     dialog.querySelector('[data-close]').onclick = () => dialog.close();
     dialog.onclose = () => dialog.remove();
@@ -200,7 +201,7 @@ export function bindSearchLibrary(button, { scope, query, selects, extra, apply 
         syncCount();
         return true;
       } catch {
-        message.textContent = '저장하지 못했습니다. 브라우저의 저장 공간과 권한을 확인하세요.';
+        message.textContent = '저장하지 못했어요. 브라우저의 저장 공간과 권한을 확인하세요.';
         return false;
       }
     }
@@ -214,13 +215,13 @@ export function bindSearchLibrary(button, { scope, query, selects, extra, apply 
         const latest = read();
         if (!latest) return message.textContent = '내 검색을 다시 열어 주세요.';
         if (!name || latest.some(item => item.name === name)) {
-          message.textContent = name ? '이미 저장한 이름입니다. 다른 이름을 입력하세요.' : '검색 이름을 입력하세요.';
+          message.textContent = name ? '이미 저장한 이름이에요. 다른 이름을 입력하세요.' : '검색 이름을 입력하세요.';
           input.select();
           return;
         }
         if (!persist([{ name, text, terms, filters, extra: values }, ...latest])) return;
         dialog.close();
-        notifyUser('검색 조건을 저장했습니다.');
+        notifyUser('검색 조건을 저장했어요.');
       };
     }
     const list = dialog.querySelector('.library-entries');
@@ -230,7 +231,7 @@ export function bindSearchLibrary(button, { scope, query, selects, extra, apply 
         <button type="button" data-remove aria-label="${esc(item.name)} 검색 삭제">삭제</button>`;
       row.querySelector('[data-apply]').onclick = () => {
         const missing = selects.find(s => ![...s.options].some(o => o.value === (item.filters[s.id] ?? '')));
-        if (missing) return message.textContent = '현재 수집본에 없는 조건이 포함되어 있습니다.';
+        if (missing) return message.textContent = '현재 수집본에 없는 조건이 포함되어 있어요.';
         if (item.extra.fitOnly && !window.BidStrategy?.hasProfile()) return message.textContent = '먼저 내 회사 조건을 설정하세요.';
         if (item.extra.savedOnly && !window.BidStrategy?.savedCount()) return message.textContent = '먼저 관심 공고를 저장하세요.';
         for (const s of selects) s.value = item.filters[s.id] ?? ''; // 저장한 뒤에 새로 생긴 조건은 '전체'
@@ -243,7 +244,7 @@ export function bindSearchLibrary(button, { scope, query, selects, extra, apply 
         if (!latest || !window.confirm('“' + item.name + '” 검색 조건을 삭제할까요?')) return;
         if (persist(latest.filter(other => other.name !== item.name))) {
           row.remove();
-          message.textContent = '검색 조건을 삭제했습니다.';
+          message.textContent = '검색 조건을 삭제했어요.';
         }
       };
       list.append(row);

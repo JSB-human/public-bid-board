@@ -362,7 +362,7 @@ body:not(.space) .tabs a[aria-current="page"] { border-bottom-color: var(--blue)
 #savedStages button { padding: 10px 0 12px; font-size: max(14px, var(--fs-b)); font-weight: 650; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; }
 #savedStages button[aria-pressed="true"] { color: var(--blue-text); border-bottom-color: var(--blue); }
 #savedStages b { margin-left: 4px; font-variant-numeric: tabular-nums; }
-.saved-rows { max-height: max(320px,calc(100svh - var(--header-h) - 258px)); overflow-y: auto; scrollbar-width: thin; }
+.saved-rows { max-height: max(320px,calc(100svh - var(--header-h) - 258px)); overflow-y: auto; }
 .saved-entry {
   display: grid; gap: 14px; align-items: center; padding: 18px 20px;
   grid-template-columns: minmax(0,1.6fr) 157px 114px minmax(160px,1fr) 34px;
@@ -411,7 +411,7 @@ body:not(.space) .tabs a[aria-current="page"] { border-bottom-color: var(--blue)
   .board-workspace .board-split > .col-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden auto; scroll-padding-top: 0; }
   .col-list > * { flex: none; }
   .board-split .col-list .list-card { min-height: 180px; flex: 1 1 auto; }
-  .board-split .col-list .list-card > .rows { flex: 1 1 auto; min-height: 100px; overflow-y: auto; align-content: start; grid-auto-rows: max-content; scrollbar-width: thin; }
+  .board-split .col-list .list-card > .rows { flex: 1 1 auto; min-height: 100px; overflow-y: auto; align-content: start; grid-auto-rows: max-content; }
   .board-split .col-list:has(details[open]) .list-card { flex: 1 0 315px; }
   .board-split .col-list:has(details[open]) .board-toolbar { position: static; }
   .board-workspace .board-split > .pane { position: static; margin: 0; min-height: 0; max-height: none; overflow: hidden auto; }

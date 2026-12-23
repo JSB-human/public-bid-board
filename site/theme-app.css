@@ -723,7 +723,7 @@ main.wrap :is(.board-page-head, .saved-heading, .tg-head) h1 { font-size: 26px !
 :is(#cRows, #aRows) td[data-label="1순위 투찰액"] small { color: var(--muted); }
 .saved-tools select { background-color: var(--field) !important; }
 @media (min-width: 780px) {
-  .board-split .rows, .board-split > .col-list { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .board-split .rows, .board-split > .col-list { }
 }
 .amt-t { color: var(--text) !important; }
 td[data-label="계약 지분액"] .amt-t { color: var(--blue-text) !important; }
@@ -826,3 +826,123 @@ td[data-label="계약 지분액"] .amt-t { color: var(--blue-text) !important; }
 @media (max-width: 779px) {
   .board-split .list-metrics > :nth-child(4):last-child strong, .board-split .list-metrics > :has(~ :nth-child(4):last-child) strong { font-size: 16.5px !important; white-space: nowrap; }
 }
+
+/* =========================================================
+   마감 손질 (2026-12-24): 화면마다 조금씩 달랐던 자리·간격·표시를 하나로
+   ========================================================= */
+/* 스크롤바: 어디서나 가늘고 둥글게 */
+:root { --bar: light-dark(#c9d0d8, #3d3d46); }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--bar) transparent; } }
+@media (min-width: 780px) and (hover: hover) { /* 폰은 저절로 숨는 원래 스크롤바가 낫다 */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: var(--bar) content-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--faint) content-box; }
+}
+
+/* 머리글: 모든 화면에서 같은 높이, 카드 안쪽으로 6px */
+main.wrap :is(.board-page-head, .saved-heading, .tg-head) { margin: 0 0 8px !important; padding: 0 6px !important; min-height: 44px; }
+main.wrap :is(.board-page-head, .saved-heading, .tg-head) h1 { padding-block: calc((44px - 1.3em) / 2); }
+main.wrap :is(.tg-head, .saved-heading) p, main.wrap .company-meta { margin-top: -3px !important; }
+main.wrap .page-lead { margin: -3px 6px 14px; }
+:is(#cList, #aList, #cDetail, #aDetail), #view-targets, #view-renew { padding-top: 22px; }
+#view-saved .saved-heading { padding-top: 22px !important; }
+main.wrap :is(.tg-head, .saved-heading, .company-header) { align-items: flex-start; margin-bottom: 14px !important; }
+:is(.tg-head, .saved-heading) > button { margin-top: 4px; }
+.board-split .board-page-head { flex-wrap: nowrap; }
+main.wrap .board-page-head:has(.dir-tabs) { display: flex; align-items: center; justify-content: flex-start; gap: 12px; }
+.board-split .col-list .overview > summary { top: 4px !important; right: 0 !important; min-height: 36px; }
+#view-renew { max-width: 1480px; } /* 입찰 탭과 같은 자리에서 시작해, 탭을 바꿔도 움직이지 않는다 */
+
+/* 목록 카드: 검색 칸과 양 끝을 맞추고 스크롤바는 칸 사이로 */
+@media (min-width: 1101px) {
+  .board-split .col-list { overflow: visible !important; }
+  .board-split .col-list .rows { margin: 0 -14px 0 -3px; padding-right: 7px; }
+}
+
+/* 접었다 펴는 글: 세모 대신 화살표 */
+:is(.how, .olk-pick, .lead-help, .tg-out, .feed-more, .source-note) > summary { list-style: none; cursor: pointer; }
+:is(.how, .olk-pick, .lead-help, .tg-out, .feed-more, .source-note) > summary::-webkit-details-marker { display: none; }
+:is(.how, .olk-pick, .lead-help, .tg-out, .feed-more, .source-note) > summary::after {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 4px 3px 8px;
+  border: solid var(--muted); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); transition: transform .15s;
+}
+:is(.how, .olk-pick, .lead-help, .tg-out, .feed-more, .source-note)[open] > summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+.olk-pick > summary { padding: 8px 0; }
+.lead-help > summary { padding: 4px 0; }
+
+/* 고르는 칸: 설정 창과 그래프도 같은 화살표 */
+.pm-field select, #companyTrendMode, .saved-entry select {
+  appearance: none; padding-right: 32px !important; text-overflow: ellipsis; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238b95a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 13px center !important;
+}
+#companyTrendMode { min-height: 34px; padding-left: 0 !important; padding-right: 20px !important; background-position: right 2px center !important; }
+@media (min-width: 1101px) { .board-split .board-toolbar .board-primary-filters select { padding-right: 28px !important; background-position: right 11px center !important; } }
+
+/* 상세의 큰 숫자: 1로 시작해도 왼쪽 끝이 맞게 */
+.kf-amt > b, .company-amount, .company-amount * { font-variant-numeric: proportional-nums !important; }
+.pane-h + .detail > :is(.fc-spec-box, .fc-posted-box):first-child { margin-top: 18px; }
+/* 해마다 나오는 사업·두 칸 숫자: 줄 수가 달라도 위를 맞춘다 */
+.annual-y { align-content: start; }
+.annual-y em { word-break: keep-all; }
+
+/* 업체·기관 머리 정보: 줄이 바뀌어도 줄머리에 세로줄이 남지 않게 */
+.company-meta { gap: 2px 0 !important; margin-left: -11px; clip-path: inset(0 0 0 11px); }
+.company-meta > span { padding: 0 10px !important; border-left: 1px solid var(--profile-border, var(--line)) !important; }
+/* 카드가 네 장이면 둘씩, 두 장이면 반씩 */
+@media (min-width: 900px) {
+  .ci-grid:has(> :nth-child(4):last-child), .ci-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 업체·기관 표: 넓은 화면에서는 표 안에서 따로 구르지 않고, 칸 이름만 위에 남는다 */
+@media (min-width: 1101px) {
+  :is(#cRows, #aRows) .board { max-height: none; overflow: clip; border: 0; border-radius: 22px; }
+  :is(#cRows, #aRows) table.lead thead th { position: sticky; top: calc(var(--header-h) - 3px); z-index: 2; }
+}
+:is(#cRows, #aRows) table.lead thead th { border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line); }
+:is(#cRows, #aRows) table.lead td { border-bottom: 1px solid var(--line); border-top: 0; }
+@media (max-width: 779px) { :is(#cRows, #aRows) table.lead td { border: 0; } }
+:is(#cRows, #aRows) table.lead tbody tr:last-child td { border-bottom: 0; }
+
+/* 저장한 공고가 없을 때는 찾기 도구를 숨긴다 */
+#view-saved.none :is(.saved-tools, #savedStages, #savedCsv) { display: none; }
+#view-saved .saved-heading button { border: 0; border-radius: 999px; background: var(--card); padding: 0 16px; height: 40px; }
+
+@media (max-width: 779px) {
+  :is(#cList, #aList, #cDetail, #aDetail), #view-targets, #view-renew { padding-top: 14px; }
+  #view-saved .saved-heading { padding-top: 14px !important; }
+  .board-split .col-list .rows, #list.rows { padding-inline: 0 !important; }
+  main.wrap .company-header { gap: 2px !important; }
+  .company-identity-actions { min-height: 44px; }
+  :is(.company-back, .lead-help > summary, .how > summary, .tg-out > summary) { display: inline-flex; align-items: center; min-height: 40px; }
+  .seg button, .dir-tabs a { min-height: 34px; display: inline-flex; align-items: center; }
+  .saved-rows .empty a { min-height: 40px; }
+  /* 업체·기관 카드: 숫자 굵기를 하나로 */
+  :is(#cRows, #aRows) table.lead td[data-label], :is(#cRows, #aRows) table.lead td[data-label] :is(b, strong, span, .amt-t) { font-size: 16px !important; font-weight: 700; }
+  :is(#cRows, #aRows) table.lead td[data-label] small { font-weight: 500; }
+  :is(#cRows, #aRows) table.lead tr { border-bottom: 1px solid var(--line); }
+  /* 상세의 작은 제목 */
+  .strat-sub { margin-top: 22px; color: var(--text); font-size: 16px; line-height: 1.5; }
+  .strat-sub small { display: block; margin-top: 1px; color: var(--muted); font-size: 14px; font-weight: 500; }
+}
+/* 낱말 가운데서 줄이 끊기지 않게 */
+body { word-break: keep-all; overflow-wrap: anywhere; }
+/* 연도별 금액: 바닥선은 한 줄로 잇는다 */
+#companyTrend .company-award-bars { gap: 0; }
+#companyTrend .company-award-track { border-bottom-color: var(--line); }
+#companyTrend .company-award-bar { padding: 0; }
+#companyPerformance { align-items: start; }
+#companyMetrics .company-metric { align-content: start; }
+.saved-entry select { border: 0 !important; border-radius: 999px !important; background-color: var(--field) !important; padding-left: 14px !important; }
+.board-split .board-list-head { padding-inline: 6px !important; }
+.check { align-content: start; }
+/* 금액 이름 뜻: 접혀 있을 때는 업체 수 옆에 둔다 */
+:is(#cCount, #aCount) { align-items: center; }
+#cCount details.lead-help:not([open]) { flex-basis: auto; margin-left: auto; }
+:is(#cRows, #aRows) table.lead td[data-label]::before { font-weight: 500 !important; }
+.board-split .col-list .overview > summary { background: none !important; border-radius: 10px; }
+/* 어두운 화면에서도 고른 탭이 더 밝게 떠 보이게 */
+:is(.dir-tabs, .seg) { background: light-dark(var(--line), #1b1b20); }
+.dir-tabs a[aria-current], .seg button[aria-pressed="true"] { background: light-dark(var(--card), #383842); }
+@media (max-width: 779px) { .board-split .col-list { padding-top: 2px; } }

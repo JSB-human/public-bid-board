@@ -53,8 +53,6 @@
   max-height: max(280px, calc(100svh - var(--header-h) - 228px));
   overflow: auto;
   border: 1px solid var(--company-rule);
-  scrollbar-width: thin;
-  scrollbar-color: var(--faint) transparent;
 }
 :is(#cRows, #aRows) table.lead { border-collapse: separate; border-spacing: 0; }
 :is(#cRows, #aRows) table.lead thead th {

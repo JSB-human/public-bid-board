@@ -7,7 +7,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/+esm';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const short = (n) => String(n || '').replace(/주식회사|\(주\)|㈜|유한회사|\(유\)/g, '').trim();
-const eok = (n) => (!n ? '-' : n >= 1e8 ? (n / 1e8).toFixed(n >= 1e10 ? 0 : 1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만');
+const eok = (n) => (!n ? '-' : n >= 1e8 ? (n / 1e8).toFixed(n >= 1e10 ? 0 : 1).replace('.0', '') + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만');
 const scoreOf = (c) => c.stats.wins * 3 + Math.log10(1 + c.stats.wonAmount / 1e7) * 2 + c.stats.bids * 0.5;
 const pairKey = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
 const idOf = (x) => (typeof x === 'object' ? x.id : x);
@@ -703,7 +703,7 @@ export async function openGalaxy(el, { companies, results }) {
       return top.map((x, i) => `<button class="gx-rk" data-go="${esc(x.id)}"><b>${i + 1}</b><span>${esc(nodeMap.get(x.id).name)}</span><small>${x.amt ? eok(x.amt) + ' · ' : ''}${x.n}건</small><i class="${cls}" style="width:${Math.max(3, (x.amt / max) * 100)}%"></i></button>`).join('');
     };
     q('.gx-side').innerHTML = `
-      <p class="gx-sum"><b class="org">기관 ${orgAgg.size}곳</b>이 <b class="won">업체 ${wonCo.length}곳</b>에 일을 맡겼어요.${jointN ? ` 컨소시엄은 ${jointN}쌍.` : ''}<br>선은 기관 → 수주 업체. 금액은 확인된 계약 지분액 기준입니다.</p>
+      <p class="gx-sum"><b class="org">기관 ${orgAgg.size}곳</b>이 <b class="won">업체 ${wonCo.length}곳</b>에 일을 맡겼어요.${jointN ? ` 컨소시엄은 ${jointN}쌍.` : ''}<br>선은 기관 → 수주 업체. 금액은 확인된 계약 지분액 기준이에요.</p>
       <h3>일을 많이 맡긴 기관</h3>${list([...orgAgg.values()], 'org')}
       <h3>일을 많이 받은 업체</h3>${list(wonCo, 'won')}`;
     q('.gx-side').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) focus(b.dataset.go); });

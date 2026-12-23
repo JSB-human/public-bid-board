@@ -1058,7 +1058,7 @@ export function attachAnnual(strategy, forecast) {
       trend: f.trend,
       incumbent: f.incumbent || null,
       ...(f.takeover ? { takeover: f.takeover } : {}),
-      history: (f.history || []).map((h) => ({ year: h.year, id: h.id, amount: h.amount, winner: h.winner, bizno: h.bizno, participants: h.participants, rate: h.rate })),
+      history: (f.history || []).map((h) => ({ year: h.year, ...(h.date ? { date: h.date } : {}), id: h.id, amount: h.amount, winner: h.winner, bizno: h.bizno, participants: h.participants, rate: h.rate })),
     };
   }
   return strategy;

@@ -96,7 +96,7 @@ function afterFail(org, fail, type, re, inc) {
   return list.length ? { head: r && re ? '이번이 마지막 경쟁일 수 있어요' : '유찰되면 어떻게 되나요', lines: list } : null;
 }
 const sizeAmt = (x) => x.size?.v || x.lastAmount || x.avgAmount || 0; // 다음 규모(예상)
-const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
+const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1).replace('.0', '') + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
 
 function emptyProfile() {
   return { bizno: '', name: '', region: '', size: '', industries: [], directCodes: [], minAmount: 0, maxAmount: 0, kinds: [] };
@@ -229,7 +229,7 @@ function evaluateFit(bid, now = Date.now()) {
   const add = (tone, label, text) => reasons.push({ tone, label, text });
   const end = bid._bidDeadline ?? window.parseDeadline(bid.deadline);
   const registration = bid._regDeadline ?? window.parseDeadline(bid.detail?.regDeadline);
-  if (end != null && end < now) add('bad', '입찰 마감', '입찰서 제출 기한이 지났습니다.');
+  if (end != null && end < now) add('bad', '입찰 마감', '입찰서 제출 기한이 지났어요.');
   else if (end == null) add('warn', '입찰 마감', '입찰서 제출 기한을 원문에서 확인');
   if (registration != null && registration < now) add('warn', '등록 마감', '신규 참가등록 종료 · 기존 등록 여부 확인');
   else if (registration == null) add('warn', '참가등록', '등록 기한을 원문에서 확인');
@@ -245,7 +245,7 @@ function evaluateFit(bid, now = Date.now()) {
       const definite = /불허|불가/.test(joint) && bid.regions?.length;
       add(definite ? 'bad' : 'warn', '지역', allowed + ' 제한 · 본점 ' + p.region + (definite ? ' · 공동수급 불허' : ' · 공동수급 조건 확인'));
     } else if ([bid.regions, bid.doc?.regionReq].some(regions => regions?.length && !regions.includes(p.region))) {
-      add('warn', '지역', '지역 정보가 다릅니다. 공고문에서 본점 소재지 조건 확인');
+      add('warn', '지역', '지역 정보가 달라요. 공고문에서 본점 소재지 조건 확인');
     } else add('ok', '지역', p.region + ' 소재');
   } else if (!bid.regions) add('warn', '지역', '지역 제한 정보 미수집');
   if (bid.doc?.regionDuty) add('warn', '공동수급', '지역 업체 의무 참여 범위 확인');
@@ -276,7 +276,7 @@ function evaluateFit(bid, now = Date.now()) {
   } else if (directReqs.length) {
     add('ok', '직접생산', directReqs.map(d => d.name || d.code).join(', ') + ' 일치');
   }
-  if (!bid.doc) add('warn', '첨부 문서', '자격 조건을 추출하지 못했습니다. 공고문 확인');
+  if (!bid.doc) add('warn', '첨부 문서', '자격 조건을 추출하지 못했어요. 공고문 확인');
   else if (bid.doc.skipped?.some(name => /공고|제안요청|참가자격/.test(name))) add('warn', '첨부 문서', '분석하지 못한 공고문 또는 첨부 조건 확인');
 
   const { smeOnly, noLarge, noMid } = bid.doc?.checks || {};
@@ -348,7 +348,7 @@ function seenSnapshot(bid) {
   return { ord: bid.ord || '', title: bid.title || '', deadline: bid.deadline || '', regDeadline: bid.detail?.regDeadline || '', amount: bid.amount || 0, files: (bid.detail?.files || []).length, at: new Date().toISOString() };
 }
 const mdhm = (s) => { const m = String(s || '').match(/^\d{4}-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/); return m ? `${Number(m[1])}.${Number(m[2])}${m[3] ? ' ' + m[3] : ''}` : '없음'; };
-const eokShort = (n) => (!n ? '-' : n >= 1e8 ? `${(n / 1e8).toFixed(n >= 1e10 ? 0 : 1)}억` : `${Math.round(n / 1e4).toLocaleString('ko-KR')}만`);
+const eokShort = (n) => (!n ? '-' : n >= 1e8 ? `${(n / 1e8).toFixed(n >= 1e10 ? 0 : 1).replace('.0', '')}억` : `${Math.round(n / 1e4).toLocaleString('ko-KR')}만`);
 function savedChanges(id) {
   const seen = store.saved[id]?.seen;
   const bid = window.state?.items?.find((x) => x.id === id);
@@ -385,11 +385,11 @@ function writeSaved(id, changes) {
       ...previous, ...(bid ? bidSnapshot(bid) : {}), ...changes,
     };
   } else {
-    if (previous?.memo?.trim() && !window.confirm('관심 공고에서 해제하면 작성한 메모도 삭제됩니다. 해제할까요?')) return false;
+    if (previous?.memo?.trim() && !window.confirm('관심 공고에서 해제하면 작성한 메모도 지워져요. 해제할까요?')) return false;
     delete latest[id];
   }
   if (!saveStorage(SAVED_KEY, latest)) {
-    if (!store.errors.has('saved')) window.alert('관심 공고를 저장하지 못했습니다. 브라우저 저장 공간과 권한을 확인해 주세요.');
+    if (!store.errors.has('saved')) window.alert('관심 공고를 저장하지 못했어요. 브라우저 저장 공간과 권한을 확인해 주세요.');
     store.errors.add('saved');
     return false;
   }
@@ -493,7 +493,7 @@ function exportIcs(rows, filename = 'public-bids-deadlines.ics') {
     }
   }
   if (!events.length) {
-    window.alert('선택한 공고에 확인된 입찰·참가등록 마감 시각이 없습니다.');
+    window.alert('선택한 공고에 확인된 입찰·참가등록 마감 시각이 없어요.');
     return;
   }
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//public-bid-board//KO', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\r\n');
@@ -696,12 +696,12 @@ function coFactsHtml(bizno) {
 function renderStrategySection(bid) {
   if (!store.strategy) {
     const message = store.errors.has('strategy')
-      ? '과거 입찰 자료를 불러오지 못했습니다. <button class="chip" type="button" data-retry-analysis>다시 시도</button>'
-      : '과거 입찰 자료를 불러오고 있습니다.';
+      ? '과거 입찰 자료를 불러오지 못했어요. <button class="chip" type="button" data-retry-analysis>다시 시도</button>'
+      : '과거 입찰 자료를 불러오고 있어요.';
     return `<h3 class="psec">과거 입찰 분석</h3><div class="note">${message}</div>`;
   }
   const st = store.strategy.byBid?.[bid.id];
-  if (!st) return '<h3 class="psec">과거 입찰 분석</h3><div class="note">이 공고의 분석 자료가 아직 없습니다.</div>';
+  if (!st) return '<h3 class="psec">과거 입찰 분석</h3><div class="note">이 공고의 분석 자료가 아직 없어요.</div>';
 
   const blocks = [];
   const wcHtml = winChanceHtml(bid);
@@ -717,9 +717,9 @@ function renderStrategySection(bid) {
     blocks.push(`<div class="annual">
       <div class="annual-h"><b>해마다 나오는 사업 · 올해가 ${an.cycles + 1}년째</b>${story ? `<span>${story}</span>` : ''}</div>
       <div class="annual-years">${an.history.slice(0, 4).reverse().map((h) => `<a href="#results" data-goto="${escH(h.id)}" class="annual-y">
-        <small>${escH(h.year)}</small><b>${eokF(h.amount)}</b><span>${escH(shortCo(h.winner) || '낙찰자 미확인')}</span><em>${[h.participants ? `${h.participants}곳` : '', h.rate != null ? pct2(h.rate) : ''].filter(Boolean).join(' · ')}</em>
+        <small>${escH(h.date ? h.date.slice(0, 7).replace('-', '.') : h.year)}</small><b>${eokF(h.amount)}</b><span>${escH(shortCo(h.winner) || '낙찰자 미확인')}</span><em>${[h.participants ? `${h.participants}곳 참여` : '', h.rate != null ? pct2(h.rate) : ''].filter(Boolean).join(' · ')}</em>
       </a>`).join('')}</div>
-      <div class="annual-meta">${[an.takeover?.real != null ? `수행사 교체 가능성 ${SWAP_LABEL[an.takeover.tier]}(비슷한 사업 100건 중 ${an.takeover.real}건)` : '', an.trend != null ? `규모 전년 대비 ${an.trend > 0 ? '+' : ''}${an.trend}%` : '', an.avgParticipants != null ? `평균 ${an.avgParticipants}곳 참여` : '', gap != null && Math.abs(gap) <= 30 ? `발주 예측보다 ${gap === 0 ? '딱 맞게' : `${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`} 공고` : ''].filter(Boolean).join(' · ')}</div>
+      <div class="annual-meta">${[an.takeover?.real != null ? `수행사 교체 가능성 ${SWAP_LABEL[an.takeover.tier]}(비슷한 사업 100건 중 ${an.takeover.real}건)` : '', an.trend != null ? `규모 전년 대비 ${an.trend > 0 ? '+' : an.trend < 0 ? '−' : ''}${Math.abs(an.trend)}%` : '', an.avgParticipants != null ? `평균 ${an.avgParticipants}곳 참여` : '', gap != null && Math.abs(gap) <= 30 ? `발주 예측보다 ${gap === 0 ? '딱 맞게' : `${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`} 공고` : ''].filter(Boolean).join(' · ')}</div>
     </div>`);
   }
 
@@ -729,7 +729,7 @@ function renderStrategySection(bid) {
     const byContract = inc.type === 'contract', isPrev = inc.type === 'prev' || byContract; // contract: 개찰 기록에 없어 나라장터 계약 기록에서 찾은 업체
     const [cNo, cOrd, cDiv] = String(inc.k || '').split('/');
     const meta = [
-      inc.prevDate && `${inc.prevDate} ${byContract ? '계약' : '개찰'}`,
+      inc.prevDate && `${escH(inc.prevDate.replaceAll('-', '.'))} ${byContract ? '계약' : '개찰'}`,
       inc.method, inc.amount && eokF(inc.amount),
       inc.prevParticipants && `${inc.prevParticipants}곳 참여`,
       inc.prevRate != null && `투찰률 ${pct2(inc.prevRate)}`,
@@ -791,7 +791,7 @@ function renderStrategySection(bid) {
       const who = r.lead ? `${shortCo(r.lead.name)}${r.lead.others ? ` 외 ${r.lead.others}곳` : ''}` : r.status;
       return `<a href="#results" data-goto="${escH(r.id)}">
         <span class="hs ${cls}">${escH(r.status)}</span>
-        <span class="ht"><b>${escH(r.title)}</b><small>${r.date} · ${escH(who)}${r.participants ? ` · ${r.participants}곳` : ''}${r.rate != null ? ` · ${pct2(r.rate)}` : ''}</small></span>
+        <span class="ht"><b>${escH(r.title)}</b><small>${escH(String(r.date).replaceAll('-', '.'))} · ${escH(who)}${r.participants ? ` · ${r.participants}곳 참여` : ''}${r.rate != null ? ` · ${pct2(r.rate)}` : ''}</small></span>
         <span class="ha">${eokF(r.amount)}</span>
       </a>`;
     }).join('');
@@ -831,7 +831,7 @@ function renderStrategySection(bid) {
   } else if (partners.allowed && !partners.loading && store.strategy.mates) {
     blocks.push('<div class="strat-sub">공동수급 후보</div><p class="note">지난 자료에서 근거가 뚜렷한 후보를 찾지 못했어요.</p>');
   } else if (partners.allowed && store.errors.has('companyIndex')) {
-    blocks.push('<div class="note">공동수급 후보를 불러오지 못했습니다. <button class="chip" type="button" data-retry-analysis>다시 시도</button></div>');
+    blocks.push('<div class="note">공동수급 후보를 불러오지 못했어요. <button class="chip" type="button" data-retry-analysis>다시 시도</button></div>');
   }
 
   if (!blocks.length) return '';
@@ -934,7 +934,7 @@ function openProfileModal() {
       if (e.target.closest('#pmReset')) {
         if (profileConfiguredByUser() && !window.confirm('이 브라우저에 저장한 회사 설정을 지울까요?')) return;
         try { localStorage.removeItem(PROFILE_KEY); } catch {
-          $('pmError').textContent = '회사 설정을 지우지 못했습니다. 브라우저 저장 권한을 확인해 주세요.';
+          $('pmError').textContent = '회사 설정을 지우지 못했어요. 브라우저 저장 권한을 확인해 주세요.';
           return;
         }
         store.profile = emptyProfile();
@@ -981,7 +981,7 @@ function openProfileModal() {
         <button type="button" class="v-icon" data-pm-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="pm-body">
-        <p class="pm-desc">이 브라우저에 저장한 자격을 공고와 비교합니다. 입력하지 않은 자격은 확인이 필요한 항목으로 표시합니다.</p>
+        <p class="pm-desc">이 브라우저에 저장한 자격을 공고와 비교해요. 입력하지 않은 자격은 확인이 필요한 항목으로 표시해요.</p>
         <div class="pm-field">
           <label for="pmCoSearch">우리 회사 찾기 <small>선택 사항 · 소재지와 협력 이력 반영</small></label>
           <div class="pm-picked" id="pmPicked" ${p.bizno ? '' : 'hidden'}>
@@ -1067,15 +1067,15 @@ function renderCompanySuggest(q) {
   if (!items.length) {
     box.hidden = false;
     box.innerHTML = store.errors.has('companyIndex')
-      ? '<div class="pm-sug-empty">업체 목록을 불러오지 못했습니다. <button type="button" class="chip" data-retry-analysis>다시 시도</button></div>'
-      : '<div class="pm-sug-empty">업체 목록을 불러오는 중입니다.</div>';
+      ? '<div class="pm-sug-empty">업체 목록을 불러오지 못했어요. <button type="button" class="chip" data-retry-analysis>다시 시도</button></div>'
+      : '<div class="pm-sug-empty">업체 목록을 불러오는 중이에요.</div>';
     return;
   }
   const hits = items.filter((c) => compact(c.n).includes(term) || c.b.includes(term)).slice(0, 8);
   box.hidden = false;
   box.innerHTML = hits.length
     ? hits.map((c) => `<button type="button" class="pm-sug-row" data-pick-co="${escH(c.b)}"><b>${escH(c.n)}</b><small>${escH([c.r, `수주 ${c.w}건`, c.b].filter(Boolean).join(' · '))}</small></button>`).join('')
-    : '<div class="pm-sug-empty">일치하는 조달 업체가 없어요. 아래에서 조건만 직접 골라도 됩니다.</div>';
+    : '<div class="pm-sug-empty">일치하는 조달 업체가 없어요. 아래에서 조건만 직접 골라도 돼요.</div>';
 }
 
 function pickCompanyInModal(bizno) {
@@ -1140,7 +1140,7 @@ function saveProfileFromModal() {
     kinds: checked('pmKind'),
     size: $('pmSize').value,
   };
-  if (profile.maxAmount && profile.minAmount > profile.maxAmount) return invalid('pmMax', '최대 금액이 최소 금액보다 작습니다.');
+  if (profile.maxAmount && profile.minAmount > profile.maxAmount) return invalid('pmMax', '최대 금액이 최소 금액보다 작아요.');
   if (!profileConfiguredByUser(profile)) return invalid('pmRegion', '비교할 회사 조건을 한 가지 이상 선택하세요.');
   if (!saveStorage(PROFILE_KEY, profile)) return invalid('pmSave', '저장 공간과 권한을 확인해 주세요.');
   store.profile = profile;
@@ -1163,7 +1163,7 @@ async function renderForecastView() {
           <section class="col-list" aria-labelledby="fcListTitle">
             <div class="board-page-head">
               <h1>발주 예측</h1><nav class="dir-tabs" aria-label="입찰·수의계약 전환"><a href="#forecast" aria-current="page">입찰</a><a href="#renew">수의계약</a></nav>
-              <p>과거 개찰 시기를 기준으로 다음 발주 시점을 추정합니다.</p>
+              <p>과거 개찰 시기를 기준으로 다음 발주 시점을 추정해요.</p>
             </div>
             <details class="overview board-overview" id="fcOverview">
               <summary>예측 요약</summary>
@@ -1186,7 +1186,7 @@ async function renderForecastView() {
                     <option value="90">90일 이내</option>
                   </select></label>
                   <label>수행사 교체 <select id="fcSwap">
-                    <option value="">교체 가능성 전체</option>
+                    <option value="">교체 전체</option>
                     <option value="high">교체 높은 편</option>
                     <option value="mid">교체 보통 이상</option>
                     <option value="quote">견적 경쟁</option>
@@ -1256,7 +1256,7 @@ async function renderForecastView() {
 
   const data = await fetchJson('forecast', 'data/forecast.json');
   if (!data) {
-    $('fcList').innerHTML = '<div class="empty"><b>예측 데이터를 불러오지 못했습니다.</b><button class="chip" type="button" data-retry-forecast>다시 시도</button></div>';
+    $('fcList').innerHTML = '<div class="empty"><b>예측 데이터를 불러오지 못했어요.</b><button class="chip" type="button" data-retry-forecast>다시 시도</button></div>';
     return;
   }
   const scope = data.total > data.items.length ? ` · 후보 ${window.countText(data.total)}건 중 ${window.countText(data.items.length)}건 제공` : '';
@@ -1342,7 +1342,7 @@ function drawForecast() {
 
   const W = !!window.wide?.();
   if (!rows.length) {
-    $('fcList').innerHTML = '<div class="empty"><b>조건에 맞는 예상 공고가 없습니다.</b>시기나 반복 근거 필터를 넓혀 보세요.</div>';
+    $('fcList').innerHTML = '<div class="empty"><b>조건에 맞는 예상 공고가 없어요.</b>시기나 반복 근거 필터를 넓혀 보세요.</div>';
     $('fcPane').innerHTML = '';
     $('fcPane').dataset.id = '';
     return;
@@ -1430,7 +1430,7 @@ function forecastRowHtml(x, W) {
     x.late ? '<span class="flag">올해 안 나올 수도</span>' : '',
     x.prespec ? '<span class="flag fit-ok">사전규격 공개</span>' : '',
     x.years ? `<span class="flag" title="지난번이 여러 해 계약이라 끝나는 때에 맞춰 예측했어요">지난번 ${x.years}년 계약</span>` : '',
-    x.trend != null && Math.abs(x.trend) >= 5 ? `<span class="flag">${x.trend > 0 ? '규모 +' : '규모 '}${x.trend}%</span>` : '',
+    x.trend != null && Math.abs(x.trend) >= 5 ? `<span class="flag">규모 ${x.trend > 0 ? '+' : '−'}${Math.abs(x.trend)}%</span>` : '',
     x.incumbent ? `<span class="flag inc">${escH(shortCo(x.incumbent.name))}${x.incumbent.streak >= 2 ? ` ${x.incumbent.streak}회 수주` : ''}</span>` : '',
   ].filter(Boolean).join('');
   return `<article class="item ${on ? (W ? 'sel' : 'open') : ''}">
@@ -1510,7 +1510,7 @@ function forecastDetailHtml(x) {
   const postedBox = x.posted ? `<a class="fc-posted-box" href="#?bid=${encodeURIComponent(x.posted.id)}">
       <span class="fc-posted-k">예측했던 공고가 실제로 올라왔어요${gap != null ? ` · ${gap === 0 ? '예상일 그대로' : `예상보다 ${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`}` : ''}</span>
       <b>${escH(x.posted.title)}</b>
-      <small>${[x.posted.postedAt && `${fmtMd(x.posted.postedAt)} 게시`, x.posted.deadline && `입찰 마감 ${escH(x.posted.deadline.slice(5, 16).replace('-', '.'))}`].filter(Boolean).join(' · ')}</small>
+      <small>${[x.posted.postedAt && `${fmtMd(x.posted.postedAt)} 게시`, x.posted.deadline && `입찰 마감 ${escH(mdhm(x.posted.deadline))}`].filter(Boolean).join(' · ')}</small>
       <span class="fc-posted-go">공고 보러 가기 →</span>
     </a>` : '';
   const incBox = x.incumbent ? `<div class="strat-alert warn">
@@ -1519,7 +1519,7 @@ function forecastDetailHtml(x) {
     </div>` : '';
   const histRows = (x.history || []).map((h) => `<a href="#results" data-goto="${escH(h.id)}">
       <span class="hs ok">${escH(h.year)}</span>
-      <span class="ht"><b>${escH(h.date)} 기준</b>${h.title ? `<small class="h-was">그때 이름: ${escH(h.title)}</small>` : ''}<small>${h.years ? `${h.years}년 계약 · ` : ''}${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
+      <span class="ht"><b>${escH(String(h.date).replaceAll('-', '.'))} 기준</b>${h.title ? `<small class="h-was">그때 이름: ${escH(h.title)}</small>` : ''}<small>${h.years ? `${h.years}년 계약 · ` : ''}${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
       <span class="ha">${eokF(h.amount)}</span>
     </a>`).join('');
   return `<div class="detail">
@@ -1541,7 +1541,7 @@ function forecastDetailHtml(x) {
     ${takeoverHtml(x.takeover)}
     <h3 class="psec">과거 발주 이력</h3>
     <div class="orghist">${histRows}</div>
-    <div class="note">과거 개찰 시기 기준 · 금액은 계약액, 미확인 시 낙찰액 또는 추정가격입니다.</div>
+    <div class="note">과거 개찰 시기 기준 · 금액은 계약액, 미확인 시 낙찰액 또는 추정가격이에요.</div>
   </div>`;
 }
 
@@ -1830,7 +1830,7 @@ async function openTargetBrief(el) {
   if (!x || box.firstChild) return;
   if (!store.brief) box.innerHTML = '<div class="v-spin"></div>';
   await Promise.all([fetchJson('brief', 'data/target-brief.json'), x.specNo ? fetchJson('specDocs', 'data/spec-docs.json') : null]);
-  if (!store.brief && !x.id) box.innerHTML = '<p>참가 전략 자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
+  if (!store.brief && !x.id) box.innerHTML = '<p>참가 전략 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
   else box.innerHTML = targetBriefHtml(x);
 }
 
@@ -1860,7 +1860,7 @@ async function renderTargetsView() {
   if (!ready || !store.shapes || !store.strategy || !store.companyIndex || !store.forecast) root.innerHTML = head(escH(p.name)) + '<div class="empty"><div class="v-spin"></div></div>';
   const [shapes, strategy, index] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json'), fetchJson('specDocs', 'data/spec-docs.json')]);
   if (p !== store.profile) return; // 받는 사이 회사를 바꿨으면 새로 그리는 쪽에 맡긴다
-  if (!shapes?.model || !strategy || !index) { root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천 자료를 불러오지 못했습니다.</b>잠시 뒤 다시 열어 주세요.</div>'; return; }
+  if (!shapes?.model || !strategy || !index) { root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천 자료를 불러오지 못했어요.</b>잠시 뒤 다시 열어 주세요.</div>'; return; }
   const shape = shapes.items[p.bizno];
   if (!shape) {
     root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천하기엔 최근 입찰 기록이 적어요.</b>최근 1년 안에 입찰했고 모은 기록이 5건 이상인 회사만 골라 드려요. <a href="#">진행 중 공고 보기</a></div>';

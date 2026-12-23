@@ -45,7 +45,7 @@ export function contractUrl(key) {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const num = (n) => n.toLocaleString('ko-KR');
-const money = (a) => (!a ? '금액 없음' : a >= 1e8 ? `${(a / 1e8).toFixed(1).replace(/\.0$/, '')}억` : `${num(Math.round(a / 1e4))}만`);
+const money = (a) => (!a ? '금액 없음' : a >= 1e8 ? `${(a / 1e8).toFixed(a >= 1e10 ? 0 : 1).replace('.0', '')}억` : `${num(Math.round(a / 1e4))}만`);
 const co = (s) => String(s || '').replace(/주식회사|유한회사|\(주\)|㈜|\(유\)/g, '').trim() || s;
 const mon = (ym) => `${Number(ym.slice(5, 7))}월`;
 const third = (d) => (Number(d.slice(8)) <= 10 ? '초' : Number(d.slice(8)) <= 20 ? '중순' : '말');
