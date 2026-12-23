@@ -49,12 +49,13 @@ function bigramsOf(s) {
 
 // 예상 사업명: 원래 제목 앞의 연도·연도 범위("2026년", "2026년~2027년도", "26~27년", "2026-2027년")를 떼고
 // 예상 사업연도를 붙인다. 떼고 난 제목에 여전히 연도 표기(예: "(2026~2027)")가 있으면 연도를 붙이지 않는다.
-const YEAR_PART = String.raw`(?:20)?\d{2}(?:\s*년(?:도)?)?`;
+const YEAR_PART = String.raw`['’‘\x60]?(?:20)?\d{2}(?:\s*년(?:도)?)?`;
 const YEAR_END = String.raw`(?:${YEAR_PART}|\d\s*년(?:도)?)`; // '2026~7년'처럼 끝 연도를 한 자리로 쓰기도 한다
 const LEADING_YEARS = new RegExp(String.raw`^\s*(?:${YEAR_PART}\s*[-~∼]\s*${YEAR_END}|20\d{2}(?:\s*년(?:도)?)?)\s*`);
 export function predictTitle(base, year) {
   const raw = String(base || '').trim();
-  let clean = raw;
+  // 괄호 속 지난 계약 기간 '(2025~2026)', '(25-26년)'은 다음 사업에 맞지 않아 뗀다
+  let clean = raw.replace(new RegExp(String.raw`\(\s*${YEAR_PART}\s*[-~∼]\s*${YEAR_PART}\s*\)`, 'g'), ' ').replace(/\s+/g, ' ').trim();
   for (let i = 0; i < 2; i++) clean = clean.replace(LEADING_YEARS, '').trim();
   if (!clean) return raw;
   if (/(?:^|[^\d])(?:20\d{2}|\d{2}\s*[-~∼]\s*\d{2}\s*년)/.test(clean)) return clean;
@@ -586,6 +587,25 @@ export function annualGroups(results) {
   }
   return linkRenamed([...groups.values()]);
 }
+// 몇 해짜리 계약인가. 두 해 계약은 이듬해에 다시 나온 것이 3%뿐이고 두 해 뒤가 56%다(한 해 계약은 45%·4%, 2026-12-23).
+export function titleYears(title) {
+  const t = String(title || '');
+  if (/\d\s*년\s*차|\d\s*차\s*년/.test(t)) return 1; // '5개년 사업(3년차)'는 해마다 새로 낸다
+  const m = t.match(/(?:20)?(2\d)\s*(?:년(?:도)?)?\s*[-~∼～]\s*['’`‘]?(?:20)?(2\d|\d)\s*(?:년|\)|\s|$)/);
+  if (m) {
+    const n = (m[2].length === 1 ? 20 + Number(m[2]) : Number(m[2])) - Number(m[1]) + 1;
+    if (n >= 2 && n <= 5) return n;
+  }
+  return Number(t.match(/([2-5])\s*(?:개년|년\s*(?:간|장기|계속))/)?.[1] || 1);
+}
+// 제목에 없으면 계약의 올해분과 총액으로 안다. 올해분이 총액의 절반쯤이면 두 해 계약과 똑같이 움직였다(이듬해 7%, 두 해 뒤 54%).
+export function contractYears(rows) {
+  const last = rows.at(-1).r, byTitle = titleYears(last.title);
+  if (byTitle > 1) return byTitle;
+  const c = rows.map((x) => x.r.contract).filter((x) => x?.amount > 0 && x.thisYear > 0).at(-1);
+  const part = c ? c.thisYear / c.amount : 1;
+  return part < 0.6 ? Math.min(5, Math.max(2, Math.round(1 / part))) : 1;
+}
 // 이름을 조금 바꿔 이어 가는 사업 잇기('유지보수'→'유지관리', '유도선'→'유·도선').
 // 이름이 똑같은 사업은 수행사가 76% 이어지고 다른 사업끼리는 3%다. 이어지는 비율로 되짚어, 열에 여덟아홉은 같은 사업인 조건만 쓴다(2026-12-23, 1,400쌍).
 export function sameProject(sim, amountA, amountB, core = 0) {
@@ -596,13 +616,16 @@ export function sameProject(sim, amountA, amountB, core = 0) {
 function linkRenamed(groups) {
   const byOrg = new Map();
   for (const g of groups) (byOrg.get(g.org) || byOrg.set(g.org, []).get(g.org)).push(g);
-  const amountOf = (c) => c.rows.map((x) => x.r.amount).filter((v) => v > 0).at(-1);
+  const info = new Map(); // 회차마다 몇 해짜리인지와 한 해 치 금액
+  const of = (c) => { let v = info.get(c); if (!v) { const years = contractYears(c.rows); info.set(c, v = { years, amount: (c.rows.map((x) => x.r.amount).filter((x) => x > 0).at(-1) || 0) / years }); } return v; };
   const pairs = [];
   for (const list of byOrg.values()) for (const a of list) for (const b of list) {
     const from = a.cycles.at(-1), to = b.cycles[0], d = (to.firstMs - from.firstMs) / DAY;
-    if (a === b || d < 240 || d > 490) continue; // 다음 해 회차로 볼 만한 간격
+    if (a === b || d < 240 || d > 1950) continue;
+    const wait = of(from).years * 365;
+    if (d < wait - 125 || d > wait + 125) continue; // 계약이 끝난 다음 회차로 볼 만한 간격
     const names = [from.rows.at(-1).r.title, to.rows[0].r.title], sim = titleSim(...names), core = coreSim(...names);
-    if (sameProject(sim, amountOf(from), amountOf(to), core)) pairs.push({ a, b, sim: Math.max(sim, core * 0.95) });
+    if (sameProject(sim, of(from).amount, of(to).amount, core)) pairs.push({ a, b, sim: Math.max(sim, core * 0.95) });
   }
   // 가장 비슷한 것끼리 하나씩만 잇는다
   pairs.sort((x, y) => y.sim - x.sim);
@@ -684,7 +707,8 @@ const COME_DAYS = 60;
 const COME_MIN = 20; // 열에 둘도 안 나오면 '나올 사업'으로 권하지 않는다
 // 예상일 전이면 나올 시기도 나눈다. 연말에 나오는 사업이 훨씬 잘 이어져서, 섞어 세면 다른 때 사업의 확률이 부풀려진다
 // (2026-12-23 시험: 예상 51%·실제 43% → 46%·43%, 열 달 모두 오차가 줄었다).
-const comeSeason = (m) => (m >= 11 ? '-연말' : m <= 4 ? '-연초' : '-중간');
+// 10월에 보면 83%인 연말 사업도 12월 중순까지 안 나왔으면 44%라, 12월과 1월은 따로 센다(오차 0.239 → 0.217).
+const comeSeason = (m) => (m === 12 ? '-12월' : m >= 10 ? '-가을' : m === 1 ? '-1월' : m <= 4 ? '-봄' : '-여름');
 const comeStage = (d, m) => (d >= 0 ? (d >= 60 ? 'far' : d >= 30 ? 'd60' : 'd30') + comeSeason(m) : overStage(d));
 const overStage = (d) => (d >= -7 ? 'over7' : d >= -14 ? 'over14' : d >= -30 ? 'over30' : 'over45');
 const openMsOf = (r) => Date.parse(String(r.openedAt || r.deadline || '').replace(' ', 'T') + '+09:00');
@@ -778,8 +802,9 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     const a = acc[bucket] || acc.all || { p50: 14, p80: 30, hit14: 50, hit30: 80, n: 0 };
     const lead = leads[awardHead(latestSample.award)] ?? leads['전체'];
 
-    // 가장 최근 사이클 이후 최소 240일 뒤의 가장 가까운 targetDoy 날짜를 예측일로 잡는다.
-    const minNextMs = latestCycle.firstMs + 240 * DAY;
+    // 가장 최근 회차의 계약이 끝날 무렵(한 해 계약이면 240일 뒤부터)의 가장 가까운 targetDoy 날짜를 예측일로 잡는다.
+    const years = contractYears(latestCycle.rows);
+    const minNextMs = latestCycle.firstMs + (years * 365 - 125) * DAY;
     const minYear = new Date(minNextMs + 9 * 3600000).getUTCFullYear();
     let openMs = Date.UTC(minYear, 0, 1) + targetDoy * DAY;
     if (openMs < minNextMs - 30 * DAY) openMs = Date.UTC(minYear + 1, 0, 1) + targetDoy * DAY;
@@ -817,6 +842,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
         id: wonRow.r.id,
         ...(coreText(wonRow.r.title) !== coreText(latestSample.title) ? { title: wonRow.r.title } : {}), // 이름이 달랐던 해
         date: firstDate,
+        ...((n) => (n > 1 ? { years: n } : {}))(contractYears(c.rows)), // 여러 해 계약
         amount: wonRow.r.contract?.amount || wonRow.r.winner?.amount || wonRow.r.amount || null,
         winner: lead?.name || '',
         bizno: lead?.bizno || '',
@@ -882,7 +908,8 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
       cycles: cycles.length,
       avgAmount: amounts.length ? Math.round(amounts.reduce((s, v) => s + v, 0) / amounts.length) : null,
       lastAmount: history[0]?.amount || null,
-      trend: history[0]?.amount && history[1]?.amount ? Math.round(((history[0].amount - history[1].amount) / history[1].amount) * 100) : null,
+      ...(years > 1 ? { years } : {}),
+      trend: ((a, b) => (a && b ? Math.round((a / b - 1) * 100) : null))(...[history[0], history[1]].map((h) => (h?.amount ? h.amount / (h.years || 1) : null))), // 한 해 치끼리 견준다
       avgParticipants: parts.length ? round1(parts.reduce((s, v) => s + v, 0) / parts.length) : null,
       avgRate: rates.length ? round2(rates.reduce((s, v) => s + v, 0) / rates.length) : null,
       region,

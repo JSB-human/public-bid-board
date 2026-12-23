@@ -1403,6 +1403,7 @@ function forecastRowHtml(x, W) {
     x.takeover?.tier === 'high' ? '<span class="flag" title="조건이 비슷한 과거 사업에서 수행사가 바뀐 비율">교체 가능성 높은 편</span>' : '',
     x.late ? '<span class="flag">올해 안 나올 수도</span>' : '',
     x.prespec ? '<span class="flag fit-ok">사전규격 공개</span>' : '',
+    x.years ? `<span class="flag" title="지난번이 여러 해 계약이라 끝나는 때에 맞춰 예측했어요">지난번 ${x.years}년 계약</span>` : '',
     x.trend != null && Math.abs(x.trend) >= 5 ? `<span class="flag">${x.trend > 0 ? '규모 +' : '규모 '}${x.trend}%</span>` : '',
     x.incumbent ? `<span class="flag inc">${escH(shortCo(x.incumbent.name))}${x.incumbent.streak >= 2 ? ` ${x.incumbent.streak}회 수주` : ''}</span>` : '',
   ].filter(Boolean).join('');
@@ -1491,7 +1492,7 @@ function forecastDetailHtml(x) {
     </div>` : '';
   const histRows = (x.history || []).map((h) => `<a href="#results" data-goto="${escH(h.id)}">
       <span class="hs ok">${escH(h.year)}</span>
-      <span class="ht"><b>${escH(h.date)} 기준</b>${h.title ? `<small class="h-was">그때 이름: ${escH(h.title)}</small>` : ''}<small>${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
+      <span class="ht"><b>${escH(h.date)} 기준</b>${h.title ? `<small class="h-was">그때 이름: ${escH(h.title)}</small>` : ''}<small>${h.years ? `${h.years}년 계약 · ` : ''}${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
       <span class="ha">${eokF(h.amount)}</span>
     </a>`).join('');
   return `<div class="detail">

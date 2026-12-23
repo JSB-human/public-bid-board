@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -108,7 +108,7 @@ assert.equal(predictTitle('26~27년 통계누리 위탁운영', 2027), '2027년 
 assert.equal(predictTitle('2026년~2027년도 산림재해 유지관리', 2027), '2027년 산림재해 유지관리');
 assert.equal(predictTitle('2026년 도시계획정보시스템 유지관리', 2027), '2027년 도시계획정보시스템 유지관리');
 assert.equal(predictTitle('2026~7년 경찰청 IP 교환기 유지관리', 2027), '2027년 경찰청 IP 교환기 유지관리');
-assert.equal(predictTitle('ITS 유지관리 용역(2026~2027년)', 2027), 'ITS 유지관리 용역(2026~2027년)');
+assert.equal(predictTitle('ITS 유지관리 용역(2026~2027년)', 2027), '2027년 ITS 유지관리 용역');
 
 // 5. 경량 업체 색인
 const idx = buildCompanyIndex(companies);
@@ -132,7 +132,7 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(table.far, undefined); // 50건이 안 되면 말하지 않는다
   assert.equal(comeOf(table, -20, 1), 5);
   assert.equal(comeOf(table, 90, 2, 3), null);
-  const season = comeTable([...s(60, true, true).map((x) => ({ ...x, stage: 'far-연말' })), ...s(60, false, true).map((x) => ({ ...x, stage: 'far-중간' }))]);
+  const season = comeTable([...s(60, true, true).map((x) => ({ ...x, stage: 'far-12월' })), ...s(60, false, true).map((x) => ({ ...x, stage: 'far-여름' }))]);
   assert.ok(comeOf(season, 90, 2, 12) > 90 && comeOf(season, 90, 2, 7) < 10); // 나올 시기를 따로 센다
   // 규격: 오래 공고가 없을수록 확률이 낮아진다
   const spec = (d, hit) => ({ title: '시스템 구축', openedAt: new Date(T - d * D + 9 * 36e5).toISOString().slice(0, 16).replace('T', ' '), bidNos: hit ? ['B'] : [] });
@@ -175,6 +175,25 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(sameProject(0.7, 1e8, 3e8), false);
   assert.equal(sameProject(0.7, 1e8, 1.5e8), true);
   assert.equal(sameProject(0.6, 1e8, null), false);
+}
+
+// 몇 해짜리 계약인가
+{
+  for (const [t, n] of [['2026~2027년 정보시스템 통합유지관리', 2], ['(긴급)2026-2027년 전산 유지관리', 2], ['정보시스템 유지관리(`27~`29년) 사업', 3], ['2026~7년 시스템 운영', 2], ['유지보수용역(2년 장기계속계약)', 2],
+    ['2026년-2027년(장기계속사업) 시스템 운영', 2], ['DB구축 5개년 사업(3년차)', 1], ['2027년 시스템 유지관리', 1], ['시스템 구축 2차', 1]]) assert.equal(titleYears(t), n, t);
+  const c = (amount, thisYear) => [{ r: { title: '시스템 유지관리', contract: { amount, thisYear } } }];
+  assert.equal(contractYears(c(2e8, 1e8)), 2);
+  assert.equal(contractYears(c(3e8, 1e8)), 3);
+  assert.equal(contractYears(c(1e8, 0.9e8)), 1);
+  assert.equal(contractYears(c(1e8, 0)), 1); // 올해분을 모르면 한 해로 본다
+  // 두 해 계약은 이듬해가 아니라 끝나는 해에 예측한다
+  const row = (id, title, openedAt, amount) => ({ id, org: '나시', title, openedAt, amount, status: '개찰완료', winner: { bizno: '1111111111', name: '가' } });
+  const list = [row('m1', '2024년 행정정보시스템 유지관리', '2023-12-15 11:00:00', 1e8), row('m2', '2025~2026년 행정정보시스템 유지관리', '2024-12-15 11:00:00', 2.2e8)];
+  assert.equal(buildForecast([], list, Date.parse('2025-11-20T09:00:00+09:00')).items.length, 0);
+  const f = buildForecast([], list, Date.parse('2026-11-20T09:00:00+09:00')).items[0];
+  assert.equal(f.expectedDate.slice(0, 7), '2026-12');
+  assert.equal(f.years, 2);
+  assert.equal(f.trend, 10); // 한 해 치로 1억 → 1.1억
 }
 
 console.log('전략·예측 시험 통과');
