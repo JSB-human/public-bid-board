@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T06:34:57.918Z",
+ "updatedAt": "2026-12-23T06:45:51.414Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -325535,6 +325535,660 @@
    ]
   },
   {
+   "bizno": "1248172075",
+   "name": "이에스이 주식회사",
+   "ceo": "박경식",
+   "stats": {
+    "bids": 25,
+    "wins": 15,
+    "wonAmount": 3879433500,
+    "contractCount": 4,
+    "firstBidAmount": 4058819530,
+    "firstBidCount": 10,
+    "unpricedCount": 1,
+    "partners": 8,
+    "lastAt": "2026-12-18 12:00:00"
+   },
+   "basic": {
+    "opened": "2000-04-24",
+    "region": "경기도 성남시 분당구",
+    "address": "경기도 성남시 분당구 판교로228번길 15, 3동 501호 (삼평동, 판교세븐벤처밸리1단지)",
+    "employees": 98,
+    "homepage": "www.eseict.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    },
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "학술.연구용역",
+     "code": "1169",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보통신)",
+     "code": "3572",
+     "main": false
+    },
+    {
+     "name": "해외건설업(정보통신공사업)",
+     "code": "4921",
+     "main": false
+    },
+    {
+     "name": "의료기기판매업",
+     "code": "5312",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 86
+    },
+    {
+     "ym": "202511",
+     "cnt": 85
+    },
+    {
+     "ym": "202512",
+     "cnt": 88
+    },
+    {
+     "ym": "202601",
+     "cnt": 89
+    },
+    {
+     "ym": "202602",
+     "cnt": 88
+    },
+    {
+     "ym": "202603",
+     "cnt": 91
+    },
+    {
+     "ym": "202604",
+     "cnt": 90
+    },
+    {
+     "ym": "202605",
+     "cnt": 87
+    },
+    {
+     "ym": "202606",
+     "cnt": 83
+    },
+    {
+     "ym": "202607",
+     "cnt": 81
+    },
+    {
+     "ym": "202608",
+     "cnt": 80
+    },
+    {
+     "ym": "202609",
+     "cnt": 79
+    },
+    {
+     "ym": "202610",
+     "cnt": 80
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01909570",
+     "title": "2027년 스마트시티 통합플랫폼 유지관리 용역",
+     "org": "경기도 성남시",
+     "amount": 127272727,
+     "openedAt": "2026-12-18 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 137800000,
+     "rate": 99.927,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01842320",
+     "title": "2027년 경기도 통합방재시스템 유지관리 용역",
+     "org": "경기도",
+     "amount": 585860909,
+     "openedAt": "2026-12-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01817330",
+     "title": "2027년 스마트도시 시스템 통합유지관리 용역",
+     "org": "경기도 의정부시",
+     "amount": 628927273,
+     "openedAt": "2026-11-27 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 554840000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01731917",
+     "title": "재난안전 드론데이터 상황실 연계사업",
+     "org": "경기도",
+     "amount": 109400909,
+     "openedAt": "2026-10-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 101200000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01741600",
+     "title": "국도1호선 장성 호남제2터널 통합관리망 구축사업",
+     "org": "국토교통부 익산지방국토관리청 광주국토관리사무소",
+     "amount": 703000000,
+     "openedAt": "2026-10-02 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 769433500,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 769433500
+    },
+    {
+     "id": "R26BK01650135",
+     "title": "재난 예·경보 통합관리 및 데이터 품질관리체계 구축",
+     "org": "한국지역정보개발원",
+     "amount": 1855492727,
+     "openedAt": "2026-08-27 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 2010426370,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01656824",
+     "title": "2026년 남해군 재해위험지구 조기경보시스템 유지보수 용역",
+     "org": "경상남도 남해군",
+     "amount": 166181818,
+     "openedAt": "2026-08-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 179144000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 49,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01641638",
+     "title": "영천시 AI 기반 집중호우·태풍 대응서비스 구축 및 실증 사업",
+     "org": "한국지능정보사회진흥원",
+     "amount": 545058785,
+     "openedAt": "2026-08-05 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 596566840,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01567818",
+     "title": "AI기반 실종자 예측 시스템 구축",
+     "org": "한국지능정보사회진흥원",
+     "amount": 1322463451,
+     "openedAt": "2026-06-24 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 30,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01340009",
+     "title": "‘25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
+     "org": "제주특별자치도",
+     "amount": 1727272727,
+     "openedAt": "2026-03-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 1894300000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01349332",
+     "title": "2026년 남해군 재해위험지구 조기경보시스템 유지보수 용역",
+     "org": "경상남도 남해군",
+     "amount": 166181818,
+     "openedAt": "2026-02-24 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 180000000,
+     "rate": 99.967,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01243628",
+     "title": "2026년 경기도 통합방재시스템 유지관리 용역",
+     "org": "경기도",
+     "amount": 580653636,
+     "openedAt": "2025-12-24 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 625940000,
+     "rate": 99.497,
+     "won": true,
+     "role": "주계약업체",
+     "share": 78,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01197666",
+     "title": "2026년도 재난 예·경보시스템 유지관리 용역",
+     "org": "경기도 수원시",
+     "amount": 218652727,
+     "openedAt": "2025-12-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 235700000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01096203",
+     "title": "「강원형 스마트 경로당 구축사업」건강관리 프로그램 플랫폼 구축 및 운영 용역",
+     "org": "재단법인강원테크노파크",
+     "amount": 878181818,
+     "openedAt": "2025-11-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 859740000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01111197",
+     "title": "평택시 탄소중립 통합 플랫폼 구축사업",
+     "org": "대지정공(주)",
+     "amount": 2740000000,
+     "openedAt": "2025-11-03 10:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 2953000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 2953000000
+    },
+    {
+     "id": "R25BK01056177",
+     "title": "동구 스마트빌리지 시스템 구축 용역",
+     "org": "인천광역시 동구",
+     "amount": 806820000,
+     "openedAt": "2025-09-24 18:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 816500000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01022898",
+     "title": "철도운영 현황 및 상황 진단 플랫폼 시작품 제작",
+     "org": "한국철도기술연구원",
+     "amount": 70909091,
+     "openedAt": "2025-09-02 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 77000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 77000000
+    },
+    {
+     "id": "R25BK00888086",
+     "title": "2025년 남해군 조기경보시스템 유지관리 용역(긴급)",
+     "org": "경상남도 남해군",
+     "amount": 116909091,
+     "openedAt": "2025-06-10 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 126028000,
+     "rate": 99.548,
+     "won": true,
+     "role": "주계약업체",
+     "share": 51,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00801226",
+     "title": "국토지리정보원 홈페이지 기능 개선",
+     "org": "국토교통부 국토지리정보원",
+     "amount": 90909091,
+     "openedAt": "2025-05-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 95000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00757667",
+     "title": "AI융합 재난현장영상 통합 플랫폼 구축",
+     "org": "한국지역정보개발원",
+     "amount": 422941818,
+     "openedAt": "2025-04-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 464770000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 59,
+     "contractAmount": null
+    },
+    {
+     "id": "20241240652",
+     "title": "2025년 스마트도시정책 서비스 유지관리 용역",
+     "org": "경기도 화성시",
+     "amount": 74550909,
+     "openedAt": "2024-12-30 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 80000000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 80000000
+    },
+    {
+     "id": "20241108345",
+     "title": "부여군 스마트도시 솔루션 확산사업(장기계속)",
+     "org": "충청남도 부여군",
+     "amount": 1781818182,
+     "openedAt": "2024-12-05 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1859000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240927073",
+     "title": "경상남도 스마트시티 데이터허브 구축 용역",
+     "org": "경상남도",
+     "amount": 833636364,
+     "openedAt": "2024-10-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 733600000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240813872",
+     "title": "스마트시티 통합플랫폼 고도화(기능개선) 사업",
+     "org": "경기도 성남시",
+     "amount": 153514545,
+     "openedAt": "2024-08-20 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 165488680,
+     "rate": 99.512,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240128973",
+     "title": "2024년 남해군 재해위험지구 조기경보시스템 유지보수 용역",
+     "org": "경상남도 남해군",
+     "amount": 155090909,
+     "openedAt": "2024-02-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 163748850,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "6138138112",
+     "name": "주식회사 굿링크",
+     "count": 3,
+     "share": 30
+    },
+    {
+     "bizno": "6178185223",
+     "name": "주식회사 이도",
+     "count": 2,
+     "share": 21
+    },
+    {
+     "bizno": "1298638418",
+     "name": "한국정보기술 주식회사",
+     "count": 1,
+     "share": 30
+    },
+    {
+     "bizno": "6138157730",
+     "name": "주식회사 송우인포텍",
+     "count": 1,
+     "share": 40
+    },
+    {
+     "bizno": "2208732956",
+     "name": "(주)화진티엔아이",
+     "count": 1,
+     "share": 22
+    },
+    {
+     "bizno": "4368801356",
+     "name": "주식회사 넥스트케이",
+     "count": 1,
+     "share": 11
+    },
+    {
+     "bizno": "1148164393",
+     "name": "대영유비텍 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "5308800718",
+     "name": "주식회사 솔루파인",
+     "count": 1
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1138618789",
+     "name": "이노뎁(주)",
+     "count": 2
+    },
+    {
+     "bizno": "2648137380",
+     "name": "디토닉 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "1138629442",
+     "name": "주식회사 이든티앤에스",
+     "count": 2
+    },
+    {
+     "bizno": "2158169556",
+     "name": "네이버시스템 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "1358640239",
+     "name": "주식회사 다온시스",
+     "count": 1
+    },
+    {
+     "bizno": "6118700363",
+     "name": "주식회사 서경산업",
+     "count": 1
+    },
+    {
+     "bizno": "1218140540",
+     "name": "영현정보통신(주)",
+     "count": 1
+    },
+    {
+     "bizno": "3448100364",
+     "name": "주식회사 그렉터",
+     "count": 1
+    },
+    {
+     "bizno": "2678102202",
+     "name": "(주)제이쓰리씨",
+     "count": 1
+    },
+    {
+     "bizno": "1068633730",
+     "name": "주식회사 텔넷웨어",
+     "count": 1
+    },
+    {
+     "bizno": "8598101754",
+     "name": "주식회사 미래월드",
+     "count": 1
+    },
+    {
+     "bizno": "7258102256",
+     "name": "다진건설 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "2128196243",
+     "name": "신광씨앤티 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "2128178492",
+     "name": "주식회사 제이에치코리아",
+     "count": 1
+    },
+    {
+     "bizno": "2288105280",
+     "name": "주식회사 유큐브",
+     "count": 1
+    },
+    {
+     "bizno": "5048125346",
+     "name": "(주)위니텍",
+     "count": 1
+    },
+    {
+     "bizno": "8738800217",
+     "name": "주식회사 무한정보기술",
+     "count": 1
+    },
+    {
+     "bizno": "2148121976",
+     "name": "(주)위세아이텍",
+     "count": 1
+    },
+    {
+     "bizno": "4888703533",
+     "name": "주식회사 서호이노텍",
+     "count": 1
+    },
+    {
+     "bizno": "1438133020",
+     "name": "주식회사 파란샘",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "2928100573",
    "name": "주식회사 코코아플러스",
    "ceo": "최용석",
@@ -335758,645 +336412,6 @@
     {
      "bizno": "6078151293",
      "name": "앤시정보기술주식회사",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "1248172075",
-   "name": "이에스이 주식회사",
-   "ceo": "박경식",
-   "stats": {
-    "bids": 24,
-    "wins": 15,
-    "wonAmount": 3879433500,
-    "contractCount": 4,
-    "firstBidAmount": 4058819530,
-    "firstBidCount": 10,
-    "unpricedCount": 1,
-    "partners": 8,
-    "lastAt": "2026-12-18 12:00:00"
-   },
-   "basic": {
-    "opened": "2000-04-24",
-    "region": "경기도 성남시 분당구",
-    "address": "경기도 성남시 분당구 판교로228번길 15, 3동 501호 (삼평동, 판교세븐벤처밸리1단지)",
-    "employees": 98,
-    "homepage": "www.eseict.com",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": true
-    },
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "학술.연구용역",
-     "code": "1169",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(정보통신)",
-     "code": "3572",
-     "main": false
-    },
-    {
-     "name": "해외건설업(정보통신공사업)",
-     "code": "4921",
-     "main": false
-    },
-    {
-     "name": "의료기기판매업",
-     "code": "5312",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 86
-    },
-    {
-     "ym": "202511",
-     "cnt": 85
-    },
-    {
-     "ym": "202512",
-     "cnt": 88
-    },
-    {
-     "ym": "202601",
-     "cnt": 89
-    },
-    {
-     "ym": "202602",
-     "cnt": 88
-    },
-    {
-     "ym": "202603",
-     "cnt": 91
-    },
-    {
-     "ym": "202604",
-     "cnt": 90
-    },
-    {
-     "ym": "202605",
-     "cnt": 87
-    },
-    {
-     "ym": "202606",
-     "cnt": 83
-    },
-    {
-     "ym": "202607",
-     "cnt": 81
-    },
-    {
-     "ym": "202608",
-     "cnt": 80
-    },
-    {
-     "ym": "202609",
-     "cnt": 79
-    },
-    {
-     "ym": "202610",
-     "cnt": 80
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01909570",
-     "title": "2027년 스마트시티 통합플랫폼 유지관리 용역",
-     "org": "경기도 성남시",
-     "amount": 127272727,
-     "openedAt": "2026-12-18 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 137800000,
-     "rate": 99.927,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01817330",
-     "title": "2027년 스마트도시 시스템 통합유지관리 용역",
-     "org": "경기도 의정부시",
-     "amount": 628927273,
-     "openedAt": "2026-11-27 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 554840000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01731917",
-     "title": "재난안전 드론데이터 상황실 연계사업",
-     "org": "경기도",
-     "amount": 109400909,
-     "openedAt": "2026-10-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 101200000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01741600",
-     "title": "국도1호선 장성 호남제2터널 통합관리망 구축사업",
-     "org": "국토교통부 익산지방국토관리청 광주국토관리사무소",
-     "amount": 703000000,
-     "openedAt": "2026-10-02 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 769433500,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 769433500
-    },
-    {
-     "id": "R26BK01650135",
-     "title": "재난 예·경보 통합관리 및 데이터 품질관리체계 구축",
-     "org": "한국지역정보개발원",
-     "amount": 1855492727,
-     "openedAt": "2026-08-27 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 2010426370,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01656824",
-     "title": "2026년 남해군 재해위험지구 조기경보시스템 유지보수 용역",
-     "org": "경상남도 남해군",
-     "amount": 166181818,
-     "openedAt": "2026-08-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 179144000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 49,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01641638",
-     "title": "영천시 AI 기반 집중호우·태풍 대응서비스 구축 및 실증 사업",
-     "org": "한국지능정보사회진흥원",
-     "amount": 545058785,
-     "openedAt": "2026-08-05 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 596566840,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01567818",
-     "title": "AI기반 실종자 예측 시스템 구축",
-     "org": "한국지능정보사회진흥원",
-     "amount": 1322463451,
-     "openedAt": "2026-06-24 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 30,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01340009",
-     "title": "‘25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
-     "org": "제주특별자치도",
-     "amount": 1727272727,
-     "openedAt": "2026-03-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 1894300000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01349332",
-     "title": "2026년 남해군 재해위험지구 조기경보시스템 유지보수 용역",
-     "org": "경상남도 남해군",
-     "amount": 166181818,
-     "openedAt": "2026-02-24 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 180000000,
-     "rate": 99.967,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01243628",
-     "title": "2026년 경기도 통합방재시스템 유지관리 용역",
-     "org": "경기도",
-     "amount": 580653636,
-     "openedAt": "2025-12-24 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 625940000,
-     "rate": 99.497,
-     "won": true,
-     "role": "주계약업체",
-     "share": 78,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01197666",
-     "title": "2026년도 재난 예·경보시스템 유지관리 용역",
-     "org": "경기도 수원시",
-     "amount": 218652727,
-     "openedAt": "2025-12-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 235700000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01096203",
-     "title": "「강원형 스마트 경로당 구축사업」건강관리 프로그램 플랫폼 구축 및 운영 용역",
-     "org": "재단법인강원테크노파크",
-     "amount": 878181818,
-     "openedAt": "2025-11-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 859740000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01111197",
-     "title": "평택시 탄소중립 통합 플랫폼 구축사업",
-     "org": "대지정공(주)",
-     "amount": 2740000000,
-     "openedAt": "2025-11-03 10:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 2953000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 2953000000
-    },
-    {
-     "id": "R25BK01056177",
-     "title": "동구 스마트빌리지 시스템 구축 용역",
-     "org": "인천광역시 동구",
-     "amount": 806820000,
-     "openedAt": "2025-09-24 18:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 816500000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01022898",
-     "title": "철도운영 현황 및 상황 진단 플랫폼 시작품 제작",
-     "org": "한국철도기술연구원",
-     "amount": 70909091,
-     "openedAt": "2025-09-02 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 77000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 77000000
-    },
-    {
-     "id": "R25BK00888086",
-     "title": "2025년 남해군 조기경보시스템 유지관리 용역(긴급)",
-     "org": "경상남도 남해군",
-     "amount": 116909091,
-     "openedAt": "2025-06-10 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 126028000,
-     "rate": 99.548,
-     "won": true,
-     "role": "주계약업체",
-     "share": 51,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00801226",
-     "title": "국토지리정보원 홈페이지 기능 개선",
-     "org": "국토교통부 국토지리정보원",
-     "amount": 90909091,
-     "openedAt": "2025-05-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 95000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00757667",
-     "title": "AI융합 재난현장영상 통합 플랫폼 구축",
-     "org": "한국지역정보개발원",
-     "amount": 422941818,
-     "openedAt": "2025-04-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 464770000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 59,
-     "contractAmount": null
-    },
-    {
-     "id": "20241240652",
-     "title": "2025년 스마트도시정책 서비스 유지관리 용역",
-     "org": "경기도 화성시",
-     "amount": 74550909,
-     "openedAt": "2024-12-30 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 80000000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 80000000
-    },
-    {
-     "id": "20241108345",
-     "title": "부여군 스마트도시 솔루션 확산사업(장기계속)",
-     "org": "충청남도 부여군",
-     "amount": 1781818182,
-     "openedAt": "2024-12-05 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1859000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240927073",
-     "title": "경상남도 스마트시티 데이터허브 구축 용역",
-     "org": "경상남도",
-     "amount": 833636364,
-     "openedAt": "2024-10-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 733600000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240813872",
-     "title": "스마트시티 통합플랫폼 고도화(기능개선) 사업",
-     "org": "경기도 성남시",
-     "amount": 153514545,
-     "openedAt": "2024-08-20 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 165488680,
-     "rate": 99.512,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240128973",
-     "title": "2024년 남해군 재해위험지구 조기경보시스템 유지보수 용역",
-     "org": "경상남도 남해군",
-     "amount": 155090909,
-     "openedAt": "2024-02-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 163748850,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "6138138112",
-     "name": "주식회사 굿링크",
-     "count": 3,
-     "share": 30
-    },
-    {
-     "bizno": "6178185223",
-     "name": "주식회사 이도",
-     "count": 2,
-     "share": 21
-    },
-    {
-     "bizno": "1298638418",
-     "name": "한국정보기술 주식회사",
-     "count": 1,
-     "share": 30
-    },
-    {
-     "bizno": "6138157730",
-     "name": "주식회사 송우인포텍",
-     "count": 1,
-     "share": 40
-    },
-    {
-     "bizno": "2208732956",
-     "name": "(주)화진티엔아이",
-     "count": 1,
-     "share": 22
-    },
-    {
-     "bizno": "4368801356",
-     "name": "주식회사 넥스트케이",
-     "count": 1,
-     "share": 11
-    },
-    {
-     "bizno": "1148164393",
-     "name": "대영유비텍 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "5308800718",
-     "name": "주식회사 솔루파인",
-     "count": 1
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1138618789",
-     "name": "이노뎁(주)",
-     "count": 2
-    },
-    {
-     "bizno": "2648137380",
-     "name": "디토닉 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "1138629442",
-     "name": "주식회사 이든티앤에스",
-     "count": 2
-    },
-    {
-     "bizno": "2158169556",
-     "name": "네이버시스템 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "6118700363",
-     "name": "주식회사 서경산업",
-     "count": 1
-    },
-    {
-     "bizno": "1218140540",
-     "name": "영현정보통신(주)",
-     "count": 1
-    },
-    {
-     "bizno": "3448100364",
-     "name": "주식회사 그렉터",
-     "count": 1
-    },
-    {
-     "bizno": "2678102202",
-     "name": "(주)제이쓰리씨",
-     "count": 1
-    },
-    {
-     "bizno": "1068633730",
-     "name": "주식회사 텔넷웨어",
-     "count": 1
-    },
-    {
-     "bizno": "8598101754",
-     "name": "주식회사 미래월드",
-     "count": 1
-    },
-    {
-     "bizno": "7258102256",
-     "name": "다진건설 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "2128196243",
-     "name": "신광씨앤티 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "2128178492",
-     "name": "주식회사 제이에치코리아",
-     "count": 1
-    },
-    {
-     "bizno": "2288105280",
-     "name": "주식회사 유큐브",
-     "count": 1
-    },
-    {
-     "bizno": "5048125346",
-     "name": "(주)위니텍",
-     "count": 1
-    },
-    {
-     "bizno": "8738800217",
-     "name": "주식회사 무한정보기술",
-     "count": 1
-    },
-    {
-     "bizno": "2148121976",
-     "name": "(주)위세아이텍",
-     "count": 1
-    },
-    {
-     "bizno": "4888703533",
-     "name": "주식회사 서호이노텍",
-     "count": 1
-    },
-    {
-     "bizno": "1438133020",
-     "name": "주식회사 파란샘",
-     "count": 1
-    },
-    {
-     "bizno": "2158763796",
-     "name": "(주)제타럭스 시스템",
      "count": 1
     }
    ]
@@ -970818,6 +970833,135 @@
    ]
   },
   {
+   "bizno": "1358640239",
+   "name": "주식회사 다온시스",
+   "ceo": "황병현",
+   "stats": {
+    "bids": 3,
+    "wins": 2,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 469040000,
+    "firstBidCount": 2,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-16 11:00:00"
+   },
+   "basic": {
+    "opened": "2014-02-05",
+    "region": "경기도 수원시 영통구",
+    "address": "경기도 수원시 영통구 삼성로 274, 10층 1006호(원천동)",
+    "employees": 15,
+    "homepage": "www.daonsys.net",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": true
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "기상장비업",
+     "code": "3562",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 14
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01842320",
+     "title": "2027년 경기도 통합방재시스템 유지관리 용역",
+     "org": "경기도",
+     "amount": 585860909,
+     "openedAt": "2026-12-16 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01822602",
+     "title": "2027년 재난 예·경보시스템 유지관리 용역",
+     "org": "경기도 수원시",
+     "amount": 223636364,
+     "openedAt": "2026-12-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 243540000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241020831",
+     "title": "2025년도 재난 예·경보시스템 유지관리 용역",
+     "org": "경기도 수원시",
+     "amount": 218161818,
+     "openedAt": "2024-11-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 225500000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "1248685084",
+     "name": "(주)호현시스템",
+     "count": 2
+    },
+    {
+     "bizno": "1248172075",
+     "name": "이에스이 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "4888703533",
+     "name": "주식회사 서호이노텍",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "3158800195",
    "name": "주식회사 위핀",
    "ceo": "최철호",
@@ -1106597,115 +1106741,6 @@
     {
      "bizno": "5148107442",
      "name": "대신네트웍스(주)",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "1358640239",
-   "name": "주식회사 다온시스",
-   "ceo": "황병현",
-   "stats": {
-    "bids": 2,
-    "wins": 2,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 469040000,
-    "firstBidCount": 2,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-12-02 11:00:00"
-   },
-   "basic": {
-    "opened": "2014-02-05",
-    "region": "경기도 수원시 영통구",
-    "address": "경기도 수원시 영통구 삼성로 274, 10층 1006호(원천동)",
-    "employees": 15,
-    "homepage": "www.daonsys.net",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": true
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "기상장비업",
-     "code": "3562",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202610",
-     "cnt": 14
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01822602",
-     "title": "2027년 재난 예·경보시스템 유지관리 용역",
-     "org": "경기도 수원시",
-     "amount": 223636364,
-     "openedAt": "2026-12-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 243540000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241020831",
-     "title": "2025년도 재난 예·경보시스템 유지관리 용역",
-     "org": "경기도 수원시",
-     "amount": 218161818,
-     "openedAt": "2024-11-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 225500000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "1248685084",
-     "name": "(주)호현시스템",
-     "count": 2
-    },
-    {
-     "bizno": "4888703533",
-     "name": "주식회사 서호이노텍",
      "count": 1
     }
    ]
