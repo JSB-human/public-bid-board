@@ -567,6 +567,7 @@ export function annualGroups(results) {
 export const SPEC_DAYS = 65;
 const specAt = (x) => Date.parse(String(x.openedAt || '').replace(' ', 'T') + '+09:00');
 // 예산을 천 원 단위로 적은 곳이 있어 너무 작은 값은 버린다. 배정예산은 부가세가 들어 있어 추정가격으로 바꿀 때 1.1로 나눈다.
+const SOLE_TITLE = /수의계약|수의시담|연장\s*$/; // 경쟁 없이 이어 가는 계약
 const specAmount = (x) => (x.budget >= 5e6 ? Math.round(x.budget / 1.1) : null);
 function specFits(title, amount, x) {
   const sim = titleSim(x.title, title), a = specAmount(x);
@@ -577,11 +578,36 @@ function specFits(title, amount, x) {
   if (sim < 0.95 && gap != null && gap > Math.log(2.5)) return 0;
   return sim;
 }
-// 규격 공개 → 본 공고 날 수. 공고 번호로 이어진 것만 센다.
-export function specLead(prespecs, bids) {
-  const at = new Map(bids.map((b) => [b.id, Date.parse(String(b.posted || '').replace(' ', 'T') + '+09:00')]));
-  const d = prespecs.flatMap((x) => (x.bidNos || []).map((n) => (at.get(n) - specAt(x)) / DAY)).filter((v) => v >= 0).sort((a, b) => a - b);
-  return d.length >= 50 ? { n: d.length, p10: Math.round(percentile(d, 0.1)), p50: Math.round(percentile(d, 0.5)), p90: Math.round(percentile(d, 0.9)) } : null;
+// 규격 공개 → 본 공고. 규격이 뜬 지 며칠 된 것 중 몇 %에 공고 번호가 붙었는지로 센다(매일 70일치를 다시 받아 번호가 채워진다).
+// 진행 중 공고와의 날짜 차이로 세면 안 된다. 빨리 공고된 것은 이미 마감돼 목록에 없어서 22일이 나왔는데, 실제 가운데값은 한 주쯤이다.
+//  n: 센 규격 수, all: 끝내 공고된 비율(%), p10·p50·p90: 공고되기까지 날 수, by: [며칠까지, 그때까지 공고된 비율]
+export function specLead(prespecs, nowMs = Date.now()) {
+  const old = prespecs.map((x) => ({ d: (nowMs - specAt(x)) / DAY, hit: x.bidNos?.length ? 1 : 0, t: x.title })).filter((x) => x.d >= 0 && x.d < 120 && !SOLE_TITLE.test(x.t));
+  const done = old.filter((x) => x.d >= 30);
+  if (done.length < 200 || old.length - done.length < 200) return null;
+  const all = done.reduce((s, x) => s + x.hit, 0) / done.length;
+  // 이틀씩 묶고, 날이 갈수록 줄지 않게 이웃한 묶음을 합친다
+  const bins = [];
+  for (let d = 0; d < 30; d += 2) {
+    const g = old.filter((x) => x.d >= d && x.d < d + 2);
+    if (g.length) bins.push({ to: d + 2, n: g.length, hit: g.reduce((s, x) => s + x.hit, 0) });
+    while (bins.length > 1 && bins.at(-1).hit / bins.at(-1).n < bins.at(-2).hit / bins.at(-2).n) { const z = bins.pop(), y = bins.pop(); bins.push({ to: z.to, n: y.n + z.n, hit: y.hit + z.hit }); }
+  }
+  const by = bins.map((x) => [x.to, Math.min(all, x.hit / x.n)]);
+  // 묶음 사이는 고르게 늘어난다고 본다
+  const when = (q) => {
+    const i = by.findIndex(([, f]) => f >= all * q);
+    if (i < 0) return 30;
+    const [d0, f0] = by[i - 1] || [0, 0], [d1, f1] = by[i];
+    return Math.round(d0 + ((d1 - d0) * (all * q - f0)) / (f1 - f0 || 1));
+  };
+  return { n: old.length, all: Math.round(all * 100), p10: when(0.1), p50: when(0.5), p90: when(0.9), by: by.map(([to, f]) => [to, Math.round(f * 1000) / 1000]) };
+}
+// 규격이 뜬 지 days 일이 지나도록 공고가 없을 때, 앞으로 공고될 확률(%)
+export function specCome(lead, days) {
+  if (!lead) return null;
+  const all = lead.all / 100, f = days >= 30 ? all : lead.by.findLast(([to]) => to <= days)?.[1] ?? 0;
+  return Math.round(Math.max(0, (all - f) / (1 - f)) * 100);
 }
 // 이력으로 예측하지 못한 사업의 규격: 아직 공고 번호가 없고, 최근 것이고, 정보화 사업인 것만.
 export function newSpecs(prespecs, forecast, bids, nowMs = Date.now()) {
@@ -589,10 +615,50 @@ export function newSpecs(prespecs, forecast, bids, nowMs = Date.now()) {
   const open = new Map();
   for (const b of bids) (open.get(b.org) || open.set(b.org, []).get(b.org)).push(b.title);
   return prespecs.filter((x) => !x.bidNos?.length && !used.has(x.no) && nowMs - specAt(x) < SPEC_DAYS * DAY && (x.sw || kindOf(x) !== 'etc')
-    && !/수의계약|수의시담|연장\s*$/.test(x.title) // 경쟁 없이 이어 가는 계약
+    && !SOLE_TITLE.test(x.title)
     && !(open.get(x.org) || []).some((t) => titleSim(t, x.title) >= 0.8))
+    // 같은 규격을 고쳐서 다시 올린 것은 마지막 것만
+    .sort((a, b) => specAt(b) - specAt(a))
+    .filter(((seen) => (x) => { const k = `${x.org}|${x.title.replace(/20\d{2}\s*년?(?:도)?|[^가-힣A-Za-z0-9]/g, '')}`; return !seen.has(k) && seen.add(k); })(new Set()))
     .map((x) => ({ no: x.no, org: x.org, title: x.title, budget: x.budget >= 5e6 ? x.budget : null, amount: specAmount(x), openedAt: x.openedAt, closeAt: x.closeAt, kind: kindOf(x) }));
 }
+
+// ---------- 예측한 사업이 정말 공고로 나오는가 ----------
+// 지난 열세 달을 한 달씩 되돌아가 그때의 예측을 그대로 만들고, 예상일(이미 지났으면 그날)부터 두 달 안에 실제로 공고됐는지 센다.
+// 예상일을 넘길수록 급히 떨어진다(2주 넘게 지난 것은 열에 하나꼴). 이름을 많이 바꿔 나온 것은 '안 나옴'으로 세어진다.
+const COME_DAYS = 60;
+const COME_MIN = 20; // 열에 둘도 안 나오면 '나올 사업'으로 권하지 않는다
+const comeStage = (d) => (d >= 60 ? 'far' : d >= 30 ? 'd60' : d >= 0 ? 'd30' : d >= -7 ? 'over7' : d >= -14 ? 'over14' : d >= -30 ? 'over30' : 'over45');
+const openMsOf = (r) => Date.parse(String(r.openedAt || r.deadline || '').replace(' ', 'T') + '+09:00');
+export function comeSamples(results, times, endMs) {
+  const rows = results.map((r) => ({ r, ms: openMsOf(r) })).filter((x) => Number.isFinite(x.ms));
+  const out = [];
+  for (const T of times) {
+    const after = new Map();
+    for (const x of rows) if (x.ms >= T) (after.get(x.r.org) || after.set(x.r.org, []).get(x.r.org)).push(x);
+    for (const f of buildForecast([], rows.filter((x) => x.ms < T).map((x) => x.r), T).items) {
+      const until = T + (Math.max(0, f.daysUntil) + COME_DAYS) * DAY;
+      if (until + f.lead * DAY > endMs) continue; // 아직 결과를 다 모르는 것
+      const hits = (after.get(f.org) || []).filter((x) => titleSim(x.r.title, f.baseTitle) >= 0.65).map((x) => x.ms - f.lead * DAY);
+      if (hits.some((ms) => ms <= T)) continue; // 그때 이미 공고가 떠 있던 것
+      out.push({ T, stage: comeStage(f.daysUntil), again: f.cycles > 1, month: Number(f.expectedDate.slice(5, 7)), hit: hits.some((ms) => ms <= until) });
+    }
+  }
+  return out;
+}
+export function comeTable(samples) {
+  const rate = (list, prior, k) => (list.filter((x) => x.hit).length + prior * k) / (list.length + k);
+  const out = {};
+  for (const stage of new Set(samples.map((x) => x.stage))) {
+    const all = samples.filter((x) => x.stage === stage);
+    if (all.length < 50) continue;
+    const base = rate(all, 0, 0), of = (again) => Math.round(rate(all.filter((x) => x.again === again), base, 40) * 100);
+    out[stage] = { n: all.length, one: of(false), again: of(true) };
+  }
+  return out;
+}
+export const comeOf = (table, daysUntil, cycles) => table?.[comeStage(daysUntil)]?.[cycles > 1 ? 'again' : 'one'] ?? null;
+export const comeTimes = (nowMs) => Array.from({ length: 13 }, (_, i) => nowMs - (75 + i * 30) * DAY);
 
 export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], takeoverOf = null) {
   const leads = postingLeads(bids);
@@ -633,7 +699,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
   for (const m of pairs) if (!specOf.has(m.g) && !usedSpec.has(m.x.no)) { specOf.set(m.g, m.x); usedSpec.add(m.x.no); }
   const openById = new Map(bids.map((b) => [b.id, b]));
   let issued = 0;
-  const lead0 = specLead(prespecs, bids) || { p10: 6, p50: 22, p90: 57 };
+  const lead0 = specLead(prespecs, nowMs) || { p10: 5, p50: 9, p90: 21 };
 
   const items = [];
   for (const g of groups) {
@@ -778,7 +844,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     accuracy: acc,
     leads,
     issued,
-    specLead: specLead(prespecs, bids),
+    specLead: specLead(prespecs, nowMs),
     total: items.length,
     items: items.slice(0, 1600),
   };
@@ -892,6 +958,16 @@ async function main() {
   const forecast = buildForecast(bids.items || [], results.items || [], Date.now(), prespec.items || [], (g) => takeoverFor(swap, g));
   forecast.specs = newSpecs(prespec.items || [], forecast, bids.items || []);
   console.log(`사전규격: 예측에 붙음 ${forecast.items.filter((x) => x.prespec).length}건 · 이미 공고돼 뺀 예측 ${forecast.issued}건 · 새 사업 ${forecast.specs.length}건 · 공고까지 ${JSON.stringify(forecast.specLead)}`);
+  forecast.come = comeTable(comeSamples(results.items || [], comeTimes(Date.now()), Date.now()));
+  const specOdds = (x) => specCome(forecast.specLead, (Date.now() - specAt(x)) / DAY);
+  for (const f of forecast.items) {
+    if (f.posted) continue;
+    f.come = f.prespec ? specOdds(f.prespec) : comeOf(forecast.come, f.daysUntil, f.cycles);
+    if (f.come != null) f.late = (!!f.prespec || f.daysUntil < 0) && f.come < COME_MIN; // 추천·기관 분석·회사 분석에서 뺀다
+  }
+  const specAll = forecast.specs.length;
+  forecast.specs = forecast.specs.map((x) => ({ ...x, come: specOdds(x) })).filter((x) => x.come == null || x.come >= COME_MIN);
+  console.log(`공고로 나올 확률: ${JSON.stringify(forecast.come)} · 규격이 오래돼 뺀 새 사업 ${specAll - forecast.specs.length}건 · 안 나올 듯한 예측 ${forecast.items.filter((x) => x.late).length}건`);
   if (swap) {
     if (swap.ok) forecast.takeover = { n: swap.n, base: swap.base, check: swap.check };
     console.log(`수행사 교체 모델: ${swap.n}건으로 학습 · ${swap.check.n}건 시험 AUC ${swap.check.auc} · 실제 교체율 ${JSON.stringify(swap.check.tiers)}${swap.ok ? '' : ' → 기준 미달, 싣지 않음'}`);

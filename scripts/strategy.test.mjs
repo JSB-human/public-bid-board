@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -85,7 +85,7 @@ const predSpec = fcSpec.items.find((x) => x.org === '예측시');
 assert.equal(predSpec.prespec?.no, 'S-1');
 assert.equal(predSpec.late, false);
 assert.equal(predSpec.title, '2027년 도시계획정보시스템 유지관리 용역');
-assert.equal(predSpec.expectedDate, '2027-01-01'); // 규격 공개 12.10 + 보통 22일
+assert.equal(predSpec.expectedDate, '2026-12-19'); // 규격 공개 12.10 + 보통 9일
 // 규격에 공고 번호가 있으면: 진행 중 공고면 이어 붙이고, 목록에 없으면 이미 끝난 것이라 예측에서 뺀다
 const specWith = (extra) => buildForecast(bids, resultsForForecast, Date.parse('2026-12-18T09:00:00+09:00'), [
   { no: 'S-1', title: '2027년 도시계획정보시스템 유지관리 용역', org: '예측시', openedAt: '2026-12-10 10:00', ...extra }]);
@@ -116,5 +116,32 @@ assert.equal(idx.items.length, 2);
 assert.equal(idx.items[0].r, '서울');
 assert.equal(idx.items[0].j, 1);
 assert.deepEqual(idx.items[0].p, ['2222222222']);
+
+// 예측한 사업이 정말 공고로 나오는가: 다시 나온 것·안 나온 것·그때 이미 떠 있던 것·아직 모르는 것을 가른다
+{
+  const T = Date.parse('2025-12-01T09:00:00+09:00'), D = 864e5;
+  const row = (id, org, openedAt) => ({ id, org, title: `${org} 행정정보시스템 유지관리 용역`, status: '개찰완료', openedAt, amount: 1e8, winner: { bizno: '1111111111', name: '가' } });
+  const past = ['가시', '나시', '다시'].map((o) => row(`P${o}`, o, '2024-12-20 11:00:00'));
+  const later = [row('N1', '가시', '2026-01-05 11:00:00'), row('N2', '다시', '2025-12-03 11:00:00')];
+  const got = comeSamples([...past, ...later], [T], T + 200 * D);
+  assert.deepEqual(got.map((x) => x.hit).sort(), [false, true]); // 다시는 그때 이미 공고 중이라 세지 않는다
+  assert.equal(comeSamples([...past, ...later], [T], T + 10 * D).length, 0); // 두 달이 안 지났으면 세지 않는다
+  const s = (n, hit, again) => Array.from({ length: n }, () => ({ stage: 'over30', again, hit }));
+  const table = comeTable([...s(5, true, false), ...s(95, false, false), ...s(49, true, true).map((x) => ({ ...x, stage: 'far' }))]);
+  assert.equal(table.over30.one, 5);
+  assert.equal(table.far, undefined); // 50건이 안 되면 말하지 않는다
+  assert.equal(comeOf(table, -20, 1), 5);
+  assert.equal(comeOf(table, 90, 2), null);
+  // 규격: 오래 공고가 없을수록 확률이 낮아진다
+  const spec = (d, hit) => ({ title: '시스템 구축', openedAt: new Date(T - d * D + 9 * 36e5).toISOString().slice(0, 16).replace('T', ' '), bidNos: hit ? ['B'] : [] });
+  const specs = Array.from({ length: 1200 }, (_, i) => { const d = (i % 120) + 0.5; return spec(d, d > 5 && Math.floor(i / 120) < Math.min(9, d - 5)); });
+  assert.equal(specLead(specs.slice(0, 100), T), null);
+  const lead = specLead(specs, T);
+  assert.equal(lead.all, 90);
+  assert.ok(lead.p10 < lead.p50 && lead.p50 < lead.p90 && lead.p90 <= 16, JSON.stringify(lead));
+  assert.equal(specCome(lead, 0), 90);
+  assert.ok(specCome(lead, 9) < 90 && specCome(lead, 9) > specCome(lead, 13));
+  assert.equal(specCome(lead, 40), 0);
+}
 
 console.log('전략·예측 시험 통과');
