@@ -1542,26 +1542,29 @@ function targetRows(shape, model) {
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
-    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier, spec: f.prespec?.openedAt });
+    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no });
   }
   // 이력에는 없지만 사전규격이 뜬 사업
   for (const s of store.forecast?.specs || []) {
-    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, spec: s.openedAt });
+    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specNo: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, spec: s.openedAt });
   }
   rows.sort((a, b) => b.rank - a.rank);
   return { rows, blocked };
 }
 
-// 새로 뜬 추천: 지난번에 '노릴 사업'을 본 뒤 올라온 공고 중 추천에 드는 것. 메뉴에는 아직 안 본 개수를 적는다.
+const newKey = (x) => x.id || x.specNo;
+// 새로 뜬 추천: 지난번에 '노릴 사업'을 본 뒤 올라온 공고와 사전규격 중 추천에 드는 것. 메뉴에는 아직 안 본 개수를 적는다.
 function freshTargets(rows, view) {
   const biz = store.profile.bizno, all = loadJson(TARGETS_KEY, {}), now = Date.now();
-  const open = rows.filter((x) => x.id);
-  const picks = [...open.filter((x) => x.mine), ...open.filter((x) => !x.mine).slice(0, TG_TOP)].map((x) => x.id);
+  // 공고는 공고 번호로, 공고 전 사업은 사전규격 번호로 기억한다. 규격이 공고로 바뀌면 번호가 달라져 다시 알린다.
+  const best = (list) => [...list.filter((x) => x.mine), ...list.filter((x) => !x.mine).slice(0, TG_TOP)];
+  const picks = [...best(rows.filter((x) => x.id)), ...best(rows.filter((x) => !x.id))].map(newKey).filter(Boolean);
   const { unseen, shown } = newPicks(all[biz], picks, now);
   // 분석이 아직 안 된 공고까지 본 것으로 치면 나중에 추천돼도 알리지 못한다
   const openIds = (window.state?.items || []).filter((b) => openNow(b) && store.strategy.byBid?.[b.id]).map((b) => b.id);
-  if (openIds.length) {
-    const next = markPicks(all[biz], openIds, unseen, now, view);
+  const specIds = [...(store.forecast?.items || []).map((f) => f.prespec?.no).filter(Boolean), ...(store.forecast?.specs || []).map((s) => s.no)];
+  if (openIds.length && store.forecast) {
+    const next = markPicks(all[biz], [...openIds, ...specIds], unseen, now, view);
     if (next !== all[biz]) saveStorage(TARGETS_KEY, { ...all, [biz]: next });
   }
   setTargetCount(view ? 0 : unseen.length);
@@ -1578,10 +1581,10 @@ async function updateTargetCount() {
   const p = store.profile;
   if (!p.bizno) return setTargetCount(0);
   if (!window.state?.items?.length || !$('view-targets')?.hidden) return;
-  const [shapes, strategy, index] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json')]);
+  const [shapes, strategy, index, forecast] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json')]);
   if (p !== store.profile || !$('view-targets')?.hidden) return;
   const shape = shapes?.items?.[p.bizno];
-  if (!shape || !shapes.model || !strategy || !index) return setTargetCount(0);
+  if (!shape || !shapes.model || !strategy || !index || !forecast) return setTargetCount(0);
   freshTargets(targetRows(shape, shapes.model).rows, false);
 }
 
@@ -1673,7 +1676,7 @@ async function renderTargetsView() {
   }
   const { rows, blocked } = targetRows(shape, shapes.model);
   const news = freshTargets(rows, true);
-  for (const x of rows) x.isNew = news.has(x.id);
+  for (const x of rows) x.isNew = news.has(newKey(x));
   tgState.rows = new Map(rows.map((x) => [x.id || x.fc, x]));
   const newRows = rows.filter((x) => x.isNew);
   const keep = rows.filter((x) => x.mine && !x.isNew);
@@ -1681,7 +1684,7 @@ async function renderTargetsView() {
   const c = shapes.model.check;
   const chip = (k, t) => `<button type="button" class="chip" data-tg="${k}" aria-pressed="${tgState.mode === k}">${t}</button>`;
   root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요. 사업을 누르면 참가 전략이 나와요.`) + `
-    ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 공고 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라왔어요</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
+    ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라온 ${[['공고', newRows.filter((x) => x.id).length], ['사전규격', newRows.filter((x) => !x.id).length]].filter(([, n]) => n).map(([k, n]) => `${k} ${n}건`).join(' · ')}</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
     <section class="tg-card"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
       ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
       ${blocked ? `<p class="note">참가 자격이 맞지 않는 공고 ${blocked}건은 뺐어요.</p>` : ''}
