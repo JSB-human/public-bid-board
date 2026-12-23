@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 완드",
+  "ceo": "한상호",
+  "opened": "2024-10-15",
+  "region": "서울특별시 서초구 양재동",
+  "address": "서울특별시 서초구 매헌로8길 47 (양재동) 희경빌딩 C동 3층 302호(양재동, 희경재단2-3)",
+  "employees": 5,
+  "homepage": "https://patsol.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T15:53:40.129Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T15:53:40.285Z",
+ "nps": {
+  "months": {
+   "202611": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T15:53:40.614Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T15:53:40.687Z"
+ }
+}
