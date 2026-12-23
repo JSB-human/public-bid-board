@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T06:53:02.300Z",
+ "updatedAt": "2026-12-23T07:05:41.738Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -368931,6 +368931,600 @@
    ]
   },
   {
+   "bizno": "4178132053",
+   "name": "주식회사 대한엔지니어링",
+   "ceo": "김정완",
+   "stats": {
+    "bids": 21,
+    "wins": 11,
+    "wonAmount": 1551796000,
+    "contractCount": 3,
+    "firstBidAmount": 1803710740,
+    "firstBidCount": 7,
+    "unpricedCount": 1,
+    "partners": 1,
+    "lastAt": "2026-12-22 11:00:00"
+   },
+   "basic": {
+    "opened": "2005-11-21",
+    "region": "전남광주통합특별시 여수시",
+    "address": "전남광주통합특별시 여수시 봉계대곡길 31 (봉계동)",
+    "employees": 40,
+    "homepage": "http://www.engdaehan.com/",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "항로표지위탁관리업",
+     "code": "1401",
+     "main": true
+    },
+    {
+     "name": "토목공사업",
+     "code": "0001",
+     "main": false
+    },
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "전기공사업",
+     "code": "0037",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "기상장비업",
+     "code": "3562",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(해양)",
+     "code": "3599",
+     "main": false
+    },
+    {
+     "name": "지반조성ㆍ포장공사업",
+     "code": "4989",
+     "main": false
+    },
+    {
+     "name": "금속창호ㆍ지붕건축물조립공사업",
+     "code": "4991",
+     "main": false
+    },
+    {
+     "name": "도장ㆍ습식ㆍ방수ㆍ석공사업",
+     "code": "4992",
+     "main": false
+    },
+    {
+     "name": "철근ㆍ콘크리트공사업",
+     "code": "4994",
+     "main": false
+    },
+    {
+     "name": "상ㆍ하수도설비공사업",
+     "code": "4996",
+     "main": false
+    },
+    {
+     "name": "수중ㆍ준설공사업",
+     "code": "4999",
+     "main": false
+    },
+    {
+     "name": "기타자유업종",
+     "code": "9999",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 22
+    },
+    {
+     "ym": "202511",
+     "cnt": 22
+    },
+    {
+     "ym": "202512",
+     "cnt": 22
+    },
+    {
+     "ym": "202601",
+     "cnt": 22
+    },
+    {
+     "ym": "202602",
+     "cnt": 0
+    },
+    {
+     "ym": "202603",
+     "cnt": 21
+    },
+    {
+     "ym": "202604",
+     "cnt": 21
+    },
+    {
+     "ym": "202605",
+     "cnt": 21
+    },
+    {
+     "ym": "202606",
+     "cnt": 20
+    },
+    {
+     "ym": "202607",
+     "cnt": 18
+    },
+    {
+     "ym": "202608",
+     "cnt": 18
+    },
+    {
+     "ym": "202609",
+     "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01894142",
+     "title": "2027~2028년 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 454545455,
+     "openedAt": "2026-12-22 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01834212",
+     "title": "항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 여수지방해양수산청",
+     "amount": 509090909,
+     "openedAt": "2026-12-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 90,
+     "contractAmount": 503496000
+    },
+    {
+     "id": "R26BK01818347",
+     "title": "2027년도 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 163636364,
+     "openedAt": "2026-12-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01807607",
+     "title": "2027년 항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 대산지방해양수산청",
+     "amount": 209090909,
+     "openedAt": "2026-11-24 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 229000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01782779",
+     "title": "2027년도 해양기상신호표지 유지관리 용역",
+     "org": "해양수산부 국립해양측위정보원",
+     "amount": 1090909091,
+     "openedAt": "2026-11-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 972000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01312882",
+     "title": "2026년 항로표지관리운영시스템 유지관리용역",
+     "org": "해양수산부 목포지방해양수산청",
+     "amount": 272727273,
+     "openedAt": "2026-02-11 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 263798363,
+     "rate": 87.98,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01246754",
+     "title": "2026년 항로표지관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 227272727,
+     "openedAt": "2026-01-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 249500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 90,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01212713",
+     "title": "2026년도 항로표지 유지관리용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 214545455,
+     "openedAt": "2025-12-31 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 224200000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01117645",
+     "title": "2026년도 해양기상신호표지 유지관리 용역",
+     "org": "해양수산부 국립해양측위정보원",
+     "amount": 836363636,
+     "openedAt": "2025-11-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 754400000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00676015",
+     "title": "항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 여수지방해양수산청",
+     "amount": 509090909,
+     "openedAt": "2025-03-06 12:30:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 548800000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 548800000
+    },
+    {
+     "id": "R25BK00585384",
+     "title": "2025년 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 227272727,
+     "openedAt": "2025-02-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 249500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 51,
+     "contractAmount": null
+    },
+    {
+     "id": "20241200502",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 포항지방해양수산청",
+     "amount": 145454545,
+     "openedAt": "2024-12-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 15,
+     "bidAmount": 138233331,
+     "rate": 88.365,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241111814",
+     "title": "항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 인천지방해양수산청",
+     "amount": 454545455,
+     "openedAt": "2024-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 499500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 499500000
+    },
+    {
+     "id": "20241104783",
+     "title": "2025년도 국립해양측위정보원 전산장비 유지관리 용역",
+     "org": "해양수산부 국립해양측위정보원",
+     "amount": 545454545,
+     "openedAt": "2024-12-03 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 486000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241031035",
+     "title": "2025년도 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 대산지방해양수산청",
+     "amount": 181818182,
+     "openedAt": "2024-11-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 198000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240829495",
+     "title": "라오스 자동기상관측시스템 구축사업",
+     "org": "한국기상산업기술원",
+     "amount": 1808181818,
+     "openedAt": "2024-09-25 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 1988000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240417607",
+     "title": "한국건설기술인협회 전산시스템 유지보수 용역",
+     "org": "한국건설기술인협회",
+     "amount": 162566364,
+     "openedAt": "2024-04-18 13:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 157337362,
+     "rate": 87.993,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240134174",
+     "title": "2024년도 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 인천지방해양수산청",
+     "amount": 305836364,
+     "openedAt": "2024-02-02 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 331210740,
+     "rate": 99.973,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240104080",
+     "title": "항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 군산지방해양수산청",
+     "amount": 245454545,
+     "openedAt": "2024-01-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 238579968,
+     "rate": 88.146,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231148705",
+     "title": "2024년 항로표지 전산관리시스템 유지관리용역",
+     "org": "해양수산부 여수지방해양수산청",
+     "amount": 136363636,
+     "openedAt": "2023-12-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 150000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231136108",
+     "title": "2024년 항로표지 관리운영시스템 유지괸리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 409090909,
+     "openedAt": "2023-12-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 396500000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "8348602744",
+     "name": "주식회사 아시아이엔지",
+     "count": 3,
+     "share": 23
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1318173543",
+     "name": "우리해양 주식회사",
+     "count": 13
+    },
+    {
+     "bizno": "6018132885",
+     "name": "뉴마린엔지니어링 주식회사",
+     "count": 8
+    },
+    {
+     "bizno": "4178141950",
+     "name": "주식회사 엠에스엘테크놀로지",
+     "count": 7
+    },
+    {
+     "bizno": "4178142376",
+     "name": "(주)성진",
+     "count": 2
+    },
+    {
+     "bizno": "1238158672",
+     "name": "주식회사 지오시스템리서치",
+     "count": 2
+    },
+    {
+     "bizno": "1648700867",
+     "name": "주식회사 비엔티",
+     "count": 2
+    },
+    {
+     "bizno": "3058194305",
+     "name": "주식회사 명품시스템",
+     "count": 2
+    },
+    {
+     "bizno": "6058150809",
+     "name": "주식회사 정엔지니어링",
+     "count": 2
+    },
+    {
+     "bizno": "3148145598",
+     "name": "(주)에스티씨",
+     "count": 2
+    },
+    {
+     "bizno": "6768601611",
+     "name": "주식회사 루트웰",
+     "count": 2
+    },
+    {
+     "bizno": "6068656645",
+     "name": "주식회사 젠",
+     "count": 2
+    },
+    {
+     "bizno": "1088154468",
+     "name": "(주)이젠정보통신",
+     "count": 2
+    },
+    {
+     "bizno": "7068602454",
+     "name": "주식회사 럭스크레이티브",
+     "count": 1
+    },
+    {
+     "bizno": "2298117061",
+     "name": "대기해양주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8348602744",
+     "name": "주식회사 아시아이엔지",
+     "count": 1
+    },
+    {
+     "bizno": "4178131694",
+     "name": "주식회사 빛을 꿈꾸는 사람들",
+     "count": 1
+    },
+    {
+     "bizno": "1198147967",
+     "name": "주식회사 에스티씨네트웍스",
+     "count": 1
+    },
+    {
+     "bizno": "1198700703",
+     "name": "안티고네 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8338803064",
+     "name": "주식회사 경남스마트",
+     "count": 1
+    },
+    {
+     "bizno": "7280702634",
+     "name": "에이아이솔루션(AI Solution)",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1148712499",
    "name": "주식회사 프리다임",
    "ceo": "김현조",
@@ -386619,585 +387213,6 @@
     {
      "bizno": "4108683293",
      "name": "주식회사 경도이앤씨",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "4178132053",
-   "name": "주식회사 대한엔지니어링",
-   "ceo": "김정완",
-   "stats": {
-    "bids": 20,
-    "wins": 11,
-    "wonAmount": 1551796000,
-    "contractCount": 3,
-    "firstBidAmount": 1803710740,
-    "firstBidCount": 7,
-    "unpricedCount": 1,
-    "partners": 1,
-    "lastAt": "2026-12-04 11:00:00"
-   },
-   "basic": {
-    "opened": "2005-11-21",
-    "region": "전남광주통합특별시 여수시",
-    "address": "전남광주통합특별시 여수시 봉계대곡길 31 (봉계동)",
-    "employees": 40,
-    "homepage": "http://www.engdaehan.com/",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "항로표지위탁관리업",
-     "code": "1401",
-     "main": true
-    },
-    {
-     "name": "토목공사업",
-     "code": "0001",
-     "main": false
-    },
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "전기공사업",
-     "code": "0037",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "기상장비업",
-     "code": "3562",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(해양)",
-     "code": "3599",
-     "main": false
-    },
-    {
-     "name": "지반조성ㆍ포장공사업",
-     "code": "4989",
-     "main": false
-    },
-    {
-     "name": "금속창호ㆍ지붕건축물조립공사업",
-     "code": "4991",
-     "main": false
-    },
-    {
-     "name": "도장ㆍ습식ㆍ방수ㆍ석공사업",
-     "code": "4992",
-     "main": false
-    },
-    {
-     "name": "철근ㆍ콘크리트공사업",
-     "code": "4994",
-     "main": false
-    },
-    {
-     "name": "상ㆍ하수도설비공사업",
-     "code": "4996",
-     "main": false
-    },
-    {
-     "name": "수중ㆍ준설공사업",
-     "code": "4999",
-     "main": false
-    },
-    {
-     "name": "기타자유업종",
-     "code": "9999",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 22
-    },
-    {
-     "ym": "202511",
-     "cnt": 22
-    },
-    {
-     "ym": "202512",
-     "cnt": 22
-    },
-    {
-     "ym": "202601",
-     "cnt": 22
-    },
-    {
-     "ym": "202602",
-     "cnt": 0
-    },
-    {
-     "ym": "202603",
-     "cnt": 21
-    },
-    {
-     "ym": "202604",
-     "cnt": 21
-    },
-    {
-     "ym": "202605",
-     "cnt": 21
-    },
-    {
-     "ym": "202606",
-     "cnt": 20
-    },
-    {
-     "ym": "202607",
-     "cnt": 18
-    },
-    {
-     "ym": "202608",
-     "cnt": 18
-    },
-    {
-     "ym": "202609",
-     "cnt": 18
-    },
-    {
-     "ym": "202610",
-     "cnt": 18
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01834212",
-     "title": "항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 여수지방해양수산청",
-     "amount": 509090909,
-     "openedAt": "2026-12-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 90,
-     "contractAmount": 503496000
-    },
-    {
-     "id": "R26BK01818347",
-     "title": "2027년도 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 163636364,
-     "openedAt": "2026-12-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01807607",
-     "title": "2027년 항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 대산지방해양수산청",
-     "amount": 209090909,
-     "openedAt": "2026-11-24 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 229000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01782779",
-     "title": "2027년도 해양기상신호표지 유지관리 용역",
-     "org": "해양수산부 국립해양측위정보원",
-     "amount": 1090909091,
-     "openedAt": "2026-11-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 972000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01312882",
-     "title": "2026년 항로표지관리운영시스템 유지관리용역",
-     "org": "해양수산부 목포지방해양수산청",
-     "amount": 272727273,
-     "openedAt": "2026-02-11 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 263798363,
-     "rate": 87.98,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01246754",
-     "title": "2026년 항로표지관리운영시스템 유지관리용역",
-     "org": "해양수산부 마산지방해양수산청",
-     "amount": 227272727,
-     "openedAt": "2026-01-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 249500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 90,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01212713",
-     "title": "2026년도 항로표지 유지관리용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 214545455,
-     "openedAt": "2025-12-31 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 224200000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01117645",
-     "title": "2026년도 해양기상신호표지 유지관리 용역",
-     "org": "해양수산부 국립해양측위정보원",
-     "amount": 836363636,
-     "openedAt": "2025-11-21 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 754400000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00676015",
-     "title": "항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 여수지방해양수산청",
-     "amount": 509090909,
-     "openedAt": "2025-03-06 12:30:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 548800000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 548800000
-    },
-    {
-     "id": "R25BK00585384",
-     "title": "2025년 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 마산지방해양수산청",
-     "amount": 227272727,
-     "openedAt": "2025-02-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 249500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 51,
-     "contractAmount": null
-    },
-    {
-     "id": "20241200502",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 포항지방해양수산청",
-     "amount": 145454545,
-     "openedAt": "2024-12-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 15,
-     "bidAmount": 138233331,
-     "rate": 88.365,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241111814",
-     "title": "항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 인천지방해양수산청",
-     "amount": 454545455,
-     "openedAt": "2024-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 499500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 499500000
-    },
-    {
-     "id": "20241104783",
-     "title": "2025년도 국립해양측위정보원 전산장비 유지관리 용역",
-     "org": "해양수산부 국립해양측위정보원",
-     "amount": 545454545,
-     "openedAt": "2024-12-03 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 486000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241031035",
-     "title": "2025년도 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 대산지방해양수산청",
-     "amount": 181818182,
-     "openedAt": "2024-11-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 198000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240829495",
-     "title": "라오스 자동기상관측시스템 구축사업",
-     "org": "한국기상산업기술원",
-     "amount": 1808181818,
-     "openedAt": "2024-09-25 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 1988000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240417607",
-     "title": "한국건설기술인협회 전산시스템 유지보수 용역",
-     "org": "한국건설기술인협회",
-     "amount": 162566364,
-     "openedAt": "2024-04-18 13:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 157337362,
-     "rate": 87.993,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240134174",
-     "title": "2024년도 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 인천지방해양수산청",
-     "amount": 305836364,
-     "openedAt": "2024-02-02 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 331210740,
-     "rate": 99.973,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240104080",
-     "title": "항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 군산지방해양수산청",
-     "amount": 245454545,
-     "openedAt": "2024-01-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 238579968,
-     "rate": 88.146,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231148705",
-     "title": "2024년 항로표지 전산관리시스템 유지관리용역",
-     "org": "해양수산부 여수지방해양수산청",
-     "amount": 136363636,
-     "openedAt": "2023-12-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 150000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231136108",
-     "title": "2024년 항로표지 관리운영시스템 유지괸리용역",
-     "org": "해양수산부 마산지방해양수산청",
-     "amount": 409090909,
-     "openedAt": "2023-12-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 396500000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "8348602744",
-     "name": "주식회사 아시아이엔지",
-     "count": 3,
-     "share": 23
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1318173543",
-     "name": "우리해양 주식회사",
-     "count": 12
-    },
-    {
-     "bizno": "6018132885",
-     "name": "뉴마린엔지니어링 주식회사",
-     "count": 7
-    },
-    {
-     "bizno": "4178141950",
-     "name": "주식회사 엠에스엘테크놀로지",
-     "count": 6
-    },
-    {
-     "bizno": "4178142376",
-     "name": "(주)성진",
-     "count": 2
-    },
-    {
-     "bizno": "1238158672",
-     "name": "주식회사 지오시스템리서치",
-     "count": 2
-    },
-    {
-     "bizno": "1648700867",
-     "name": "주식회사 비엔티",
-     "count": 2
-    },
-    {
-     "bizno": "3058194305",
-     "name": "주식회사 명품시스템",
-     "count": 2
-    },
-    {
-     "bizno": "6058150809",
-     "name": "주식회사 정엔지니어링",
-     "count": 2
-    },
-    {
-     "bizno": "3148145598",
-     "name": "(주)에스티씨",
-     "count": 2
-    },
-    {
-     "bizno": "6768601611",
-     "name": "주식회사 루트웰",
-     "count": 2
-    },
-    {
-     "bizno": "6068656645",
-     "name": "주식회사 젠",
-     "count": 2
-    },
-    {
-     "bizno": "1088154468",
-     "name": "(주)이젠정보통신",
-     "count": 2
-    },
-    {
-     "bizno": "7068602454",
-     "name": "주식회사 럭스크레이티브",
-     "count": 1
-    },
-    {
-     "bizno": "2298117061",
-     "name": "대기해양주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8348602744",
-     "name": "주식회사 아시아이엔지",
-     "count": 1
-    },
-    {
-     "bizno": "4178131694",
-     "name": "주식회사 빛을 꿈꾸는 사람들",
-     "count": 1
-    },
-    {
-     "bizno": "1198147967",
-     "name": "주식회사 에스티씨네트웍스",
-     "count": 1
-    },
-    {
-     "bizno": "1198700703",
-     "name": "안티고네 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8338803064",
-     "name": "주식회사 경남스마트",
-     "count": 1
-    },
-    {
-     "bizno": "7280702634",
-     "name": "에이아이솔루션(AI Solution)",
      "count": 1
     }
    ]
@@ -405488,6 +405503,528 @@
     {
      "bizno": "2208131391",
      "name": "호진산업기연(주)",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "1318173543",
+   "name": "우리해양 주식회사",
+   "ceo": "이용재",
+   "stats": {
+    "bids": 18,
+    "wins": 2,
+    "wonAmount": 256000000,
+    "contractCount": 1,
+    "firstBidAmount": 238241050,
+    "firstBidCount": 1,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-22 11:00:00"
+   },
+   "basic": {
+    "opened": "2002-08-01",
+    "region": "인천광역시 서구",
+    "address": "인천광역시 서구 뱃길1로 36-0 (오류동)",
+    "employees": 40,
+    "homepage": "www.woorimarine.com",
+    "kinds": "물품,외자,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "전기공사업",
+     "code": "0037",
+     "main": false
+    },
+    {
+     "name": "항로표지위탁관리업",
+     "code": "1401",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "기상장비업",
+     "code": "3562",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(해양)",
+     "code": "3599",
+     "main": false
+    },
+    {
+     "name": "금속창호ㆍ지붕건축물조립공사업",
+     "code": "4991",
+     "main": false
+    },
+    {
+     "name": "수중ㆍ준설공사업",
+     "code": "4999",
+     "main": false
+    },
+    {
+     "name": "식품판매업(집단급식소식품판매업)",
+     "code": "5246",
+     "main": false
+    },
+    {
+     "name": "의료기기판매업",
+     "code": "5312",
+     "main": false
+    },
+    {
+     "name": "유해화학물질 판매업(허가)",
+     "code": "5530",
+     "main": false
+    },
+    {
+     "name": "기타자유업종",
+     "code": "9999",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 17
+    },
+    {
+     "ym": "202511",
+     "cnt": 14
+    },
+    {
+     "ym": "202512",
+     "cnt": 14
+    },
+    {
+     "ym": "202601",
+     "cnt": 16
+    },
+    {
+     "ym": "202602",
+     "cnt": 19
+    },
+    {
+     "ym": "202603",
+     "cnt": 20
+    },
+    {
+     "ym": "202604",
+     "cnt": 19
+    },
+    {
+     "ym": "202605",
+     "cnt": 16
+    },
+    {
+     "ym": "202606",
+     "cnt": 16
+    },
+    {
+     "ym": "202607",
+     "cnt": 3
+    },
+    {
+     "ym": "202608",
+     "cnt": 17
+    },
+    {
+     "ym": "202609",
+     "cnt": 18
+    },
+    {
+     "ym": "202610",
+     "cnt": 18
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01894142",
+     "title": "2027~2028년 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 454545455,
+     "openedAt": "2026-12-22 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01834212",
+     "title": "항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 여수지방해양수산청",
+     "amount": 509090909,
+     "openedAt": "2026-12-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01818347",
+     "title": "2027년도 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 163636364,
+     "openedAt": "2026-12-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01807607",
+     "title": "2027년 항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 대산지방해양수산청",
+     "amount": 209090909,
+     "openedAt": "2026-11-24 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 184000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01782779",
+     "title": "2027년도 해양기상신호표지 유지관리 용역",
+     "org": "해양수산부 국립해양측위정보원",
+     "amount": 1090909091,
+     "openedAt": "2026-11-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 972000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01312882",
+     "title": "2026년 항로표지관리운영시스템 유지관리용역",
+     "org": "해양수산부 목포지방해양수산청",
+     "amount": 272727273,
+     "openedAt": "2026-02-11 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 263602220,
+     "rate": 87.914,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01246754",
+     "title": "2026년 항로표지관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 227272727,
+     "openedAt": "2026-01-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 237500000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01212713",
+     "title": "2026년도 항로표지 유지관리용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 214545455,
+     "openedAt": "2025-12-31 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 220000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01176354",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 포항지방해양수산청",
+     "amount": 290909091,
+     "openedAt": "2025-12-18 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 256000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 256000000
+    },
+    {
+     "id": "R25BK00591105",
+     "title": "2025년 항로표지관리운영시스템 유지보수용역",
+     "org": "해양수산부 목포지방해양수산청",
+     "amount": 136363636,
+     "openedAt": "2025-02-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 121500000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00585384",
+     "title": "2025년 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 227272727,
+     "openedAt": "2025-02-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 215000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241240134",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 동해지방해양수산청",
+     "amount": 363636364,
+     "openedAt": "2025-01-22 16:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 358200000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241200502",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 포항지방해양수산청",
+     "amount": 145454545,
+     "openedAt": "2024-12-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 19,
+     "bidAmount": 138342812,
+     "rate": 88.435,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241113224",
+     "title": "2025년도 해양기상신호표지 유지관리용역",
+     "org": "해양수산부 국립해양측위정보원",
+     "amount": 1136363636,
+     "openedAt": "2024-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1155000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241111814",
+     "title": "항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 인천지방해양수산청",
+     "amount": 454545455,
+     "openedAt": "2024-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 489000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241023350",
+     "title": "2025년도 항로표지 유지관리 용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 222727273,
+     "openedAt": "2024-12-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 222568000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241031035",
+     "title": "2025년도 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 대산지방해양수산청",
+     "amount": 181818182,
+     "openedAt": "2024-11-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 181720000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240104080",
+     "title": "항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 군산지방해양수산청",
+     "amount": 245454545,
+     "openedAt": "2024-01-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 238241050,
+     "rate": 88.021,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "4178132053",
+     "name": "주식회사 대한엔지니어링",
+     "count": 13
+    },
+    {
+     "bizno": "6018132885",
+     "name": "뉴마린엔지니어링 주식회사",
+     "count": 11
+    },
+    {
+     "bizno": "4178141950",
+     "name": "주식회사 엠에스엘테크놀로지",
+     "count": 7
+    },
+    {
+     "bizno": "4178142376",
+     "name": "(주)성진",
+     "count": 2
+    },
+    {
+     "bizno": "1238158672",
+     "name": "주식회사 지오시스템리서치",
+     "count": 2
+    },
+    {
+     "bizno": "1648700867",
+     "name": "주식회사 비엔티",
+     "count": 2
+    },
+    {
+     "bizno": "6068656645",
+     "name": "주식회사 젠",
+     "count": 2
+    },
+    {
+     "bizno": "7068602454",
+     "name": "주식회사 럭스크레이티브",
+     "count": 1
+    },
+    {
+     "bizno": "2298117061",
+     "name": "대기해양주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8348602744",
+     "name": "주식회사 아시아이엔지",
+     "count": 1
+    },
+    {
+     "bizno": "4178131694",
+     "name": "주식회사 빛을 꿈꾸는 사람들",
+     "count": 1
+    },
+    {
+     "bizno": "1198147967",
+     "name": "주식회사 에스티씨네트웍스",
+     "count": 1
+    },
+    {
+     "bizno": "3058194305",
+     "name": "주식회사 명품시스템",
+     "count": 1
+    },
+    {
+     "bizno": "1198700703",
+     "name": "안티고네 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8338803064",
+     "name": "주식회사 경남스마트",
+     "count": 1
+    },
+    {
+     "bizno": "7280702634",
+     "name": "에이아이솔루션(AI Solution)",
+     "count": 1
+    },
+    {
+     "bizno": "1118800351",
+     "name": "주식회사 에이블컴",
+     "count": 1
+    },
+    {
+     "bizno": "2158602337",
+     "name": "지엔네텔(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1258162319",
+     "name": "씨티에스정보기술 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6058150809",
+     "name": "주식회사 정엔지니어링",
      "count": 1
     }
    ]
@@ -425491,513 +426028,6 @@
      "bizno": "2208188477",
      "name": "(주)에이치티엠",
      "count": 2
-    }
-   ]
-  },
-  {
-   "bizno": "1318173543",
-   "name": "우리해양 주식회사",
-   "ceo": "이용재",
-   "stats": {
-    "bids": 17,
-    "wins": 2,
-    "wonAmount": 256000000,
-    "contractCount": 1,
-    "firstBidAmount": 238241050,
-    "firstBidCount": 1,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-12-04 11:00:00"
-   },
-   "basic": {
-    "opened": "2002-08-01",
-    "region": "인천광역시 서구",
-    "address": "인천광역시 서구 뱃길1로 36-0 (오류동)",
-    "employees": 40,
-    "homepage": "www.woorimarine.com",
-    "kinds": "물품,외자,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "전기공사업",
-     "code": "0037",
-     "main": false
-    },
-    {
-     "name": "항로표지위탁관리업",
-     "code": "1401",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "기상장비업",
-     "code": "3562",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(해양)",
-     "code": "3599",
-     "main": false
-    },
-    {
-     "name": "금속창호ㆍ지붕건축물조립공사업",
-     "code": "4991",
-     "main": false
-    },
-    {
-     "name": "수중ㆍ준설공사업",
-     "code": "4999",
-     "main": false
-    },
-    {
-     "name": "식품판매업(집단급식소식품판매업)",
-     "code": "5246",
-     "main": false
-    },
-    {
-     "name": "의료기기판매업",
-     "code": "5312",
-     "main": false
-    },
-    {
-     "name": "유해화학물질 판매업(허가)",
-     "code": "5530",
-     "main": false
-    },
-    {
-     "name": "기타자유업종",
-     "code": "9999",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 17
-    },
-    {
-     "ym": "202511",
-     "cnt": 14
-    },
-    {
-     "ym": "202512",
-     "cnt": 14
-    },
-    {
-     "ym": "202601",
-     "cnt": 16
-    },
-    {
-     "ym": "202602",
-     "cnt": 19
-    },
-    {
-     "ym": "202603",
-     "cnt": 20
-    },
-    {
-     "ym": "202604",
-     "cnt": 19
-    },
-    {
-     "ym": "202605",
-     "cnt": 16
-    },
-    {
-     "ym": "202606",
-     "cnt": 16
-    },
-    {
-     "ym": "202607",
-     "cnt": 3
-    },
-    {
-     "ym": "202608",
-     "cnt": 17
-    },
-    {
-     "ym": "202609",
-     "cnt": 18
-    },
-    {
-     "ym": "202610",
-     "cnt": 18
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01834212",
-     "title": "항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 여수지방해양수산청",
-     "amount": 509090909,
-     "openedAt": "2026-12-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01818347",
-     "title": "2027년도 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 163636364,
-     "openedAt": "2026-12-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01807607",
-     "title": "2027년 항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 대산지방해양수산청",
-     "amount": 209090909,
-     "openedAt": "2026-11-24 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 184000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01782779",
-     "title": "2027년도 해양기상신호표지 유지관리 용역",
-     "org": "해양수산부 국립해양측위정보원",
-     "amount": 1090909091,
-     "openedAt": "2026-11-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 972000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01312882",
-     "title": "2026년 항로표지관리운영시스템 유지관리용역",
-     "org": "해양수산부 목포지방해양수산청",
-     "amount": 272727273,
-     "openedAt": "2026-02-11 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 263602220,
-     "rate": 87.914,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01246754",
-     "title": "2026년 항로표지관리운영시스템 유지관리용역",
-     "org": "해양수산부 마산지방해양수산청",
-     "amount": 227272727,
-     "openedAt": "2026-01-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 237500000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01212713",
-     "title": "2026년도 항로표지 유지관리용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 214545455,
-     "openedAt": "2025-12-31 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 220000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01176354",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 포항지방해양수산청",
-     "amount": 290909091,
-     "openedAt": "2025-12-18 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 256000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 256000000
-    },
-    {
-     "id": "R25BK00591105",
-     "title": "2025년 항로표지관리운영시스템 유지보수용역",
-     "org": "해양수산부 목포지방해양수산청",
-     "amount": 136363636,
-     "openedAt": "2025-02-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 121500000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00585384",
-     "title": "2025년 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 마산지방해양수산청",
-     "amount": 227272727,
-     "openedAt": "2025-02-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 215000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241240134",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 동해지방해양수산청",
-     "amount": 363636364,
-     "openedAt": "2025-01-22 16:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 358200000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241200502",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 포항지방해양수산청",
-     "amount": 145454545,
-     "openedAt": "2024-12-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 19,
-     "bidAmount": 138342812,
-     "rate": 88.435,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241113224",
-     "title": "2025년도 해양기상신호표지 유지관리용역",
-     "org": "해양수산부 국립해양측위정보원",
-     "amount": 1136363636,
-     "openedAt": "2024-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1155000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241111814",
-     "title": "항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 인천지방해양수산청",
-     "amount": 454545455,
-     "openedAt": "2024-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 489000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241023350",
-     "title": "2025년도 항로표지 유지관리 용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 222727273,
-     "openedAt": "2024-12-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 222568000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241031035",
-     "title": "2025년도 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 대산지방해양수산청",
-     "amount": 181818182,
-     "openedAt": "2024-11-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 181720000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240104080",
-     "title": "항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 군산지방해양수산청",
-     "amount": 245454545,
-     "openedAt": "2024-01-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 238241050,
-     "rate": 88.021,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "4178132053",
-     "name": "주식회사 대한엔지니어링",
-     "count": 12
-    },
-    {
-     "bizno": "6018132885",
-     "name": "뉴마린엔지니어링 주식회사",
-     "count": 10
-    },
-    {
-     "bizno": "4178141950",
-     "name": "주식회사 엠에스엘테크놀로지",
-     "count": 6
-    },
-    {
-     "bizno": "4178142376",
-     "name": "(주)성진",
-     "count": 2
-    },
-    {
-     "bizno": "1238158672",
-     "name": "주식회사 지오시스템리서치",
-     "count": 2
-    },
-    {
-     "bizno": "1648700867",
-     "name": "주식회사 비엔티",
-     "count": 2
-    },
-    {
-     "bizno": "6068656645",
-     "name": "주식회사 젠",
-     "count": 2
-    },
-    {
-     "bizno": "7068602454",
-     "name": "주식회사 럭스크레이티브",
-     "count": 1
-    },
-    {
-     "bizno": "2298117061",
-     "name": "대기해양주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8348602744",
-     "name": "주식회사 아시아이엔지",
-     "count": 1
-    },
-    {
-     "bizno": "4178131694",
-     "name": "주식회사 빛을 꿈꾸는 사람들",
-     "count": 1
-    },
-    {
-     "bizno": "1198147967",
-     "name": "주식회사 에스티씨네트웍스",
-     "count": 1
-    },
-    {
-     "bizno": "3058194305",
-     "name": "주식회사 명품시스템",
-     "count": 1
-    },
-    {
-     "bizno": "1198700703",
-     "name": "안티고네 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8338803064",
-     "name": "주식회사 경남스마트",
-     "count": 1
-    },
-    {
-     "bizno": "7280702634",
-     "name": "에이아이솔루션(AI Solution)",
-     "count": 1
-    },
-    {
-     "bizno": "1118800351",
-     "name": "주식회사 에이블컴",
-     "count": 1
-    },
-    {
-     "bizno": "2158602337",
-     "name": "지엔네텔(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1258162319",
-     "name": "씨티에스정보기술 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6058150809",
-     "name": "주식회사 정엔지니어링",
-     "count": 1
     }
    ]
   },
@@ -472323,6 +472353,468 @@
    ]
   },
   {
+   "bizno": "6018132885",
+   "name": "뉴마린엔지니어링 주식회사",
+   "ceo": "고성광",
+   "stats": {
+    "bids": 14,
+    "wins": 6,
+    "wonAmount": 1053200000,
+    "contractCount": 3,
+    "firstBidAmount": 571440000,
+    "firstBidCount": 3,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-22 11:00:00"
+   },
+   "basic": {
+    "opened": "1998-02-18",
+    "region": "부산광역시 해운대구",
+    "address": "부산광역시 해운대구 센텀동로 99, 벽산E-센텀클래스원 1414 (재송동)",
+    "employees": 43,
+    "homepage": "www.newmarine.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "토목공사업",
+     "code": "0001",
+     "main": false
+    },
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "전기공사업",
+     "code": "0037",
+     "main": false
+    },
+    {
+     "name": "항로표지위탁관리업",
+     "code": "1401",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "기상장비업",
+     "code": "3562",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(해양)",
+     "code": "3599",
+     "main": false
+    },
+    {
+     "name": "금속창호ㆍ지붕건축물조립공사업",
+     "code": "4991",
+     "main": false
+    },
+    {
+     "name": "철근ㆍ콘크리트공사업",
+     "code": "4994",
+     "main": false
+    },
+    {
+     "name": "수중ㆍ준설공사업",
+     "code": "4999",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 4
+    },
+    {
+     "ym": "202511",
+     "cnt": 4
+    },
+    {
+     "ym": "202512",
+     "cnt": 25
+    },
+    {
+     "ym": "202601",
+     "cnt": 3
+    },
+    {
+     "ym": "202602",
+     "cnt": 5
+    },
+    {
+     "ym": "202603",
+     "cnt": 4
+    },
+    {
+     "ym": "202604",
+     "cnt": 5
+    },
+    {
+     "ym": "202605",
+     "cnt": 5
+    },
+    {
+     "ym": "202606",
+     "cnt": 5
+    },
+    {
+     "ym": "202607",
+     "cnt": 5
+    },
+    {
+     "ym": "202608",
+     "cnt": 0
+    },
+    {
+     "ym": "202609",
+     "cnt": 4
+    },
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01894142",
+     "title": "2027~2028년 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 454545455,
+     "openedAt": "2026-12-22 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01767152",
+     "title": "2027~2028년도 항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 울산지방해양수산청",
+     "amount": 363636364,
+     "openedAt": "2026-11-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 352000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 352000000
+    },
+    {
+     "id": "R26BK01312882",
+     "title": "2026년 항로표지관리운영시스템 유지관리용역",
+     "org": "해양수산부 목포지방해양수산청",
+     "amount": 272727273,
+     "openedAt": "2026-02-11 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 262875800,
+     "rate": 87.672,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01246754",
+     "title": "2026년 항로표지관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 227272727,
+     "openedAt": "2026-01-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 200000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01212713",
+     "title": "2026년도 항로표지 유지관리용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 214545455,
+     "openedAt": "2025-12-31 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 193490000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01176354",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 포항지방해양수산청",
+     "amount": 290909091,
+     "openedAt": "2025-12-18 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 304700000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00591105",
+     "title": "2025년 항로표지관리운영시스템 유지보수용역",
+     "org": "해양수산부 목포지방해양수산청",
+     "amount": 136363636,
+     "openedAt": "2025-02-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 145200000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241240134",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 동해지방해양수산청",
+     "amount": 363636364,
+     "openedAt": "2025-01-22 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 368000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 368000000
+    },
+    {
+     "id": "20241217099",
+     "title": "2025-2026년 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 울산지방해양수산청",
+     "amount": 309090909,
+     "openedAt": "2024-12-12 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 333200000,
+     "rate": 99.76,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 333200000
+    },
+    {
+     "id": "20241200502",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 포항지방해양수산청",
+     "amount": 145454545,
+     "openedAt": "2024-12-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 137910600,
+     "rate": 88.159,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241023350",
+     "title": "2025년도 항로표지 유지관리 용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 222727273,
+     "openedAt": "2024-12-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 232750000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241031035",
+     "title": "2025년도 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 대산지방해양수산청",
+     "amount": 181818182,
+     "openedAt": "2024-11-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 198000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240104080",
+     "title": "항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 군산지방해양수산청",
+     "amount": 245454545,
+     "openedAt": "2024-01-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 238536100,
+     "rate": 88.13,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231136108",
+     "title": "2024년 항로표지 관리운영시스템 유지괸리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 409090909,
+     "openedAt": "2023-12-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 396000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "1318173543",
+     "name": "우리해양 주식회사",
+     "count": 11
+    },
+    {
+     "bizno": "4178132053",
+     "name": "주식회사 대한엔지니어링",
+     "count": 8
+    },
+    {
+     "bizno": "4178141950",
+     "name": "주식회사 엠에스엘테크놀로지",
+     "count": 5
+    },
+    {
+     "bizno": "4178142376",
+     "name": "(주)성진",
+     "count": 2
+    },
+    {
+     "bizno": "1648700867",
+     "name": "주식회사 비엔티",
+     "count": 2
+    },
+    {
+     "bizno": "6068656645",
+     "name": "주식회사 젠",
+     "count": 2
+    },
+    {
+     "bizno": "2298117061",
+     "name": "대기해양주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8348602744",
+     "name": "주식회사 아시아이엔지",
+     "count": 1
+    },
+    {
+     "bizno": "4178131694",
+     "name": "주식회사 빛을 꿈꾸는 사람들",
+     "count": 1
+    },
+    {
+     "bizno": "1198147967",
+     "name": "주식회사 에스티씨네트웍스",
+     "count": 1
+    },
+    {
+     "bizno": "3058194305",
+     "name": "주식회사 명품시스템",
+     "count": 1
+    },
+    {
+     "bizno": "1198700703",
+     "name": "안티고네 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8338803064",
+     "name": "주식회사 경남스마트",
+     "count": 1
+    },
+    {
+     "bizno": "7280702634",
+     "name": "에이아이솔루션(AI Solution)",
+     "count": 1
+    },
+    {
+     "bizno": "1118800351",
+     "name": "주식회사 에이블컴",
+     "count": 1
+    },
+    {
+     "bizno": "2158602337",
+     "name": "지엔네텔(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1258162319",
+     "name": "씨티에스정보기술 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6058150809",
+     "name": "주식회사 정엔지니어링",
+     "count": 1
+    },
+    {
+     "bizno": "4088602356",
+     "name": "주식회사 한국방재기술단",
+     "count": 1
+    },
+    {
+     "bizno": "1238193363",
+     "name": "주식회사 연합정보",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "3058149402",
    "name": "주식회사 아워스",
    "ceo": "송치선",
@@ -507352,453 +507844,6 @@
     {
      "bizno": "5118600993",
      "name": "주식회사 인코소프트",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "6018132885",
-   "name": "뉴마린엔지니어링 주식회사",
-   "ceo": "고성광",
-   "stats": {
-    "bids": 13,
-    "wins": 6,
-    "wonAmount": 1053200000,
-    "contractCount": 3,
-    "firstBidAmount": 571440000,
-    "firstBidCount": 3,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-11-10 11:00:00"
-   },
-   "basic": {
-    "opened": "1998-02-18",
-    "region": "부산광역시 해운대구",
-    "address": "부산광역시 해운대구 센텀동로 99, 벽산E-센텀클래스원 1414 (재송동)",
-    "employees": 43,
-    "homepage": "www.newmarine.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "토목공사업",
-     "code": "0001",
-     "main": false
-    },
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "전기공사업",
-     "code": "0037",
-     "main": false
-    },
-    {
-     "name": "항로표지위탁관리업",
-     "code": "1401",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "기상장비업",
-     "code": "3562",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(해양)",
-     "code": "3599",
-     "main": false
-    },
-    {
-     "name": "금속창호ㆍ지붕건축물조립공사업",
-     "code": "4991",
-     "main": false
-    },
-    {
-     "name": "철근ㆍ콘크리트공사업",
-     "code": "4994",
-     "main": false
-    },
-    {
-     "name": "수중ㆍ준설공사업",
-     "code": "4999",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 4
-    },
-    {
-     "ym": "202511",
-     "cnt": 4
-    },
-    {
-     "ym": "202512",
-     "cnt": 25
-    },
-    {
-     "ym": "202601",
-     "cnt": 3
-    },
-    {
-     "ym": "202602",
-     "cnt": 5
-    },
-    {
-     "ym": "202603",
-     "cnt": 4
-    },
-    {
-     "ym": "202604",
-     "cnt": 5
-    },
-    {
-     "ym": "202605",
-     "cnt": 5
-    },
-    {
-     "ym": "202606",
-     "cnt": 5
-    },
-    {
-     "ym": "202607",
-     "cnt": 5
-    },
-    {
-     "ym": "202608",
-     "cnt": 0
-    },
-    {
-     "ym": "202609",
-     "cnt": 4
-    },
-    {
-     "ym": "202610",
-     "cnt": 3
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01767152",
-     "title": "2027~2028년도 항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 울산지방해양수산청",
-     "amount": 363636364,
-     "openedAt": "2026-11-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 352000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 352000000
-    },
-    {
-     "id": "R26BK01312882",
-     "title": "2026년 항로표지관리운영시스템 유지관리용역",
-     "org": "해양수산부 목포지방해양수산청",
-     "amount": 272727273,
-     "openedAt": "2026-02-11 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 262875800,
-     "rate": 87.672,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01246754",
-     "title": "2026년 항로표지관리운영시스템 유지관리용역",
-     "org": "해양수산부 마산지방해양수산청",
-     "amount": 227272727,
-     "openedAt": "2026-01-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 200000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01212713",
-     "title": "2026년도 항로표지 유지관리용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 214545455,
-     "openedAt": "2025-12-31 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 193490000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01176354",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 포항지방해양수산청",
-     "amount": 290909091,
-     "openedAt": "2025-12-18 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 304700000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00591105",
-     "title": "2025년 항로표지관리운영시스템 유지보수용역",
-     "org": "해양수산부 목포지방해양수산청",
-     "amount": 136363636,
-     "openedAt": "2025-02-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 145200000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241240134",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 동해지방해양수산청",
-     "amount": 363636364,
-     "openedAt": "2025-01-22 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 368000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 368000000
-    },
-    {
-     "id": "20241217099",
-     "title": "2025-2026년 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 울산지방해양수산청",
-     "amount": 309090909,
-     "openedAt": "2024-12-12 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 333200000,
-     "rate": 99.76,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 333200000
-    },
-    {
-     "id": "20241200502",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 포항지방해양수산청",
-     "amount": 145454545,
-     "openedAt": "2024-12-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 137910600,
-     "rate": 88.159,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241023350",
-     "title": "2025년도 항로표지 유지관리 용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 222727273,
-     "openedAt": "2024-12-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 232750000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241031035",
-     "title": "2025년도 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 대산지방해양수산청",
-     "amount": 181818182,
-     "openedAt": "2024-11-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 198000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240104080",
-     "title": "항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 군산지방해양수산청",
-     "amount": 245454545,
-     "openedAt": "2024-01-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 238536100,
-     "rate": 88.13,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231136108",
-     "title": "2024년 항로표지 관리운영시스템 유지괸리용역",
-     "org": "해양수산부 마산지방해양수산청",
-     "amount": 409090909,
-     "openedAt": "2023-12-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 396000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "1318173543",
-     "name": "우리해양 주식회사",
-     "count": 10
-    },
-    {
-     "bizno": "4178132053",
-     "name": "주식회사 대한엔지니어링",
-     "count": 7
-    },
-    {
-     "bizno": "4178141950",
-     "name": "주식회사 엠에스엘테크놀로지",
-     "count": 4
-    },
-    {
-     "bizno": "4178142376",
-     "name": "(주)성진",
-     "count": 2
-    },
-    {
-     "bizno": "1648700867",
-     "name": "주식회사 비엔티",
-     "count": 2
-    },
-    {
-     "bizno": "6068656645",
-     "name": "주식회사 젠",
-     "count": 2
-    },
-    {
-     "bizno": "2298117061",
-     "name": "대기해양주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8348602744",
-     "name": "주식회사 아시아이엔지",
-     "count": 1
-    },
-    {
-     "bizno": "4178131694",
-     "name": "주식회사 빛을 꿈꾸는 사람들",
-     "count": 1
-    },
-    {
-     "bizno": "1198147967",
-     "name": "주식회사 에스티씨네트웍스",
-     "count": 1
-    },
-    {
-     "bizno": "3058194305",
-     "name": "주식회사 명품시스템",
-     "count": 1
-    },
-    {
-     "bizno": "1198700703",
-     "name": "안티고네 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8338803064",
-     "name": "주식회사 경남스마트",
-     "count": 1
-    },
-    {
-     "bizno": "7280702634",
-     "name": "에이아이솔루션(AI Solution)",
-     "count": 1
-    },
-    {
-     "bizno": "1118800351",
-     "name": "주식회사 에이블컴",
-     "count": 1
-    },
-    {
-     "bizno": "2158602337",
-     "name": "지엔네텔(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1258162319",
-     "name": "씨티에스정보기술 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6058150809",
-     "name": "주식회사 정엔지니어링",
-     "count": 1
-    },
-    {
-     "bizno": "4088602356",
-     "name": "주식회사 한국방재기술단",
-     "count": 1
-    },
-    {
-     "bizno": "1238193363",
-     "name": "주식회사 연합정보",
      "count": 1
     }
    ]
@@ -568893,6 +568938,270 @@
    ]
   },
   {
+   "bizno": "1298142746",
+   "name": "주식회사 하이브시스템",
+   "ceo": "박정실",
+   "stats": {
+    "bids": 10,
+    "wins": 9,
+    "wonAmount": 174832620,
+    "contractCount": 3,
+    "firstBidAmount": 617900000,
+    "firstBidCount": 5,
+    "unpricedCount": 1,
+    "partners": 1,
+    "lastAt": "2026-12-23 16:00:00"
+   },
+   "basic": {
+    "opened": "2001-06-15",
+    "region": "경기도 성남시 수정구",
+    "address": "경기도 성남시 수정구 금토로80번길 11-0 (금토동) 1110호",
+    "employees": 30,
+    "homepage": "www.hivesystem.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": true
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 30
+    },
+    {
+     "ym": "202511",
+     "cnt": 30
+    },
+    {
+     "ym": "202512",
+     "cnt": 30
+    },
+    {
+     "ym": "202601",
+     "cnt": 0
+    },
+    {
+     "ym": "202602",
+     "cnt": 32
+    },
+    {
+     "ym": "202603",
+     "cnt": 32
+    },
+    {
+     "ym": "202604",
+     "cnt": 30
+    },
+    {
+     "ym": "202605",
+     "cnt": 28
+    },
+    {
+     "ym": "202606",
+     "cnt": 28
+    },
+    {
+     "ym": "202607",
+     "cnt": 29
+    },
+    {
+     "ym": "202608",
+     "cnt": 28
+    },
+    {
+     "ym": "202609",
+     "cnt": 26
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01917323",
+     "title": "2027년 문서고 정부시설 상황장비 유지관리",
+     "org": "행정안전부",
+     "amount": 134090909,
+     "openedAt": "2026-12-23 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 141600000,
+     "rate": 99.957,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01334635",
+     "title": "2026년 tbn 제보접수시스템 유지보수",
+     "org": "한국도로교통공단",
+     "amount": 39090909,
+     "openedAt": "2026-02-13 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 41700000,
+     "rate": 96.976,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 41700000
+    },
+    {
+     "id": "R25BK01235656",
+     "title": "2026년 문서고 정부시설 상황장비 유지관리",
+     "org": "행정안전부",
+     "amount": 156363636,
+     "openedAt": "2025-12-18 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 165000000,
+     "rate": 99.909,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00858427",
+     "title": "tbn 모바일 앱 고도화",
+     "org": "한국도로교통공단",
+     "amount": 109090909,
+     "openedAt": "2025-06-05 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 16,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00875241",
+     "title": "25년 데이터공유센터 전산시스템 유지관리 용역",
+     "org": "한국교통안전공단 자동차안전연구원",
+     "amount": 66334834,
+     "openedAt": "2025-05-30 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 70000000,
+     "rate": 95.908,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 91682620
+    },
+    {
+     "id": "R25BK00588760",
+     "title": "2025년 TBN 제보접수시스템 유지보수",
+     "org": "한국도로교통공단",
+     "amount": 38611818,
+     "openedAt": "2025-01-21 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 41450000,
+     "rate": 97.5,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 41450000
+    },
+    {
+     "id": "20241022762",
+     "title": "2025년 문서고 정부시설 상황장비 유지관리용역",
+     "org": "행정안전부",
+     "amount": 153063636,
+     "openedAt": "2024-11-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 153900000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240422985",
+     "title": "24년 데이터공유센터 전산시스템 유지관리 및 클라우드 이전 컨설팅 용역",
+     "org": "한국교통안전공단 자동차안전연구원",
+     "amount": 86198939,
+     "openedAt": "2024-05-03 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 91000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240104343",
+     "title": "2024년 TBN 제보접수시스템 유지보수 용역(수의시담)",
+     "org": "도로교통공단",
+     "amount": 45454545,
+     "openedAt": "2024-01-08 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 43000000,
+     "rate": 86,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231225527",
+     "title": "2024년 문서고 정부시설 상황장비 유지관리",
+     "org": "행정안전부",
+     "amount": 153063636,
+     "openedAt": "2023-12-14 16:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 165000000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "8898701698",
+     "name": "퍼스널에이아이 주식회사",
+     "count": 1,
+     "share": 84
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1368130272",
+     "name": "(주)다남정보통신",
+     "count": 1
+    },
+    {
+     "bizno": "6688100483",
+     "name": "주식회사 큐비언트에이아이",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1138684483",
    "name": "주식회사 더블루캔버스",
    "ceo": "조은화",
@@ -598966,7 +599275,7 @@
     "opened": "2013-03-08",
     "region": "서울특별시 서초구",
     "address": "서울특별시 서초구 바우뫼로37길 30-0 (양재동) 4,5층 원투씨엠",
-    "employees": 51,
+    "employees": 24,
     "homepage": "www.12cm.co.kr/ko/12cm",
     "kinds": "물품,일반용역,용역"
    },
@@ -629956,255 +630265,6 @@
    ]
   },
   {
-   "bizno": "1298142746",
-   "name": "주식회사 하이브시스템",
-   "ceo": "박정실",
-   "stats": {
-    "bids": 9,
-    "wins": 9,
-    "wonAmount": 174832620,
-    "contractCount": 3,
-    "firstBidAmount": 617900000,
-    "firstBidCount": 5,
-    "unpricedCount": 1,
-    "partners": 1,
-    "lastAt": "2026-02-13 13:00:00"
-   },
-   "basic": {
-    "opened": "2001-06-15",
-    "region": "경기도 성남시 수정구",
-    "address": "경기도 성남시 수정구 금토로80번길 11-0 (금토동) 1110호",
-    "employees": 30,
-    "homepage": "www.hivesystem.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": true
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 30
-    },
-    {
-     "ym": "202511",
-     "cnt": 30
-    },
-    {
-     "ym": "202512",
-     "cnt": 30
-    },
-    {
-     "ym": "202601",
-     "cnt": 0
-    },
-    {
-     "ym": "202602",
-     "cnt": 32
-    },
-    {
-     "ym": "202603",
-     "cnt": 32
-    },
-    {
-     "ym": "202604",
-     "cnt": 30
-    },
-    {
-     "ym": "202605",
-     "cnt": 28
-    },
-    {
-     "ym": "202606",
-     "cnt": 28
-    },
-    {
-     "ym": "202607",
-     "cnt": 29
-    },
-    {
-     "ym": "202608",
-     "cnt": 28
-    },
-    {
-     "ym": "202609",
-     "cnt": 26
-    },
-    {
-     "ym": "202610",
-     "cnt": 25
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01334635",
-     "title": "2026년 tbn 제보접수시스템 유지보수",
-     "org": "한국도로교통공단",
-     "amount": 39090909,
-     "openedAt": "2026-02-13 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 41700000,
-     "rate": 96.976,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 41700000
-    },
-    {
-     "id": "R25BK01235656",
-     "title": "2026년 문서고 정부시설 상황장비 유지관리",
-     "org": "행정안전부",
-     "amount": 156363636,
-     "openedAt": "2025-12-18 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 165000000,
-     "rate": 99.909,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00858427",
-     "title": "tbn 모바일 앱 고도화",
-     "org": "한국도로교통공단",
-     "amount": 109090909,
-     "openedAt": "2025-06-05 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 16,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00875241",
-     "title": "25년 데이터공유센터 전산시스템 유지관리 용역",
-     "org": "한국교통안전공단 자동차안전연구원",
-     "amount": 66334834,
-     "openedAt": "2025-05-30 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 70000000,
-     "rate": 95.908,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 91682620
-    },
-    {
-     "id": "R25BK00588760",
-     "title": "2025년 TBN 제보접수시스템 유지보수",
-     "org": "한국도로교통공단",
-     "amount": 38611818,
-     "openedAt": "2025-01-21 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 41450000,
-     "rate": 97.5,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 41450000
-    },
-    {
-     "id": "20241022762",
-     "title": "2025년 문서고 정부시설 상황장비 유지관리용역",
-     "org": "행정안전부",
-     "amount": 153063636,
-     "openedAt": "2024-11-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 153900000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240422985",
-     "title": "24년 데이터공유센터 전산시스템 유지관리 및 클라우드 이전 컨설팅 용역",
-     "org": "한국교통안전공단 자동차안전연구원",
-     "amount": 86198939,
-     "openedAt": "2024-05-03 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 91000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240104343",
-     "title": "2024년 TBN 제보접수시스템 유지보수 용역(수의시담)",
-     "org": "도로교통공단",
-     "amount": 45454545,
-     "openedAt": "2024-01-08 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 43000000,
-     "rate": 86,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231225527",
-     "title": "2024년 문서고 정부시설 상황장비 유지관리",
-     "org": "행정안전부",
-     "amount": 153063636,
-     "openedAt": "2023-12-14 16:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 165000000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "8898701698",
-     "name": "퍼스널에이아이 주식회사",
-     "count": 1,
-     "share": 84
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1368130272",
-     "name": "(주)다남정보통신",
-     "count": 1
-    },
-    {
-     "bizno": "6688100483",
-     "name": "주식회사 큐비언트에이아이",
-     "count": 1
-    }
-   ]
-  },
-  {
    "bizno": "3018147659",
    "name": "(주)아이앤이",
    "ceo": "김재원",
@@ -635605,6 +635665,349 @@
     {
      "bizno": "1808600784",
      "name": "주식회사 진소프트",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "4178141950",
+   "name": "주식회사 엠에스엘테크놀로지",
+   "ceo": "김기원",
+   "stats": {
+    "bids": 8,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-22 11:00:00"
+   },
+   "basic": {
+    "opened": "2011-04-20",
+    "region": "전남광주통합특별시 여수시",
+    "address": "전남광주통합특별시 여수시 율촌면 여순로 1061",
+    "employees": 14,
+    "homepage": "www.msltechnology.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "전기공사업",
+     "code": "0037",
+     "main": false
+    },
+    {
+     "name": "항로표지위탁관리업",
+     "code": "1401",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "기상장비업",
+     "code": "3562",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(해양)",
+     "code": "3599",
+     "main": false
+    },
+    {
+     "name": "수중ㆍ준설공사업",
+     "code": "4999",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202511",
+     "cnt": 32
+    },
+    {
+     "ym": "202512",
+     "cnt": 32
+    },
+    {
+     "ym": "202601",
+     "cnt": 32
+    },
+    {
+     "ym": "202602",
+     "cnt": 33
+    },
+    {
+     "ym": "202603",
+     "cnt": 33
+    },
+    {
+     "ym": "202604",
+     "cnt": 32
+    },
+    {
+     "ym": "202605",
+     "cnt": 33
+    },
+    {
+     "ym": "202606",
+     "cnt": 0
+    },
+    {
+     "ym": "202607",
+     "cnt": 33
+    },
+    {
+     "ym": "202608",
+     "cnt": 33
+    },
+    {
+     "ym": "202609",
+     "cnt": 33
+    },
+    {
+     "ym": "202610",
+     "cnt": 33
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01894142",
+     "title": "2027~2028년 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 마산지방해양수산청",
+     "amount": 454545455,
+     "openedAt": "2026-12-22 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01834212",
+     "title": "항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 여수지방해양수산청",
+     "amount": 509090909,
+     "openedAt": "2026-12-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01818347",
+     "title": "2027년도 항로표지 관리운영시스템 유지관리용역",
+     "org": "해양수산부 평택지방해양수산청",
+     "amount": 163636364,
+     "openedAt": "2026-12-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01807607",
+     "title": "2027년 항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 대산지방해양수산청",
+     "amount": 209090909,
+     "openedAt": "2026-11-24 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 184000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01767152",
+     "title": "2027~2028년도 항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 울산지방해양수산청",
+     "amount": 363636364,
+     "openedAt": "2026-11-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 320000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01312882",
+     "title": "2026년 항로표지관리운영시스템 유지관리용역",
+     "org": "해양수산부 목포지방해양수산청",
+     "amount": 272727273,
+     "openedAt": "2026-02-11 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 263548500,
+     "rate": 87.896,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241200502",
+     "title": "항로표지 관리운영시스템 유지보수 용역",
+     "org": "해양수산부 포항지방해양수산청",
+     "amount": 145454545,
+     "openedAt": "2024-12-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 11,
+     "bidAmount": 138116800,
+     "rate": 88.291,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240104080",
+     "title": "항로표지 관리운영시스템 유지관리 용역",
+     "org": "해양수산부 군산지방해양수산청",
+     "amount": 245454545,
+     "openedAt": "2024-01-16 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 237124800,
+     "rate": 87.609,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "4178132053",
+     "name": "주식회사 대한엔지니어링",
+     "count": 7
+    },
+    {
+     "bizno": "1318173543",
+     "name": "우리해양 주식회사",
+     "count": 7
+    },
+    {
+     "bizno": "6018132885",
+     "name": "뉴마린엔지니어링 주식회사",
+     "count": 5
+    },
+    {
+     "bizno": "4178142376",
+     "name": "(주)성진",
+     "count": 3
+    },
+    {
+     "bizno": "1648700867",
+     "name": "주식회사 비엔티",
+     "count": 2
+    },
+    {
+     "bizno": "6068656645",
+     "name": "주식회사 젠",
+     "count": 2
+    },
+    {
+     "bizno": "7068602454",
+     "name": "주식회사 럭스크레이티브",
+     "count": 1
+    },
+    {
+     "bizno": "2298117061",
+     "name": "대기해양주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8348602744",
+     "name": "주식회사 아시아이엔지",
+     "count": 1
+    },
+    {
+     "bizno": "4178131694",
+     "name": "주식회사 빛을 꿈꾸는 사람들",
+     "count": 1
+    },
+    {
+     "bizno": "1198147967",
+     "name": "주식회사 에스티씨네트웍스",
+     "count": 1
+    },
+    {
+     "bizno": "3058194305",
+     "name": "주식회사 명품시스템",
+     "count": 1
+    },
+    {
+     "bizno": "1198700703",
+     "name": "안티고네 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "8338803064",
+     "name": "주식회사 경남스마트",
+     "count": 1
+    },
+    {
+     "bizno": "7280702634",
+     "name": "에이아이솔루션(AI Solution)",
+     "count": 1
+    },
+    {
+     "bizno": "1118800351",
+     "name": "주식회사 에이블컴",
+     "count": 1
+    },
+    {
+     "bizno": "2158602337",
+     "name": "지엔네텔(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1258162319",
+     "name": "씨티에스정보기술 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6058150809",
+     "name": "주식회사 정엔지니어링",
+     "count": 1
+    },
+    {
+     "bizno": "4088602356",
+     "name": "주식회사 한국방재기술단",
      "count": 1
     }
    ]
@@ -690955,334 +691358,6 @@
    ]
   },
   {
-   "bizno": "4178141950",
-   "name": "주식회사 엠에스엘테크놀로지",
-   "ceo": "김기원",
-   "stats": {
-    "bids": 7,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-12-04 11:00:00"
-   },
-   "basic": {
-    "opened": "2011-04-20",
-    "region": "전남광주통합특별시 여수시",
-    "address": "전남광주통합특별시 여수시 율촌면 여순로 1061",
-    "employees": 14,
-    "homepage": "www.msltechnology.com",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "전기공사업",
-     "code": "0037",
-     "main": false
-    },
-    {
-     "name": "항로표지위탁관리업",
-     "code": "1401",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "기상장비업",
-     "code": "3562",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(해양)",
-     "code": "3599",
-     "main": false
-    },
-    {
-     "name": "수중ㆍ준설공사업",
-     "code": "4999",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202511",
-     "cnt": 32
-    },
-    {
-     "ym": "202512",
-     "cnt": 32
-    },
-    {
-     "ym": "202601",
-     "cnt": 32
-    },
-    {
-     "ym": "202602",
-     "cnt": 33
-    },
-    {
-     "ym": "202603",
-     "cnt": 33
-    },
-    {
-     "ym": "202604",
-     "cnt": 32
-    },
-    {
-     "ym": "202605",
-     "cnt": 33
-    },
-    {
-     "ym": "202606",
-     "cnt": 0
-    },
-    {
-     "ym": "202607",
-     "cnt": 33
-    },
-    {
-     "ym": "202608",
-     "cnt": 33
-    },
-    {
-     "ym": "202609",
-     "cnt": 33
-    },
-    {
-     "ym": "202610",
-     "cnt": 33
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01834212",
-     "title": "항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 여수지방해양수산청",
-     "amount": 509090909,
-     "openedAt": "2026-12-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01818347",
-     "title": "2027년도 항로표지 관리운영시스템 유지관리용역",
-     "org": "해양수산부 평택지방해양수산청",
-     "amount": 163636364,
-     "openedAt": "2026-12-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01807607",
-     "title": "2027년 항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 대산지방해양수산청",
-     "amount": 209090909,
-     "openedAt": "2026-11-24 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 184000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01767152",
-     "title": "2027~2028년도 항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 울산지방해양수산청",
-     "amount": 363636364,
-     "openedAt": "2026-11-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 320000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01312882",
-     "title": "2026년 항로표지관리운영시스템 유지관리용역",
-     "org": "해양수산부 목포지방해양수산청",
-     "amount": 272727273,
-     "openedAt": "2026-02-11 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 263548500,
-     "rate": 87.896,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241200502",
-     "title": "항로표지 관리운영시스템 유지보수 용역",
-     "org": "해양수산부 포항지방해양수산청",
-     "amount": 145454545,
-     "openedAt": "2024-12-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 11,
-     "bidAmount": 138116800,
-     "rate": 88.291,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240104080",
-     "title": "항로표지 관리운영시스템 유지관리 용역",
-     "org": "해양수산부 군산지방해양수산청",
-     "amount": 245454545,
-     "openedAt": "2024-01-16 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 237124800,
-     "rate": 87.609,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "4178132053",
-     "name": "주식회사 대한엔지니어링",
-     "count": 6
-    },
-    {
-     "bizno": "1318173543",
-     "name": "우리해양 주식회사",
-     "count": 6
-    },
-    {
-     "bizno": "6018132885",
-     "name": "뉴마린엔지니어링 주식회사",
-     "count": 4
-    },
-    {
-     "bizno": "4178142376",
-     "name": "(주)성진",
-     "count": 3
-    },
-    {
-     "bizno": "1648700867",
-     "name": "주식회사 비엔티",
-     "count": 2
-    },
-    {
-     "bizno": "6068656645",
-     "name": "주식회사 젠",
-     "count": 2
-    },
-    {
-     "bizno": "7068602454",
-     "name": "주식회사 럭스크레이티브",
-     "count": 1
-    },
-    {
-     "bizno": "2298117061",
-     "name": "대기해양주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8348602744",
-     "name": "주식회사 아시아이엔지",
-     "count": 1
-    },
-    {
-     "bizno": "4178131694",
-     "name": "주식회사 빛을 꿈꾸는 사람들",
-     "count": 1
-    },
-    {
-     "bizno": "1198147967",
-     "name": "주식회사 에스티씨네트웍스",
-     "count": 1
-    },
-    {
-     "bizno": "3058194305",
-     "name": "주식회사 명품시스템",
-     "count": 1
-    },
-    {
-     "bizno": "1198700703",
-     "name": "안티고네 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "8338803064",
-     "name": "주식회사 경남스마트",
-     "count": 1
-    },
-    {
-     "bizno": "7280702634",
-     "name": "에이아이솔루션(AI Solution)",
-     "count": 1
-    },
-    {
-     "bizno": "1118800351",
-     "name": "주식회사 에이블컴",
-     "count": 1
-    },
-    {
-     "bizno": "2158602337",
-     "name": "지엔네텔(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1258162319",
-     "name": "씨티에스정보기술 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6058150809",
-     "name": "주식회사 정엔지니어링",
-     "count": 1
-    },
-    {
-     "bizno": "4088602356",
-     "name": "주식회사 한국방재기술단",
-     "count": 1
-    }
-   ]
-  },
-  {
    "bizno": "6498100634",
    "name": "주식회사 넥스비원",
    "ceo": "김태룡",
@@ -696610,7 +696685,7 @@
     "opened": "2011-08-18",
     "region": "부산광역시 금정구",
     "address": "부산광역시 금정구 개좌로 273-20, 311호(회동동, 브이원타워)",
-    "employees": 16,
+    "employees": 13,
     "homepage": "www.gosanja.co.kr",
     "kinds": "물품,일반용역,용역"
    },
@@ -782715,8 +782790,8 @@
    },
    "basic": {
     "opened": "2006-01-05",
-    "region": "강원특별자치도 원주시",
-    "address": "강원특별자치도 원주시 북원로2704번길 18(태장동), 1층",
+    "region": "강원특별자치도 원주시 단계동",
+    "address": "강원특별자치도 원주시 천사로 90-1, 2층 202호 (단계동)",
     "employees": 25,
     "homepage": "http://www.ugns.co.kr",
     "kinds": "물품,일반용역,용역"

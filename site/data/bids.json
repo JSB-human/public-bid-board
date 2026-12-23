@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T06:52:04.756Z",
+ "updatedAt": "2026-12-23T07:03:25.523Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -31387,6 +31387,7 @@
    "method": "수의계약",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922388&bidPbancOrd=000",
    "keywords": [
+    "시스템",
     "유지관리"
    ],
    "detail": {
@@ -46788,154 +46789,6 @@
     "skipped": [
      "#산출내역서(2027 이동식).xlsx"
     ]
-   }
-  },
-  {
-   "id": "R26BK01863034",
-   "ord": "000",
-   "title": "차세대 온라인 발매시스템 유지보수 용역(협상에의한계약)",
-   "org": "창원레포츠파크",
-   "amount": 37972727,
-   "deadline": "2026-12-09 16:00:00",
-   "posted": "2026-11-27 17:38:18",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863034&bidPbancOrd=000",
-   "keywords": [
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "소프트웨어유지및지원서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "창원레포츠파크",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 41770000,
-    "regDeadline": "2026-12-08 18:00",
-    "bidBegin": "2026-11-30 10:00:00",
-    "opening": "2026-12-16 15:00:00",
-    "refNo": "창원레포츠파크 공고 제2026-계약-30호",
-    "files": [
-     {
-      "name": "2-1. 공고문(재공고)_등록.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01863034&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "2-2. 공고문(재공고)_변환본.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01863034&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "2-3. 2027년도 차세대 온라인 발매시스템 유지보수 제안요청서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01863034&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "❍ 온라인 발매시스템 운영 및 유지관리",
-     "• 온라인 발매시스템 응용프로그램, 데이터베이스, 연계 시스템의 유지관리",
-     "• 시스템 운영상태 상시 점검 및 장애 징후 모니터링",
-     "• 시스템 오류 및 장애 발생 시 원인 분석, 긴급조치 및 신속한 복구",
-     "• 장애 발생 및 처리 이력 관리와 재발 방지대책 수립",
-     "• 온라인 발매시스템 운영현황 분석 및 정기 보고",
-     "❍ 내·외부 운영환경 변화 대응",
-     "• 모바일 운영체제 및 단말기 환경 변화에 따른 호환성 점검·개선",
-     "• 앱스토어 정책 변경에 따른 앱 수정, 검증 및 배포 지원",
-     "• 외부 연계 API의 규격·정책 변경에 따른 연계 기능 개선",
-     "• 관련 법령, 지침, 보안정책 및 운영제도 변경에 따른 시스템 반영",
-     "• 운영 소프트웨어의 업데이트 및 기술지원 종료 등에 따른 대응",
-     "❍ 사용자 편의 및 서비스 품질 개선",
-     "• 온라인 발매서비스 이용 과정에서 발생하는 오류 및 불편사항 개선"
-    ],
-    "background": [
-     "❍ 배경 및 필요성",
-     "• (안정성 확보) 온라인 발매시스템의 상시 안정적인 운영을 위한 예방점검, 장애 모니터링 및 신속한 복구체계 확보",
-     "• (내·외부 환경 변화) 시스템 운영환경 변화에 능동적으로 대처하고, 아이터치온 서비스 운영에 따른 모바일 OS, 앱스토어 정책, 외부 API, 보안정책 및 운영제도 변화에 대응",
-     "• (보안성 강화) 디지털전환 등에 따른 개인정보 유출 및 사이버 침해사고 위협 증가 등의 정보시스템 취약점 개선 및 보안강화 필요"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "소프트웨어유지및지원서비스",
-      "code": "8111229901"
-     }
-    ],
-    "period": "계약체결일로부터 10개월",
-    "prep": {
-     "pages": 120,
-     "presentMin": 15
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "onsite": true,
-     "jointLimit": "불가"
-    },
-    "reqs": {
-     "total": 65,
-     "groups": [
-      [
-       "PMR",
-       13
-      ],
-      [
-       "SER",
-       9
-      ],
-      [
-       "COR",
-       9
-      ],
-      [
-       "MAR",
-       7
-      ],
-      [
-       "TER",
-       7
-      ],
-      [
-       "PER",
-       6
-      ],
-      [
-       "QUR",
-       5
-      ],
-      [
-       "PSR",
-       4
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "Oracle",
-     "Docker/K8s"
-    ],
-    "files": [
-     "2-2. 공고문(재공고)_변환본.pdf",
-     "2-3. 2027년도 차세대 온라인 발매시스템 유지보수 제안요청서.hwpx"
-    ],
-    "skipped": []
    }
   },
   {
