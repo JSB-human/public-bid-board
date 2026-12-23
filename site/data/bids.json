@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:19:31.828Z",
+ "updatedAt": "2026-12-23T07:30:46.721Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -119259,6 +119259,152 @@
     "files": [
      "붙임1. 입찰공고문.pdf",
      "붙임3. 제안요청서.pdf"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01922469",
+   "ord": "000",
+   "title": "2027년 전산인프라 통합유지관리 사업(재공고)",
+   "org": "양육비이행관리원",
+   "amount": 459090909,
+   "deadline": "2027-01-04 10:00:00",
+   "posted": "2026-12-23 16:26:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922469&bidPbancOrd=000",
+   "keywords": [
+    "유지관리",
+    "전산"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "양육비이행관리원",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(전자)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 505000000,
+    "regDeadline": "2027-01-03 18:00",
+    "bidBegin": "2026-12-23 16:30:00",
+    "opening": "2027-01-04 11:00:00",
+    "refNo": "2026-1-002",
+    "files": [
+     {
+      "name": "[2026-1-002][공고문] 2027년 전산인프라 통합유지관리(재공고).hwp",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01922469&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "[2026-1-002][공고문] 2027년 전산인프라 통합유지관리(재공고).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01922469&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "[제안요청서] 2027년 전산인프라 통합유지관리.hwp",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01922469&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "◦ 정보서비스 무중단 운영을 위해 전문기술인력의 상주를 위한 운영환경이 구축된 IDC 상면임대 및 보안 관제 서비스",
+     "◦ 통합 전산인프라(내부전산실, 목동 IDC) 유지보수 및 라이선스 연장",
+     "◦ 통신장비 유지보수",
+     "◦ 유지보수대상 시스템의 장애처리, 최적화, 오류 수정 등 유지관리 활동",
+     "◦ 유지보수대상 장비 모니터링, 관리 및 정기적인 자료 백업 수행",
+     "◦ 업그레이드, 패치 수행, 신규시스템 구축 등 시스템 운영환경의 변경 사항 발생 시 전반적인 기술지원",
+     "◦ 각종 장애에 대한 예방 및 복구 지원, 관련 시스템과의 연계 지원",
+     "◦ 인프라 변경 사항(재구축, 환경개선 등) 발생 시 전반적인 기술지원",
+     "◦ 유지보수 수행 중 생산된 각종 결과 및 산출물 관리",
+     "◦ 기관 정보시스템(서버, 네트워크, DB 등)에 대한 보안취약점 점검 및 조치"
+    ],
+    "background": [
+     "◦ 목동 IDC 상면임대를 통해 각종 재난 및 위협으로부터 기관 전산장비를 안전하게 보호하고 최적의 설비 환경을 활용하여 24시간 365일 서비스를 제공할 수 있는 능력 및 환경 필요",
+     "◦ 시스템 성능개선, 기술지원, 고객 응대 등 상시 기술지원 체계 수립 및 목동IDC 내 전문인력 상주를 통한 정보서비스 품질 향상",
+     "◦ 통합유지보수 계약 기간의 만료(2026.12.)에 따른 차년도 유지보수 업체 선정 필요",
+     "◦ 유지보수 전문업체에 위탁함으로써 장애요소 최소화를 통한 무중단 서비스 제공 필요"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027. 1. 1. ~ 2027. 12. 31.",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 300
+    },
+    "eval": {
+     "quant": 10,
+     "cutoff": 85
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "사전승인",
+     "onsite": true,
+     "jointLimit": "5개사 이내 · 최소 10%"
+    },
+    "reqs": {
+     "total": 32,
+     "groups": [
+      [
+       "SER",
+       10
+      ],
+      [
+       "MPR",
+       8
+      ],
+      [
+       "PMR",
+       5
+      ],
+      [
+       "MHR",
+       4
+      ],
+      [
+       "PSR",
+       2
+      ],
+      [
+       "CPR",
+       1
+      ],
+      [
+       "QUR",
+       1
+      ],
+      [
+       "COR",
+       1
+      ]
+     ]
+    },
+    "tech": [
+     "MySQL/MariaDB"
+    ],
+    "files": [
+     "[2026-1-002][공고문] 2027년 전산인프라 통합유지관리(재공고).pdf",
+     "[제안요청서] 2027년 전산인프라 통합유지관리.hwp"
     ],
     "skipped": []
    }
