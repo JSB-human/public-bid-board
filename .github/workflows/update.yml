@@ -134,7 +134,7 @@ jobs:
       - name: 규격서 읽기 (공고 전 사업의 참가 자격·기간·평가)
         continue-on-error: true
         run: |
-          node --test scripts/spec-docs.test.mjs
+          node --test scripts/spec-docs.test.mjs scripts/gaps.test.mjs
           node scripts/spec-docs.mjs
 
       - name: 데이터 변경분 커밋

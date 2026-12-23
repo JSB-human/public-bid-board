@@ -9,6 +9,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT, config, API, apiKey, kstStamp, parseKst, num, stats, callApi, wanted, regionOk, regionsOf, normalizeNotice, isDailyQuota, industryCodes } from './lib.mjs';
+import { findGaps } from './gaps.mjs';
 
 const OUT = path.join(ROOT, 'site', 'data', 'results.json');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
@@ -230,10 +231,18 @@ const scanKey = JSON.stringify([config.keywords, CODES]);
 if (state.sweep?.key !== scanKey) {
   state.sweep = { key: scanKey, from: now, goal: state.sweep ? Math.max(now - BACKFILL_DAYS * DAY, state.dataStart || 0) : now - 130 * DAY };
 }
+// 검색어가 그대로여도 결과가 지난해보다 뚜렷이 적은 기간이 있으면 다시 훑는다(정말 적은 것일 수도 있어 한 달에 한 번만).
+const gaps = findGaps([...results.values()], now);
+const gapText = (g) => `${new Date(g.from).toISOString().slice(0, 10)}~${new Date(g.to).toISOString().slice(0, 10)} ${g.n}건(예년 ${g.usual}건)`;
+if (gaps.length) console.log(`::warning::개찰 결과가 예년보다 크게 적은 기간: ${gaps.map(gapText).join(', ')}`);
+if (gaps.length && state.sweep.from <= state.sweep.goal && now - (state.sweep.at || 0) > 30 * DAY) {
+  Object.assign(state.sweep, { from: now, goal: now - 130 * DAY });
+}
 while (state.sweep.from > state.sweep.goal && budgetLeft() && timeLeft(BACKFILL_MS)) {
   const b = Math.max(state.sweep.goal, state.sweep.from - 6 * DAY);
   if ((await scanWindow(b, state.sweep.from)) === null) break;
   state.sweep.from = b;
+  if (b <= state.sweep.goal) state.sweep.at = now;
 }
 console.log(`다시 훑기: ${new Date(state.sweep.from).toISOString().slice(0, 10)}까지 (목표 ${new Date(state.sweep.goal).toISOString().slice(0, 10)})`);
 // 과거
