@@ -474,3 +474,30 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 
 /* 발주 이력: 이름이 달랐던 해는 자르지 않고 다 보여 준다 */
 .ht small.h-was{white-space:normal;overflow:visible}
+
+/* 수주 전망 */
+.olk-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0 18px; }
+.olk-top small { display: block; color: var(--sub); font-size: 13px; }
+.olk-top b { font-size: 22px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.olk-bars { display: flex; align-items: flex-end; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.olk-bars li { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-variant-numeric: tabular-nums; }
+.olk-bars b { font-size: 13px; white-space: nowrap; }
+.olk-bars i { width: 100%; max-width: 44px; margin: 4px 0 6px; border-radius: 6px 6px 2px 2px; background: var(--blue); }
+.olk-bars span { font-size: 13px; }
+.olk-bars small { color: var(--sub); font-size: 12px; }
+.olk-tip { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--field); font-size: 14px; }
+.olk-pick { margin-top: 14px; }
+.olk-pick summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.olk-pick summary span { color: var(--sub); font-weight: 500; font-size: 13px; }
+.olk-pick ul { max-height: 380px; margin: 8px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.olk-pick label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 4px; cursor: pointer; }
+.olk-pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
+.olk-pick label b { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.olk-pick label small { display: block; color: var(--sub); font-size: 13px; font-weight: 400; }
+.olk-pick em { font-style: normal; font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .olk-top { grid-template-columns: 1fr 1fr; }
+  .olk-top b { font-size: 18px; }
+  .olk-bars { gap: 4px; }
+  .olk-bars b { font-size: 11px; letter-spacing: -.03em; }
+}

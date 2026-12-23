@@ -1188,6 +1188,10 @@ async function main() {
     }
     for (const x of forecast.specs) x.ch = chanceFor({ title: x.title, org: x.org, amount: x.amount, award: x.award }, hist.get(x.org) || []);
     console.log(`수주 가능성 모델: 응찰 ${model.n}건으로 학습 · 최근 ${model.check.n}건 검증 AUC ${model.check.auc}`);
+    const { outlookCheck, outlookOk } = await import('./outlook.mjs');
+    const check = outlookCheck(results.items || [], chance);
+    if (outlookOk(check)) forecast.outlook = check;
+    console.log(`수주 전망 시험: ${JSON.stringify(check)}${outlookOk(check) ? '' : ' → 기준 미달, 싣지 않음'}`);
   }
 
   const { buildCompanyInsight } = await import('./company-insight.mjs');

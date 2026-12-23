@@ -2,6 +2,7 @@
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
 import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf } from './match.js?v=20261223-lost';
+import { outlook } from './outlook.js?v=20261223-outlook';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
@@ -1388,10 +1389,10 @@ const CONF_LABEL = { high: ['높음', 'good'], medium: ['보통', 'warn'], low: 
 
 // 예측은 '몇 월쯤'까지만 믿을 만하므로 날짜(오늘·D-n) 대신 달 단위로 말한다.
 // 사전규격이 뜬 사업의 예상 공고 달: 공개일 + 보통 걸리는 날(가운데값). 이미 지났으면 이번 달.
-function specMonth(openedAt) {
-  const at = Date.parse(`${String(openedAt || '').slice(0, 10)}T00:00:00+09:00`) + (store.forecast?.specLead?.p50 ?? 9) * 86400e3;
-  return `${new Date(Math.max(at || 0, Date.now()) + 9 * 3600e3).getUTCMonth() + 1}월`;
-}
+const specDue = (openedAt) => Date.parse(`${String(openedAt || '').slice(0, 10)}T00:00:00+09:00`) + (store.forecast?.specLead?.p50 ?? 9) * 86400e3;
+// 'YYYY-MM'. 이미 지난 날이면 이번 달로 본다
+const ymFrom = (ms) => new Date(Math.max(ms || 0, Date.now()) + 9 * 3600e3).toISOString().slice(0, 7);
+const specMonth = (openedAt) => `${Number(ymFrom(specDue(openedAt)).slice(5))}월`;
 function forecastWhen(x) {
   const now = new Date(Date.now() + 9 * 3600000);
   const nowIdx = now.getUTCFullYear() * 12 + now.getUTCMonth();
@@ -1557,20 +1558,20 @@ function targetRows(shape, model) {
     const why = w.blocked ? evaluateFit(bid).issue?.text || '참가 자격이 맞지 않음' : mine || !need ? '' : cannotJoin(me, need);
     const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc, joined: new Set(ch.joined) });
     // 아직 공고 전이면 공고로 나올 확률만큼 뒤로 물린다
-    (why ? out : rows).push({ ...x, ...extra, why, mine, lost, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
+    (why ? out : rows).push({ ...x, ...extra, why, mine, lost, words, orgN: org, p: (w.sort / 100) * ((extra.come ?? 100) / 100), inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
   };
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
     const st = store.strategy.byBid?.[b.id];
-    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, tier: st?.annual?.takeover?.tier }, { regions: b.regions, codes: (b.licenses || []).map((l) => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]).filter(Boolean) });
+    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, ym: ymFrom(b._dl ?? window.parseDeadline?.(b.deadline)), size: b.amount ? { v: b.amount * EST_TO_WON } : null, tier: st?.annual?.takeover?.tier }, { regions: b.regions, codes: (b.licenses || []).map((l) => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]).filter(Boolean) });
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
-    push({ title: f.title, org: f.org, amount: sizeAmt(f) || null, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), come: f.come, daysUntil: f.daysUntil, cycles: f.cycles, tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no }, specNeed(f.prespec?.no));
+    push({ title: f.title, org: f.org, amount: sizeAmt(f) || null, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), ym: ymFrom(f.prespec ? specDue(f.prespec.openedAt) : Date.parse(f.expectedDate)), size: f.size || { v: sizeAmt(f) }, come: f.come, daysUntil: f.daysUntil, cycles: f.cycles, tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no }, specNeed(f.prespec?.no));
   }
   // 이력에는 없지만 사전규격이 뜬 사업
   for (const s of store.forecast?.specs || []) {
-    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specNo: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, come: s.come, spec: s.openedAt }, specNeed(s.no));
+    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specNo: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, ym: ymFrom(specDue(s.openedAt)), size: { v: s.amount || 0 }, come: s.come, spec: s.openedAt }, specNeed(s.no));
   }
   const byRank = (a, b) => b.rank - a.rank;
   return { rows: rows.sort(byRank), out: out.sort(byRank) };
@@ -1626,6 +1627,64 @@ function comeText(x) {
   }
   const what = x.daysUntil < 0 ? `예상일이 ${x.daysUntil < -14 ? '2주 넘게' : x.daysUntil < -7 ? '1~2주' : '막'} 지나도록 공고가 없던` : x.cycles > 1 ? '비슷한 때 나오고 두 해 넘게 이어진' : '비슷한 때 나오고 작년에 한 번 확인된';
   return `지난 자료로 시험해 보니 ${what} 사업은 100건 중 <strong>${x.come}건</strong>이 예상일${x.daysUntil < 0 ? '이 지난 뒤' : '부터'} 두 달 안에 비슷한 이름으로 공고됐어요.`;
+}
+
+// ---------- 수주 전망 ----------
+// 고른 사업들에 참여한다고 볼 때의 기대 수주액. 계산과 과거 시험은 outlook.js · scripts/outlook.mjs
+const EST_TO_WON = 1.075; // 추정가격 → 부가세 든 금액(strategy.mjs 와 같은 값)
+const OUTLOOK_KEY = 'bidBoardOutlook:v1'; // 회사별로 직접 넣고 뺀 사업
+const OL_NEW = 10; // 처음에 넣어 두는 새 사업 수
+const olKey = (x) => x.id || x.fc;
+const outlookPicks = () => loadJson(OUTLOOK_KEY, {})[store.profile.bizno] || {};
+function outlookRows(rows) {
+  const end = Date.now() + 180 * 864e5, saved = outlookPicks();
+  const can = rows.filter((x) => x.size?.v > 0 && x.p > 0 && x.ym && x.ym <= ymFrom(end));
+  const base = new Set([...can.filter((x) => x.mine), ...can.filter((x) => !x.mine).slice(0, OL_NEW)].map(olKey));
+  const near = new Set([...can.filter((x) => x.mine), ...can.filter((x) => !x.mine).slice(0, TG_TOP)].map(olKey));
+  return can.filter((x) => near.has(olKey(x)) || saved[olKey(x)])
+    .map((x) => ({ x, on: saved[olKey(x)] != null ? !!saved[olKey(x)] : base.has(olKey(x)), p: x.p, v: x.size.v, lo: x.size.lo, hi: x.size.hi, month: x.ym }))
+    .sort((a, b) => b.p * b.v - a.p * a.v);
+}
+const cnt1 = (n) => (n < 10 ? Math.round(n * 10) / 10 : Math.round(n));
+function outlookBodyHtml(rows) {
+  const list = outlookRows(rows), on = list.filter((r) => r.on), c = store.forecast.outlook;
+  if (!list.length) return '';
+  const o = outlook(on);
+  const months = [];
+  for (let d = new Date(`${ymFrom(Date.now())}-01T00:00:00Z`), end = ymFrom(Date.now() + 180 * 864e5); ; d.setUTCMonth(d.getUTCMonth() + 1)) {
+    const ym = d.toISOString().slice(0, 7);
+    if (ym > end) break;
+    months.push({ ym, ...(o.months[ym] || { n: 0, v: 0, w: 0 }) });
+  }
+  const top = Math.max(...months.map((m) => m.v), 1), busy = months.reduce((a, b) => (b.n > a.n ? b : a));
+  const more = list.find((r) => !r.on); // 기대 금액이 큰 순서라 첫 번째가 가장 크다
+  const lead = on[0], share = lead && o.v ? (lead.p * lead.v) / o.v : 0;
+  const tips = [
+    on.length > 2 && share >= 0.35 ? `기대 금액의 ${Math.round(share * 100)}%가 '${lead.x.title}' 한 건에 달려 있어요.` : '',
+    busy.n >= 4 && busy.n >= on.length * 0.35 ? `${Number(busy.ym.slice(5))}월에 ${busy.n}건이 몰려 있어요.` : '',
+    more && o.v && more.p * more.v >= o.v * 0.08 ? `빼 둔 '${more.x.title}'에도 참여하면 기대 금액이 ${eokF(more.p * more.v)} 늘어요.` : '',
+  ].filter(Boolean);
+  const mine = on.filter((r) => r.x.mine).length;
+  return `<div class="olk-top"><div><small>기대 수주액</small><b>${on.length ? `약 ${eokF(o.v)}` : '-'}</b></div>
+      <div><small>열에 여덟은 이 사이</small><b>${on.length ? `${o.lo ? eokF(o.lo) : '0'} ~ ${eokF(o.hi)}` : '-'}</b></div>
+      <div><small>기대 수주 건수</small><b>${on.length ? `${on.length}건 중 ${cnt1(o.w)}건` : '-'}</b></div></div>
+    ${on.length ? `<ol class="olk-bars" aria-label="달별 기대 수주액">${months.map((m) => `<li><b>${m.v ? eokF(m.v) : ''}</b><i style="height:${m.v ? Math.max(3, Math.round((m.v / top) * 84)) : 0}px"></i><span>${Number(m.ym.slice(5))}월</span><small>${m.n ? `${m.n}건` : '-'}</small></li>`).join('')}</ol>` : '<p class="note">아래에서 참여할 사업을 하나 이상 골라 주세요.</p>'}
+    ${tips.length ? `<p class="olk-tip">${tips.map(escH).join(' ')}</p>` : ''}
+    <details class="olk-pick"${tgState.pick ? ' open' : ''}><summary>참여할 사업 고르기 <span>${mine ? `지켜야 할 사업 ${mine}건 · ` : ''}새 사업 ${on.length - mine}건 넣음</span></summary>
+      <ul>${list.map((r) => `<li><label><input type="checkbox" data-olk="${escH(olKey(r.x))}"${r.on ? ' checked' : ''}><span><b>${escH(r.x.title)}</b><small>${escH(r.x.org)} · ${Number(r.month.slice(5))}월 · ${eokF(r.v)}${r.x.mine ? ' · 지난번 우리 회사' : ''}</small></span><em>${eokF(r.p * r.v)}<small>기대 금액</small></em></label></li>`).join('')}</ul></details>
+    <p class="note">기대 금액은 예상 규모에 수주 가능성과 공고될 확률을 곱한 값이고, 부가세를 포함해요. 지난 1년으로 돌아가 회사들이 실제로 참여한 ${window.countText(c.n)}건에 맞춰 보니 전망 ${eokF(c.said)}, 실제 ${eokF(c.real)}이었어요. 한 회사씩 보면 ${c.inside}%가 범위 안에 들었어요. 미리 알 수 없던 새 사업은 빠져 있어요. 지난 시험에서 회사들이 딴 금액 중 미리 내다본 사업은 ${c.cover}%였어요.</p>`;
+}
+const outlookHtml = (rows) => {
+  const body = store.forecast?.outlook ? outlookBodyHtml(rows) : '';
+  return body && `<section class="tg-card olk"><div class="tg-h"><h2>6개월 수주 전망</h2><span>고른 사업에 모두 참여할 때</span></div><div id="olkBody">${body}</div></section>`;
+};
+function toggleOutlook(id, on) {
+  const all = loadJson(OUTLOOK_KEY, {}), biz = store.profile.bizno;
+  saveStorage(OUTLOOK_KEY, { ...all, [biz]: { ...all[biz], [id]: on ? 1 : 0 } });
+  const box = $('olkBody'), y = box.querySelector('.olk-pick ul').scrollTop;
+  box.innerHTML = outlookBodyHtml(tgState.all);
+  box.querySelector('.olk-pick ul').scrollTop = y;
+  box.querySelector(`[data-olk="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
 }
 
 function targetRowHtml(x) {
@@ -1722,7 +1781,8 @@ async function renderTargetsView() {
       if (b) { tgState.mode = b.dataset.tg; renderTargetsView(); }
       if (e.target.closest('[data-tg-profile]')) openProfileModal();
     });
-    root.addEventListener('toggle', (e) => { if (e.target.open && e.target.matches('.tg-item')) openTargetBrief(e.target); }, true);
+    root.addEventListener('change', (e) => { if (e.target.dataset.olk) toggleOutlook(e.target.dataset.olk, e.target.checked); });
+    root.addEventListener('toggle', (e) => { if (e.target.matches('.olk-pick')) tgState.pick = e.target.open; if (e.target.open && e.target.matches('.tg-item')) openTargetBrief(e.target); }, true);
     const again = () => { if (!root.hidden) renderTargetsView(); };
     window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') again(); });
     window.addEventListener('bids:ready', again);
@@ -1746,6 +1806,7 @@ async function renderTargetsView() {
   const { rows, out } = targetRows(shape, shapes.model);
   const news = freshTargets(rows, true);
   for (const x of rows) x.isNew = news.has(newKey(x));
+  tgState.all = rows;
   tgState.rows = new Map(rows.map((x) => [x.id || x.fc, x]));
   const newRows = rows.filter((x) => x.isNew);
   const keep = rows.filter((x) => x.mine && !x.isNew);
@@ -1754,6 +1815,7 @@ async function renderTargetsView() {
   const chip = (k, t) => `<button type="button" class="chip" data-tg="${k}" aria-pressed="${tgState.mode === k}">${t}</button>`;
   root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요. 사업을 누르면 참가 전략이 나와요.`) + `
     ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라온 ${[['공고', newRows.filter((x) => x.id).length], ['사전규격', newRows.filter((x) => !x.id).length]].filter(([, n]) => n).map(([k, n]) => `${k} ${n}건`).join(' · ')}</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
+    ${outlookHtml(rows)}
     <section class="tg-card"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
       ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
     </section>
