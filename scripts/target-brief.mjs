@@ -10,7 +10,7 @@ export function forecastAsBids(items, results) {
   return items.filter((f) => !f.posted).map((f) => {
     const prev = last.get(f.id);
     return { id: PRE + f.id, title: f.baseTitle, org: f.org, amount: f.lastAmount || f.avgAmount || null, deadline: f.expectedOpen || f.expectedDate,
-      award: prev && contestType(prev) !== 'sole' ? prev.award : '', category: prev?.category, keywords: prev?.keywords };
+      award: f.prespec?.award || (prev && contestType(prev) !== 'sole' ? prev.award : ''), category: prev?.category, keywords: prev?.keywords };
   });
 }
 
@@ -28,7 +28,7 @@ export function headToHead(results, rivals) {
 }
 
 // 이력에 없던 사업의 사전규격도 같은 꼴로 바꾼다.
-const specsAsBids = (specs) => specs.map((x) => ({ id: PRE + x.no, title: x.title, org: x.org, amount: x.amount, deadline: x.closeAt, award: '' }));
+const specsAsBids = (specs) => specs.map((x) => ({ id: PRE + x.no, title: x.title, org: x.org, amount: x.amount, deadline: x.closeAt, award: x.award || '' }));
 
 export function buildTargetBrief(byBid, forecast, results, companies, shapes) {
   const slim = (s) => ({

@@ -123,6 +123,13 @@ export function contestType(x) {
   if (awardKeyOf(x) === '수의계약') return 'sole';
   return 'ref'; // 공고서참조 등 방식이 적혀 있지 않은 것
 }
+// 규격서에서 읽은 계약 방법(spec-docs.mjs)을 공고의 낙찰 방법 표기로 바꾼다. 이미 공고된 818건과 견주니 경쟁 방식이 어긋난 것이 없었다.
+export function specAward(doc) {
+  if (!doc) return '';
+  if ((doc.files || doc.none || []).some((f) => /(?:수의|특정)[^긴]*사유서/.test(typeof f === 'string' ? f : f?.name || ''))) return '수의시담'; // 업체를 정해 놓은 계약
+  const m = doc.method || '';
+  return /협상/.test(m) ? '협상에의한계약' : /적격/.test(m) ? '적격심사제' : /최저가/.test(m) ? '최저가낙찰제' : /2단계|규격/.test(m) ? '규격가격동시입찰' : /수의/.test(m) ? '소액수의견적' : '';
+}
 const CONTEST_LABEL = { nego: '협상에의한계약', price: '적격심사·최저가', small: '소액 견적', sole: '수의시담', ref: '방식 미표기 공고' };
 
 export function categoryOf(x) {
@@ -952,6 +959,7 @@ async function main() {
 
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
   const prespec = await read('prespec.json').catch(() => ({ items: [] }));
+  const specDocs = (await read('spec-docs.json').catch(() => null))?.items || {}; // 지난 수집에서 읽은 것
   // 수행사 교체 가능성: 과거 회차로 배우고, 시험에서 단계가 뚜렷이 갈릴 때만 싣는다(takeover.mjs).
   const { buildTakeoverModel, takeoverFor } = await import('./takeover.mjs');
   const swap = buildTakeoverModel(annualGroups(results.items || []));
@@ -962,11 +970,12 @@ async function main() {
   const specOdds = (x) => specCome(forecast.specLead, (Date.now() - specAt(x)) / DAY);
   for (const f of forecast.items) {
     if (f.posted) continue;
+    if (f.prespec) f.prespec.award = specAward(specDocs[f.prespec.no]);
     f.come = f.prespec ? specOdds(f.prespec) : comeOf(forecast.come, f.daysUntil, f.cycles);
     if (f.come != null) f.late = (!!f.prespec || f.daysUntil < 0) && f.come < COME_MIN; // 추천·기관 분석·회사 분석에서 뺀다
   }
   const specAll = forecast.specs.length;
-  forecast.specs = forecast.specs.map((x) => ({ ...x, come: specOdds(x) })).filter((x) => x.come == null || x.come >= COME_MIN);
+  forecast.specs = forecast.specs.map((x) => ({ ...x, come: specOdds(x), award: specAward(specDocs[x.no]) })).filter((x) => x.come == null || x.come >= COME_MIN);
   console.log(`공고로 나올 확률: ${JSON.stringify(forecast.come)} · 규격이 오래돼 뺀 새 사업 ${specAll - forecast.specs.length}건 · 안 나올 듯한 예측 ${forecast.items.filter((x) => x.late).length}건`);
   if (swap) {
     if (swap.ok) forecast.takeover = { n: swap.n, base: swap.base, check: swap.check };
@@ -990,10 +999,10 @@ async function main() {
     for (const f of forecast.items) {
       if (f.posted) continue;
       const prev = lastAward.get(f.id);
-      const award = prev && contestType(prev) !== 'sole' ? prev.award : '';
+      const award = f.prespec?.award || (prev && contestType(prev) !== 'sole' ? prev.award : '');
       f.ch = chanceFor({ title: f.baseTitle, org: f.org, amount: f.lastAmount || f.avgAmount, award }, hist.get(f.org) || []);
     }
-    for (const x of forecast.specs) x.ch = chanceFor({ title: x.title, org: x.org, amount: x.amount, award: '' }, hist.get(x.org) || []);
+    for (const x of forecast.specs) x.ch = chanceFor({ title: x.title, org: x.org, amount: x.amount, award: x.award }, hist.get(x.org) || []);
     console.log(`수주 가능성 모델: 응찰 ${model.n}건으로 학습 · 최근 ${model.check.n}건 검증 AUC ${model.check.auc}`);
   }
 

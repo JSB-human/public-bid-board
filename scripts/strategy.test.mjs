@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -142,6 +142,20 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(specCome(lead, 0), 90);
   assert.ok(specCome(lead, 9) < 90 && specCome(lead, 9) > specCome(lead, 13));
   assert.equal(specCome(lead, 40), 0);
+}
+
+// 규격서의 계약 방법 → 경쟁 방식
+{
+  const type = (doc) => contestType({ award: specAward(doc) });
+  assert.equal(type({ method: '협상에 의한 계약' }), 'nego');
+  assert.equal(type({ method: '적격심사' }), 'price');
+  assert.equal(type({ method: '2단계 입찰' }), 'price');
+  assert.equal(type({ method: '최저가 낙찰' }), 'price');
+  assert.equal(type({ method: '수의계약' }), 'small');
+  assert.equal(type({ method: '협상에 의한 계약', files: ['특정사유서 1부.pdf'] }), 'sole');
+  assert.equal(type({ none: ['수의계약 사유서.pdf'] }), 'sole');
+  assert.equal(type({ method: '협상에 의한 계약', files: ['긴급입찰 사유서.hwpx'] }), 'nego');
+  assert.equal(type(undefined), 'ref');
 }
 
 console.log('전략·예측 시험 통과');
