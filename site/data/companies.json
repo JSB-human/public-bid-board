@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:33:03.547Z",
+ "updatedAt": "2026-12-23T07:44:17.092Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -1092552,6 +1092552,120 @@
    ]
   },
   {
+   "bizno": "3148130324",
+   "name": "주식회사 넷커스터마이즈",
+   "ceo": "안명수",
+   "stats": {
+    "bids": 2,
+    "wins": 1,
+    "wonAmount": 50000000,
+    "contractCount": 1,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-23 16:30:00"
+   },
+   "basic": {
+    "opened": "2000-01-14",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 유성대로 1184번길 29(신성동)",
+    "employees": 85,
+    "homepage": "www.netcus.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    },
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "학술.연구용역",
+     "code": "1169",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보통신)",
+     "code": "3572",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보관리)",
+     "code": "3573",
+     "main": false
+    },
+    {
+     "name": "기타자유업종",
+     "code": "9999",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 88
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01920655",
+     "title": "2027년도 GNSS 전파교란 신호감시시스템 유지관리 용역 (긴급)",
+     "org": "해양수산부 국립해양측위정보원",
+     "amount": 59090909,
+     "openedAt": "2026-12-23 16:30:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 64000000,
+     "rate": 100,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01154513",
+     "title": "2026년도 GNSS 전파교란 신호감시시스템 유지관리 용역(긴급)",
+     "org": "해양수산부 국립해양측위정보원",
+     "amount": 45454545,
+     "openedAt": "2025-11-28 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 50000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 50000000
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "2208131391",
+     "name": "호진산업기연(주)",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "6418103466",
    "name": "(주)택스티넘",
    "ceo": "이경구",
@@ -1397099,105 +1397213,6 @@
     {
      "bizno": "1782801290",
      "name": "켈리픽쳐스",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "3148130324",
-   "name": "주식회사 넷커스터마이즈",
-   "ceo": "안명수",
-   "stats": {
-    "bids": 1,
-    "wins": 1,
-    "wonAmount": 50000000,
-    "contractCount": 1,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2025-11-28 11:00:00"
-   },
-   "basic": {
-    "opened": "2000-01-14",
-    "region": "대전광역시 유성구",
-    "address": "대전광역시 유성구 유성대로 1184번길 29(신성동)",
-    "employees": 85,
-    "homepage": "www.netcus.com",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": true
-    },
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "학술.연구용역",
-     "code": "1169",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(정보통신)",
-     "code": "3572",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(정보관리)",
-     "code": "3573",
-     "main": false
-    },
-    {
-     "name": "기타자유업종",
-     "code": "9999",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202610",
-     "cnt": 88
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R25BK01154513",
-     "title": "2026년도 GNSS 전파교란 신호감시시스템 유지관리 용역(긴급)",
-     "org": "해양수산부 국립해양측위정보원",
-     "amount": 45454545,
-     "openedAt": "2025-11-28 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 50000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 50000000
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "2208131391",
-     "name": "호진산업기연(주)",
      "count": 1
     }
    ]

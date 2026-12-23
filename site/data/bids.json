@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:30:46.721Z",
+ "updatedAt": "2026-12-23T07:43:09.381Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -119405,6 +119405,127 @@
     "files": [
      "[2026-1-002][공고문] 2027년 전산인프라 통합유지관리(재공고).pdf",
      "[제안요청서] 2027년 전산인프라 통합유지관리.hwp"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01921755",
+   "ord": "000",
+   "title": "경정 경주수면 AI 실시간 수초 탐지시스템 구축 사업(긴급)",
+   "org": "서울올림픽기념국민체육진흥공단 경륜경정총괄본부",
+   "amount": 158181818,
+   "deadline": "2027-01-06 10:00:00",
+   "posted": "2026-12-23 16:38:53",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921755&bidPbancOrd=000",
+   "keywords": [
+    "AI",
+    "시스템"
+   ],
+   "detail": {
+    "category": [
+     "SW 및 시스템 개발",
+     "정보시스템개발서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": true,
+    "noticeOrg": "서울올림픽기념국민체육진흥공단 경륜경정총괄본부",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(없음)공동수급불허",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 174000000,
+    "regDeadline": "2027-01-05 18:00",
+    "bidBegin": "2026-12-30 10:00:00",
+    "opening": "2027-01-06 11:00:00",
+    "refNo": "장비운영팀-2299",
+    "files": [
+     {
+      "name": "1. 전자입찰공고문(경정 경주수면 AI 실시간 수초 탐지시스템 구축 사업).hwp",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921755&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "1. 전자입찰공고문(경정 경주수면 AI 실시간 수초 탐지시스템 구축 사업).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921755&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "2. 제안요청서 등.zip",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921755&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "실시간 경주수면 全 구간 영상 촬영 및 테이터 전송 환경 구축 전송된 경주수면 영상을 활용한 VISION-AI 수초 검출 프로그램 개발 검출된 수초 정보 모니터링 PC 및 모바일 APP 알림 기능 구현 실시간 영상분석 부유물 탐지 정보제공 ❶ 전용카메라 모니터링 ❷ 탐지구역 순환탐지 ❸ 분석 및 수초검출 ❹ 네비게이션 2 요구사항 실시간 경주수면 수초 탐지 시스템 구축 요구사항 명칭 경주수면 全 구간 수초 자동 탐지시스템 구축 요구사항 정의 영상센서(기존보유 4ea + 확대 17ea) 확대 통합 구축 상세설명 세부내용 ㅇ AI 딥러닝 및 영상 분석 기술을 적용 수초탐지시스템 개발",
+     "- (탐지구역) 경주수면 全 구간",
+     "* (기존) 저속운행 高위험 구간 ▶(확대) 경주수면 全구간 (UI 예시)",
+     "- (탐지기준) 38×38cm 이상 면적의 수초",
+     "- (탐지시간) 3분 이내 / 탐지구역 전체 1회",
+     "- (수초 탐지율) 수초탐지율 90% 이상",
+     "* 완료검사 시, 탐지기준에 충족하는 수초 재단 후 수면 살포하여 (정탐지 건수/살포 건수)*100",
+     "- (탐지방법)",
+     "· 카메라 프리셋 투어 기능 활용 수면 탐지구역 내 순차적 탐지",
+     "· 딥러닝 및 AI 영상분석 기능을 통해 수초여부 판별",
+     "ㅇ 필수기능",
+     "- 탐지모델 및 탐지제외 모델에 대한 학습데이터 마련 및 탐지모델 업데이트를 통한 탐지율 지속 향상 가능 구조",
+     "- 다채널 영상센서 시나리오 수립 및 구현",
+     "· 경정장 평면도 Map을 통해 감지 위치 제공"
+    ],
+    "background": [],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템개발서비스",
+      "code": "8111159901"
+     }
+    ],
+    "period": "계약체결일로부터 2027. 5. 31. 까지",
+    "prep": {
+     "pages": 50,
+     "presentMin": 15
+    },
+    "eval": {
+     "cutoff": 85
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "사전승인",
+     "onsite": true,
+     "jointLimit": "불가"
+    },
+    "reqs": {
+     "total": 9,
+     "groups": [
+      [
+       "SER",
+       7
+      ],
+      [
+       "PMR",
+       2
+      ]
+     ]
+    },
+    "files": [
+     "1. 전자입찰공고문(경정 경주수면 AI 실시간 수초 탐지시스템 구축 사업).pdf",
+     "2. 제안요청서 등.zip › 1. 제안요청서.hwpx"
     ],
     "skipped": []
    }
