@@ -108,8 +108,8 @@ export function fitLogistic(rows, l2 = 1) {
   for (let it = 0; it < 30; it++) {
     const g = w.map((v, i) => (i ? -l2 * v : 0));
     const H = w.map((_, i) => w.map((__, j) => (i === j ? (i ? l2 : 1e-9) : 0)));
-    for (const { x, y } of rows) {
-      const p = sigmoid(x.reduce((a, v, i) => a + v * w[i], 0));
+    for (const { x, y, o = 0 } of rows) { // o: 배우지 않고 그대로 더하는 값
+      const p = sigmoid(x.reduce((a, v, i) => a + v * w[i], o));
       const s = p * (1 - p);
       for (let i = 0; i < k; i++) {
         if (!x[i]) continue;

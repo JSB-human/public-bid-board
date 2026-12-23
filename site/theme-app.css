@@ -741,7 +741,7 @@ td[data-label="계약 지분액"] .amt-t { color: var(--blue-text) !important; }
    ========================================================= */
 :root { --fs-s: 0px; --fs-b: 0px; }
 .lead-help summary { width: fit-content; cursor: pointer; font-weight: 650; }
-@media (max-width: 779px) {
+@media screen and (max-width: 779px) {
   :root { --fs-s: 14px; --fs-b: 15.5px; }
   :root, :root[data-theme], :root:not([data-theme="light"]) { --muted: light-dark(#4e5968, #bdbdc6); --faint: light-dark(#6b7684, #92929d); }
   body { word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }

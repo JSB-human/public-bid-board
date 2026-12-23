@@ -734,6 +734,9 @@ function drawAgencyRows() {
       <td class="num" data-label="모은 공고">${countText(x.n)}건</td></tr>`).join('')}</tbody></table></div>${rows.length > as.limit ? `<button class="more-btn" id="aMore">${countText(Math.min(300, rows.length - as.limit))}곳 더 보기</button>` : ''}`;
 }
 
+// 기술평가 탈락(scripts/tech-fail.mjs): [제안 수, 떨어진 수, 그 무렵 평균이면 떨어졌을 수]
+const techLine = ([n, bad, exp], what) => `${what} ${countText(n)}건 중 <b>${bad ? `${countText(bad)}건이 기술평가에서 떨어졌어요` : '기술평가에서 떨어진 것은 없어요'}</b>(비슷한 때 전체 평균으로는 ${countText(exp)}건).`;
+
 function drawAgency(org) {
   const el = $('aDetail');
   const { items, base, check } = data.agencies;
@@ -751,6 +754,7 @@ function drawAgency(org) {
     x.top && x.won >= 5 && `낙찰 ${countText(x.won)}건을 <b>${countText(x.firms)}개 업체</b>가 나눠 가졌고, 가장 많이 딴 곳은 ${coLink(x.top[0].b, short(x.top[0].name))}(${x.top[0].w}건)예요.`,
     x.after && (x.after[3] < 20 ? `유찰된 사업 ${countText(x.after[0])}건 중 <b>${countText(x.after[0] - x.after[1] - x.after[2])}건</b>은 넉 달 안의 다음 결과가 나라장터에 보이지 않아요.`
       : `유찰된 사업 ${countText(x.after[0])}건 중 <b>${countText(x.after[1])}건</b>이 넉 달 안에 한 곳과의 수의계약으로 끝났어요${x.after[2] ? `. 다시 겨뤄 낙찰된 것은 ${x.after[2]}건이에요` : ''}.`),
+    x.tech && techLine(x.tech, '협상 계약에서 받은 제안'),
     x.peak && `개찰은 <b>${x.peak[0]}월</b>에 몰려요(최근 3년의 ${x.peak[1]}%).`,
   ].filter(Boolean);
   const bids = agBids(x);
@@ -1124,6 +1128,7 @@ function companyInsightHtml(x, keepBase) {
     x.keep && `해마다 나오는 사업을 이듬해에도 지킨 비율은 <b>${x.keep[1]}번 중 ${x.keep[0]}번</b>이에요${keepBase ? `(전체 업체 평균 ${keepBase}%)` : ''}.`,
     x.top && (x.top.pct >= 40 ? `수주 금액의 <b>${x.top.pct}%</b>가 한 기관(${esc(x.top.org)})에서 나왔어요.` : `수주가 <b>${x.top.orgs}개 기관</b>에 나뉘어 있고, 가장 큰 곳은 ${esc(x.top.org)}(${x.top.pct}%)예요.`),
     x.price && `협상 계약에서는 보통 배정예산의 <b>${x.price[0]}%</b>로 써내요(최근 ${x.price[3]}번${x.price[2] > x.price[1] ? ` 중 대개 ${x.price[1]}~${x.price[2]}%` : ''}).`,
+    x.tech && techLine(x.tech, '협상 계약에 낸 제안'),
     x.nextN && `맡고 있던 사업 <b>${x.nextN}건</b>${x.nextAmount ? `(${eok(x.nextAmount)})` : ''}이 여섯 달 안에 다시 나올 것으로 보여요.`,
   ].filter(Boolean);
   const cards = [

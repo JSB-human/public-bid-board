@@ -6,6 +6,7 @@ import { outlook, reachTier } from './outlook.js?v=20261223-reach';
 import { recordOf, isBehind, rivalBoard, BEHIND } from './rival.js?v=20261223-rival';
 import { when, sheetHtml, sheetText } from './sheet.js?v=20261223-sheet';
 import { mateTier, MATE_LABEL, MATE_MIN } from './mates.js?v=20261223-mates';
+import { techRisk } from './tech-fail.js?v=20261224-tech';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
@@ -76,6 +77,21 @@ function priceHtml(bid, st) {
   ].filter(Boolean);
   if (!lines.length) return '';
   return `<div class="strat-sub">얼마나 깎을까 <small>배정예산 대비${c ? ` · 지난 제안 ${window.countText(c.low.n + c.high.n)}건` : ''}</small></div><ul class="after-list">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>${c ? '<p class="note">잘하는 업체가 값을 덜 깎는 영향도 있어서, 높게 쓰면 이긴다는 뜻은 아니에요.</p>' : ''}`;
+}
+// 협상 계약의 기술평가 탈락(tech-fail.js). isInc: 우리가 직전 수행사인가
+const riskOf = (org, isInc) => techRisk(store.strategy?.tech, org, store.profile.bizno, isInc);
+const failedText = (b) => ((t) => (t && t[0] >= 5 && t[1] >= 2 && t[2] >= 0.3 ? `기술평가 탈락 ${t[0]}번 중 ${t[1]}번` : ''))(store.strategy?.tech?.cos?.[b]);
+function techHtml(bid, st) {
+  if (st.ch?.type !== 'nego') return '';
+  const mine = !!store.profile.bizno && st.ch.inc === store.profile.bizno, r = riskOf(bid.org, mine), cut = bid.doc?.eval?.cutoff;
+  if (!r) return '';
+  const lines = [
+    r.p != null && `우리 회사가 떨어질 가능성은 <b>${r.p}%</b>예요(요즘 협상 계약 평균 ${r.base}%).${mine ? ' 맡고 있던 업체는 거의 떨어지지 않아요.' : ''}`,
+    r.org ? `이 기관은 지난 제안 ${window.countText(r.org[0])}건 중 ${r.org[1] ? `<b>${window.countText(r.org[1])}건</b>을 기술평가에서 떨어뜨렸어요.` : '기술평가에서 떨어뜨린 기록이 없어요.'}` : '이 기관은 지난 협상 기록이 적어 평균으로 봤어요.',
+    r.p != null && (r.me ? `우리 회사는 지난 협상 입찰 ${window.countText(r.me[0])}번 중 ${r.me[1] ? `<b>${window.countText(r.me[1])}번</b> 떨어졌어요.` : '떨어진 적이 없어요.'}` : '우리 회사는 지난 협상 기록이 없어 처음 보는 업체로 계산했어요.'),
+    cut && `공고문에 적힌 통과 기준은 기술 점수의 <b>${cut}%</b> 이상이에요.`,
+  ].filter(Boolean);
+  return `<div class="strat-sub">기술평가에서 떨어질 가능성 <small>${r.p == null ? `요즘 평균 ${r.base}% · ` : ''}점수가 기준에 못 미쳐 협상에서 빠지는 경우</small></div><ul class="after-list">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
 }
 const floorText = (f) => `이보다 낮게 쓰면 탈락해요. 같은 방식의 지난 입찰에서 업체 100곳 중 <b>${f.miss}곳</b>이 하한 미달로 떨어졌고, 여러 곳이 겨룬 ${f.n}건의 낙찰은 대개 하한 바로 위 <b>${pct2(f.p25)}~${pct2(f.p75)}</b>에서 나왔어요. 예정가격은 개찰할 때 정해져 미리 알 수 없어요.`;
 // 유찰 가능성과 그 까닭
@@ -795,7 +811,7 @@ function renderStrategySection(bid) {
         <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
         <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
       </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<div class="strat-sub">${t.head}</div><ul class="after-list">${t.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''))(afterFail(bid.org, st.fail, st.ch?.type, isReBid(bid), st.ch?.inc))}` : '';
-    blocks.push(floorBox + bandBar + priceHtml(bid, st) + kpis);
+    blocks.push(floorBox + bandBar + techHtml(bid, st) + priceHtml(bid, st) + kpis);
   }
 
   // 유사 사업 목록
@@ -819,6 +835,7 @@ function renderStrategySection(bid) {
       const detail = [
         r.p != null ? `비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}` : r.orgBids ? `이 기관 참여 ${r.orgBids}건 · 수주 ${r.orgWins}건` : '',
         r.winRate != null ? `전체 수주율 ${r.winRate}%` : '',
+        st.ch?.type === 'nego' ? failedText(r.bizno) : '',
         st.ch?.type === 'nego' ? habitText(r.bizno) : '',
         r.region || '',
       ].filter(Boolean).join(' · ');
@@ -1826,6 +1843,7 @@ function targetBriefHtml(x) {
   const pr = src?.pricing;
   const price = [
     pr?.floor ? `낙찰하한율은 ${pctF(pr.floor.rate)}예요. ${floorText(pr.floor).replace(/<\/?b>/g, '')}` : pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
+    x.type === 'nego' ? ((r) => (r?.p != null ? `기술평가에서 떨어질 가능성은 ${r.p}%예요(평균 ${r.base}%).${r.org?.[1] ? ` 이 기관은 지난 제안 ${window.countText(r.org[0])}건 중 ${window.countText(r.org[1])}건을 떨어뜨렸어요.` : ''}` : ''))(riskOf(x.org, x.mine)) : '',
     src?.fail ? `유찰될 가능성은 ${src.fail.p}%예요. ${failText(src.fail)}` : '',
   ].filter(Boolean);
   const after = afterFail(x.org, src?.fail, src?.ch?.type || x.type, x.re, x.incNo);
@@ -1834,7 +1852,7 @@ function targetBriefHtml(x) {
   return `<p class="tg-lead">${lead}</p>${spec}${x.come != null ? `<p class="tg-spec">${comeText(x)}</p>` : ''}${x.specNo ? specDocHtml(x.specNo) : ''}
     <div class="tg-sides"><div><h3>유리한 점 <small>수주 가능성에 주는 영향</small></h3><ul>${side(by.filter((f) => f.pts > 0).slice(0, 3), 'up', '+')}</ul></div>
       <div><h3>불리한 점</h3><ul>${side(by.filter((f) => f.pts < 0).slice(0, 3), 'down', '−')}</ul></div></div>
-    ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno), (src?.ch?.type || x.type) === 'nego' ? habitText(r.bizno) : ''].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
+    ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno), (src?.ch?.type || x.type) === 'nego' ? failedText(r.bizno) : '', (src?.ch?.type || x.type) === 'nego' ? habitText(r.bizno) : ''].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
     ${past ? `<h3>이 기관의 지난 사업</h3><ul class="tg-past">${past}</ul>` : ''}
     ${price.length ? `<h3>가격과 유찰</h3><p>${price.map(escH).join('<br>')}</p>` : ''}
     ${after ? `<h3>${after.head}</h3><ul class="after-list">${after.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''}
@@ -1963,6 +1981,7 @@ function sheetData(bid, ins, brief) {
       { h: '평가와 준비', rows: [
         ['계약 방법', d.award || bid.method],
         ['기술 : 가격', d.techRate != null && d.priceRate != null ? `${d.techRate} : ${d.priceRate}${ev.quant != null ? ` (정량 ${ev.quant}점)` : ''}` : ''],
+        ['기술평가 탈락', st.ch?.type === 'nego' ? ((r) => (r ? [r.p != null && `우리 회사 가능성 ${r.p}% (평균 ${r.base}%)`, r.org && `이 기관 지난 제안 ${r.org[0]}건 중 ${r.org[1]}건`].filter(Boolean).join(' · ') : ''))(riskOf(bid.org, st.ch.inc === me)) : ''],
         ['사업기간', doc.period],
         ['공동수급', joint],
         ['하도급', ch.subcontract],

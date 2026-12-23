@@ -1243,6 +1243,14 @@ async function main() {
   strategy.price = { ...(priceOk(priced) ? { check: priced } : {}), habits };
   for (const [b, h] of Object.entries(habits)) if (insight.items[b]) insight.items[b].price = h;
   console.log(`제안 가격: ${JSON.stringify(priced)}${priceOk(priced) ? '' : ' → 기준 미달, 싣지 않음'} · 습관을 아는 업체 ${Object.keys(habits).length}곳`);
+  // 협상 계약의 기술평가 탈락: 업체·기관마다 이어지는 기록으로 낸 확률
+  const { buildTechFail, techOk } = await import('./tech-fail.mjs');
+  const tech = buildTechFail(results.items || []);
+  if (techOk(tech)) {
+    strategy.tech = tech;
+    for (const [b, t] of Object.entries(tech.cos)) if (t[0] >= 10 && insight.items[b]) insight.items[b].tech = [t[0], t[1], t[3]];
+  }
+  console.log(`기술평가 탈락: ${JSON.stringify(tech && { base: tech.base, w: tech.w, ...tech.check })}${techOk(tech) ? '' : ' → 기준 미달, 싣지 않음'}`);
   const { buildAfterFail } = await import('./after-fail.mjs');
   const after = buildAfterFail(results.items || []);
   if (after.orgs || after.rounds) strategy.after = after;
@@ -1251,6 +1259,7 @@ async function main() {
   const agencies = buildAgencyInsight(results.items || [], bids.items || [], forecast);
   for (const x of agencies.items) {
     if (after.orgs?.[x.o]) x.after = after.orgs[x.o];
+    if (strategy.tech?.orgs[x.o]?.[0] >= 10) x.tech = [strategy.tech.orgs[x.o][0], strategy.tech.orgs[x.o][1], strategy.tech.orgs[x.o][3]];
     if (renewByOrg[x.o]) x.rn = renewByOrg[x.o]; // 다시 계약할 수의계약
   }
   console.log(`기관 분석: ${agencies.items.length}곳 (개방성 ${agencies.items.filter((x) => x.t).length}곳) · 시험 ${JSON.stringify(agencies.check)}`);
