@@ -23,8 +23,10 @@ export const demandOrgs = (dminsttList) => rows(dminsttList).map((x) => String(x
 
 // 보관 모양: { no 통합계약번호, d 계약일, n 계약명, o [수요기관], b 사업자번호, w 업체명, m 계약방법, a 금액, t 공고번호, k 원문 주소의 번호 }
 const kw = new RegExp(config.keywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
+// 계약 이름에 '&#8231;' 같은 표기가 그대로 들어 있는 것이 있다
+const plain = (s) => String(s || '').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&middot;/g, '·').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 export function normContract(it) {
-  const lead = leadOf(it.corpList), o = demandOrgs(it.dminsttList), d = String(it.cntrctCnclsDate || '').slice(0, 10), n = String(it.cntrctNm || '').trim();
+  const lead = leadOf(it.corpList), o = demandOrgs(it.dminsttList), d = String(it.cntrctCnclsDate || '').slice(0, 10), n = plain(it.cntrctNm);
   const no = it.untyCntrctNo || it.dcsnCntrctNo, a = num(it.totCntrctAmt) || num(it.thtmCntrctAmt), org = String(it.cntrctInsttNm || '').trim();
   if (!lead || !/^\d{4}-\d\d-\d\d$/.test(d) || !no || !kw.test(n) || (a && a < 5e6) || !(o.length || org)) return null;
   const u = /ctrtNo=([\w-]+)&ctrtChgOrd=(\d+)&prcmBsneSeCd=[^\d&]*(\d+)/.exec(it.cntrctDtlInfoUrl || '');
@@ -34,7 +36,7 @@ export function normContract(it) {
 export async function loadContracts(dir = path.join(ROOT, 'cache', 'contracts')) {
   const by = new Map();
   for (const f of (await readdir(dir).catch(() => [])).filter((x) => /^\d{4}-\d\d\.json$/.test(x)).sort()) {
-    for (const c of JSON.parse(await readFile(path.join(dir, f), 'utf8'))) if (!(by.get(c.no)?.d <= c.d)) by.set(c.no, c);
+    for (const c of JSON.parse(await readFile(path.join(dir, f), 'utf8'))) if (!(by.get(c.no)?.d <= c.d)) by.set(c.no, { ...c, n: plain(c.n) });
   }
   return [...by.values()];
 }

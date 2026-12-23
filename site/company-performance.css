@@ -313,7 +313,7 @@
 .ci-card li small { display: block; color: var(--sub); font-size: 13px; }
 .ci-card .ci-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .ci-card .ci-line b { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; }
-.ci-card em { padding: 1px 6px; border-radius: 6px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 650; }
+.ci-card em { white-space: nowrap; padding: 1px 6px; border-radius: 6px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 650; }
 :is(#cDetail, #aDetail) .company-insight .note { margin: 12px 0 0; }
 
 /* 기관 분석 */

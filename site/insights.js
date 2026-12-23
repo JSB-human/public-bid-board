@@ -957,6 +957,7 @@ function drawCompany(bizno) {
     </section>
     <section class="company-insight" id="companyVersus" aria-label="우리 회사와 비교" hidden></section>
     <section class="company-insight" id="companyInsight" aria-label="회사 분석" hidden></section>
+    <section class="company-insight" id="companySole" aria-label="수의계약 실적" hidden></section>
     <div class="company-workspace board-split">
         <section class="company-history" id="companyHistory">
           <div class="company-section-head board-list-head">
@@ -1070,6 +1071,30 @@ function drawCompany(bizno) {
     box.innerHTML = html;
     box.hidden = !html;
   }).catch(() => {}); // 분석은 덧붙이는 정보라, 못 받아도 업체 화면은 그대로 둔다
+  load('sole/' + String(bizno).slice(-2)).then((s) => {
+    const box = $('companySole');
+    if (!box || !location.hash.startsWith(`#company/${bizno}`)) return;
+    const html = companySoleHtml(s.items[bizno], s.check, c.stats?.wins);
+    box.innerHTML = html;
+    box.hidden = !html;
+  }).catch(() => {});
+}
+
+// 수의계약 실적(scripts/sole-work.mjs): 입찰 결과에 안 나오는 일감
+function companySoleHtml(x, check, wins) {
+  if (!x) return '';
+  const link = (r) => { const [no, ord, div] = String(r.u || '').split('/'); return div ? `<a href="https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=${esc(no)}&ctrtChgOrd=${esc(ord)}&prcmBsneSeCd=${encodeURIComponent('조')}${esc(div)}&srchName=ctrtCrst&openUrl=Y" target="_blank" rel="noopener">${esc(r.n)}</a>` : esc(r.n); };
+  const row = (r) => `<li>${link(r)}${r.due ? ` <em>${Number(r.due.slice(5))}월쯤 다시 계약할 때</em>` : ''}<small>${[esc(r.o), r.y > 1 ? `${r.y}년째` : '', `${esc(r.d.slice(2, 7).replace('-', '.'))} 계약`, r.a && eok(r.a)].filter(Boolean).join(' · ')}</small></li>`;
+  const card = (title, sub, rows) => (rows.length ? `<div class="ci-card"><h3>${title}${sub ? `<span>${sub}</span>` : ''}</h3><ul>${rows.join('')}</ul></div>` : '');
+  const lines = [
+    `최근 2년 남짓 동안 <b>${countText(x.orgN)}개 기관</b>과 수의계약 <b>${countText(x.n)}건</b>을 맺었어요${x.med ? `. 한 건은 보통 ${eok(x.med)}이에요` : ''}.${wins ? '' : ' 입찰로 딴 기록은 없지만 일감은 있는 회사예요.'}`,
+    x.y0 >= 3 || x.y1 >= 3 ? `최근 1년은 <b>${countText(x.y1)}건</b>, 그 전 1년은 ${countText(x.y0)}건이에요.` : '',
+    x.dueN ? `앞으로 석 달 안팎에 다시 계약할 때가 되는 일이 <b>${countText(x.dueN)}건</b> 있어요.` : '',
+  ].filter(Boolean);
+  return `<div class="company-section-head"><h2>수의계약 실적</h2><span>입찰 결과에는 안 나오는 일감</span></div>
+    <div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>
+    <div class="ci-grid">${card('해마다 이어 맡는 일', x.keepN > x.keep.length ? `전체 ${countText(x.keepN)}건 중 일부` : '', x.keep.map(row))}${card(x.keep.length ? '그 밖의 최근 계약' : '최근 계약', '', x.recent.map(row))}${card('자주 거래하는 기관', '', x.orgs.map((o) => `<li class="ci-line">${o.p ? `<a href="#agency/${encodeURIComponent(o.o)}">${esc(o.o)}</a>` : `<span>${esc(o.o)}</span>`}<b>${countText(o.n)}건</b></li>`))}</div>
+    <p class="note">나라장터 계약 가운데 이름에 시스템·홈페이지·유지보수 같은 말이 든 500만원 이상만 모았고, 공동계약은 대표 업체로만 셌어요. 회사 전체 매출은 아니에요. 몇 년째인지는 모아 둔 기간 안에서만 센 거라 실제로는 더 오래됐을 수 있어요.${check ? ` 이런 수의계약은 이듬해에 100건 중 ${check.again}건이 다시 나왔고, 그중 ${check.same}%는 같은 업체가 맡았어요.` : ''}</p>`;
 }
 
 // 공고 목록이 늦게 오거나 내 회사를 바꾸면 비교를 다시 그린다

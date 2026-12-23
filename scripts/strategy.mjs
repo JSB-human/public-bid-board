@@ -1224,6 +1224,13 @@ async function main() {
   const { buildCompanyInsight } = await import('./company-insight.mjs');
   const insight = buildCompanyInsight(companies.items || [], results.items || [], forecast);
   console.log(`회사 분석: ${Object.keys(insight.items).length}곳`);
+  // 업체 화면의 수의계약 실적
+  if (contracts.length) {
+    const { buildSoleWork, soleCheck, writeSoleWork } = await import('./sole-work.mjs');
+    const check = soleCheck(contracts, Date.now()), sole = buildSoleWork(contracts, results.items || [], new Set(companyIndex.items.map((c) => c.b)));
+    await writeSoleWork(path.join(DATA, 'sole'), sole, check);
+    console.log(`수의계약 실적: 업체 ${Object.keys(sole).length}곳 · 이듬해 ${JSON.stringify(check)}`);
+  }
   const { buildAfterFail } = await import('./after-fail.mjs');
   const after = buildAfterFail(results.items || []);
   if (after.orgs || after.rounds) strategy.after = after;
