@@ -10,7 +10,7 @@
   #resultOverview .period-table .pt-bar { display: none; }
 }
 @container (max-width: 345px) {
-  #resultOverview .period-table { font-size: 12px; }
+  #resultOverview .period-table { font-size: max(12px, var(--fs-s)); }
   #resultOverview .period-table .lgd { display: none; }
   #resultOverview .period-table :is(td, th) { padding-inline: 2px; }
 }
@@ -20,7 +20,7 @@
   --evidence-win: light-dark(#086a52, #83debb);
 }
 #view-results .roster-warning, .result-detail .bidder-note { color: var(--evidence-warn); font-weight: 650; }
-#view-results .rbody .roster-warning { display: block; font-size: 12px; }
+#view-results .rbody .roster-warning { display: block; font-size: max(12px, var(--fs-s)); }
 .result-detail { container-type: inline-size; }
 .result-detail .note, .result-detail .kf small, .result-detail .rank small { color: var(--sub); }
 .result-detail .psec, #view-results .bidder-header { margin: 20px 0 9px; }
@@ -28,7 +28,7 @@
   padding: 11px 14px;
   border-radius: 10px;
   margin: 0 0 10px;
-  font-size: 14px;
+  font-size: max(14px, var(--fs-b));
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -40,11 +40,11 @@
   align-items: baseline;
   gap: 8px;
   padding: 6px 0;
-  font-size: 14px;
+  font-size: max(14px, var(--fs-b));
   font-variant-numeric: tabular-nums;
 }
 .result-sum + .result-sum { border-top: 1px solid var(--line); }
-.result-sum time, .result-note { color: var(--sub); font-size: 13px; }
+.result-sum time, .result-note { color: var(--sub); font-size: max(13px, var(--fs-s)); }
 .result-note { margin-top: 6px; overflow-wrap: anywhere; }
 .result-note .co, .result-detail .mname .co { color: var(--blue-text); }
 .result-detail .member {
@@ -57,25 +57,25 @@
 .result-detail .member .share {
   grid-column: auto;
   order: initial;
-  font-size: 12px;
+  font-size: max(12px, var(--fs-s));
   color: var(--sub);
   justify-content: end;
 }
 .result-detail .member .bar { height: 6px; }
 .result-detail .member small { color: var(--sub); }
-.result-detail .mamt { font-size: 13px; }
+.result-detail .mamt { font-size: max(13px, var(--fs-s)); }
 .result-facts {
   display: grid;
   margin: 0 0 12px;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 7px 16px;
-  font-size: 14px;
+  font-size: max(14px, var(--fs-b));
 }
 .result-facts dt { color: var(--sub); }
 .result-facts dd { margin: 0; overflow-wrap: anywhere; }
 
 /* 명단이 길어도 검색과 열 제목은 유지한다. */
-#view-results .bidder-search input { font-size: 14px; padding: 0 10px 0 36px; }
+#view-results .bidder-search input { font-size: max(14px, var(--fs-b)); padding: 0 10px 0 36px; }
 .result-detail .rank-wrap {
   max-height: min(46vh, 435px);
   overflow: auto;
@@ -102,22 +102,22 @@
   display: inline-block;
   color: var(--evidence-win);
   margin-left: 6px;
-  font-size: 12px;
+  font-size: max(12px, var(--fs-s));
   font-weight: 750;
 }
 @container (max-width: 495px) {
   .result-detail .member { grid-template-columns: auto minmax(0, 1fr) auto; }
   .result-detail .member .share { grid-column: 1 / -1; order: 3; }
-  .result-detail .rank { font-size: 13px; }
+  .result-detail .rank { font-size: max(13px, var(--fs-s)); }
   .result-detail .rank :is(td, th) { padding-inline: 5px; }
   #view-results .bidder-search { max-width: none; }
 }
 @container (max-width: 380px) {
-  .result-detail .result-sum { font-size: 13px; grid-template-columns: auto 1fr auto; }
-  .result-detail .result-sum time { font-size: 12px; }
+  .result-detail .result-sum { font-size: max(13px, var(--fs-s)); grid-template-columns: auto 1fr auto; }
+  .result-detail .result-sum time { font-size: max(12px, var(--fs-s)); }
   .result-detail .member { grid-template-columns: auto minmax(0, 1fr); }
   .result-detail .mamt { grid-column: 1 / -1; }
   .result-detail .rank :is(td, th) { padding-inline: 3px; }
-  .result-detail .rank td.num { font-size: 12px; }
-  .result-detail .rank small { font-size: 11px; }
+  .result-detail .rank td.num { font-size: max(12px, var(--fs-s)); }
+  .result-detail .rank small { font-size: max(11px, var(--fs-s)); }
 }

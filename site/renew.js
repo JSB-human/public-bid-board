@@ -64,10 +64,10 @@ function frame(root) {
     <div class="rn-bands" id="rnBands" role="group" aria-label="금액대"></div>
     <div class="rn-tools">
       <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="rnQ" placeholder="사업명·기관·업체 검색" aria-label="수의계약 검색"></div>
-      <select id="rnRegion" aria-label="지역"></select>
+      <div class="rn-picks"><select id="rnRegion" aria-label="지역"></select>
       <select id="rnGroup" aria-label="분야"></select>
       <select id="rnMonth" aria-label="다시 계약할 때"></select>
-      <select id="rnSort" aria-label="정렬"><option value="soon">가까운 때 순</option><option value="amount">금액 큰 순</option></select>
+      <select id="rnSort" aria-label="정렬"><option value="soon">가까운 때 순</option><option value="amount">금액 큰 순</option></select></div>
     </div>
     <div class="rn-bar">
       <div class="seg" role="group" aria-label="묶어 보기"><button type="button" data-view="work">사업별</button><button type="button" data-view="org">기관별</button></div>

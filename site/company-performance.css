@@ -22,7 +22,7 @@
   margin: 0 2px 14px;
 }
 #view-companies h1 { font-size: clamp(23px, 2.2vw, 29px); }
-.company-directory-head .more { color: var(--blue-text); font-size: 14px; }
+.company-directory-head .more { color: var(--blue-text); font-size: max(14px, var(--fs-b)); }
 .company-directory-tools {
   display: grid;
   grid-template-columns: minmax(230px, 1fr) auto auto;
@@ -34,7 +34,7 @@
   border-radius: 10px;
   border: 1px solid var(--company-rule);
   box-shadow: none;
-  font-size: 14px;
+  font-size: max(14px, var(--fs-b));
 }
 #view-companies .search input:focus { outline: 2px solid var(--blue); }
 #view-companies .search input::placeholder, #view-companies .search svg { color: var(--sub); }
@@ -48,7 +48,7 @@
 }
 :is(#cChips, #aChips) .chip:hover { background: var(--hover); }
 :is(#cChips, #aChips) .chip[aria-pressed="true"] { color: var(--blue-text); background: var(--blue-weak); font-weight: 750; }
-:is(#cCount, #aCount) { color: var(--sub); padding: 14px 3px 9px; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; }
+:is(#cCount, #aCount) { color: var(--sub); padding: 14px 3px 9px; gap: 6px 14px; flex-wrap: wrap; font-size: max(13px, var(--fs-s)); }
 :is(#cRows, #aRows) .board {
   max-height: max(280px, calc(100svh - var(--header-h) - 228px));
   overflow: auto;
@@ -62,7 +62,7 @@
   padding: 12px;
   background: var(--card);
   color: var(--sub);
-  font-size: 13px;
+  font-size: max(13px, var(--fs-s));
   box-shadow: 0 1px 0 var(--company-rule);
 }
 :is(#cRows, #aRows) table.lead td { border-color: var(--company-rule); padding-block: 9px; }
@@ -74,7 +74,7 @@
 :is(#cRows, #aRows) .more-btn { min-height: 40px; }
 
 /* 위쪽은 계약액과 투찰액, 건수, 연도 비교를 한 줄에 배치한다. */
-:is(#cDetail, #aDetail) .company-meta { margin-top: 4px; font-size: 13px; }
+:is(#cDetail, #aDetail) .company-meta { margin-top: 4px; font-size: max(13px, var(--fs-s)); }
 :is(#cDetail, #aDetail) .company-hero {
   color-scheme: dark;
   --profile-muted: #c7d9f4;
@@ -96,7 +96,7 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 3.4fr);
   gap: 12px;
 }
-#companyPerformance .company-amount-label, #companyMetrics dt { font-size: 13px; font-weight: 650; }
+#companyPerformance .company-amount-label, #companyMetrics dt { font-size: max(13px, var(--fs-s)); font-weight: 650; }
 #companyPerformance .company-amount, #companyMetrics dd {
   margin-top: 3px;
   font-size: clamp(20px, 2.1vw, 29px);
@@ -106,7 +106,7 @@
 }
 #companyWonAmount { color: var(--profile-accent); }
 #companyBidAmount { color: var(--company-bid); }
-#companyPerformance .company-amount-basis { font-size: 12px; }
+#companyPerformance .company-amount-basis { font-size: max(12px, var(--fs-s)); }
 #companyMetrics {
   grid-template-columns: 1.25fr repeat(3, 1fr);
   padding: 0;
@@ -118,14 +118,14 @@
   margin-right: 6px;
 }
 #companyMetrics dd { font-size: clamp(20px, 1.9vw, 26px); }
-#companyMetrics dd small, #companyPerformance .company-amount small { font-size: 13px; letter-spacing: -.03em; }
+#companyMetrics dd small, #companyPerformance .company-amount small { font-size: max(13px, var(--fs-s)); letter-spacing: -.03em; }
 :is(#cDetail, #aDetail) .company-awards { border-left: 1px solid var(--company-rule); padding-left: 18px; }
 #companyTrendMode {
   min-width: 0;
   border: 0;
   padding: 2px 0;
   font: inherit;
-  font-size: 13px;
+  font-size: max(13px, var(--fs-s));
   color: var(--text);
   background: var(--summary-bg);
   cursor: pointer;
@@ -152,13 +152,13 @@
 #companyHistory .company-section-head { justify-content: flex-start; align-items: center; gap: 5px 8px; }
 #companyHistoryCount { color: var(--profile-accent); font-weight: 700; }
 #companyHistory .search { margin-left: auto; max-width: 200px; }
-#companyHistory .search input { height: 34px; padding: 0 8px 0 32px; font-size: 13px; }
+#companyHistory .search input { height: 34px; padding: 0 8px 0 32px; font-size: max(13px, var(--fs-s)); }
 #companyHistory .search svg { width: 15px; height: 15px; left: 10px; }
 #companyHistoryRows { position: relative; flex: 1 1 auto; min-height: 220px; }
 #companyHistoryRows .company-history-scroll { position: absolute; inset: 0; max-height: none; }
 #companyHistoryRows .rank th { background: var(--profile-soft); }
 #companyHistoryRows .rank td { padding: 9px 7px; }
-#companyHistoryRows .rank small { font-size: 12px; }
+#companyHistoryRows .rank small { font-size: max(12px, var(--fs-s)); }
 #companyHistoryRows .rank a.co { font-weight: 680; }
 #companyHistoryRows .rank th.history-amount { width: 109px; }
 #companyHistoryRows .rank th.history-result { width: 64px; }
@@ -170,13 +170,13 @@
 :is(#cDetail, #aDetail) .company-relations .company-section-head a { margin-left: auto; }
 :is(#cDetail, #aDetail) .company-relation-headings { margin-bottom: 3px; }
 :is(#cDetail, #aDetail) .company-relation-headings h3 { flex-wrap: wrap; row-gap: 0; }
-:is(#cDetail, #aDetail) .company-relation-headings h3 span { color: var(--sub); font-size: 12px; font-weight: 570; white-space: nowrap; }
+:is(#cDetail, #aDetail) .company-relation-headings h3 span { color: var(--sub); font-size: max(12px, var(--fs-s)); font-weight: 570; white-space: nowrap; }
 :is(#cDetail, #aDetail) .company-relation-lists { max-height: clamp(81px, calc(100svh - 693px), 180px); }
 :is(#cDetail, #aDetail) .company-relation-list a { min-height: 27px; padding-block: 3px; }
 :is(#cDetail, #aDetail) .company-workforce { container-type: inline-size; }
 :is(#cDetail, #aDetail) .company-workforce time { color: var(--text); font-weight: 650; }
 :is(#cDetail, #aDetail) .company-workforce .spark { height: clamp(58px, 8svh, 84px); }
-:is(#cDetail, #aDetail) .company-workforce .spark text { font-size: 14px; }
+:is(#cDetail, #aDetail) .company-workforce .spark text { font-size: max(14px, var(--fs-b)); }
 @container (max-width: 390px) {
   :is(#cDetail, #aDetail) .company-staff-body { display: grid; gap: 3px; }
   :is(#cDetail, #aDetail) .company-staff-body .nps-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -184,7 +184,7 @@
   :is(#cDetail, #aDetail) .company-workforce .spark { height: auto; }
   :is(#cDetail, #aDetail) .company-workforce .spark text { font-size: clamp(12px, calc(26px - 3.6cqw), 16px); }
 }
-:is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { padding: 3px 8px; font-size: 13px; }
+:is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { padding: 3px 8px; font-size: max(13px, var(--fs-s)); }
 :is(#cDetail, #aDetail) .company-finance .rank .num {
   background: var(--card);
   font-weight: 500;
@@ -226,8 +226,8 @@
   :is(#cDetail, #aDetail) .company-identity-actions { width: 100%; justify-content: space-between; }
   :is(#cRows, #aRows) .board { max-height: 60svh; }
   #view-companies :is(#cChips, #aChips) { flex-wrap: wrap; overflow: visible; }
-  :is(#cChips, #aChips) .chip { font-size: 13px; padding-inline: 8px; }
-  :is(#cList, #aList) .search input { padding-left: 34px; font-size: 13px; }
+  :is(#cChips, #aChips) .chip { font-size: max(13px, var(--fs-s)); padding-inline: 8px; }
+  :is(#cList, #aList) .search input { padding-left: 34px; font-size: max(13px, var(--fs-s)); }
   :is(#cList, #aList) .search svg { left: 10px; width: 16px; height: 16px; }
   #companyHistoryRows .rank :is(th, td) { padding-inline: 4px; }
   #companyHistoryRows .rank th.history-amount { width: 87px; }
@@ -247,16 +247,16 @@
   :is(#cRows, #aRows) table.lead td { padding: 0; border: 0; text-align: left; }
   :is(#cRows, #aRows) .rk { display: none; }
   :is(#cRows, #aRows) .company-list-name { grid-column: 1 / -1; overflow-wrap: anywhere; }
-  :is(#cRows, #aRows) [data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--sub); }
+  :is(#cRows, #aRows) [data-label]::before { content: attr(data-label); display: block; font-size: max(12px, var(--fs-s)); color: var(--sub); }
   :is(#cRows, #aRows) .company-list-name .co { font-size: 16px; }
-  :is(#cRows, #aRows) [data-label] small { display: block; margin-top: 1px; font-size: 12px; color: var(--sub); }
+  :is(#cRows, #aRows) [data-label] small { display: block; margin-top: 1px; font-size: max(12px, var(--fs-s)); color: var(--sub); }
   :is(#cRows, #aRows) table.lead td[data-label] { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   :is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { padding-inline: 4px; }
-  #companyMetrics dt { font-size: 12px; }
+  #companyMetrics dt { font-size: max(12px, var(--fs-s)); }
   #companyMetrics dd { font-size: 18px; }
   #companyPerformance .company-amount { font-size: 23px; }
   :is(#cDetail, #aDetail) :is(.company-relation-headings, .company-relation-lists) { gap: 6px; }
-  #companyHistoryRows .rank td { font-size: 13px; }
+  #companyHistoryRows .rank td { font-size: max(13px, var(--fs-s)); }
 }
 @media (max-width: 480px) {
   /* 각 공고는 제목과 기관을 먼저 읽고 금액과 결과를 그 아래에서 비교한다. */
@@ -278,50 +278,50 @@
   }
   #companyHistoryRows .rank tbody tr:focus-within { background: var(--field); }
   #companyHistoryRows .rank td { border: 0; padding: 0; }
-  #companyHistoryRows .rank td:first-child { grid-column: 1 / -1; font-size: 14px; word-break: keep-all; }
+  #companyHistoryRows .rank td:first-child { grid-column: 1 / -1; font-size: max(14px, var(--fs-b)); word-break: keep-all; }
   #companyHistoryRows .rank .company-bid-meta { line-height: 1.45; }
   #companyHistoryRows .rank .history-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 6px; text-align: left; }
-  #companyHistoryRows .rank .company-outcome { margin: 0; font-size: 12px; }
+  #companyHistoryRows .rank .company-outcome { margin: 0; font-size: max(12px, var(--fs-s)); }
 }
 @media (max-width: 420px) {
   #companyHistory .search { flex-basis: 100%; max-width: none; }
-  :is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { font-size: 12px; padding-inline: 2px; }
+  :is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { font-size: max(12px, var(--fs-s)); padding-inline: 2px; }
   :is(#cDetail, #aDetail) .company-history, :is(#cDetail, #aDetail) .company-column { padding-inline: 10px; }
-  :is(#cDetail, #aDetail) .company-relation-headings h3 { gap: 0 4px; font-size: 13px; }
+  :is(#cDetail, #aDetail) .company-relation-headings h3 { gap: 0 4px; font-size: max(13px, var(--fs-s)); }
   :is(#cDetail, #aDetail) .company-relation-headings h3 + h3, :is(#cDetail, #aDetail) .company-relation-lists > :nth-child(2) { padding-left: 6px; }
   #companyHistoryRows .rank .company-outcome { padding-inline: 5px; }
-  #companyHistoryRows .rank .history-amount strong { font-size: 13px; }
+  #companyHistoryRows .rank .history-amount strong { font-size: max(13px, var(--fs-s)); }
 }
 /* 업체 표 위 용어 풀이: 굵은 글자가 용어, 이어지는 말이 뜻 */
-:is(#cCount, #aCount) .lead-help { flex-basis: 100%; font-size: 12px; line-height: 1.6; color: var(--sub); }
+:is(#cCount, #aCount) .lead-help { flex-basis: 100%; font-size: max(12px, var(--fs-s)); line-height: 1.6; color: var(--sub); }
 :is(#cCount, #aCount) .lead-help b { color: var(--text); font-weight: 700; margin-right: 2px; }
 
 /* 회사 분석: 요약 문장과 카드 */
 :is(#cDetail, #aDetail) .company-insight { margin: 14px 0; padding: 18px 20px; border-radius: 26px; background: var(--card); }
 :is(#cDetail, #aDetail) .company-insight[hidden] { display: none; }
 .ci-lead { display: grid; gap: 4px; margin: 4px 0 14px; }
-.ci-lead p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.55; }
+.ci-lead p { margin: 0; color: var(--sub); font-size: max(14px, var(--fs-b)); line-height: 1.55; }
 .ci-lead b { color: var(--text); }
 .ci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; }
 .ci-card { min-width: 0; padding: 14px 16px; border-radius: 16px; background: var(--field); }
-.ci-card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 8px; font-size: 14px; }
-.ci-card h3 span { color: var(--sub); font-size: 12px; font-weight: 500; }
+.ci-card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 8px; font-size: max(14px, var(--fs-b)); }
+.ci-card h3 span { color: var(--sub); font-size: max(12px, var(--fs-s)); font-weight: 500; }
 .ci-card ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
-.ci-card li { min-width: 0; font-size: 14px; line-height: 1.45; }
+.ci-card li { min-width: 0; font-size: max(14px, var(--fs-b)); line-height: 1.45; }
 .ci-card li a { color: var(--text); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .ci-card li a:hover { color: var(--blue-text); }
-.ci-card li small { display: block; color: var(--sub); font-size: 13px; }
+.ci-card li small { display: block; color: var(--sub); font-size: max(13px, var(--fs-s)); }
 .ci-card .ci-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.ci-card .ci-line b { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; }
-.ci-card em { white-space: nowrap; padding: 1px 6px; border-radius: 6px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 650; }
+.ci-card .ci-line b { flex: none; font-size: max(13px, var(--fs-s)); font-variant-numeric: tabular-nums; }
+.ci-card em { white-space: nowrap; padding: 1px 6px; border-radius: 6px; background: var(--card); color: var(--sub); font-size: max(12px, var(--fs-s)); font-style: normal; font-weight: 650; }
 :is(#cDetail, #aDetail) .company-insight .note { margin: 12px 0 0; }
 
 /* 기관 분석 */
 .dir-tabs { display: flex; gap: 4px; margin-right: auto; }
-.dir-tabs a { padding: 8px 14px; border-radius: 10px; color: var(--sub); font-size: 14px; font-weight: 650; text-decoration: none; }
+.dir-tabs a { padding: 8px 14px; border-radius: 10px; color: var(--sub); font-size: max(14px, var(--fs-b)); font-weight: 650; text-decoration: none; }
 .dir-tabs a:hover { background: var(--hover); }
 .dir-tabs a[aria-current] { color: var(--text); background: var(--card); }
 .ag-open { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 12px; margin: 6px 0 14px; }
 .ag-open b { font-size: 24px; letter-spacing: -.03em; }
-.ag-open span { color: var(--sub); font-size: 14px; line-height: 1.55; }
+.ag-open span { color: var(--sub); font-size: max(14px, var(--fs-b)); line-height: 1.55; }
 @media (max-width: 640px) { .ag-open { grid-template-columns: minmax(0, 1fr); } }

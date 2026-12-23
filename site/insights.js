@@ -854,7 +854,7 @@ function drawCompanyRows() {
   }).sort((a, b) => key(b) - key(a) || b.stats.bids - a.stats.bids || b.stats.wonAmount - a.stats.wonAmount);
   const winCount = rows.filter((c) => c.stats.wins > 0).length;
   $('cCount').innerHTML = `<span>업체 <b>${countText(rows.length)}곳</b> · 수주 업체 <b>${countText(winCount)}곳</b></span>
-    <span class="lead-help"><b>계약 지분액</b> 계약서로 확인된, 이 업체 몫의 금액 · <b>1순위 투찰액</b> 계약 금액을 못 찾은 수주는 낙찰 때 써낸 금액 · <b>금액 미확인</b> 수주했지만 두 금액을 다 못 찾은 건수</span>`;
+    <details class="lead-help"><summary>금액 이름 뜻</summary><b>계약 지분액</b> 계약서로 확인된, 이 업체 몫의 금액 · <b>1순위 투찰액</b> 계약 금액을 못 찾은 수주는 낙찰 때 써낸 금액 · <b>금액 미확인</b> 수주했지만 두 금액을 다 못 찾은 건수</details>`;
   if (!rows.length) {
     $('cRows').innerHTML = emptyState('조건에 맞는 업체가 없어요', '검색어나 실적 연도를 바꿔 보세요.');
     return;
@@ -1295,7 +1295,7 @@ function route() {
   document.querySelectorAll('.tabs [data-tab]').forEach((a) => (a.dataset.tab === menu ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (tab === 'saved') renderSaved();
   if (tab === 'forecast') window.BidStrategy?.renderForecastView?.();
-  if (tab === 'renew') import('./renew.js?v=20261223-renew').then((m) => m.renderRenew());
+  if (tab === 'renew') import('./renew.js?v=20261223-phone').then((m) => m.renderRenew());
   if (tab === 'targets') window.BidStrategy?.renderTargetsView?.();
   if (tab === 'results') renderResults();
   if (tab === 'companies') renderCompanies();
