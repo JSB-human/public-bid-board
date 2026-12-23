@@ -264,8 +264,9 @@ function buildPricingBuckets(results) {
 }
 
 // 규칙은 2026년 6~12월 개찰 494건으로 고른 것(중앙값 오차: 예전 1.42%p → 0.95%p, 소액 견적은 5.59 → 1.34).
-export function summarizePricing(bid, buckets, similarRates = []) {
+export function summarizePricing(bid, buckets, similarRates = [], floors = {}) {
   const ty = contestType(bid), band = amountBand(bid.amount), label = CONTEST_LABEL[ty];
+  const fl = hasFloor(ty) && floors[ty], floor = fl ? floorOf(bid) : null;
   const candidates = [
     [`org:${bid.org}|${ty}`, `${bid.org} · ${label}`, 8],
     [`ty:${ty}|${band}`, `${label} (${BAND_LABEL[band]})`, 30],
@@ -300,11 +301,45 @@ export function summarizePricing(bid, buckets, similarRates = []) {
     p75: rs.length ? round2(percentile(rs, 0.75)) : null,
     min: rs.length ? round2(rs[0]) : null,
     max: rs.length ? round2(rs[rs.length - 1]) : null,
+    ...(floor ? { floor: { rate: floor, n: fl.n, miss: fl.miss, p25: round2(floor + fl.p25), median: round2(floor + fl.p50), p75: round2(floor + fl.p75) } } : {}),
     compScope,
     compN: compB?.total || 0,
     ...(parts.length ? { parts: { mid: parts[parts.length >> 1], lo: parts[Math.floor(parts.length * 0.1)], hi: parts[Math.floor(parts.length * 0.9)] } } : {}),
     swFloor80: !!bid.doc?.eval?.priceFloor80 || (ty === 'nego' && (bid.detail?.techRate ?? 0) >= 80),
   };
+}
+
+// ---------- 낙찰하한율 ----------
+// 적격심사·소액 견적은 하한율 바로 위에서 낙찰이 갈리고, 하한 아래로 쓴 업체는 탈락한다. 기관이나 금액으로 묶은 투찰률은 하한이 다른 공고를 섞는다.
+// 지난 결과에는 하한율이 없는 것이 많아, '하한선 미달' 업체 가운데 가장 높은 값과 정상 업체 가운데 가장 낮은 값 사이에 든 하한율로 되짚는다.
+const FLOOR_RATES = [80.495, 82.995, 84.245, 85.495, 86.745, 87.745, 88, 89.745, 89.995, 90];
+export const hasFloor = (ty) => ty === 'price' || ty === 'small';
+export function floorOf(x) {
+  const known = x.detail?.floorRate ?? x.floor ?? x.doc?.floor;
+  if (known) return known;
+  const rates = (re) => (x.bidders || []).filter((b) => re.test(b.note || '') && b.rate > 50).map((b) => b.rate);
+  const below = rates(/하한/), ok = rates(/^정상/);
+  if (!below.length || !ok.length) return null;
+  const lo = Math.max(...below), hi = Math.min(...ok), fit = FLOOR_RATES.filter((k) => k >= lo && k <= hi + 0.001);
+  return fit.length === 1 ? fit[0] : null;
+}
+// 낙찰률이 하한보다 얼마나 위였나, 들어온 업체 가운데 몇 %가 하한 미달로 떨어졌나
+export function floorStats(results) {
+  const out = {};
+  for (const ty of ['price', 'small']) {
+    const gaps = [];
+    let miss = 0, all = 0;
+    for (const r of results) {
+      if (contestType(r) !== ty) continue;
+      // 탈락 비율은 같은 방식 전체에서 센다. 하한을 되짚은 공고만 세면 미달이 나온 공고만 남아 부풀려진다.
+      for (const b of r.bidders || []) if (b.rate > 0) { all++; if (/하한/.test(b.note || '')) miss++; }
+      const f = floorOf(r), rate = winnerRateOf(r);
+      if (f && rate != null && rate >= f - 0.01) gaps.push(Math.max(0, rate - f));
+    }
+    gaps.sort((a, b) => a - b);
+    if (gaps.length >= 30) out[ty] = { n: gaps.length, p25: percentile(gaps, 0.25), p50: percentile(gaps, 0.5), p75: percentile(gaps, 0.75), miss: Math.round((miss / all) * 100) };
+  }
+  return out;
 }
 
 // ---------- 유찰 가능성 ----------
@@ -438,7 +473,7 @@ export function buildStrategy(bids, results, companies) {
 
   const buckets = buildPricingBuckets(results);
   const rates = rivalRates(results);
-  const fails = failModel(results);
+  const fails = failModel(results), floors = floorStats(results);
   const byBid = {};
 
   for (const bid of bids) {
@@ -539,7 +574,7 @@ export function buildStrategy(bids, results, companies) {
 
     const ty = contestType(bid);
     const similarRates = orgHist.filter((r) => r.id !== bid.id && contestType(r) === ty && winnerRateOf(r) != null && titleSim(bid.title, r.title) >= 0.55).map(winnerRateOf);
-    const pricing = summarizePricing(bid, buckets, similarRates);
+    const pricing = summarizePricing(bid, buckets, similarRates, floors);
     byBid[bid.id] = {
       ...(incumbent ? { incumbent } : {}),
       ...(similar.length ? { similar } : {}),

@@ -304,7 +304,7 @@ async function processOne(id, c) {
       }
       Object.assign(rec, {
         ord: n.ord, title: n.title, org: n.org, amount: n.amount, deadline: n.deadline, method: n.method,
-        url: n.url, keywords: n.keywords, award: n.detail?.award || '', category: n.detail?.category || [],
+        url: n.url, keywords: n.keywords, award: n.detail?.award || '', ...(n.detail?.floorRate ? { floor: n.detail.floorRate } : {}), category: n.detail?.category || [],
         reNotice: !!n.detail?.reNotice, regions: n.regions,
       });
     }

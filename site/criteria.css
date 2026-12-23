@@ -73,3 +73,5 @@
   .rate-scale { font-size: 11px; gap: 3px; }
   .save-bar .save-ics { margin-left: 0; }
 }
+.floor-note { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--sub); }
+.floor-note b { color: var(--text); }

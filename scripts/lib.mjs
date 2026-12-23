@@ -179,6 +179,7 @@ export function normalizeNotice(it, keyword) {
       reNotice: it.reNtceYn === 'Y',
       noticeOrg: it.ntceInsttNm || '',
       award: it.sucsfbidMthdNm || '',
+      ...(num(it.sucsfbidLwltRate) >= 60 ? { floorRate: num(it.sucsfbidLwltRate) } : {}), // 낙찰하한율
       bidMethod: it.bidMethdNm || '',
       joint: it.cmmnSpldmdMethdNm || '',
       techRate: num(it.techAbltEvlRt),

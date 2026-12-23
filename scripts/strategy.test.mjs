@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, failModel, failChance, isRenotice, cycleAmount, sizeTable, sizeOf, specSize, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, floorOf, floorStats, failModel, failChance, isRenotice, cycleAmount, sizeTable, sizeOf, specSize, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -228,6 +228,20 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.ok(re.p > plain.p && re.re === 1); // 진행 중 공고의 재공고 표시를 읽는다
   assert.equal(isRenotice({ reNotice: false, detail: { reNotice: true } }), false);
   assert.equal(failChance(bid(), failModel([], now)), null);
+}
+
+// 낙찰하한율
+{
+  const r = { award: '적격심사제-일반', bidders: [{ rate: 87.8, note: '정상', bizno: '1' }, { rate: 87.7, note: '낙찰하한선 미달' }], winner: { bizno: '1', rate: 87.8 } };
+  assert.equal(floorOf(r), 87.745); // 미달 87.7과 정상 87.8 사이
+  assert.equal(floorOf({ ...r, bidders: [r.bidders[0]] }), null);
+  assert.equal(floorOf({ ...r, bidders: [{ rate: 91, note: '정상' }, { rate: 85, note: '낙찰하한선 미달' }] }), null); // 여럿이 들어맞으면 모른다
+  assert.equal(floorOf({ detail: { floorRate: 88 }, doc: { floor: 87.745 } }), 88);
+  assert.equal(floorOf({ detail: {}, doc: { floor: 86.745 } }), 86.745);
+  const st = floorStats([...Array(30).fill(r), ...Array(30).fill({ ...r, bidders: [r.bidders[0]] })]);
+  assert.equal(st.price.n, 30);
+  assert.equal(st.price.miss, 33); // 미달이 없던 공고도 함께 센다
+  assert.equal(floorStats([r]).price, undefined);
 }
 
 console.log('전략·예측 시험 통과');

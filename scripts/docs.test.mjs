@@ -1,6 +1,6 @@
 // 발췌 규칙 시험.  node scripts/docs.test.mjs
 import assert from 'node:assert/strict';
-import { conditions, parse, deepAnalyze, hwpParaText, blocksToText } from './docs.mjs';
+import { conditions, parse, deepAnalyze, floorRate, hwpParaText, blocksToText } from './docs.mjs';
 
 // kordoc 블록 → 줄: 번호 상자 제목은 한 줄로, 칸 안 목록은 줄마다, 마크다운 표시는 걷어 낸다
 const cell = (text) => ({ text, colSpan: 1, rowSpan: 1 });
@@ -92,3 +92,9 @@ assert.deepEqual(scopeOf('2. 과업내용\n1. 시스템 유지관리 4\n2. 시�
 assert.deepEqual(scopeOf('○ 사업범위 : 지진화산정보시스템 유지관리, 운영 및 개선'), ['지진화산정보시스템 유지관리, 운영 및 개선']);
 
 console.log('모든 시험 통과');
+
+// 낙찰하한율
+assert.equal(floorRate('예정가격 이하로서 낙찰하한율(86.745%) 이상으로 입찰한 자'), 86.745);
+assert.equal(floorRate('예정가격 이하로서 예정가격 대비 88% 이상으로 견적서를 제출한 자'), 88);
+assert.equal(floorRate('예정가격의 80% 미만으로 입찰하면'), null); // 소프트웨어 가격 하한 이야기
+assert.equal(floorRate('낙찰하한율 87.745% … 2억원 이상은 낙찰하한율 86.745%'), null); // 어느 쪽인지 모르면 말하지 않는다

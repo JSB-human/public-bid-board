@@ -326,6 +326,15 @@ function practical(flat) {
   return out;
 }
 
+// 공고문의 낙찰하한율. '예정가격의 88% 이상'처럼 하한이라는 말이 없으면 실제로 쓰이는 하한율일 때만 믿고, 서로 다른 값이 나오면 버린다.
+const FLOOR_RATES = [80.495, 82.995, 84.245, 85.495, 86.745, 87.745, 88, 89.745, 89.995, 90];
+export function floorRate(flat) {
+  const pick = (re, ok) => new Set([...flat.matchAll(re)].map((m) => Number(m[1])).filter(ok));
+  let v = pick(/낙찰\s*하한[^%％]{0,30}?(\d{2}(?:\.\d{1,3})?)\s*[%％]/g, (x) => x >= 60 && x < 96);
+  if (!v.size) v = pick(/예정\s*가격[^%％]{0,60}?(\d{2}(?:\.\d{1,3})?)\s*[%％]/g, (x) => FLOOR_RATES.includes(x));
+  return v.size === 1 ? [...v][0] : null;
+}
+
 function deepAnalyze(text) {
   const flat = clean(text).replace(/\n/g, ' ');
   const lines = clean(text).split('\n').map((l) => l.trim()).filter(Boolean);
@@ -399,8 +408,9 @@ function deepAnalyze(text) {
       }
     : null;
 
-  const prep = practical(flat);
+  const prep = practical(flat), floor = floorRate(flat);
   return {
+    ...(floor ? { floor } : {}),
     ...(Object.keys(prep).length ? { prep } : {}),
     ...(evalInfo ? { eval: evalInfo } : {}),
     ...(Object.keys(checks).length ? { checks } : {}),

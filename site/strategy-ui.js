@@ -57,6 +57,9 @@ const escH = (s) => (window.esc ? window.esc(s) : String(s ?? '').replace(/[&<>"
 const shortCo = (name) => String(name || '').replace(/주식회사|\(주\)|㈜/g, '').trim();
 const pct1 = (v) => (v == null ? '-' : `${Number(v).toFixed(1).replace(/\.0$/, '')}%`);
 const pct2 = (v) => (v == null ? '-' : `${Number(v).toFixed(2).replace(/\.?0+$/, '')}%`);
+// 낙찰하한율: 87.745%처럼 셋째 자리까지 쓴다
+const pctF = (v) => `${Number(v.toFixed(3))}%`;
+const floorText = (f) => `이보다 낮게 쓰면 탈락해요. 같은 방식의 지난 입찰에서 업체 100곳 중 <b>${f.miss}곳</b>이 하한 미달로 떨어졌고, 여러 곳이 겨룬 ${f.n}건의 낙찰은 대개 하한 바로 위 <b>${pct2(f.p25)}~${pct2(f.p75)}</b>에서 나왔어요. 예정가격은 개찰할 때 정해져 미리 알 수 없어요.`;
 // 유찰 가능성과 그 까닭
 const failText = (f) => [
   f.past ? (f.past[0] === 1 ? (f.past[1] ? '이 기관의 비슷한 지난 공고도 유찰됐어요.' : '이 기관의 비슷한 지난 공고는 유찰되지 않았어요.') : f.past[0] === f.past[1] ? `이 기관의 비슷한 지난 공고 ${f.past[0]}건이 모두 유찰됐어요.` : f.past[1] ? `이 기관의 비슷한 지난 공고 ${f.past[0]}건 중 ${f.past[1]}건이 유찰됐어요.` : `이 기관의 비슷한 지난 공고 ${f.past[0]}건은 유찰된 적이 없어요.`) : '',
@@ -739,7 +742,7 @@ function renderStrategySection(bid) {
   // 투찰률과 참여·유찰 집계가 서로 다른 표본을 쓸 수 있으므로 두 범위를 따로 표시한다.
   if (st.pricing) {
     const pr = st.pricing;
-    const hasRates = pr.n > 0 && pr.median != null;
+    const hasRates = !pr.floor && pr.n > 0 && pr.median != null;
     const low = Math.min(75, Math.floor(pr.min ?? pr.p25));
     const high = Math.max(100, Math.ceil(pr.max ?? pr.p75));
     const pos = (v) => Math.max(0, Math.min(100, ((v - low) / (high - low)) * 100));
@@ -759,12 +762,17 @@ function renderStrategySection(bid) {
       </div>
     </div>` : '';
 
+    // 하한율을 아는 공고는 기관·금액으로 묶은 투찰률 대신 하한을 기준으로 보여 준다.
+    const floorBox = pr.floor ? `<div class="rate-band">
+      <div class="rate-band-head"><span>낙찰하한율 <small>예정가격 대비</small></span><b>${pctF(pr.floor.rate)}</b></div>
+      <p class="floor-note">${floorText(pr.floor)}</p>
+    </div>` : '';
     const kpis = pr.compN ? `<div class="strat-sub">참여·유찰 예상 <small>참여 수는 ${escH(pr.compScope)} · ${window.countText(pr.compN)}건</small></div>
       <div class="checks strat-kpis">
         <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
         <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
       </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}` : '';
-    blocks.push(bandBar + kpis);
+    blocks.push(floorBox + bandBar + kpis);
   }
 
   // 유사 사업 목록
@@ -1681,7 +1689,7 @@ function targetBriefHtml(x) {
   const past = (src?.similar || []).slice(0, 3).map((r) => `<li><a href="#results" data-goto="${escH(r.id)}"><span>${escH(r.title)}</span><small>${[r.date.replace(/^(\d{4})-(\d{2}).*/, (_, y, m) => `${y}년 ${Number(m)}월`), r.lead ? `${shortCo(r.lead.name)}${r.lead.others ? ` 외 ${r.lead.others}곳` : ''} 수주` : r.status, r.participants ? `${r.participants}곳 참여` : '', r.amount ? `${r.est ? '추정가격 ' : ''}${eokF(r.amount)}` : '', r.rate != null ? `투찰률 ${pct2(r.rate)}` : ''].filter(Boolean).map(escH).join(' · ')}</small></a></li>`).join('');
   const pr = src?.pricing;
   const price = [
-    pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
+    pr?.floor ? `낙찰하한율은 ${pctF(pr.floor.rate)}예요. ${floorText(pr.floor).replace(/<\/?b>/g, '')}` : pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
     src?.fail ? `유찰될 가능성은 ${src.fail.p}%예요. ${failText(src.fail)}` : '',
   ].filter(Boolean);
   const sl = store.forecast?.specLead;
