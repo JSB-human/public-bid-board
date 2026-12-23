@@ -1475,7 +1475,10 @@ function forecastDetailHtml(x) {
       <b>${escH(x.prespec.title)}</b>
       <small>${[x.prespec.openedAt && `${fmtMd(x.prespec.openedAt)} 공개`, x.prespec.closeAt && `의견 마감 ${fmtMd(x.prespec.closeAt)}`, x.prespec.budget && `배정예산 ${eokF(x.prespec.budget)}`, x.prespec.no && `등록번호 ${x.prespec.no}`].filter(Boolean).map(escH).join(' · ')}</small>
       <span class="fc-spec-tip">규격서에 의견을 내면 요구사항에 반영될 수 있어요. <a href="https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(x.prespec.no)}" target="_blank" rel="noopener">나라장터에서 규격 보기</a></span>
+      <div class="fc-spec-doc" data-spec-doc="${escH(x.prespec.no)}">${specDocHtml(x.prespec.no)}</div>
     </div>` : '';
+  // 규격서 요약은 열었을 때 받아서 채운다
+  if (specBox && !store.specDocs) fetchJson('specDocs', 'data/spec-docs.json').then(() => document.querySelectorAll('[data-spec-doc]').forEach((el) => { el.innerHTML = specDocHtml(el.dataset.specDoc); }));
   const postedBox = x.posted ? `<a class="fc-posted-box" href="#?bid=${encodeURIComponent(x.posted.id)}">
       <span class="fc-posted-k">예측했던 공고가 실제로 올라왔어요${gap != null ? ` · ${gap === 0 ? '예상일 그대로' : `예상보다 ${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`}` : ''}</span>
       <b>${escH(x.posted.title)}</b>
@@ -1606,6 +1609,34 @@ function targetRowHtml(x) {
   </summary><div class="tg-brief"></div></details></li>`;
 }
 
+// 사전규격에 붙은 규격서를 읽은 요약. 찾지 못한 항목은 줄을 만들지 않는다.
+function specDocHtml(no) {
+  const d = store.specDocs?.items?.[no];
+  if (!d || d.err) return '';
+  if (d.none) return '<h3>규격서 요약</h3><p>첨부에서 읽을 수 있는 규격서를 찾지 못했어요. 나라장터에서 직접 확인해 주세요.</p>';
+  const need = [
+    d.regions?.length ? `${d.regions.join('·')} 소재 업체` : '',
+    d.size === '소기업·소상공인' ? '소기업·소상공인만' : d.size ? '중소기업·소상공인' : d.noMid ? '대·중견기업 제한' : d.noLarge ? '대기업 제한' : '',
+    ...(d.licenses || []),
+    d.direct?.length ? (/필요/.test(d.direct[0]) ? '직접생산확인' : `직접생산확인: ${d.direct[0]}${d.direct.length > 1 ? ` 등 ${d.direct.length}가지` : ''}`) : '',
+  ];
+  const rows = [
+    ['사업 기간', [d.period]],
+    ['계약 방법', [d.method, d.split && `기술 ${d.split[0]} : 가격 ${d.split[1]}`, d.quant && `정량평가 ${d.quant}점`]],
+    ['참가 자격', need],
+    ['공동 참여', [d.joint && (d.joint === '불가' ? '공동수급 불가' : `공동수급 ${d.joint}`), d.sub && `하도급 ${d.sub === '사전승인' ? '사전 승인 필요' : d.sub}`]],
+    ['투입 인력', [d.onsite && (d.onsite === true ? '상주 인력 언급 있음' : `상주 ${d.onsite}명 이상`), (d.pmGrade || d.pmYears) && `PM ${[d.pmGrade && `${d.pmGrade} 이상`, d.pmYears && `경력 ${d.pmYears}년 이상`].filter(Boolean).join(', ')}`]],
+    ['설명회', [d.briefing && '참석해야 입찰할 수 있어요']],
+  ].map(([k, v]) => [k, v.filter(Boolean)]).filter(([, v]) => v.length);
+  const scope = (d.scope || []).slice(0, 3).map((l) => l.replace(/^[^가-힣A-Za-z0-9(「]+/, ''));
+  if (!rows.length && !scope.length) return '<h3>규격서 요약</h3><p>규격서에서 자격·기간·평가 내용을 찾지 못했어요.</p>';
+  const home = store.profile?.region;
+  const away = home && d.regions?.length && !d.regions.includes(home);
+  return `<h3>규격서 요약 <small>자동으로 읽은 내용이라 원문 확인이 필요해요</small></h3>
+    ${away ? `<p class="sd-away">${escH(d.regions.join('·'))} 업체만 참가할 수 있어요. 우리 회사는 ${escH(home)}로 등록돼 있어요.</p>` : ''}
+    <dl class="spec-doc">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.map(escH).join(' · ')}</dd></div>`).join('')}${scope.length ? `<div><dt>사업 내용</dt><dd><ul>${scope.map((l) => `<li>${escH(l)}</li>`).join('')}</ul></dd></div>` : ''}</dl>`;
+}
+
 // 사업 하나를 펼쳤을 때 보이는 참가 전략. 진행 중 공고는 strategy.json, 공고 전 사업은 target-brief.json 을 쓴다.
 function targetBriefHtml(x) {
   const src = x.id ? store.strategy.byBid?.[x.id] : store.brief?.soon?.[x.fc];
@@ -1626,7 +1657,7 @@ function targetBriefHtml(x) {
   ].filter(Boolean);
   const sl = store.forecast?.specLead;
   const spec = x.spec ? `<p class="tg-spec">사전규격이 ${fmtMd(x.spec)}에 공개됐어요.${sl ? ` 규격이 뜨면 10건 중 8건은 ${sl.p10}~${sl.p90}일 뒤에 공고가 나와요.` : ''}</p>` : '';
-  return `<p class="tg-lead">${lead}</p>${spec}
+  return `<p class="tg-lead">${lead}</p>${spec}${x.specNo ? specDocHtml(x.specNo) : ''}
     <div class="tg-sides"><div><h3>유리한 점 <small>수주 가능성에 주는 영향</small></h3><ul>${side(by.filter((f) => f.pts > 0).slice(0, 3), 'up', '+')}</ul></div>
       <div><h3>불리한 점</h3><ul>${side(by.filter((f) => f.pts < 0).slice(0, 3), 'down', '−')}</ul></div></div>
     ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno)].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
@@ -1638,7 +1669,7 @@ async function openTargetBrief(el) {
   const box = el.querySelector('.tg-brief'), x = tgState.rows.get(el.dataset.brief);
   if (!x || box.firstChild) return;
   if (!store.brief) box.innerHTML = '<div class="v-spin"></div>';
-  await fetchJson('brief', 'data/target-brief.json');
+  await Promise.all([fetchJson('brief', 'data/target-brief.json'), x.specNo ? fetchJson('specDocs', 'data/spec-docs.json') : null]);
   if (!store.brief && !x.id) box.innerHTML = '<p>참가 전략 자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
   else box.innerHTML = targetBriefHtml(x);
 }

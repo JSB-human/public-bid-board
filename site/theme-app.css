@@ -455,3 +455,14 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
   .tg-sides { grid-template-columns: 1fr; }
 }
 .tg-brief .tg-spec { margin-top: 4px; color: var(--sub); }
+.spec-doc { margin: 0; display: grid; gap: 6px; }
+.spec-doc > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
+.spec-doc dt { color: var(--sub); font-size: 13px; line-height: 1.7; }
+.spec-doc dd { margin: 0; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.spec-doc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.sd-away { margin: 0 0 8px; font-weight: 600; }
+.fc-spec-doc h3 { margin: 12px 0 8px; font-size: 14px; }
+.fc-spec-doc h3 small { margin-left: 4px; font-weight: 500; }
+.fc-spec-doc p { margin: 0 0 6px; font-size: 14px; }
+.fc-spec-doc:empty { display: none; }
+.fc-spec-tip a { color: var(--blue-text); }

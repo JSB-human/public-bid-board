@@ -131,6 +131,12 @@ jobs:
           node --test scripts/strategy.test.mjs scripts/chance.test.mjs scripts/rfp-rules.test.mjs scripts/unwrap.test.mjs
           node scripts/strategy.mjs
 
+      - name: 규격서 읽기 (공고 전 사업의 참가 자격·기간·평가)
+        continue-on-error: true
+        run: |
+          node --test scripts/spec-docs.test.mjs
+          node scripts/spec-docs.mjs
+
       - name: 데이터 변경분 커밋
         id: commit
         run: |

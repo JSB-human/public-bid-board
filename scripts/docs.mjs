@@ -467,7 +467,7 @@ function parse(text) {
   return { scope, background, ...conditions(text), ...deepAnalyze(text) };
 }
 
-export { parse, conditions, deepAnalyze, hwpxText, hwpText, hwpParaText, blocksToText };
+export { parse, conditions, deepAnalyze, hwpxText, hwpText, hwpParaText, blocksToText, textFromBuffer, isRfp, extOf, DOC_EXT };
 
 // ---------- 실행 ----------
 // 다른 스크립트(시험 등)에서 불러올 때는 실행하지 않는다.
