@@ -1186,6 +1186,10 @@ async function main() {
   const model = buildChanceModel(results.items || []);
   if (model) {
     strategy.chance = model;
+    // 회사마다 참여해 온 규모(로그 평균): 화면에서 수주 가능성을 낼 때 쓴다
+    const sizes = new Map();
+    for (const r of results.items || []) for (const b of new Set((r.bidders || []).map((x) => x.bizno).filter(Boolean))) chance.addSize(sizes.get(b) || sizes.set(b, {}).get(b), r.amount);
+    for (const c of companyIndex.items) { const u = chance.usual(sizes.get(c.b)); if (u.ln) { c.lm = Math.round(u.lm * 100) / 100; c.ln = u.ln; } }
     const hist = new Map();
     for (const r of results.items || []) (hist.get(r.org) || hist.set(r.org, []).get(r.org)).push(r);
     for (const h of hist.values()) h.sort((a, b) => String(a.openedAt || a.deadline || '').localeCompare(String(b.openedAt || b.deadline || '')));

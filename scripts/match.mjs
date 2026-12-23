@@ -1,5 +1,5 @@
 // 회사별 '일하는 모습'(자주 하는 일·기관·금액)을 만들고, 그 모습으로 다음 참여를 맞히는 식을 배운다.
-import { kindOf } from './strategy.mjs';
+import { kindOf, contestType } from './strategy.mjs';
 import { titleWords, flatTitle, matchVector, targetRank, MATCH_FEATURES } from '../site/match.js';
 
 const DAY = 86400e3;
@@ -34,12 +34,13 @@ const add = (d, n) => new Date(Date.parse(d) + n * DAY).toISOString().slice(0, 1
 const historyOf = (results) => {
   const hist = new Map();
   for (const r of results) {
-    const e = { title: r.title, org: r.org, amount: r.amount, keywords: r.keywords, day: dayOf(r) };
+    const e = { title: r.title, org: r.org, amount: r.amount, keywords: r.keywords, day: dayOf(r), sole: contestType(r) === 'sole' };
     for (const b of new Set((r.bidders || []).map((x) => x.bizno).filter(Boolean))) (hist.get(b) || hist.set(b, []).get(b)).push({ ...e, won: r.winner?.bizno === b });
   }
   return hist;
 };
-function snapshot(list, date, regions, marketFeatures) {
+function snapshot(list, date, regions, chance) {
+  const { marketFeatures, addSize, usual } = chance;
   const before = list.filter((r) => dayOf(r) < date), org = new Map();
   for (const r of before) (org.get(r.org) || org.set(r.org, []).get(r.org)).push(r);
   const idf = wordIdf(before.map((r) => r.title));
@@ -50,8 +51,9 @@ function snapshot(list, date, regions, marketFeatures) {
   const cos = [];
   for (const [b, h] of historyOf(before)) {
     if (h.length < MIN_BIDS || h.at(-1).day < add(date, -365)) continue;
-    const won = h.filter((z) => z.won);
-    cos.push({ c: companyShape(b, h, regions.get(b), idf), me: { bizno: b, wins: won.length, bids: h.length }, orgs: new Set(won.map((z) => z.org)), kinds: new Set(won.map(kindOf)) });
+    const won = h.filter((z) => z.won), size = {};
+    for (const z of h) addSize(size, z.amount);
+    cos.push({ c: companyShape(b, h, regions.get(b), idf), me: { bizno: b, wins: won.length, bids: h.length, ...usual(size) }, orgs: new Set(won.map((z) => z.org)), kinds: new Set(won.map(kindOf)) });
   }
   return { date, before, xs, cos };
 }
@@ -63,7 +65,7 @@ export function buildMatchModel(results, regions, chance, today = new Date().toI
   const first = add(dayOf(list[0]), 365);
   const dates = [5, 4, 3, 2, 1].map((k) => add(today, -SPAN * k)).filter((d) => d >= first);
   if (dates.length < 3) return null;
-  const snaps = dates.map((d) => snapshot(list, d, regions, chance.marketFeatures));
+  const snaps = dates.map((d) => snapshot(list, d, regions, chance));
   // 참여하지 않은 짝은 너무 많아 50건 중 1건만 쓴다(늘 같은 것을 뽑게 씨앗을 고정)
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -109,6 +111,8 @@ export function buildShapes(results, regions, today = new Date().toISOString().s
     s.orgs = Object.fromEntries(Object.entries(s.orgs).sort((x, y) => y[1][0] - x[1][0]).slice(0, 40));
     s.kinds = Object.fromEntries(Object.entries(s.kinds).map(([k, v]) => [k, Math.round(v * 100) / 100]));
     delete s.bizno;
+    // 반년에 몇 번쯤 참여하나(지난 1년의 절반). 수주 전망의 처음 건수로 쓴다: 10건으로 고정하면 평균 7.9건, 이렇게 하면 2.2건 빗나갔다(2026-12-23)
+    s.pace = Math.round(h.filter((z) => z.day >= add(today, -365) && !z.sole).length / 2);
     items[b] = s;
   }
   return items;

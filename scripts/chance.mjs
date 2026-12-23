@@ -5,6 +5,7 @@
 // 수의시담은 이미 정해진 한 곳과 협의하는 절차라 확률을 내지 않는다.
 
 import { titleSim, pickPrevious, amountBand, kindOf, contestType, isRenotice } from './strategy.mjs';
+import { sizeGap } from '../site/match.js';
 export { contestType };
 
 const DAY = 86400e3;
@@ -27,6 +28,7 @@ export function marketFeatures(x, hist) {
   const parts = last.filter((p) => p.participants > 0);
   return {
     type: contestType(x),
+    amount: x.amount || null,
     joined,
     incumbent: prev?.winner.bizno || null,
     incumbentName: prev?.winner.name || null,
@@ -39,7 +41,7 @@ export function marketFeatures(x, hist) {
 }
 
 // 이름 순서가 곧 계수 순서. 앞쪽은 공고 조건, me* 는 업체 조건.
-export const FEATURES = ['bias', 'price', 'small', 'ref', 'crowd', 'crowdNa', 'otherInc', 'otherIncCrowd', 'otherIncSim', 'small1', 're', 'meInc', 'meIncSim', 'meRate', 'meOrg', 'meKind'];
+export const FEATURES = ['bias', 'price', 'small', 'ref', 'crowd', 'crowdNa', 'otherInc', 'otherIncCrowd', 'otherIncSim', 'small1', 're', 'meInc', 'meIncSim', 'meRate', 'meOrg', 'meKind', 'meSize'];
 export function vector(m, me) {
   const isInc = !!me && !!m.incumbent && m.incumbent === me.bizno;
   const other = m.incumbent && !isInc ? 1 : 0;
@@ -53,8 +55,13 @@ export function vector(m, me) {
     // 낙찰률(참여가 적으면 평균 25% 쪽으로 당긴다)의 로그 승산
     Math.log(((me?.wins || 0) + 1) / (Math.max(me?.bids || 0, me?.wins || 0) - (me?.wins || 0) + 3)),
     +!!me?.wonOrg, +!!me?.wonKind,
+    isInc ? 0 : sizeGap(m.amount, me?.lm, me?.ln),
   ];
 }
+
+// 회사가 참여해 온 규모의 로그 평균. c 에 금액을 더해 가며(addSize) 쓴다
+export const addSize = (c, amount) => { if (amount > 0) { c.ls = (c.ls || 0) + Math.log(amount); c.ln = (c.ln || 0) + 1; } };
+export const usual = (c) => (c?.ln ? { lm: c.ls / c.ln, ln: c.ln } : {});
 
 export function chanceRows(results, fromDay) {
   const list = results.filter(dayOf).sort((a, b) => dayOf(a).localeCompare(dayOf(b)));
@@ -72,7 +79,7 @@ export function chanceRows(results, fromDay) {
       for (const b of r.bidders) {
         if (!b.bizno) continue;
         const c = byCo.get(b.bizno);
-        const me = { bizno: b.bizno, wins: c?.wins || 0, bids: c?.bids || 0, wonOrg: c?.orgs.has(r.org), wonKind: c?.kinds.has(kind) };
+        const me = { bizno: b.bizno, wins: c?.wins || 0, bids: c?.bids || 0, wonOrg: c?.orgs.has(r.org), wonKind: c?.kinds.has(kind), ...usual(c) };
         rows.push({ day, y: b.bizno === r.winner.bizno ? 1 : 0, x: vector(m, me) });
       }
     }
@@ -84,6 +91,7 @@ export function chanceRows(results, fromDay) {
         let c = byCo.get(b.bizno);
         if (!c) byCo.set(b.bizno, (c = { wins: 0, bids: 0, orgs: new Set(), kinds: new Set() }));
         c.bids++;
+        addSize(c, r.amount);
         if (b.bizno === r.winner?.bizno) { c.wins++; c.orgs.add(r.org); c.kinds.add(kindOf(r)); }
       }
     }

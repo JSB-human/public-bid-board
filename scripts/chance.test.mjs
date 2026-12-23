@@ -40,6 +40,15 @@ test('회사 없이 만든 조건은 특성 수가 맞다', () => {
   assert.equal(vector(marketFeatures({ title: 'x', award: '적격심사제' }, []), null).length, FEATURES.length);
 });
 
+test('평소보다 큰 사업인지는 이력이 쌓일수록 뚜렷이 본다', () => {
+  const i = FEATURES.indexOf('meSize'), v = (amount, me) => vector(marketFeatures({ title: 'x', award: '협상에의한계약', amount }, []), me)[i];
+  const lm = Math.log(1e8);
+  assert.equal(v(1e8, { lm, ln: 8 }), 0);
+  assert.ok(v(4e8, { lm, ln: 8 }) > v(4e8, { lm, ln: 1 }) && v(4e8, { lm, ln: 1 }) > 0);
+  assert.ok(v(2e7, { lm, ln: 8 }) < 0);
+  assert.deepEqual([v(null, { lm, ln: 8 }), v(4e8, null), v(4e8, {})], [0, 0, 0]);
+});
+
 test('직전 사업: 비슷하면 최근 것, 넉 달 안의 것은 다른 후보가 있으면 미룬다', () => {
   const at = Date.parse('2026-12-20');
   assert.equal(pickPrevious([{ sim: 0.96, date: '2024-12-10' }, { sim: 0.91, date: '2025-12-10' }], at).date, '2025-12-10');

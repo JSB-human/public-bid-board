@@ -16,6 +16,7 @@ export function outlookPairs(results, T, chance, first) {
     for (const b of new Set((r.bidders || []).map((x) => x.bizno).filter(Boolean))) {
       const c = cos.get(b) || cos.set(b, { bizno: b, wins: 0, bids: 0, orgs: new Set(), kinds: new Set() }).get(b);
       c.bids++;
+      chance.addSize(c, r.amount);
       if (r.winner?.bizno === b) { c.wins++; c.orgs.add(r.org); c.kinds.add(kindOf(r)); }
     }
   }
@@ -32,7 +33,7 @@ export function outlookPairs(results, T, chance, first) {
     for (const b of new Set(real.bidders.map((x) => x.bizno).filter(Boolean))) {
       const c = cos.get(b);
       if (!c || c.bids < 5) continue;
-      const p = chance.predict(w, chance.vector(m, { ...c, wonOrg: c.orgs.has(f.org), wonKind: c.kinds.has(f.kind) }));
+      const p = chance.predict(w, chance.vector(m, { ...c, ...chance.usual(c), wonOrg: c.orgs.has(f.org), wonKind: c.kinds.has(f.kind) }));
       const y = real.winner.bizno === b;
       out.push({ b, p, v: f.size.v, lo: f.size.lo, hi: f.size.hi, month: '', y: +y, got: y ? wonAmount(real) : 0 });
     }

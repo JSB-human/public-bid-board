@@ -1,7 +1,7 @@
 // 과거 입찰 분석, 제안요청서, 회사별 조건 대조, 관심 공고·내보내기, 연례 공고 예측.
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
-import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf } from './match.js?v=20261223-lost';
+import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf, sizeGap } from './match.js?v=20261223-size';
 import { outlook } from './outlook.js?v=20261223-outlook';
 import { recordOf, isBehind, rivalBoard, BEHIND } from './rival.js?v=20261223-rival';
 import { when, sheetHtml, sheetText } from './sheet.js?v=20261223-sheet';
@@ -550,6 +550,7 @@ function winChance(bid, ch = store.strategy?.byBid?.[bid.id]?.ch) {
     x[at('meRate')] = Math.log((w + 1) / (Math.max(me.t || 0, w) - w + 3)); // chance.mjs 의 vector 와 같은 식
     x[at('meOrg')] = +!!me.wo?.includes(bid.org);
     x[at('meKind')] = +!!(kind && me.wk?.includes(kind));
+    x[at('meSize')] = isInc ? 0 : sizeGap(bid.amount, me.lm, me.ln);
     if (isInc) x[at('otherInc')] = x[at('otherIncCrowd')] = x[at('otherIncSim')] = 0;
   }
   const prob = (v) => sigmoid(v.reduce((a, n, i) => a + n * model.w[i], 0));
@@ -570,6 +571,9 @@ function winChance(bid, ch = store.strategy?.byBid?.[bid.id]?.ch) {
   if (x[at('re')]) effect(['re'], '재공고 · 앞선 입찰에서 낙찰자가 없었음');
   if (me) {
     effect(['meRate'], me.t ? `우리 회사 ${me.t}번 참여해 ${me.w || 0}번 수주` : '우리 회사 입찰 이력 없음', typ);
+    const times = me.lm && bid.amount ? bid.amount / Math.exp(me.lm) : 1; // 평소 규모의 몇 배
+    if (times >= 1.5) effect(['meSize'], `평소 참여하던 규모의 ${times < 10 ? times.toFixed(1) : Math.round(times)}배`);
+    else if (times <= 0.67) effect(['meSize'], '평소 참여하던 규모보다 작은 사업');
     if (x[at('meOrg')]) effect(['meOrg'], '이 기관에서 수주한 적 있음');
     if (x[at('meKind')]) effect(['meKind'], '같은 분야 수주 실적 있음');
   }
@@ -1545,11 +1549,11 @@ function targetRows(shape, model) {
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
-    push({ title: f.title, org: f.org, amount: sizeAmt(f) || null, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), ym: ymFrom(f.prespec ? specDue(f.prespec.openedAt) : Date.parse(f.expectedDate)), size: f.size || { v: sizeAmt(f) }, come: f.come, daysUntil: f.daysUntil, cycles: f.cycles, tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no }, specNeed(f.prespec?.no));
+    push({ title: f.title, org: f.org, amount: sizeAmt(f) || null, kind: f.kind }, { title: f.title, org: f.org, amount: sizeAmt(f) || null }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), ym: ymFrom(f.prespec ? specDue(f.prespec.openedAt) : Date.parse(f.expectedDate)), size: f.size || { v: sizeAmt(f) }, come: f.come, daysUntil: f.daysUntil, cycles: f.cycles, tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no }, specNeed(f.prespec?.no));
   }
   // 이력에는 없지만 사전규격이 뜬 사업
   for (const s of store.forecast?.specs || []) {
-    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specNo: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, ym: ymFrom(specDue(s.openedAt)), size: { v: s.amount || 0 }, come: s.come, spec: s.openedAt }, specNeed(s.no));
+    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org, amount: s.amount }, s.ch, { fc: s.no, specNo: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, ym: ymFrom(specDue(s.openedAt)), size: { v: s.amount || 0 }, come: s.come, spec: s.openedAt }, specNeed(s.no));
   }
   const byRank = (a, b) => b.rank - a.rank;
   return { rows: rows.sort(byRank), out: out.sort(byRank) };
@@ -1611,13 +1615,15 @@ function comeText(x) {
 // 고른 사업들에 참여한다고 볼 때의 기대 수주액. 계산과 과거 시험은 outlook.js · scripts/outlook.mjs
 const EST_TO_WON = 1.075; // 추정가격 → 부가세 든 금액(strategy.mjs 와 같은 값)
 const OUTLOOK_KEY = 'bidBoardOutlook:v1'; // 회사별로 직접 넣고 뺀 사업
-const OL_NEW = 10; // 처음에 넣어 두는 새 사업 수
+// 처음에 넣어 두는 새 사업 수: 회사가 반년에 참여해 온 횟수(지킬 사업 포함)에 맞춘다. 적어도 한 건, 많아도 20건
+const olPace = () => store.shapes?.items?.[store.profile.bizno]?.pace;
+const olNew = (mine) => Math.max(1, Math.min(TG_TOP, (olPace() ?? 5) - mine));
 const olKey = (x) => x.id || x.fc;
 const outlookPicks = () => loadJson(OUTLOOK_KEY, {})[store.profile.bizno] || {};
 function outlookRows(rows) {
   const end = Date.now() + 180 * 864e5, saved = outlookPicks();
   const can = rows.filter((x) => x.size?.v > 0 && x.p > 0 && x.ym && x.ym <= ymFrom(end));
-  const base = new Set([...can.filter((x) => x.mine), ...can.filter((x) => !x.mine).slice(0, OL_NEW)].map(olKey));
+  const base = new Set([...can.filter((x) => x.mine), ...can.filter((x) => !x.mine).slice(0, olNew(can.filter((x) => x.mine).length))].map(olKey));
   const near = new Set([...can.filter((x) => x.mine), ...can.filter((x) => !x.mine).slice(0, TG_TOP)].map(olKey));
   return can.filter((x) => near.has(olKey(x)) || saved[olKey(x)])
     .map((x) => ({ x, on: saved[olKey(x)] != null ? !!saved[olKey(x)] : base.has(olKey(x)), p: x.p, v: x.size.v, lo: x.size.lo, hi: x.size.hi, month: x.ym }))
@@ -1650,7 +1656,7 @@ function outlookBodyHtml(rows) {
     ${tips.length ? `<p class="olk-tip">${tips.map(escH).join(' ')}</p>` : ''}
     <details class="olk-pick"${tgState.pick ? ' open' : ''}><summary>참여할 사업 고르기 <span>${mine ? `지켜야 할 사업 ${mine}건 · ` : ''}새 사업 ${on.length - mine}건 넣음</span></summary>
       <ul>${list.map((r) => `<li><label><input type="checkbox" data-olk="${escH(olKey(r.x))}"${r.on ? ' checked' : ''}><span><b>${escH(r.x.title)}</b><small>${escH(r.x.org)} · ${Number(r.month.slice(5))}월 · ${eokF(r.v)}${r.x.mine ? ' · 지난번 우리 회사' : ''}</small></span><em>${eokF(r.p * r.v)}<small>기대 금액</small></em></label></li>`).join('')}</ul></details>
-    <p class="note">기대 금액은 예상 규모에 수주 가능성과 공고될 확률을 곱한 값이고, 부가세를 포함해요. 지난 1년으로 돌아가 회사들이 실제로 참여한 ${window.countText(c.n)}건에 맞춰 보니 전망 ${eokF(c.said)}, 실제 ${eokF(c.real)}이었어요. 한 회사씩 보면 ${c.inside}%가 범위 안에 들었어요. 미리 알 수 없던 새 사업은 빠져 있어요. 지난 시험에서 회사들이 딴 금액 중 미리 내다본 사업은 ${c.cover}%였어요.</p>`;
+    <p class="note">${olPace() ? `지난 1년 동안 반년에 ${olPace()}번쯤 입찰해서, 새 사업은 ${olPace() > TG_TOP ? `추천 위쪽 ${TG_TOP}건까지` : '그 횟수에 맞춰'} 먼저 넣어 뒀어요. ` : ''}기대 금액은 예상 규모에 수주 가능성과 공고될 확률을 곱한 값이고, 부가세를 포함해요. 지난 1년으로 돌아가 회사들이 실제로 참여한 ${window.countText(c.n)}건에 맞춰 보니 전망 ${eokF(c.said)}, 실제 ${eokF(c.real)}이었어요. 한 회사씩 보면 ${c.inside}%가 범위 안에 들었어요. 미리 알 수 없던 새 사업은 빠져 있어요. 지난 시험에서 회사들이 딴 금액 중 미리 내다본 사업은 ${c.cover}%였어요.</p>`;
 }
 const outlookHtml = (rows) => {
   const body = store.forecast?.outlook ? outlookBodyHtml(rows) : '';

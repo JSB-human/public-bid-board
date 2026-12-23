@@ -14,6 +14,12 @@ export function titleWords(title) {
   }
   return out;
 }
+// 평소 참여하던 규모(로그 평균 lm, n번)보다 얼마나 큰 사업인가. 이력이 적으면 0 쪽으로 당긴다.
+// 수주 가능성에 넣으니 시험한 네 구간 모두 오차가 줄었다(0.4135 → 0.4113, 2026-12-23). 큰 사업일수록 덜 땄다.
+export function sizeGap(amount, lm, n) {
+  if (!(amount > 0) || !(n > 0) || lm == null) return 0;
+  return (Math.max(-2.1, Math.min(2.8, Math.log(amount) - lm)) * n) / (n + 2);
+}
 export const flatTitle = (title) => String(title || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
 export const MATCH_FEATURES = ['bias', 'word', 'wordNone', 'org', 'orgWon', 'kind', 'amount', 'amountNa', 'region', 'mine', 'joined'];
