@@ -606,6 +606,38 @@ export function contractYears(rows) {
   const part = c ? c.thisYear / c.amount : 1;
   return part < 0.6 ? Math.min(5, Math.max(2, Math.round(1 / part))) : 1;
 }
+// 회차의 규모. 추정가격은 부가세를 뺀 값이라 낙찰·계약 금액과 나란히 두려면 7.5%를 더한다(결과 1만여 건의 가운데 값 1.073~1.078).
+const EST_TO_WON = 1.075;
+export function cycleAmount(rows) {
+  const won = [...rows].reverse().map((x) => x.r.contract?.amount || x.r.winner?.amount).find((v) => v > 0);
+  const est = [...rows].reverse().map((x) => x.r.amount).find((v) => v > 0);
+  return won || (est ? est * EST_TO_WON : null);
+}
+// 다음 규모가 지난번의 몇 배였나. 열에 여덟이 든 범위(10~90%)를 같은 처지의 사업끼리 센다.
+const sizeKey = (years, cycles) => (years > 1 ? 'multi' : cycles > 1 ? 'again' : 'one');
+export function sizeTable(groups) {
+  const by = {};
+  for (const g of groups) for (let i = 1; i < g.cycles.length; i++) {
+    const a = cycleAmount(g.cycles[i - 1].rows), b = cycleAmount(g.cycles[i].rows);
+    if (a && b) (by[sizeKey(contractYears(g.cycles[i - 1].rows), i)] ??= []).push(b / a);
+  }
+  return Object.fromEntries(Object.entries(by).map(([k, v]) => { v.sort((x, y) => x - y); return [k, { n: v.length, lo: v[Math.floor(v.length * 0.1)], hi: v[Math.floor(v.length * 0.9)], near: Math.round((v.filter((x) => x >= 0.9 && x <= 1.1).length / v.length) * 100) }]; }));
+}
+// 다음 규모는 지난번 그대로로 본다. 지난 회차들을 평균 내면 10% 안에 든 것이 62%에서 52%로 떨어졌다(2026-12-23).
+export function sizeOf(table, cycles) {
+  let i = cycles.length - 1;
+  while (i >= 0 && !cycleAmount(cycles[i].rows)) i--;
+  if (i < 0) return null;
+  const v = cycleAmount(cycles[i].rows), t = table[sizeKey(contractYears(cycles[i].rows), cycles.length)];
+  return { v: Math.round(v), ...(t?.n >= 30 ? { lo: Math.round(v * t.lo), hi: Math.round(v * t.hi), near: t.near } : {}) };
+}
+// 사전규격이 뜬 사업은 규격에 적힌 예산이 있다. 예산의 몇 배에 낙찰됐나(920건: 84~99%, 가운데 98%).
+export function specSize(prespecs, results) {
+  const byId = new Map(results.map((r) => [r.id, r]));
+  const v = prespecs.flatMap((x) => (x.budget >= 5e6 ? (x.bidNos || []).map((n) => { const r = byId.get(n); return (r?.contract?.amount || r?.winner?.amount || 0) / x.budget; }) : [])).filter((q) => q > 0).sort((a, b) => a - b);
+  const at = (p) => v[Math.floor(v.length * p)];
+  return v.length >= 50 ? { n: v.length, lo: at(0.1), mid: at(0.5), hi: at(0.9) } : null;
+}
 // 이름을 조금 바꿔 이어 가는 사업 잇기('유지보수'→'유지관리', '유도선'→'유·도선').
 // 이름이 똑같은 사업은 수행사가 76% 이어지고 다른 사업끼리는 3%다. 이어지는 비율로 되짚어, 열에 여덟아홉은 같은 사업인 조건만 쓴다(2026-12-23, 1,400쌍).
 export function sameProject(sim, amountA, amountB, core = 0) {
@@ -769,6 +801,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     cycleLists.push(firsts);
   }
   const acc = backtestForecast(cycleLists);
+  const sizes = sizeTable(groups), bySpec = specSize(prespecs, results);
 
   // 규격 하나는 가장 비슷한 사업 하나에만 붙인다(같은 기관의 '유지관리'와 '고도화'에 함께 붙지 않게).
   const lastOf = (g) => { const rows = g.cycles.at(-1).rows; return rows.at(-1).r; };
@@ -908,6 +941,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
       cycles: cycles.length,
       avgAmount: amounts.length ? Math.round(amounts.reduce((s, v) => s + v, 0) / amounts.length) : null,
       lastAmount: history[0]?.amount || null,
+      size: spec?.budget >= 5e6 && bySpec ? { v: Math.round(spec.budget * bySpec.mid), lo: Math.round(spec.budget * bySpec.lo), hi: Math.round(spec.budget * bySpec.hi), spec: true } : sizeOf(sizes, cycles),
       ...(years > 1 ? { years } : {}),
       trend: ((a, b) => (a && b ? Math.round((a / b - 1) * 100) : null))(...[history[0], history[1]].map((h) => (h?.amount ? h.amount / (h.years || 1) : null))), // 한 해 치끼리 견준다
       avgParticipants: parts.length ? round1(parts.reduce((s, v) => s + v, 0) / parts.length) : null,
@@ -922,7 +956,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
 
   // 신뢰도 높은 + 임박한 순 정렬, 최대 1600건(여섯 달 치가 다 들어가게)
   const confRank = { high: 0, medium: 1, low: 2 };
-  items.sort((a, b) => (Math.max(-5, a.daysUntil) - Math.max(-5, b.daysUntil)) || (confRank[a.confidence] - confRank[b.confidence]) || ((b.avgAmount || 0) - (a.avgAmount || 0)));
+  items.sort((a, b) => (Math.max(-5, a.daysUntil) - Math.max(-5, b.daysUntil)) || (confRank[a.confidence] - confRank[b.confidence]) || ((b.size?.v || 0) - (a.size?.v || 0)));
 
   return {
     updatedAt: new Date().toISOString(),

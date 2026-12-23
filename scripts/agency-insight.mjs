@@ -95,7 +95,7 @@ export function buildAgencyInsight(results, bids, forecast, today = new Date(Dat
       ...(recent.length >= 10 && months[peak] / recent.length >= 0.35 ? { peak: [peak + 1, Math.round((months[peak] / recent.length) * 100)] } : {}),
       fresh: a.ev.filter((e) => e.nw).slice(-3).reverse().map(({ r }) => ({ id: r.id, title: r.title, date: day(r), b: leadOf(r).bizno, name: leadOf(r).name, p: r.participants || null })),
       nextN: next.length,
-      next: next.slice(0, 5).map((f) => ({ title: f.title, when: f.expectedDate, amount: f.lastAmount || f.avgAmount || null, ...(f.takeover ? { tier: f.takeover.tier } : {}), ...(f.incumbent ? { b: f.incumbent.bizno, name: f.incumbent.name } : {}) })),
+      next: next.slice(0, 5).map((f) => ({ title: f.title, when: f.expectedDate, amount: f.size?.v || f.lastAmount || f.avgAmount || null, ...(f.takeover ? { tier: f.takeover.tier } : {}), ...(f.incumbent ? { b: f.incumbent.bizno, name: f.incumbent.name } : {}) })),
       bids: a.bids.sort((x, y) => x.deadline.localeCompare(y.deadline)).slice(0, 8).map((b) => ({ id: b.id, title: b.title, deadline: b.deadline, amount: b.amount ?? null })),
     });
   }

@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, cycleAmount, sizeTable, sizeOf, specSize, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -194,6 +194,23 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(f.expectedDate.slice(0, 7), '2026-12');
   assert.equal(f.years, 2);
   assert.equal(f.trend, 10); // 한 해 치로 1억 → 1.1억
+}
+
+// 예상 규모
+{
+  const cyc = (...r) => ({ rows: r.map((x) => ({ r: { title: '시스템 유지관리', ...x } })) });
+  assert.equal(cycleAmount(cyc({ amount: 100, winner: { amount: 90 } }).rows), 90);
+  assert.equal(cycleAmount(cyc({ amount: 100 }).rows), 107.5); // 추정가격은 부가세를 더한다
+  assert.equal(cycleAmount(cyc({}).rows), null);
+  const g = Array.from({ length: 40 }, (_, i) => ({ cycles: [cyc({ winner: { amount: 1000 } }), cyc({ winner: { amount: 800 + i * 10 } })] }));
+  const t = sizeTable(g);
+  assert.equal(t.one.n, 40);
+  assert.deepEqual(sizeOf(t, [cyc({ winner: { amount: 2000 } })]), { v: 2000, lo: 1680, hi: 2320, near: t.one.near });
+  assert.equal(sizeOf(t, [cyc({ winner: { amount: 500 } }), cyc({ winner: { amount: 2000 } })]).v, 2000); // 평균이 아니라 지난번
+  assert.equal(sizeOf(t, [cyc({})]), null);
+  const sp = specSize(Array.from({ length: 60 }, (_, i) => ({ budget: 1e7, bidNos: ['a' + i] })), Array.from({ length: 60 }, (_, i) => ({ id: 'a' + i, winner: { amount: 9.5e6 } })));
+  assert.equal(sp.mid, 0.95);
+  assert.equal(specSize([], []), null);
 }
 
 console.log('전략·예측 시험 통과');

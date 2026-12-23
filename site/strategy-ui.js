@@ -57,6 +57,7 @@ const escH = (s) => (window.esc ? window.esc(s) : String(s ?? '').replace(/[&<>"
 const shortCo = (name) => String(name || '').replace(/주식회사|\(주\)|㈜/g, '').trim();
 const pct1 = (v) => (v == null ? '-' : `${Number(v).toFixed(1).replace(/\.0$/, '')}%`);
 const pct2 = (v) => (v == null ? '-' : `${Number(v).toFixed(2).replace(/\.?0+$/, '')}%`);
+const sizeAmt = (x) => x.size?.v || x.lastAmount || x.avgAmount || 0; // 다음 규모(예상)
 const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
 
 function emptyProfile() {
@@ -500,7 +501,7 @@ function exportForecastIcs(item) {
   const nextDay = next.toISOString().slice(0, 10).replace(/-/g, '');
   const month = `${Number(day.slice(4, 6))}월`;
   const desc = [
-    `${item.org} · 작년 규모 ${eokF(item.lastAmount || item.avgAmount)}${item.incumbent ? ` · 최근 수주사 ${item.incumbent.name}` : ''}`,
+    `${item.org} · 예상 규모 ${eokF(sizeAmt(item) || null)}${item.incumbent ? ` · 최근 수주사 ${item.incumbent.name}` : ''}`,
     `과거 ${item.cycles}회 발주 시기로 짐작한 날짜예요.${item.rangeFrom ? ` 공고될 만한 범위는 ${fmtMd(item.rangeFrom)}~${fmtMd(item.rangeTo)}이고,` : ''}${item.acc ? ` 비슷한 사업은 10건 중 ${Math.round(item.acc.hit14 / 10)}건이 ±2주 안에 공고됐어요.` : ''} 나라장터에서 확인하세요.`,
   ].join('\n');
   const alarms = [];
@@ -1283,7 +1284,7 @@ function drawForecast() {
     if (highOnly && x.confidence !== 'high') return false;
     if (conf === 'high' && x.confidence !== 'high') return false;
     if (conf === 'med' && x.confidence === 'low') return false;
-    if (minAmt && (x.avgAmount || 0) < minAmt) return false;
+    if (minAmt && sizeAmt(x) < minAmt) return false;
     if (q) {
       const hay = [x.title, x.org, x.incumbent?.name, x.category].join(' ').toLowerCase();
       if (!q.split(/\s+/).every((t) => hay.includes(t))) return false;
@@ -1291,9 +1292,9 @@ function drawForecast() {
     return true;
   });
 
-  if (sort === 'amount') rows.sort((a, b) => (b.avgAmount || 0) - (a.avgAmount || 0));
+  if (sort === 'amount') rows.sort((a, b) => sizeAmt(b) - sizeAmt(a));
   else if (sort === 'cycles') rows.sort((a, b) => (b.cycles - a.cycles) || (a.daysUntil - b.daysUntil));
-  else rows.sort((a, b) => (a.daysUntil - b.daysUntil) || ((b.avgAmount || 0) - (a.avgAmount || 0)));
+  else rows.sort((a, b) => (a.daysUntil - b.daysUntil) || (sizeAmt(b) - sizeAmt(a)));
 
   fsState.rows = rows;
   const moreN = [conf, minAmt, sort !== 'soon'].filter(Boolean).length;
@@ -1304,7 +1305,7 @@ function drawForecast() {
     win === 'posted'
       ? ['예상일과 차이', (() => { const m = medianAbs(rows.map(postedGap).filter((v) => v != null)); return m != null ? `보통 ±${m}일` : '-'; })()]
       : ['이번 달 예상', `${window.countText(rows.filter((x) => !x.posted && x.daysUntil >= 0 && forecastWhen(x).rel === '이번 달').length)}건`],
-    ['3억 이상', `${window.countText(rows.filter((x) => (x.avgAmount || 0) >= 3e8).length)}건`],
+    ['3억 이상', `${window.countText(rows.filter((x) => sizeAmt(x) >= 3e8).length)}건`],
     ['수행사 교체 높은 편', `${window.countText(rows.filter((x) => x.takeover?.tier === 'high').length)}건`],
   ]);
 
@@ -1347,7 +1348,7 @@ function monthStripHtml(all) {
   const cnt = months.map((m) => all.filter((x) => !x.posted && x.expectedMonth === m));
   const max = Math.max(1, ...cnt.map((c) => c.length));
   return `<div class="fc-months" role="img" aria-label="달별 예상 공고 수">${months.map((m, i) => {
-    const amt = cnt[i].reduce((s, x) => s + (x.lastAmount || x.avgAmount || 0), 0);
+    const amt = cnt[i].reduce((s, x) => s + sizeAmt(x), 0);
     return `<div class="fc-m"><span class="fc-m-bar"><i style="height:${Math.round((cnt[i].length / max) * 100)}%"></i></span><b>${cnt[i].length}</b><small>${Number(m.slice(5))}월</small><small class="fc-m-amt">${amt ? Math.round(amt / 1e8).toLocaleString('ko-KR') + '억' : ''}</small></div>`;
   }).join('')}</div>`;
 }
@@ -1415,7 +1416,7 @@ function forecastRowHtml(x, W) {
         <span class="rmeta"><span>${escH(x.org)}</span><span class="rkind"><i class="kd k-${x.kind}"></i>${window.KINDS?.[x.kind] || '기타'}</span></span>
         <span class="rflags">${flags}</span>
       </span>
-      <span class="rside"><b>${eokF(x.avgAmount)}</b><small>평균 규모</small></span>
+      <span class="rside"><b>${eokF(sizeAmt(x) || null)}</b><small>${x.years && !x.size?.spec ? `${x.years}년 치` : '예상 규모'}</small></span>
     </button>
     ${!W && on ? forecastDetailHtml(x) : ''}
   </article>`;
@@ -1500,10 +1501,11 @@ function forecastDetailHtml(x) {
     <div class="keyrow">
       <div class="kf kf-amt"><small>예상 공고일</small><b>${escH(mdKo(x.expectedDate))}쯤</b><span>${escH(dueText)}</span></div>
       <div class="kf"><small>공고될 만한 범위</small><b>${x.rangeFrom ? `${escH(fmtMd(x.rangeFrom))} ~ ${escH(fmtMd(x.rangeTo))}` : '-'}</b><span>${x.expectedOpen ? `개찰은 보통 ${x.lead}일 뒤(${escH(fmtMd(x.expectedOpen))}쯤)` : ''}</span></div>
-      <div class="kf"><small>작년 규모</small><b>${eokF(x.lastAmount || x.avgAmount)}</b><span>${x.trend != null ? `전년보다 ${x.trend > 0 ? '+' : ''}${x.trend}%` : escH(x.method || '')}</span></div>
+      <div class="kf"><small>예상 규모</small><b>${eokF(sizeAmt(x) || null)}</b><span>${x.size?.spec ? '사전규격 예산 기준' : x.years ? `지난번 ${x.years}년 치 · 한 해 ${eokF(sizeAmt(x) / x.years)}` : '지난번 금액 기준'}</span></div>
       <div class="kf"><small>평균 참여 업체</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
     </div>
     ${x.prespec && !x.posted ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>사전규격 공개일부터 센 날짜예요.${store.forecast?.specLead ? ` 규격이 뜬 사업 10건 중 8건은 ${store.forecast.specLead.p10}~${store.forecast.specLead.p90}일 뒤에 공고됐어요.` : ''}</span></div>` : x.acc ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>${escH(ACC_TEXT[x.acc.bucket] || '')} 이런 사업은 지난 자료로 시험해 보니 <strong>10건 중 ${Math.round(x.acc.hit14 / 10)}건</strong>이 ±2주, ${Math.round(x.acc.hit30 / 10)}건이 ±한 달 안에 공고됐어요.</span></div>` : ''}
+    ${x.size?.lo && !x.posted ? `<div class="fc-acc"><b>규모는 얼마나 맞을까요?</b><span>${x.size.spec ? '규격에 적힌 예산으로 보면' : '비슷한 사업의 지난 변화로 보면'} 10건 중 8건쯤이 <strong>${eokF(x.size.lo)} ~ ${eokF(x.size.hi)}</strong> 안에 들어요.${x.years && !x.size.spec ? ' 이번에 한 해만 계약하면 그만큼 작아져요.' : ''}</span></div>` : ''}
     ${x.come != null && !x.posted ? `<div class="fc-acc"><b>정말 공고로 나올까요?</b><span>${comeText(x)}${x.late ? ' 이미 다른 이름이나 수의계약으로 진행됐을 수 있어, 추천에서는 뺐어요.' : ''}</span></div>` : ''}
     <div class="pane-actions">
       ${x.daysUntil >= 1 && !x.posted ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}" title="구글·아웃룩·아이폰 캘린더에 넣을 수 있는 일정 파일(.ics)을 받아요">내 캘린더에 추가</button>` : ''}
@@ -1549,7 +1551,7 @@ function targetRows(shape, model) {
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
-    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), come: f.come, daysUntil: f.daysUntil, cycles: f.cycles, tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no }, specNeed(f.prespec?.no));
+    push({ title: f.title, org: f.org, amount: sizeAmt(f) || null, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), come: f.come, daysUntil: f.daysUntil, cycles: f.cycles, tier: f.takeover?.tier, spec: f.prespec?.openedAt, specNo: f.prespec?.no }, specNeed(f.prespec?.no));
   }
   // 이력에는 없지만 사전규격이 뜬 사업
   for (const s of store.forecast?.specs || []) {

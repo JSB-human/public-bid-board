@@ -9,7 +9,7 @@ export function forecastAsBids(items, results) {
   const last = new Map(results.map((r) => [r.id, r]));
   return items.filter((f) => !f.posted).map((f) => {
     const prev = last.get(f.id);
-    return { id: PRE + f.id, title: f.baseTitle, org: f.org, amount: f.lastAmount || f.avgAmount || null, deadline: f.expectedOpen || f.expectedDate,
+    return { id: PRE + f.id, title: f.baseTitle, org: f.org, amount: f.size?.v || f.lastAmount || f.avgAmount || null, deadline: f.expectedOpen || f.expectedDate,
       award: f.prespec?.award || (prev && contestType(prev) !== 'sole' ? prev.award : ''), category: prev?.category, keywords: prev?.keywords };
   });
 }

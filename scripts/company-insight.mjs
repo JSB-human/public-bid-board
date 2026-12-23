@@ -57,7 +57,7 @@ export function buildCompanyInsight(companies, results, forecast, today = new Da
   const done = new Set(results.filter((r) => r.winner?.bizno).map((r) => r.id));
   for (const f of forecast?.items || []) {
     if (!f.incumbent?.bizno || f.late || (f.posted && done.has(f.posted.id))) continue;
-    of(f.incumbent.bizno).next.push({ title: f.title, org: f.org, when: f.expectedDate, amount: f.lastAmount || f.avgAmount || null,
+    of(f.incumbent.bizno).next.push({ title: f.title, org: f.org, when: f.expectedDate, amount: f.size?.v || f.lastAmount || f.avgAmount || null,
       ...(f.takeover ? { tier: f.takeover.tier } : {}), ...(f.posted ? { bid: f.posted.id } : {}) });
   }
 
