@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:05:41.738Z",
+ "updatedAt": "2026-12-23T07:11:46.223Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -12503,7 +12503,7 @@
    "name": "주식회사 블루스카이",
    "ceo": "임재분",
    "stats": {
-    "bids": 192,
+    "bids": 193,
     "wins": 5,
     "wonAmount": 105762630,
     "contractCount": 4,
@@ -12736,6 +12736,21 @@
      "title": "2027년 국가유산 전자행정시스템 안정화 사업",
      "org": "국가유산청",
      "amount": 454545455,
+     "openedAt": "2026-12-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01840156",
+     "title": "행정중심복합도시 종합사업관리시스템 유지관리용역(20차)",
+     "org": "행정중심복합도시건설청",
+     "amount": 331818182,
      "openedAt": "2026-12-11 11:00:00",
      "status": "개찰완료",
      "rank": 2,
@@ -574351,6 +574366,328 @@
    ]
   },
   {
+   "bizno": "1168131826",
+   "name": "(주)상아매니지먼트컨설팅",
+   "ceo": "김유길",
+   "stats": {
+    "bids": 10,
+    "wins": 8,
+    "wonAmount": 2403000000,
+    "contractCount": 3,
+    "firstBidAmount": 883800000,
+    "firstBidCount": 4,
+    "unpricedCount": 1,
+    "partners": 0,
+    "lastAt": "2026-12-11 11:00:00"
+   },
+   "basic": {
+    "opened": "1992-05-01",
+    "region": "서울특별시 강남구 역삼동",
+    "address": "서울특별시 강남구 논현로85길 70, 12층 (역삼동)",
+    "employees": 51,
+    "homepage": "www.sangah.com",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    },
+    {
+     "name": "학술.연구용역",
+     "code": "1169",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(구조)",
+     "code": "3585",
+     "main": false
+    },
+    {
+     "name": "도시 및 주거환경 정비사업전문관리업",
+     "code": "4712",
+     "main": false
+    },
+    {
+     "name": "건설엔지니어링업(설계,사업관리-일반)",
+     "code": "4967",
+     "main": false
+    },
+    {
+     "name": "기타자유업종",
+     "code": "9999",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 74
+    },
+    {
+     "ym": "202511",
+     "cnt": 73
+    },
+    {
+     "ym": "202512",
+     "cnt": 74
+    },
+    {
+     "ym": "202601",
+     "cnt": 72
+    },
+    {
+     "ym": "202602",
+     "cnt": 72
+    },
+    {
+     "ym": "202603",
+     "cnt": 75
+    },
+    {
+     "ym": "202604",
+     "cnt": 79
+    },
+    {
+     "ym": "202605",
+     "cnt": 78
+    },
+    {
+     "ym": "202606",
+     "cnt": 78
+    },
+    {
+     "ym": "202607",
+     "cnt": 78
+    },
+    {
+     "ym": "202608",
+     "cnt": 78
+    },
+    {
+     "ym": "202609",
+     "cnt": 75
+    },
+    {
+     "ym": "202610",
+     "cnt": 76
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01840156",
+     "title": "행정중심복합도시 종합사업관리시스템 유지관리용역(20차)",
+     "org": "행정중심복합도시건설청",
+     "amount": 331818182,
+     "openedAt": "2026-12-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01835939",
+     "title": "2027년도 새만금 종합사업관리정보시스템 유지보수 용역",
+     "org": "새만금개발청",
+     "amount": 163636364,
+     "openedAt": "2026-12-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01679715",
+     "title": "다:봄PMIS(건설사업관리시스템) 유지관리용역",
+     "org": "한국공항공사",
+     "amount": 99700000,
+     "openedAt": "2026-09-01 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 88000000,
+     "rate": 79.963,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 88000000
+    },
+    {
+     "id": "R25BK01222681",
+     "title": "2026년도 새만금 종합사업관리정보시스템 유지보수 용역",
+     "org": "새만금개발청",
+     "amount": 181818182,
+     "openedAt": "2025-12-12 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 196000000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00881470",
+     "title": "건설사업관리시스템(i-PMIS) 고도화 사업",
+     "org": "인천국제공항공사",
+     "amount": 255000000,
+     "openedAt": "2025-07-03 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 277200000,
+     "rate": 99.026,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00853867",
+     "title": "행정중심복합도시 종합사업관리시스템 고도화 용역",
+     "org": "행정중심복합도시건설청",
+     "amount": 802727273,
+     "openedAt": "2025-06-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 770000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 770000000
+    },
+    {
+     "id": "R25BK00763510",
+     "title": "새만금개발공사 건설정보관리시스템 구축 용역",
+     "org": "새만금개발공사",
+     "amount": 1411752727,
+     "openedAt": "2025-05-15 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1545000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1545000000
+    },
+    {
+     "id": "20241202066",
+     "title": "새만금 종합사업관리정보시스템 유지보수 용역",
+     "org": "새만금개발청",
+     "amount": 181818182,
+     "openedAt": "2024-12-05 16:10:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 195000000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240803083",
+     "title": "누구나시스템 유지관리 용역",
+     "org": "한국농어촌공사",
+     "amount": 491910000,
+     "openedAt": "2024-09-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 510000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231224053",
+     "title": "행정중심복합도시 종합사업관리시스템 유지관리용역(17차)",
+     "org": "행정중심복합도시건설청",
+     "amount": 200000000,
+     "openedAt": "2023-12-14 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 215600000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "5308101983",
+     "name": "주식회사 블루스카이",
+     "count": 1
+    },
+    {
+     "bizno": "1708703215",
+     "name": "주식회사 원바이오헬스",
+     "count": 1
+    },
+    {
+     "bizno": "6908102718",
+     "name": "주식회사 디에이티",
+     "count": 1
+    },
+    {
+     "bizno": "4468600215",
+     "name": "주식회사 에스엔비플러스",
+     "count": 1
+    },
+    {
+     "bizno": "1168170775",
+     "name": "주식회사 솔리데오",
+     "count": 1
+    },
+    {
+     "bizno": "1138625811",
+     "name": "주식회사 로이테크원",
+     "count": 1
+    },
+    {
+     "bizno": "1148643184",
+     "name": "(주)한국씨엠씨",
+     "count": 1
+    },
+    {
+     "bizno": "1198700625",
+     "name": "주식회사 오픈노트",
+     "count": 1
+    },
+    {
+     "bizno": "8808600491",
+     "name": "주식회사 피플인소프트",
+     "count": 1
+    },
+    {
+     "bizno": "1148724447",
+     "name": "주식회사 꿀비",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "8578600074",
    "name": "주식회사 이노씨앤에스",
    "ceo": "박형식",
@@ -606426,308 +606763,6 @@
      "bizno": "3788801841",
      "name": "주식회사 에이아이네트웍",
      "count": 4
-    }
-   ]
-  },
-  {
-   "bizno": "1168131826",
-   "name": "(주)상아매니지먼트컨설팅",
-   "ceo": "김유길",
-   "stats": {
-    "bids": 9,
-    "wins": 8,
-    "wonAmount": 2403000000,
-    "contractCount": 3,
-    "firstBidAmount": 883800000,
-    "firstBidCount": 4,
-    "unpricedCount": 1,
-    "partners": 0,
-    "lastAt": "2026-12-01 11:00:00"
-   },
-   "basic": {
-    "opened": "1992-05-01",
-    "region": "서울특별시 강남구 역삼동",
-    "address": "서울특별시 강남구 논현로85길 70, 12층 (역삼동)",
-    "employees": 51,
-    "homepage": "www.sangah.com",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": true
-    },
-    {
-     "name": "학술.연구용역",
-     "code": "1169",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(구조)",
-     "code": "3585",
-     "main": false
-    },
-    {
-     "name": "도시 및 주거환경 정비사업전문관리업",
-     "code": "4712",
-     "main": false
-    },
-    {
-     "name": "건설엔지니어링업(설계,사업관리-일반)",
-     "code": "4967",
-     "main": false
-    },
-    {
-     "name": "기타자유업종",
-     "code": "9999",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 74
-    },
-    {
-     "ym": "202511",
-     "cnt": 73
-    },
-    {
-     "ym": "202512",
-     "cnt": 74
-    },
-    {
-     "ym": "202601",
-     "cnt": 72
-    },
-    {
-     "ym": "202602",
-     "cnt": 72
-    },
-    {
-     "ym": "202603",
-     "cnt": 75
-    },
-    {
-     "ym": "202604",
-     "cnt": 79
-    },
-    {
-     "ym": "202605",
-     "cnt": 78
-    },
-    {
-     "ym": "202606",
-     "cnt": 78
-    },
-    {
-     "ym": "202607",
-     "cnt": 78
-    },
-    {
-     "ym": "202608",
-     "cnt": 78
-    },
-    {
-     "ym": "202609",
-     "cnt": 75
-    },
-    {
-     "ym": "202610",
-     "cnt": 76
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01835939",
-     "title": "2027년도 새만금 종합사업관리정보시스템 유지보수 용역",
-     "org": "새만금개발청",
-     "amount": 163636364,
-     "openedAt": "2026-12-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01679715",
-     "title": "다:봄PMIS(건설사업관리시스템) 유지관리용역",
-     "org": "한국공항공사",
-     "amount": 99700000,
-     "openedAt": "2026-09-01 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 88000000,
-     "rate": 79.963,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 88000000
-    },
-    {
-     "id": "R25BK01222681",
-     "title": "2026년도 새만금 종합사업관리정보시스템 유지보수 용역",
-     "org": "새만금개발청",
-     "amount": 181818182,
-     "openedAt": "2025-12-12 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 196000000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00881470",
-     "title": "건설사업관리시스템(i-PMIS) 고도화 사업",
-     "org": "인천국제공항공사",
-     "amount": 255000000,
-     "openedAt": "2025-07-03 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 277200000,
-     "rate": 99.026,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00853867",
-     "title": "행정중심복합도시 종합사업관리시스템 고도화 용역",
-     "org": "행정중심복합도시건설청",
-     "amount": 802727273,
-     "openedAt": "2025-06-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 770000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 770000000
-    },
-    {
-     "id": "R25BK00763510",
-     "title": "새만금개발공사 건설정보관리시스템 구축 용역",
-     "org": "새만금개발공사",
-     "amount": 1411752727,
-     "openedAt": "2025-05-15 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1545000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1545000000
-    },
-    {
-     "id": "20241202066",
-     "title": "새만금 종합사업관리정보시스템 유지보수 용역",
-     "org": "새만금개발청",
-     "amount": 181818182,
-     "openedAt": "2024-12-05 16:10:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 195000000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240803083",
-     "title": "누구나시스템 유지관리 용역",
-     "org": "한국농어촌공사",
-     "amount": 491910000,
-     "openedAt": "2024-09-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 510000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231224053",
-     "title": "행정중심복합도시 종합사업관리시스템 유지관리용역(17차)",
-     "org": "행정중심복합도시건설청",
-     "amount": 200000000,
-     "openedAt": "2023-12-14 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 215600000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "1708703215",
-     "name": "주식회사 원바이오헬스",
-     "count": 1
-    },
-    {
-     "bizno": "6908102718",
-     "name": "주식회사 디에이티",
-     "count": 1
-    },
-    {
-     "bizno": "4468600215",
-     "name": "주식회사 에스엔비플러스",
-     "count": 1
-    },
-    {
-     "bizno": "1168170775",
-     "name": "주식회사 솔리데오",
-     "count": 1
-    },
-    {
-     "bizno": "1138625811",
-     "name": "주식회사 로이테크원",
-     "count": 1
-    },
-    {
-     "bizno": "1148643184",
-     "name": "(주)한국씨엠씨",
-     "count": 1
-    },
-    {
-     "bizno": "1198700625",
-     "name": "주식회사 오픈노트",
-     "count": 1
-    },
-    {
-     "bizno": "8808600491",
-     "name": "주식회사 피플인소프트",
-     "count": 1
-    },
-    {
-     "bizno": "1148724447",
-     "name": "주식회사 꿀비",
-     "count": 1
     }
    ]
   },
