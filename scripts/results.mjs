@@ -224,6 +224,18 @@ for (let t = now; t > recentFrom; t -= 6 * DAY) {
   if ((await scanWindow(Math.max(recentFrom, t - 6 * DAY), t)) === null) { recentOk = false; break; }
 }
 if (recentOk) state.scannedTo = now;
+// 다시 훑기: 검색어·업종이 바뀌면 이미 훑은 기간에도 새로 걸리는 공고가 생긴다. 그 기간을 한 번 더 훑는다.
+//  2026-11-20 첫 수집은 검색어 14개로 90일만 보았고 그 뒤 33개로 늘렸는데, 그 90일은 다시 보지 않아 8월 하순~11월 결과가 비어 있었다.
+const scanKey = JSON.stringify([config.keywords, CODES]);
+if (state.sweep?.key !== scanKey) {
+  state.sweep = { key: scanKey, from: now, goal: state.sweep ? Math.max(now - BACKFILL_DAYS * DAY, state.dataStart || 0) : now - 130 * DAY };
+}
+while (state.sweep.from > state.sweep.goal && budgetLeft() && timeLeft(BACKFILL_MS)) {
+  const b = Math.max(state.sweep.goal, state.sweep.from - 6 * DAY);
+  if ((await scanWindow(b, state.sweep.from)) === null) break;
+  state.sweep.from = b;
+}
+console.log(`다시 훑기: ${new Date(state.sweep.from).toISOString().slice(0, 10)}까지 (목표 ${new Date(state.sweep.goal).toISOString().slice(0, 10)})`);
 // 과거
 state.backfilledFrom ??= state.scannedTo ? now - 90 * DAY : now; // 처음 수집이 90일을 훑었다
 const target = Math.max(now - BACKFILL_DAYS * DAY, state.dataStart || 0);
