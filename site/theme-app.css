@@ -426,3 +426,6 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
   .tg-when small, .tg-chance small { font-size: 12px; white-space: normal; word-break: keep-all; }
   .tg-chance { max-width: 52px; }
 }
+.tg-new em { color: var(--blue-text); font-style: normal; }
+.tabs .tab-n { min-width: 20px; padding: 1px 6px; border-radius: 10px; background: var(--blue-weak); color: var(--blue-text); font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.tab-n .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

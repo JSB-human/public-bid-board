@@ -30,3 +30,24 @@ export const matchScore = (w, v) => 1 / (1 + Math.exp(-v.reduce((a, q, i) => a +
 // 줄 세우는 점수: 들어갈 만한 정도 × √수주 가능성(0~1).
 // 하는 일이 겹치지 않으면(같은 기관이라는 이유뿐이면) 절반만 치고, 조금 겹치면 그만큼만 올린다. 과거 시험에서 적중률은 거의 그대로고 엉뚱한 추천이 3분의 1쯤 줄었다.
 export const targetRank = (w, v, chance) => matchScore(w, v) * Math.sqrt(chance) * (0.5 + 0.5 * Math.min(1, v[1] / 0.2));
+
+// 새로 뜬 추천 알림. rec = { seen: {공고번호: 마지막으로 목록에 있던 날}, fresh: {공고번호: 처음 보여 준 시각} }
+// openIds: 지금 열려 있는 공고 전부, picks: 그중 추천에 드는 공고. 추천 순위만 바뀐 공고는 새것으로 치지 않는다.
+const DAY = 86400e3;
+// 처음 고른 회사(rec 없음)는 알릴 것이 없다. 한 번 보여 준 것은 하루 동안 더 보여 준다.
+export function newPicks(rec, picks, now) {
+  if (!rec) return { unseen: [], shown: [] };
+  const unseen = picks.filter((id) => !(id in rec.seen));
+  return { unseen, shown: picks.filter((id) => !(id in rec.seen) || now - rec.fresh[id] < DAY) };
+}
+// view=false(화면을 열지 않음)면 처음 한 번 기준만 잡고 그 뒤로는 그대로 둔다.
+export function markPicks(rec, openIds, unseen, now, view) {
+  if (rec && !view) return rec;
+  const seen = {}, fresh = {};
+  // 잠깐 목록에서 빠졌다 돌아온 공고를 새것으로 알리지 않게 60일은 기억한다
+  for (const [id, at] of Object.entries(rec?.seen || {})) if (now - at < 60 * DAY) seen[id] = at;
+  for (const id of openIds) seen[id] = now;
+  for (const [id, at] of Object.entries(rec?.fresh || {})) if (now - at < DAY) fresh[id] = at;
+  for (const id of unseen) fresh[id] = now;
+  return { seen, fresh };
+}

@@ -1,9 +1,10 @@
 // 과거 입찰 분석, 제안요청서, 회사별 조건 대조, 관심 공고·내보내기, 연례 공고 예측.
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
-import { flatTitle, matchVector, targetRank } from './match.js?v=20261223c';
+import { flatTitle, matchVector, targetRank, newPicks, markPicks } from './match.js?v=20261223d';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
+const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
 
 const REGIONS = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
 
@@ -1532,7 +1533,7 @@ function targetRows(shape, model) {
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
     const st = store.strategy.byBid?.[b.id];
-    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, tier: st?.annual?.takeover?.tier });
+    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, tier: st?.annual?.takeover?.tier });
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
@@ -1542,8 +1543,42 @@ function targetRows(shape, model) {
   return { rows, blocked };
 }
 
+// 새로 뜬 추천: 지난번에 '노릴 사업'을 본 뒤 올라온 공고 중 추천에 드는 것. 메뉴에는 아직 안 본 개수를 적는다.
+function freshTargets(rows, view) {
+  const biz = store.profile.bizno, all = loadJson(TARGETS_KEY, {}), now = Date.now();
+  const open = rows.filter((x) => x.id);
+  const picks = [...open.filter((x) => x.mine), ...open.filter((x) => !x.mine).slice(0, TG_TOP)].map((x) => x.id);
+  const { unseen, shown } = newPicks(all[biz], picks, now);
+  // 분석이 아직 안 된 공고까지 본 것으로 치면 나중에 추천돼도 알리지 못한다
+  const openIds = (window.state?.items || []).filter((b) => openNow(b) && store.strategy.byBid?.[b.id]).map((b) => b.id);
+  if (openIds.length) {
+    const next = markPicks(all[biz], openIds, unseen, now, view);
+    if (next !== all[biz]) saveStorage(TARGETS_KEY, { ...all, [biz]: next });
+  }
+  setTargetCount(view ? 0 : unseen.length);
+  return new Set(shown);
+}
+function setTargetCount(n) {
+  const tab = document.querySelector?.('.tabs [data-tab="targets"]');
+  if (!tab) return;
+  tab.querySelector('.tab-n')?.remove();
+  if (n) tab.insertAdjacentHTML('beforeend', `<span class="tab-n">${n}<span class="sr-only">건 새로 뜸</span></span>`);
+}
+// 다른 화면을 보고 있을 때 메뉴 숫자만 맞춘다. 공고 목록이 먼저 뜨게 조금 늦게 받는다.
+async function updateTargetCount() {
+  const p = store.profile;
+  if (!p.bizno) return setTargetCount(0);
+  if (!window.state?.items?.length || !$('view-targets')?.hidden) return;
+  const [shapes, strategy, index] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json')]);
+  if (p !== store.profile || !$('view-targets')?.hidden) return;
+  const shape = shapes?.items?.[p.bizno];
+  if (!shape || !shapes.model || !strategy || !index) return setTargetCount(0);
+  freshTargets(targetRows(shape, shapes.model).rows, false);
+}
+
 function targetRowHtml(x) {
   const why = [
+    x.isNew && x.mine ? '지난번에 우리 회사가 맡은 사업' : '',
     x.orgN ? `이 기관 ${x.orgN[0]}번 참여${x.orgN[1] ? ` · ${x.orgN[1]}번 수주` : ''}` : '',
     x.words.length ? `자주 하는 일: ${x.words.slice(0, 3).join(', ')}` : '해 온 일과 다를 수 있음',
     x.inc ? `지난번 ${shortCo(x.inc)}` : '',
@@ -1572,12 +1607,13 @@ async function renderTargetsView() {
     window.addEventListener('bids:ready', again);
   }
   const p = store.profile;
+  const ready = !!window.state?.items?.length;
   const head = (sub) => `<div class="board-page-head tg-head"><div><h1>노릴 사업</h1><p>${sub}</p></div><button type="button" class="chip" data-tg-profile>${p.bizno ? '회사 바꾸기' : '내 회사 고르기'}</button></div>`;
   if (!p.bizno) {
     root.innerHTML = head('우리 회사가 해 온 일과 수주 가능성을 함께 보고 골라 드려요.') + '<div class="empty"><b>먼저 내 회사를 골라 주세요.</b>회사를 고르면 진행 중 공고와 앞으로 나올 사업에서 맞는 것을 찾아요. 고른 회사는 이 브라우저에만 저장돼요.</div>';
     return;
   }
-  if (!store.shapes || !store.strategy || !store.companyIndex || !store.forecast) root.innerHTML = head(escH(p.name)) + '<div class="empty"><div class="v-spin"></div></div>';
+  if (!ready || !store.shapes || !store.strategy || !store.companyIndex || !store.forecast) root.innerHTML = head(escH(p.name)) + '<div class="empty"><div class="v-spin"></div></div>';
   const [shapes, strategy, index] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json')]);
   if (p !== store.profile) return; // 받는 사이 회사를 바꿨으면 새로 그리는 쪽에 맡긴다
   if (!shapes?.model || !strategy || !index) { root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천 자료를 불러오지 못했습니다.</b>잠시 뒤 다시 열어 주세요.</div>'; return; }
@@ -1587,11 +1623,15 @@ async function renderTargetsView() {
     return;
   }
   const { rows, blocked } = targetRows(shape, shapes.model);
-  const keep = rows.filter((x) => x.mine);
-  const fresh = rows.filter((x) => !x.mine && (tgState.mode === 'all' || (tgState.mode === 'open') === !!x.deadline)).slice(0, TG_TOP);
+  const news = freshTargets(rows, true);
+  for (const x of rows) x.isNew = news.has(x.id);
+  const newRows = rows.filter((x) => x.isNew);
+  const keep = rows.filter((x) => x.mine && !x.isNew);
+  const fresh = rows.filter((x) => !x.mine && !x.isNew && (tgState.mode === 'all' || (tgState.mode === 'open') === !!x.deadline)).slice(0, TG_TOP);
   const c = shapes.model.check;
   const chip = (k, t) => `<button type="button" class="chip" data-tg="${k}" aria-pressed="${tgState.mode === k}">${t}</button>`;
-  root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요.`) + `
+  root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요. 새 공고가 추천에 들면 메뉴에 숫자로 알려 드려요.`) + `
+    ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 공고 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라왔어요</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
     <section class="tg-card"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
       ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
       ${blocked ? `<p class="note">참가 자격이 맞지 않는 공고 ${blocked}건은 뺐어요.</p>` : ''}
@@ -1715,6 +1755,11 @@ window.BidStrategy = {
 };
 
 updateHeaderProfileBtn();
+const countSoon = () => setTimeout(updateTargetCount, 1500);
+if (window.state?.loaded) countSoon();
+else window.addEventListener('bids:ready', countSoon, { once: true });
+window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') updateTargetCount(); });
+window.addEventListener('storage', (e) => { if (e.key === TARGETS_KEY) updateTargetCount(); });
 // 첫 화면은 공고 목록(bids.json)이 먼저 다 받아지게 하고, 분석 자료는 그 뒤에 받는다(휴대폰에서 서로 대역을 나눠 쓰지 않게).
 if (!$('view-open')?.hidden) {
   if (window.state?.loaded) ensureOpenData();
