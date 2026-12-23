@@ -858,7 +858,12 @@ async function main() {
     console.log(`수주 가능성 모델: 응찰 ${model.n}건으로 학습 · 최근 ${model.check.n}건 검증 AUC ${model.check.auc}`);
   }
 
+  const { buildCompanyInsight } = await import('./company-insight.mjs');
+  const insight = buildCompanyInsight(companies.items || [], results.items || [], forecast);
+  console.log(`회사 분석: ${Object.keys(insight.items).length}곳`);
+
   await Promise.all([
+    writeFile(path.join(DATA, 'company-insight.json'), JSON.stringify(insight) + '\n'),
     writeFile(path.join(DATA, 'strategy.json'), JSON.stringify(strategy) + '\n'),
     writeFile(path.join(DATA, 'forecast.json'), JSON.stringify(forecast) + '\n'),
     writeFile(path.join(DATA, 'company-index.json'), JSON.stringify(companyIndex) + '\n'),

@@ -850,6 +850,7 @@ function drawCompany(bizno) {
         <div id="companyTrend"></div>
       </figure>
     </section>
+    <section class="company-insight" id="companyInsight" aria-label="회사 분석" hidden></section>
     <div class="company-workspace board-split">
         <section class="company-history" id="companyHistory">
           <div class="company-section-head board-list-head">
@@ -948,6 +949,51 @@ function drawCompany(bizno) {
   historyQuery.addEventListener('input', drawHistory);
   drawPerformance();
   window.scrollTo(0, 0);
+  load('company-insight').then((ins) => {
+    const box = $('companyInsight');
+    if (!box || !location.hash.startsWith(`#company/${bizno}`)) return;
+    const html = companyInsightHtml(ins.items[bizno], ins.keepBase);
+    box.innerHTML = html;
+    box.hidden = !html;
+  }).catch(() => {}); // 분석은 덧붙이는 정보라, 못 받아도 업체 화면은 그대로 둔다
+}
+
+// 회사 분석(scripts/company-insight.mjs). '강한 기관'·'전승'은 과거 시험에서 다음 결과까지 맞은 조건에만 붙인다.
+function companyInsightHtml(x, keepBase) {
+  if (!x) return '';
+  const co = (v) => coLink(v.b, short(v.name));
+  const card = (title, sub, body) => (body ? `<div class="ci-card"><h3>${title}${sub ? `<span>${sub}</span>` : ''}</h3>${body}</div>` : '');
+  const list = (rows) => (rows.length ? `<ul>${rows.join('')}</ul>` : '');
+  const TIER = { high: '교체 높은 편', mid: '교체 보통', low: '교체 낮은 편', quote: '견적 경쟁' };
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+
+  const next = list((x.next || []).map((n) => `<li><a href="${n.bid ? `#?bid=${encodeURIComponent(n.bid)}` : `#forecast?q=${encodeURIComponent(n.title)}`}">${esc(n.title)}</a>
+    <small>${[esc(n.org), n.bid ? '공고 떴어요' : n.when < today ? '곧 나올 듯' : `${Number(n.when.slice(5, 7))}월 예상`, n.amount && eok(n.amount), TIER[n.tier]].filter(Boolean).join(' · ')}</small></li>`));
+  const org = (o) => `<li class="ci-line"><a href="#results?org=${encodeURIComponent(o.org)}">${esc(o.org)}</a><b>${o.n}번 중 ${o.w}번 수주</b></li>`;
+  const strong = list((x.strong || []).map(org));
+  const cold = list((x.cold || []).map(org));
+  const vs = list((x.vs || []).map((v) => `<li class="ci-line"><span>${co(v)}${v.l === 0 ? ' <em>전승</em>' : v.w === 0 ? ' <em>전패</em>' : ''}</span><b>${v.w}승 ${v.l}패</b></li>`));
+  const moved = (rows, word) => list((rows || []).map((m) => `<li><a href="#results" data-goto="${esc(m.id)}">${esc(m.title)}</a><small>${esc(m.org)} · ${esc(m.date.slice(2, 7).replace('-', '.'))} · ${word} ${co(m)}</small></li>`));
+  const taken = moved(x.taken, '이전 업체'), lost = moved(x.lost, '새 업체');
+
+  const lines = [
+    x.keep && `해마다 나오는 사업을 이듬해에도 지킨 비율은 <b>${x.keep[1]}번 중 ${x.keep[0]}번</b>이에요${keepBase ? `(전체 업체 평균 ${keepBase}%)` : ''}.`,
+    x.top && (x.top.pct >= 40 ? `수주 금액의 <b>${x.top.pct}%</b>가 한 기관(${esc(x.top.org)})에서 나왔어요.` : `수주가 <b>${x.top.orgs}개 기관</b>에 나뉘어 있고, 가장 큰 곳은 ${esc(x.top.org)}(${x.top.pct}%)예요.`),
+    x.nextN && `맡고 있던 사업 <b>${x.nextN}건</b>${x.nextAmount ? `(${eok(x.nextAmount)})` : ''}이 여섯 달 안에 다시 나올 것으로 보여요.`,
+  ].filter(Boolean);
+  const cards = [
+    card('다시 나올 사업', '지난번에 이 회사가 맡은 것', next),
+    card('강한 기관', '두 번 이상 수주', strong),
+    card('아직 못 뚫은 기관', '3번 이상 참여', cold),
+    card('맞대결 전적', '3번 이상 만난 업체', vs),
+    card('새로 가져온 사업', x.takenN > 3 ? `전체 ${x.takenN}건 중 최근` : '', taken),
+    card('내준 사업', '최근', lost),
+  ].join('');
+  if (!cards && !lines.length) return '';
+  return `<div class="company-section-head"><h2>회사 분석</h2><span>모아 둔 개찰·계약 기록으로 계산</span></div>
+    ${lines.length ? `<div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>` : ''}
+    ${cards ? `<div class="ci-grid">${cards}</div>` : ''}
+    <p class="note">기관·맞대결 전적은 2~10곳이 겨룬 입찰만 세고, 소액 견적·최저가·수의시담은 뺐어요. 맞대결은 둘 중 한 곳이 낙찰된 경우만 셉니다.</p>`;
 }
 
 function companyAmountText(amount) {

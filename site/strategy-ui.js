@@ -1232,6 +1232,13 @@ async function renderForecastView() {
     return;
   }
   const scope = data.total > data.items.length ? ` · 후보 ${window.countText(data.total)}건 중 ${window.countText(data.items.length)}건 제공` : '';
+  // 업체 화면에서 넘어온 사업(#forecast?q=사업명)은 시기와 상관없이 바로 찾아 보여 준다.
+  const jump = new URLSearchParams(location.hash.split('?')[1] || '').get('q');
+  if (jump) {
+    for (const id of ['fcWindow', 'fcSwap', 'fcKind', 'fcConf', 'fcMin', 'fcSort']) $(id).selectedIndex = 0;
+    $('fcHighOnly').checked = false;
+    $('fcQ').value = jump;
+  }
   const A = data.accuracy?.all;
   const T = data.takeover;
   $('fcFoot').textContent = `${data.asOf || ''} 기준${scope}. 해마다 반복된 개찰일(작년에 무게)에서 낙찰 방법별 공고~개찰 기간(협상 ${data.leads?.['협상에의한계약'] ?? 13}일, 수의 ${data.leads?.['수의시담'] ?? 2}일 등)을 빼 공고일을 잡아요.`

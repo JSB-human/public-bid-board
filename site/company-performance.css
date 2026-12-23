@@ -295,3 +295,23 @@
 /* 업체 표 위 용어 풀이: 굵은 글자가 용어, 이어지는 말이 뜻 */
 #cCount .lead-help { flex-basis: 100%; font-size: 12px; line-height: 1.6; color: var(--sub); }
 #cCount .lead-help b { color: var(--text); font-weight: 700; margin-right: 2px; }
+
+/* 회사 분석: 요약 문장과 카드 */
+#cDetail .company-insight { margin: 14px 0; padding: 18px 20px; border-radius: 26px; background: var(--card); }
+#cDetail .company-insight[hidden] { display: none; }
+.ci-lead { display: grid; gap: 4px; margin: 4px 0 14px; }
+.ci-lead p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.55; }
+.ci-lead b { color: var(--text); }
+.ci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.ci-card { min-width: 0; padding: 14px 16px; border-radius: 16px; background: var(--field); }
+.ci-card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 8px; font-size: 14px; }
+.ci-card h3 span { color: var(--sub); font-size: 12px; font-weight: 500; }
+.ci-card ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.ci-card li { min-width: 0; font-size: 14px; line-height: 1.45; }
+.ci-card li a { color: var(--text); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.ci-card li a:hover { color: var(--blue-text); }
+.ci-card li small { display: block; color: var(--sub); font-size: 13px; }
+.ci-card .ci-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ci-card .ci-line b { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ci-card em { padding: 1px 6px; border-radius: 6px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 650; }
+#cDetail .company-insight .note { margin: 12px 0 0; }
