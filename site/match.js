@@ -28,5 +28,5 @@ export function matchVector(c, x) {
 }
 export const matchScore = (w, v) => 1 / (1 + Math.exp(-v.reduce((a, q, i) => a + q * w[i], 0)));
 // 줄 세우는 점수: 들어갈 만한 정도 × √수주 가능성(0~1).
-// 하는 일이 하나도 겹치지 않으면(같은 기관이라는 이유뿐이면) 절반만 친다. 과거 시험에서 적중률은 거의 그대로고 엉뚱한 추천이 3분의 1쯤 줄었다.
-export const targetRank = (w, v, chance) => matchScore(w, v) * Math.sqrt(chance) * (v[2] ? 0.5 : 1);
+// 하는 일이 겹치지 않으면(같은 기관이라는 이유뿐이면) 절반만 치고, 조금 겹치면 그만큼만 올린다. 과거 시험에서 적중률은 거의 그대로고 엉뚱한 추천이 3분의 1쯤 줄었다.
+export const targetRank = (w, v, chance) => matchScore(w, v) * Math.sqrt(chance) * (0.5 + 0.5 * Math.min(1, v[1] / 0.2));
