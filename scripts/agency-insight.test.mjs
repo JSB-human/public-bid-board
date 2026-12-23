@@ -16,8 +16,8 @@ test('같은 날 결과는 서로의 이전 기록이 아니고, 공동 구성�
 test('시험에서 갈리지 않으면 단계를 싣지 않는다', () => {
   assert.equal(checkOpenness([]).ok, false);
   assert.deepEqual([0.6, 0.45, 0.2].map(tierOf), ['open', 'mid', 'closed']);
-  const { items } = buildAgencyInsight([res('a', '2024-01-01', 1), res('b', '2024-02-01', 1), res('c', '2024-03-01', 2)], [{ id: 'x', org: '가기관', title: '새 공고', deadline: '2025-01-05 10:00:00' }, { id: 'y', org: '가기관', title: '지난 공고', deadline: '2024-01-05 10:00:00' }], { items: [] }, '2025-01-01');
+  const { items } = buildAgencyInsight([res('a', '2024-01-01', 1), res('b', '2024-02-01', 1), res('c', '2024-03-01', 2)], [{ id: 'x', org: '가기관', title: '새 공고', deadline: '2025-01-05 10:00:00' }, { id: 'z', org: '가기관', title: '개찰일만 있는 공고', deadline: null, detail: { opening: '2025-01-07 10:00:00' } }, { id: 'y', org: '가기관', title: '지난 공고', deadline: '2024-01-05 10:00:00' }], { items: [] }, '2025-01-01');
   assert.equal(items[0].t, undefined);
   assert.equal(items[0].top[0].w, 2);
-  assert.deepEqual(items[0].bids.map((b) => b.id), ['x']);
+  assert.deepEqual(items[0].bids.map((b) => [b.id, b.deadline.slice(5, 10), b.open]), [['x', '01-05', undefined], ['z', '01-07', 1]]);
 });

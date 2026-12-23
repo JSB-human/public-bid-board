@@ -1213,8 +1213,13 @@ async function main() {
   const { buildCompanyInsight } = await import('./company-insight.mjs');
   const insight = buildCompanyInsight(companies.items || [], results.items || [], forecast);
   console.log(`회사 분석: ${Object.keys(insight.items).length}곳`);
+  const { buildAfterFail } = await import('./after-fail.mjs');
+  const after = buildAfterFail(results.items || []);
+  if (after.orgs) strategy.after = after;
+  console.log(`유찰되면: ${JSON.stringify({ ...after, orgs: Object.keys(after.orgs || {}).length })}`);
   const { buildAgencyInsight } = await import('./agency-insight.mjs');
   const agencies = buildAgencyInsight(results.items || [], bids.items || [], forecast);
+  for (const x of agencies.items) if (after.orgs?.[x.o]) x.after = after.orgs[x.o];
   console.log(`기관 분석: ${agencies.items.length}곳 (개방성 ${agencies.items.filter((x) => x.t).length}곳) · 시험 ${JSON.stringify(agencies.check)}`);
 
   // 내 회사가 노릴 사업: 회사별 '일하는 모습'과 다음 참여를 맞히는 식(match.mjs)

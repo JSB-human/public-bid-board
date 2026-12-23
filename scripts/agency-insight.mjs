@@ -12,7 +12,8 @@ const MIN = 5, WEIGHT = 4, SEEN = 3;
 export const isQuote = (r) => ['small', 'price'].includes(contestType(r)) || r.participants > 10;
 // 건수가 적으면 전체 평균 쪽으로 당긴다
 const shrink = (nw, n, base) => (nw + base * WEIGHT) / (n + WEIGHT);
-export const tierOf = (s) => (s >= 0.5 ? 'open' : s >= 0.4 ? 'mid' : 'closed');
+// 평균이 39%쯤이라 그 언저리는 '보통'이다. 이렇게 나누니 다음 낙찰이 새 업체인 비율이 25% / 33% / 43%로 갈렸다(2026-12-23)
+export const tierOf = (s) => (s >= 0.5 ? 'open' : s >= 0.3 ? 'mid' : 'closed');
 
 // 낙찰을 날짜순으로 따라가며 새 업체가 땄는지 본다. 같은 날 결과는 서로의 '이전 기록'이 아니다.
 export function newcomerEvents(results) {
@@ -69,7 +70,9 @@ export function buildAgencyInsight(results, bids, forecast, today = new Date(Dat
   const of = (o) => by.get(o) || by.set(o, { rows: [], ev: [], bids: [], next: [] }).get(o);
   for (const r of results) if (day(r)) of(r.org).rows.push(r);
   for (const e of events) of(e.org).ev.push(e);
-  for (const b of bids) if (String(b.deadline || '').slice(0, 10) >= today) of(b.org).bids.push(b);
+  // 입찰 마감일이 없으면 개찰일로 본다
+  const due = (b) => String(b.deadline || b.detail?.opening || '');
+  for (const b of bids) if (due(b).slice(0, 10) >= today) of(b.org).bids.push(b);
   for (const f of forecast?.items || []) if (!f.late && !f.posted) of(f.org).next.push(f);
 
   const since = new Date(Date.parse(today) - 3 * 365 * DAY).toISOString().slice(0, 10);
@@ -96,7 +99,7 @@ export function buildAgencyInsight(results, bids, forecast, today = new Date(Dat
       fresh: a.ev.filter((e) => e.nw).slice(-3).reverse().map(({ r }) => ({ id: r.id, title: r.title, date: day(r), b: leadOf(r).bizno, name: leadOf(r).name, p: r.participants || null })),
       nextN: next.length,
       next: next.slice(0, 5).map((f) => ({ title: f.title, when: f.expectedDate, amount: f.size?.v || f.lastAmount || f.avgAmount || null, ...(f.takeover ? { tier: f.takeover.tier } : {}), ...(f.incumbent ? { b: f.incumbent.bizno, name: f.incumbent.name } : {}) })),
-      bids: a.bids.sort((x, y) => x.deadline.localeCompare(y.deadline)).slice(0, 8).map((b) => ({ id: b.id, title: b.title, deadline: b.deadline, amount: b.amount ?? null })),
+      bids: a.bids.sort((x, y) => due(x).localeCompare(due(y))).slice(0, 8).map((b) => ({ id: b.id, title: b.title, deadline: due(b), ...(b.deadline ? {} : { open: 1 }), amount: b.amount ?? null })),
     });
   }
   items.sort((x, y) => y.n - x.n);

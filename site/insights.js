@@ -744,8 +744,10 @@ function drawAgency(org) {
   const card = (title, sub, rows) => (rows.length ? `<div class="ci-card"><h3>${title}${sub ? `<span>${sub}</span>` : ''}</h3><ul>${rows.join('')}</ul></div>` : '');
   const li = (href, title, parts, extra = '') => `<li><a href="${href}"${extra}>${esc(title)}</a><small>${parts.filter(Boolean).join(' · ')}</small></li>`;
   const lines = [
-    x.avg != null && `한 입찰에 보통 <b>${x.avg}곳</b>이 참여하고, <b>${x.solo}%</b>는 한 곳만 들어왔어요.`,
+    x.avg != null && `한 입찰에 보통 <b>${x.avg}곳</b>이 참여${x.solo ? `하고, <b>${x.solo}%</b>는 한 곳만 들어왔어요` : '했어요'}.`,
     x.top && x.won >= 5 && `낙찰 ${countText(x.won)}건을 <b>${countText(x.firms)}개 업체</b>가 나눠 가졌고, 가장 많이 딴 곳은 ${coLink(x.top[0].b, short(x.top[0].name))}(${x.top[0].w}건)예요.`,
+    x.after && (x.after[3] < 20 ? `유찰된 사업 ${countText(x.after[0])}건 중 <b>${countText(x.after[0] - x.after[1] - x.after[2])}건</b>은 넉 달 안의 다음 결과가 나라장터에 보이지 않아요.`
+      : `유찰된 사업 ${countText(x.after[0])}건 중 <b>${countText(x.after[1])}건</b>이 넉 달 안에 한 곳과의 수의계약으로 끝났어요${x.after[2] ? `. 다시 겨뤄 낙찰된 것은 ${x.after[2]}건이에요` : ''}.`),
     x.peak && `개찰은 <b>${x.peak[0]}월</b>에 몰려요(최근 3년의 ${x.peak[1]}%).`,
   ].filter(Boolean);
   const bids = agBids(x);
@@ -754,7 +756,7 @@ function drawAgency(org) {
     : '<div class="ag-open"><b>판단 보류</b><span>새 업체가 얼마나 따는지 말하기엔 기록이 아직 적어요.</span></div>'}
     ${lines.length ? `<div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>` : ''}
     <div class="ci-grid">${[
-      card('지금 진행 중인 공고', '', bids.map((b) => li(`#?bid=${encodeURIComponent(b.id)}`, b.title, [`${esc(b.deadline.slice(5, 10).replace('-', '.'))} 마감`, b.amount && eok(b.amount)]))),
+      card('지금 진행 중인 공고', '', bids.map((b) => li(`#?bid=${encodeURIComponent(b.id)}`, b.title, [`${esc(b.deadline.slice(5, 10).replace('-', '.'))} ${b.open ? '개찰' : '마감'}`, b.amount && eok(b.amount)]))),
       card('앞으로 나올 사업', x.nextN > x.next.length ? `전체 ${x.nextN}건 중` : '여섯 달 안', x.next.map((n) => li(`#forecast?q=${encodeURIComponent(n.title)}`, n.title, [n.when < today ? '곧 나올 듯' : `${Number(n.when.slice(5, 7))}월 예상`, n.amount && eok(n.amount), n.name && `지난번 ${esc(short(n.name))}`, SWAP_TIER[n.tier]]))),
       card('많이 딴 업체', '', (x.top || []).map((t) => `<li class="ci-line"><span>${coLink(t.b, short(t.name))}</span><b>${t.w}건</b></li>`)),
       card('최근 새로 들어온 업체', '이 기관에서 처음 수주', x.fresh.map((f) => `<li>${coLink(f.b, short(f.name))}<small><a href="#results" data-goto="${esc(f.id)}">${esc(f.title)}</a><br>${esc(f.date.slice(2, 7).replace('-', '.'))}${f.p ? ` · ${f.p}곳 참여` : ''}</small></li>`)),

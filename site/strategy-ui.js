@@ -70,6 +70,14 @@ const failText = (f) => [
   f.re ? '한 번 유찰돼 다시 나온 공고예요.' : '',
   !f.past && f.org ? `이 기관은 같은 방식의 공고 ${f.org[0]}건 중 ${f.org[1]}건이 유찰됐어요.` : '',
 ].filter(Boolean).join(' ');
+// 유찰되면 어떻게 되나(scripts/after-fail.mjs). 유찰 가능성이 낮거나 값만 써내는 입찰이면 적지 않는다
+function afterText(org, fail, type) {
+  const a = store.strategy?.after, g = a?.orgs?.[org];
+  if (!g || !(fail?.p >= 20) || !['nego', 'ref'].includes(type)) return '';
+  const [n, sole, comp, p] = g;
+  if (p < 20) return `유찰되면: 이 기관은 지난 유찰 사업 ${n}건 중 ${n - sole - comp}건의 다음 결과가 넉 달 안에 나라장터에 보이지 않았어요. 기관에 직접 확인하는 편이 좋아요.`;
+  return `유찰되면: 이 기관은 지난 유찰 사업 ${n}건 중 ${sole}건을 넉 달 안에 한 곳과 수의로 계약했어요.${comp ? ` 다시 겨뤄 낙찰된 것은 ${comp}건이에요.` : ''}${sole ? ` 전체로 보면 수의계약은 보통 유찰 ${a.days}일 뒤에 맺고, 상대의 ${a.same}%가 직전 수행사였어요.` : ''}`;
+}
 const sizeAmt = (x) => x.size?.v || x.lastAmount || x.avgAmount || 0; // 다음 규모(예상)
 const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
 
@@ -752,7 +760,7 @@ function renderStrategySection(bid) {
       <div class="checks strat-kpis">
         <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
         <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
-      </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}` : '';
+      </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<p class="note">${escH(t)}</p>` : ''))(afterText(bid.org, st.fail, st.ch?.type))}` : '';
     blocks.push(floorBox + bandBar + kpis);
   }
 
@@ -1543,7 +1551,7 @@ function targetRows(shape, model) {
     const why = w.blocked ? evaluateFit(bid).issue?.text || '참가 자격이 맞지 않음' : mine || !need ? '' : cannotJoin(me, need);
     const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc, joined: new Set(ch.joined) });
     // 아직 공고 전이면 공고로 나올 확률만큼 뒤로 물린다
-    (why ? out : rows).push({ ...x, ...extra, why, mine, lost, words, orgN: org, p: (w.sort / 100) * ((extra.come ?? 100) / 100), inc: mine ? '' : ch.incName || '', incNo: ch.inc || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
+    (why ? out : rows).push({ ...x, ...extra, why, type: ch.type, mine, lost, words, orgN: org, p: (w.sort / 100) * ((extra.come ?? 100) / 100), inc: mine ? '' : ch.incName || '', incNo: ch.inc || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
   };
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
@@ -1783,6 +1791,7 @@ function targetBriefHtml(x) {
   const price = [
     pr?.floor ? `낙찰하한율은 ${pctF(pr.floor.rate)}예요. ${floorText(pr.floor).replace(/<\/?b>/g, '')}` : pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
     src?.fail ? `유찰될 가능성은 ${src.fail.p}%예요. ${failText(src.fail)}` : '',
+    afterText(x.org, src?.fail, src?.ch?.type || x.type),
   ].filter(Boolean);
   const sl = store.forecast?.specLead;
   const spec = x.spec ? `<p class="tg-spec">사전규격이 ${fmtMd(x.spec)}에 공개됐어요.${sl ? ` 규격이 뜨면 10건 중 8건은 ${sl.p10}~${sl.p90}일 뒤에 공고가 나와요.` : ''}</p>` : '';
@@ -1945,6 +1954,7 @@ async function openSheet(id) {
       catch { window.prompt('이 글을 복사하세요.', sheetDlg.text); }
     });
     document.body.appendChild(sheetDlg);
+    window.addEventListener('hashchange', () => sheetDlg.open && sheetDlg.close()); // 뒤로 가면 창도 닫는다
   }
   sheetDlg.dataset.id = id;
   sheetDlg.innerHTML = '<div class="v-spin"></div>';
