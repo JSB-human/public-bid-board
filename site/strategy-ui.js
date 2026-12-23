@@ -1606,7 +1606,7 @@ function comeText(x) {
     const d = Math.floor((Date.now() - Date.parse(String(x.prespec?.openedAt || x.spec).replace(' ', 'T') + '+09:00')) / 864e5);
     return `규격이 뜬 지 ${d}일 됐어요. 이만큼 지나도록 공고가 없던 사업은 100건 중 <strong>${x.come}건</strong>꼴로 공고됐어요.`;
   }
-  const what = x.daysUntil < 0 ? `예상일이 ${x.daysUntil < -14 ? '2주 넘게' : x.daysUntil < -7 ? '1~2주' : '막'} 지나도록 공고가 없던` : x.cycles > 1 ? '두 해 넘게 이어진' : '작년에 한 번 확인된';
+  const what = x.daysUntil < 0 ? `예상일이 ${x.daysUntil < -14 ? '2주 넘게' : x.daysUntil < -7 ? '1~2주' : '막'} 지나도록 공고가 없던` : x.cycles > 1 ? '비슷한 때 나오고 두 해 넘게 이어진' : '비슷한 때 나오고 작년에 한 번 확인된';
   return `지난 자료로 시험해 보니 ${what} 사업은 100건 중 <strong>${x.come}건</strong>이 예상일${x.daysUntil < 0 ? '이 지난 뒤' : '부터'} 두 달 안에 비슷한 이름으로 공고됐어요.`;
 }
 

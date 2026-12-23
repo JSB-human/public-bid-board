@@ -131,7 +131,9 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(table.over30.one, 5);
   assert.equal(table.far, undefined); // 50건이 안 되면 말하지 않는다
   assert.equal(comeOf(table, -20, 1), 5);
-  assert.equal(comeOf(table, 90, 2), null);
+  assert.equal(comeOf(table, 90, 2, 3), null);
+  const season = comeTable([...s(60, true, true).map((x) => ({ ...x, stage: 'far-연말' })), ...s(60, false, true).map((x) => ({ ...x, stage: 'far-중간' }))]);
+  assert.ok(comeOf(season, 90, 2, 12) > 90 && comeOf(season, 90, 2, 7) < 10); // 나올 시기를 따로 센다
   // 규격: 오래 공고가 없을수록 확률이 낮아진다
   const spec = (d, hit) => ({ title: '시스템 구축', openedAt: new Date(T - d * D + 9 * 36e5).toISOString().slice(0, 16).replace('T', ' '), bidNos: hit ? ['B'] : [] });
   const specs = Array.from({ length: 1200 }, (_, i) => { const d = (i % 120) + 0.5; return spec(d, d > 5 && Math.floor(i / 120) < Math.min(9, d - 5)); });

@@ -631,11 +631,15 @@ export function newSpecs(prespecs, forecast, bids, nowMs = Date.now()) {
 }
 
 // ---------- 예측한 사업이 정말 공고로 나오는가 ----------
-// 지난 열세 달을 한 달씩 되돌아가 그때의 예측을 그대로 만들고, 예상일(이미 지났으면 그날)부터 두 달 안에 실제로 공고됐는지 센다.
+// 지난 두 해 남짓을 한 달씩 되돌아가 그때의 예측을 그대로 만들고, 예상일(이미 지났으면 그날)부터 두 달 안에 실제로 공고됐는지 센다.
 // 예상일을 넘길수록 급히 떨어진다(2주 넘게 지난 것은 열에 하나꼴). 이름을 많이 바꿔 나온 것은 '안 나옴'으로 세어진다.
 const COME_DAYS = 60;
 const COME_MIN = 20; // 열에 둘도 안 나오면 '나올 사업'으로 권하지 않는다
-const comeStage = (d) => (d >= 60 ? 'far' : d >= 30 ? 'd60' : d >= 0 ? 'd30' : d >= -7 ? 'over7' : d >= -14 ? 'over14' : d >= -30 ? 'over30' : 'over45');
+// 예상일 전이면 나올 시기도 나눈다. 연말에 나오는 사업이 훨씬 잘 이어져서, 섞어 세면 다른 때 사업의 확률이 부풀려진다
+// (2026-12-23 시험: 예상 51%·실제 43% → 46%·43%, 열 달 모두 오차가 줄었다).
+const comeSeason = (m) => (m >= 11 ? '-연말' : m <= 4 ? '-연초' : '-중간');
+const comeStage = (d, m) => (d >= 0 ? (d >= 60 ? 'far' : d >= 30 ? 'd60' : 'd30') + comeSeason(m) : overStage(d));
+const overStage = (d) => (d >= -7 ? 'over7' : d >= -14 ? 'over14' : d >= -30 ? 'over30' : 'over45');
 const openMsOf = (r) => Date.parse(String(r.openedAt || r.deadline || '').replace(' ', 'T') + '+09:00');
 export function comeSamples(results, times, endMs) {
   const rows = results.map((r) => ({ r, ms: openMsOf(r) })).filter((x) => Number.isFinite(x.ms));
@@ -648,7 +652,7 @@ export function comeSamples(results, times, endMs) {
       if (until + f.lead * DAY > endMs) continue; // 아직 결과를 다 모르는 것
       const hits = (after.get(f.org) || []).filter((x) => titleSim(x.r.title, f.baseTitle) >= 0.65).map((x) => x.ms - f.lead * DAY);
       if (hits.some((ms) => ms <= T)) continue; // 그때 이미 공고가 떠 있던 것
-      out.push({ T, stage: comeStage(f.daysUntil), again: f.cycles > 1, month: Number(f.expectedDate.slice(5, 7)), hit: hits.some((ms) => ms <= until) });
+      out.push({ T, stage: comeStage(f.daysUntil, Number(f.expectedDate.slice(5, 7))), again: f.cycles > 1, hit: hits.some((ms) => ms <= until) });
     }
   }
   return out;
@@ -664,8 +668,8 @@ export function comeTable(samples) {
   }
   return out;
 }
-export const comeOf = (table, daysUntil, cycles) => table?.[comeStage(daysUntil)]?.[cycles > 1 ? 'again' : 'one'] ?? null;
-export const comeTimes = (nowMs) => Array.from({ length: 13 }, (_, i) => nowMs - (75 + i * 30) * DAY);
+export const comeOf = (table, daysUntil, cycles, month) => table?.[comeStage(daysUntil, month)]?.[cycles > 1 ? 'again' : 'one'] ?? null;
+export const comeTimes = (nowMs) => Array.from({ length: 28 }, (_, i) => nowMs - (75 + i * 30) * DAY);
 
 export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], takeoverOf = null) {
   const leads = postingLeads(bids);
@@ -971,7 +975,7 @@ async function main() {
   for (const f of forecast.items) {
     if (f.posted) continue;
     if (f.prespec) f.prespec.award = specAward(specDocs[f.prespec.no]);
-    f.come = f.prespec ? specOdds(f.prespec) : comeOf(forecast.come, f.daysUntil, f.cycles);
+    f.come = f.prespec ? specOdds(f.prespec) : comeOf(forecast.come, f.daysUntil, f.cycles, Number(f.expectedDate.slice(5, 7)));
     if (f.come != null) f.late = (!!f.prespec || f.daysUntil < 0) && f.come < COME_MIN; // 추천·기관 분석·회사 분석에서 뺀다
   }
   const specAll = forecast.specs.length;
