@@ -5,15 +5,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-#cList, #cDetail { padding-top: 18px; }
-#cDetail {
+:is(#cList, #aList), :is(#cDetail, #aDetail) { padding-top: 18px; }
+:is(#cDetail, #aDetail) {
   --profile-accent: var(--blue-text);
   --profile-border: var(--company-rule);
   --profile-muted: var(--sub);
   --profile-soft: color-mix(in srgb, var(--blue) 5%, var(--card));
 }
 
-.company-directory-head, #cDetail .company-header {
+.company-directory-head, :is(#cDetail, #aDetail) .company-header {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -38,26 +38,26 @@
 }
 #view-companies .search input:focus { outline: 2px solid var(--blue); }
 #view-companies .search input::placeholder, #view-companies .search svg { color: var(--sub); }
-#cList .year-pick { width: auto; font-weight: 650; }
-#cChips { margin: 0; padding: 0; gap: 4px; }
-#cChips .chip {
+:is(#cList, #aList) .year-pick { width: auto; font-weight: 650; }
+:is(#cChips, #aChips) { margin: 0; padding: 0; gap: 4px; }
+:is(#cChips, #aChips) .chip {
   padding: 0 12px;
   border-radius: 9px;
   color: var(--sub);
   background: transparent;
 }
-#cChips .chip:hover { background: var(--hover); }
-#cChips .chip[aria-pressed="true"] { color: var(--blue-text); background: var(--blue-weak); font-weight: 750; }
-#cCount { color: var(--sub); padding: 14px 3px 9px; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; }
-#cRows .board {
+:is(#cChips, #aChips) .chip:hover { background: var(--hover); }
+:is(#cChips, #aChips) .chip[aria-pressed="true"] { color: var(--blue-text); background: var(--blue-weak); font-weight: 750; }
+:is(#cCount, #aCount) { color: var(--sub); padding: 14px 3px 9px; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; }
+:is(#cRows, #aRows) .board {
   max-height: max(280px, calc(100svh - var(--header-h) - 228px));
   overflow: auto;
   border: 1px solid var(--company-rule);
   scrollbar-width: thin;
   scrollbar-color: var(--faint) transparent;
 }
-#cRows table.lead { border-collapse: separate; border-spacing: 0; }
-#cRows table.lead thead th {
+:is(#cRows, #aRows) table.lead { border-collapse: separate; border-spacing: 0; }
+:is(#cRows, #aRows) table.lead thead th {
   top: 0;
   padding: 12px;
   background: var(--card);
@@ -65,17 +65,17 @@
   font-size: 13px;
   box-shadow: 0 1px 0 var(--company-rule);
 }
-#cRows table.lead td { border-color: var(--company-rule); padding-block: 9px; }
-#cRows table.lead td small { color: var(--sub); }
-#cRows .company-list-name a { color: var(--text); }
-#cRows .company-list-name a:hover, #cRows [data-label="계약 지분액"] .amt-t { color: var(--blue-text); }
-#cRows [data-label="1순위 투찰액"] .amt-t { color: var(--company-bid); }
-#cRows .rate i { background: var(--blue); }
-#cRows .more-btn { min-height: 40px; }
+:is(#cRows, #aRows) table.lead td { border-color: var(--company-rule); padding-block: 9px; }
+:is(#cRows, #aRows) table.lead td small { color: var(--sub); }
+:is(#cRows, #aRows) .company-list-name a { color: var(--text); }
+:is(#cRows, #aRows) .company-list-name a:hover, :is(#cRows, #aRows) [data-label="계약 지분액"] .amt-t { color: var(--blue-text); }
+:is(#cRows, #aRows) [data-label="1순위 투찰액"] .amt-t { color: var(--company-bid); }
+:is(#cRows, #aRows) .rate i { background: var(--blue); }
+:is(#cRows, #aRows) .more-btn { min-height: 40px; }
 
 /* 위쪽은 계약액과 투찰액, 건수, 연도 비교를 한 줄에 배치한다. */
-#cDetail .company-meta { margin-top: 4px; font-size: 13px; }
-#cDetail .company-hero {
+:is(#cDetail, #aDetail) .company-meta { margin-top: 4px; font-size: 13px; }
+:is(#cDetail, #aDetail) .company-hero {
   color-scheme: dark;
   --profile-muted: #c7d9f4;
   --profile-accent: #92d5ff;
@@ -119,7 +119,7 @@
 }
 #companyMetrics dd { font-size: clamp(20px, 1.9vw, 26px); }
 #companyMetrics dd small, #companyPerformance .company-amount small { font-size: 13px; letter-spacing: -.03em; }
-#cDetail .company-awards { border-left: 1px solid var(--company-rule); padding-left: 18px; }
+:is(#cDetail, #aDetail) .company-awards { border-left: 1px solid var(--company-rule); padding-left: 18px; }
 #companyTrendMode {
   min-width: 0;
   border: 0;
@@ -134,17 +134,17 @@
 #companyTrend .company-award-bar { grid-template-rows: 48px auto; gap: 0; }
 #companyTrend .company-award-fill { width: min(80%, 40px); }
 #companyTrend .note { margin: 8px 0; color: var(--sub); }
-#cDetail .company-workspace {
+:is(#cDetail, #aDetail) .company-workspace {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   align-items: stretch;
   gap: 14px;
   margin-top: 14px;
 }
-#cDetail .company-history, #cDetail .company-column {
+:is(#cDetail, #aDetail) .company-history, :is(#cDetail, #aDetail) .company-column {
   border: 1px solid var(--company-rule);
   padding: 14px 18px;
 }
-#cDetail .company-history {
+:is(#cDetail, #aDetail) .company-history {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -164,98 +164,98 @@
 #companyHistoryRows .rank th.history-result { width: 64px; }
 #companyHistoryRows .rank .history-amount strong small { display: inline; color: inherit; font-weight: 600; }
 #companyHistoryRows .company-bid-meta { margin-top: 4px; }
-#cDetail .company-column { gap: 11px; }
-#cDetail .company-column > section + section { padding-top: 10px; border-color: var(--profile-border); }
-#cDetail .company-relations .company-section-head { justify-content: flex-start; }
-#cDetail .company-relations .company-section-head a { margin-left: auto; }
-#cDetail .company-relation-headings { margin-bottom: 3px; }
-#cDetail .company-relation-headings h3 { flex-wrap: wrap; row-gap: 0; }
-#cDetail .company-relation-headings h3 span { color: var(--sub); font-size: 12px; font-weight: 570; white-space: nowrap; }
-#cDetail .company-relation-lists { max-height: clamp(81px, calc(100svh - 693px), 180px); }
-#cDetail .company-relation-list a { min-height: 27px; padding-block: 3px; }
-#cDetail .company-workforce { container-type: inline-size; }
-#cDetail .company-workforce time { color: var(--text); font-weight: 650; }
-#cDetail .company-workforce .spark { height: clamp(58px, 8svh, 84px); }
-#cDetail .company-workforce .spark text { font-size: 14px; }
+:is(#cDetail, #aDetail) .company-column { gap: 11px; }
+:is(#cDetail, #aDetail) .company-column > section + section { padding-top: 10px; border-color: var(--profile-border); }
+:is(#cDetail, #aDetail) .company-relations .company-section-head { justify-content: flex-start; }
+:is(#cDetail, #aDetail) .company-relations .company-section-head a { margin-left: auto; }
+:is(#cDetail, #aDetail) .company-relation-headings { margin-bottom: 3px; }
+:is(#cDetail, #aDetail) .company-relation-headings h3 { flex-wrap: wrap; row-gap: 0; }
+:is(#cDetail, #aDetail) .company-relation-headings h3 span { color: var(--sub); font-size: 12px; font-weight: 570; white-space: nowrap; }
+:is(#cDetail, #aDetail) .company-relation-lists { max-height: clamp(81px, calc(100svh - 693px), 180px); }
+:is(#cDetail, #aDetail) .company-relation-list a { min-height: 27px; padding-block: 3px; }
+:is(#cDetail, #aDetail) .company-workforce { container-type: inline-size; }
+:is(#cDetail, #aDetail) .company-workforce time { color: var(--text); font-weight: 650; }
+:is(#cDetail, #aDetail) .company-workforce .spark { height: clamp(58px, 8svh, 84px); }
+:is(#cDetail, #aDetail) .company-workforce .spark text { font-size: 14px; }
 @container (max-width: 390px) {
-  #cDetail .company-staff-body { display: grid; gap: 3px; }
-  #cDetail .company-staff-body .nps-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  #cDetail .company-staff-body .nps-head b { font-size: 25px; }
-  #cDetail .company-workforce .spark { height: auto; }
-  #cDetail .company-workforce .spark text { font-size: clamp(12px, calc(26px - 3.6cqw), 16px); }
+  :is(#cDetail, #aDetail) .company-staff-body { display: grid; gap: 3px; }
+  :is(#cDetail, #aDetail) .company-staff-body .nps-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  :is(#cDetail, #aDetail) .company-staff-body .nps-head b { font-size: 25px; }
+  :is(#cDetail, #aDetail) .company-workforce .spark { height: auto; }
+  :is(#cDetail, #aDetail) .company-workforce .spark text { font-size: clamp(12px, calc(26px - 3.6cqw), 16px); }
 }
-#cDetail .company-finance .rank :is(th, td) { padding: 3px 8px; font-size: 13px; }
-#cDetail .company-finance .rank .num {
+:is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { padding: 3px 8px; font-size: 13px; }
+:is(#cDetail, #aDetail) .company-finance .rank .num {
   background: var(--card);
   font-weight: 500;
   color: var(--text);
 }
-#cDetail .company-finance .rank th.num { color: var(--sub); font-weight: 640; }
-#cDetail .company-finance .rank .num.is-year { background: var(--blue-weak); font-weight: 740; }
-#cDetail .company-finance .rank th.num.is-year { color: var(--blue-text); box-shadow: inset 0 -2px var(--blue-text); }
-#cDetail .company-finance .rank .num.negative { color: var(--red); }
-#cDetail .company-basics { margin-top: 14px; padding: 14px 18px; }
+:is(#cDetail, #aDetail) .company-finance .rank th.num { color: var(--sub); font-weight: 640; }
+:is(#cDetail, #aDetail) .company-finance .rank .num.is-year { background: var(--blue-weak); font-weight: 740; }
+:is(#cDetail, #aDetail) .company-finance .rank th.num.is-year { color: var(--blue-text); box-shadow: inset 0 -2px var(--blue-text); }
+:is(#cDetail, #aDetail) .company-finance .rank .num.negative { color: var(--red); }
+:is(#cDetail, #aDetail) .company-basics { margin-top: 14px; padding: 14px 18px; }
 
 @media (max-width: 1120px) {
   .company-directory-tools { grid-template-columns: 1fr auto; }
-  #cChips { grid-column: 1 / -1; }
-  #cRows .board { max-height: max(280px, calc(100svh - var(--header-h) - 275px)); }
-  #cRows table.lead :is(td, th) { padding-inline: 7px; }
-  #cRows .rate { display: none; }
-  #cDetail .company-hero { padding-inline: 14px; gap: 12px; }
+  :is(#cChips, #aChips) { grid-column: 1 / -1; }
+  :is(#cRows, #aRows) .board { max-height: max(280px, calc(100svh - var(--header-h) - 275px)); }
+  :is(#cRows, #aRows) table.lead :is(td, th) { padding-inline: 7px; }
+  :is(#cRows, #aRows) .rate { display: none; }
+  :is(#cDetail, #aDetail) .company-hero { padding-inline: 14px; gap: 12px; }
   #companyPerformance { gap: 8px; }
   #companyMetrics { gap: 4px; }
   #companyMetrics .company-metric:first-child { border: 0; margin: 0; }
-  #cDetail .company-awards { padding-left: 10px; }
-  #cDetail .company-history, #cDetail .company-column { padding-inline: 12px; }
+  :is(#cDetail, #aDetail) .company-awards { padding-left: 10px; }
+  :is(#cDetail, #aDetail) .company-history, :is(#cDetail, #aDetail) .company-column { padding-inline: 12px; }
 }
 @media (max-width: 979px) {
-  #cDetail .company-hero { grid-template-columns: minmax(0, 1fr) minmax(225px, 31%); }
+  :is(#cDetail, #aDetail) .company-hero { grid-template-columns: minmax(0, 1fr) minmax(225px, 31%); }
   #companyPerformance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   #companyMetrics { grid-column: 1 / -1; }
-  #cRows .hide-s { display: none; }
+  :is(#cRows, #aRows) .hide-s { display: none; }
   #companyHistory .search { flex: 1 1 138px; }
 }
 @media (max-width: 779px) {
-  #cDetail .company-workspace { grid-template-columns: minmax(0, 1fr); }
+  :is(#cDetail, #aDetail) .company-workspace { grid-template-columns: minmax(0, 1fr); }
   #companyHistoryRows { min-height: 0; }
   #companyHistoryRows .company-history-scroll { position: static; max-height: clamp(220px, 43svh, 380px); }
-  #cDetail .company-relation-lists { max-height: 135px; }
-  #cDetail .company-hero { grid-template-columns: minmax(0, 1fr); }
-  #cDetail .company-awards { padding: 8px 0 0; border: 0; border-top: 1px solid var(--profile-border); }
-  #cDetail .company-identity-actions { width: 100%; justify-content: space-between; }
-  #cRows .board { max-height: 60svh; }
-  #view-companies #cChips { flex-wrap: wrap; overflow: visible; }
-  #cChips .chip { font-size: 13px; padding-inline: 8px; }
-  #cList .search input { padding-left: 34px; font-size: 13px; }
-  #cList .search svg { left: 10px; width: 16px; height: 16px; }
+  :is(#cDetail, #aDetail) .company-relation-lists { max-height: 135px; }
+  :is(#cDetail, #aDetail) .company-hero { grid-template-columns: minmax(0, 1fr); }
+  :is(#cDetail, #aDetail) .company-awards { padding: 8px 0 0; border: 0; border-top: 1px solid var(--profile-border); }
+  :is(#cDetail, #aDetail) .company-identity-actions { width: 100%; justify-content: space-between; }
+  :is(#cRows, #aRows) .board { max-height: 60svh; }
+  #view-companies :is(#cChips, #aChips) { flex-wrap: wrap; overflow: visible; }
+  :is(#cChips, #aChips) .chip { font-size: 13px; padding-inline: 8px; }
+  :is(#cList, #aList) .search input { padding-left: 34px; font-size: 13px; }
+  :is(#cList, #aList) .search svg { left: 10px; width: 16px; height: 16px; }
   #companyHistoryRows .rank :is(th, td) { padding-inline: 4px; }
   #companyHistoryRows .rank th.history-amount { width: 87px; }
   #companyHistoryRows .rank th.history-result { width: 56px; }
 }
 @media (max-width: 660px) {
-  #cRows table.lead { display: block; min-width: 0; }
-  #cRows table.lead thead { display: none; }
-  #cRows table.lead tbody { display: block; }
-  #cRows table.lead tr {
+  :is(#cRows, #aRows) table.lead { display: block; min-width: 0; }
+  :is(#cRows, #aRows) table.lead thead { display: none; }
+  :is(#cRows, #aRows) table.lead tbody { display: block; }
+  :is(#cRows, #aRows) table.lead tr {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px 4px;
     padding: 14px;
     border-bottom: 1px solid var(--company-rule);
   }
-  #cRows table.lead td { padding: 0; border: 0; text-align: left; }
-  #cRows .rk { display: none; }
-  #cRows .company-list-name { grid-column: 1 / -1; overflow-wrap: anywhere; }
-  #cRows [data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--sub); }
-  #cRows .company-list-name .co { font-size: 16px; }
-  #cRows [data-label] small { display: block; margin-top: 1px; font-size: 12px; color: var(--sub); }
-  #cRows table.lead td[data-label] { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-  #cDetail .company-finance .rank :is(th, td) { padding-inline: 4px; }
+  :is(#cRows, #aRows) table.lead td { padding: 0; border: 0; text-align: left; }
+  :is(#cRows, #aRows) .rk { display: none; }
+  :is(#cRows, #aRows) .company-list-name { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  :is(#cRows, #aRows) [data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--sub); }
+  :is(#cRows, #aRows) .company-list-name .co { font-size: 16px; }
+  :is(#cRows, #aRows) [data-label] small { display: block; margin-top: 1px; font-size: 12px; color: var(--sub); }
+  :is(#cRows, #aRows) table.lead td[data-label] { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  :is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { padding-inline: 4px; }
   #companyMetrics dt { font-size: 12px; }
   #companyMetrics dd { font-size: 18px; }
   #companyPerformance .company-amount { font-size: 23px; }
-  #cDetail :is(.company-relation-headings, .company-relation-lists) { gap: 6px; }
+  :is(#cDetail, #aDetail) :is(.company-relation-headings, .company-relation-lists) { gap: 6px; }
   #companyHistoryRows .rank td { font-size: 13px; }
 }
 @media (max-width: 480px) {
@@ -285,20 +285,20 @@
 }
 @media (max-width: 420px) {
   #companyHistory .search { flex-basis: 100%; max-width: none; }
-  #cDetail .company-finance .rank :is(th, td) { font-size: 12px; padding-inline: 2px; }
-  #cDetail .company-history, #cDetail .company-column { padding-inline: 10px; }
-  #cDetail .company-relation-headings h3 { gap: 0 4px; font-size: 13px; }
-  #cDetail .company-relation-headings h3 + h3, #cDetail .company-relation-lists > :nth-child(2) { padding-left: 6px; }
+  :is(#cDetail, #aDetail) .company-finance .rank :is(th, td) { font-size: 12px; padding-inline: 2px; }
+  :is(#cDetail, #aDetail) .company-history, :is(#cDetail, #aDetail) .company-column { padding-inline: 10px; }
+  :is(#cDetail, #aDetail) .company-relation-headings h3 { gap: 0 4px; font-size: 13px; }
+  :is(#cDetail, #aDetail) .company-relation-headings h3 + h3, :is(#cDetail, #aDetail) .company-relation-lists > :nth-child(2) { padding-left: 6px; }
   #companyHistoryRows .rank .company-outcome { padding-inline: 5px; }
   #companyHistoryRows .rank .history-amount strong { font-size: 13px; }
 }
 /* 업체 표 위 용어 풀이: 굵은 글자가 용어, 이어지는 말이 뜻 */
-#cCount .lead-help { flex-basis: 100%; font-size: 12px; line-height: 1.6; color: var(--sub); }
-#cCount .lead-help b { color: var(--text); font-weight: 700; margin-right: 2px; }
+:is(#cCount, #aCount) .lead-help { flex-basis: 100%; font-size: 12px; line-height: 1.6; color: var(--sub); }
+:is(#cCount, #aCount) .lead-help b { color: var(--text); font-weight: 700; margin-right: 2px; }
 
 /* 회사 분석: 요약 문장과 카드 */
-#cDetail .company-insight { margin: 14px 0; padding: 18px 20px; border-radius: 26px; background: var(--card); }
-#cDetail .company-insight[hidden] { display: none; }
+:is(#cDetail, #aDetail) .company-insight { margin: 14px 0; padding: 18px 20px; border-radius: 26px; background: var(--card); }
+:is(#cDetail, #aDetail) .company-insight[hidden] { display: none; }
 .ci-lead { display: grid; gap: 4px; margin: 4px 0 14px; }
 .ci-lead p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.55; }
 .ci-lead b { color: var(--text); }
@@ -314,4 +314,14 @@
 .ci-card .ci-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .ci-card .ci-line b { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; }
 .ci-card em { padding: 1px 6px; border-radius: 6px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 650; }
-#cDetail .company-insight .note { margin: 12px 0 0; }
+:is(#cDetail, #aDetail) .company-insight .note { margin: 12px 0 0; }
+
+/* 기관 분석 */
+.dir-tabs { display: flex; gap: 4px; margin-right: auto; }
+.dir-tabs a { padding: 8px 14px; border-radius: 10px; color: var(--sub); font-size: 14px; font-weight: 650; text-decoration: none; }
+.dir-tabs a:hover { background: var(--hover); }
+.dir-tabs a[aria-current] { color: var(--text); background: var(--card); }
+.ag-open { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 12px; margin: 6px 0 14px; }
+.ag-open b { font-size: 24px; letter-spacing: -.03em; }
+.ag-open span { color: var(--sub); font-size: 14px; line-height: 1.55; }
+@media (max-width: 640px) { .ag-open { grid-template-columns: minmax(0, 1fr); } }

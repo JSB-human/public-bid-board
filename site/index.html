@@ -423,7 +423,7 @@
   .back { margin: 18px 4px 0; }
   .back a { color: var(--sub); text-decoration: none; font-weight: 600; font-size: 14px; }
   .co-hero { padding-top: 10px; }
-  #cDetail {
+  :is(#cDetail, #aDetail) {
     --profile-accent: var(--board-accent);
     --profile-border: var(--board-line);
     --profile-tint: var(--board-tint);
@@ -474,9 +474,9 @@
   .company-section-head a { color: var(--profile-accent); font-size: 12px; }
   .company-section-head a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .company-history-scroll { max-height: clamp(240px, 44svh, 420px); overflow: auto; overscroll-behavior-y: contain; scrollbar-width: thin; border-top: 1px solid var(--profile-border); }
-  .company-history-scroll:focus-visible, .company-relation-lists:focus-visible, .rows:focus-visible, #cRows .board:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .company-history-scroll:focus-visible, .company-relation-lists:focus-visible, .rows:focus-visible, :is(#cRows, #aRows) .board:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .company-history-scroll .rank { min-width: 0; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
-  .company-history-scroll th, #cRows .board th { position: sticky; top: 0; z-index: 1; background: var(--card); box-shadow: 0 1px 0 var(--line); }
+  .company-history-scroll th, :is(#cRows, #aRows) .board th { position: sticky; top: 0; z-index: 1; background: var(--card); box-shadow: 0 1px 0 var(--line); }
   .company-history-scroll .rank th { padding: 4px 4px; color: var(--profile-muted); background: var(--card); box-shadow: 0 1px 0 var(--profile-border); }
   .company-history-scroll .rank td { padding: 6px 4px; border-color: var(--profile-border); vertical-align: middle; overflow-wrap: anywhere; }
   .company-history-scroll .rank tr:first-child td { border-top: 0; }
@@ -527,7 +527,7 @@
   .company-facts dd { margin: 0; min-width: 0; font-weight: 560; overflow-wrap: anywhere; }
   .company-facts a { color: var(--profile-accent); text-underline-offset: 2px; }
   .company-facts .lic { display: inline-block; margin-right: 4px; }
-  #cRows .board { max-height: min(58svh, 580px); overflow: auto; overscroll-behavior-y: contain; }
+  :is(#cRows, #aRows) .board { max-height: min(58svh, 580px); overflow: auto; overscroll-behavior-y: contain; }
   @media (max-width: 779px) {
     .company-history-scroll { max-height: min(42svh, 290px); }
     .company-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
@@ -787,7 +787,7 @@
     .gx-legend { left: 10px; bottom: 10px; }
   }
   /* ---------- 공고·업체 작업 화면 ---------- */
-  .board-workspace, #cDetail { padding-top: 19px; }
+  .board-workspace, :is(#cDetail, #aDetail) { padding-top: 19px; }
   .board-page-head { margin-bottom: 12px; }
   .board-page-head h1 { margin: 0; font-size: clamp(26px, 3.2vw, 35px); line-height: 1.15; font-weight: 790; letter-spacing: -.045em; overflow-wrap: anywhere; }
   .board-toolbar { position: static; margin: 0; padding: 0; background: transparent; }
@@ -943,7 +943,7 @@
   body:not(.space) .tabs a[aria-current="page"] { color: var(--text); border-bottom-color: var(--text); }
 
   /* 머리말 */
-  .board-workspace, #cDetail { padding-top: 28px; }
+  .board-workspace, :is(#cDetail, #aDetail) { padding-top: 28px; }
   .board-page-head { margin: 0 4px 18px; }
   .board-page-head h1 { font-size: clamp(26px, 3vw, 32px); font-weight: 800; letter-spacing: -.035em; }
   .board-page-head p { margin: 8px 0 0; color: var(--sub); font-size: 15px; }
@@ -1049,10 +1049,10 @@
   }
 
   /* 업체 목록 */
-  #cRows .board { max-height: none; overflow: visible; border-radius: var(--radius-card); }
+  :is(#cRows, #aRows) .board { max-height: none; overflow: visible; border-radius: var(--radius-card); }
 
   /* 업체 상세 */
-  #cDetail { --profile-bar: light-dark(#c9e2ff, #2c4a73); }
+  :is(#cDetail, #aDetail) { --profile-bar: light-dark(#c9e2ff, #2c4a73); }
   .company-header { margin: 0 4px 18px; }
   .company-back { font-size: 14px; color: var(--sub); }
   .company-meta { font-size: 14px; margin-top: 8px; }
@@ -1290,13 +1290,13 @@
   @media (max-width: 1279px) { .period-table .pt-bar { display: none; } }
   /* 업체 목록: 표 머리가 검색 줄 아래에 붙어 따라온다 */
   @media (min-width: 780px) {
-    #cRows table.lead thead th { top: calc(var(--header-h) + 124px); z-index: 2; box-shadow: 0 1px 0 var(--line); }
-    #cRows table.lead thead th:first-child { border-top-left-radius: var(--radius-card); }
-    #cRows table.lead thead th:last-child { border-top-right-radius: var(--radius-card); }
+    :is(#cRows, #aRows) table.lead thead th { top: calc(var(--header-h) + 124px); z-index: 2; box-shadow: 0 1px 0 var(--line); }
+    :is(#cRows, #aRows) table.lead thead th:first-child { border-top-left-radius: var(--radius-card); }
+    :is(#cRows, #aRows) table.lead thead th:last-child { border-top-right-radius: var(--radius-card); }
   }
   table.lead tbody tr:focus-within { background: var(--hover); }
-  #cRows .more-btn { margin-top: 12px; background: var(--card); box-shadow: var(--shadow); }
-  #cCount { padding: 4px 6px 10px; }
+  :is(#cRows, #aRows) .more-btn { margin-top: 12px; background: var(--card); box-shadow: var(--shadow); }
+  :is(#cCount, #aCount) { padding: 4px 6px 10px; }
   /* 업체 상세: 수주한 건은 알약으로, 협력(파랑)·경쟁(주황)은 색 점으로 구분 */
   .company-history-scroll .rank .company-outcome.is-won { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: var(--blue-weak); color: var(--blue-text); font-size: 12px; }
   .company-history-scroll .rank .company-outcome.is-failed { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: var(--red-weak); font-size: 12px; }
@@ -1481,7 +1481,7 @@
 <link rel="stylesheet" href="workspace.css?v=20261221-a1">
 <link rel="stylesheet" href="criteria.css?v=20261218-review">
 <link rel="stylesheet" href="result-evidence.css?v=20261218-review">
-<link rel="stylesheet" href="company-performance.css?v=20261223-insight">
+<link rel="stylesheet" href="company-performance.css?v=20261223-agency">
 <link rel="stylesheet" href="theme-app.css?v=20261222-a16">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
@@ -1608,8 +1608,8 @@
 
 <script type="module" src="viewer.js?v=20261222-unwrap"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261223-jump"></script>
-<script type="module" src="insights.js?v=20261223-insight"></script>
+<script type="module" src="strategy-ui.js?v=20261223-agency"></script>
+<script type="module" src="insights.js?v=20261223-agency"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
@@ -1999,7 +1999,7 @@ function orgHistoryBody(org, year) {
       <div class="check ${h.failed ? 'bad' : ''}"><small>유찰</small><b>${h.failed}건</b></div>
       <div class="check"><small>평균 참여</small><b>${h.average == null ? '-' : h.average.toFixed(1) + '곳'}</b></div>
     </div><div class="orghist">${list}</div>
-    <div class="note"><a href="#results?org=${encodeURIComponent(org)}${year ? `&amp;year=${encodeURIComponent(year)}` : ''}">이 기관의 결과 전체 보기</a></div>`;
+    <div class="note"><a href="#agency/${encodeURIComponent(org)}">이 기관 분석 보기</a> · <a href="#results?org=${encodeURIComponent(org)}${year ? `&amp;year=${encodeURIComponent(year)}` : ''}">이 기관의 결과 전체 보기</a></div>`;
 }
 
 

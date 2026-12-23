@@ -861,8 +861,12 @@ async function main() {
   const { buildCompanyInsight } = await import('./company-insight.mjs');
   const insight = buildCompanyInsight(companies.items || [], results.items || [], forecast);
   console.log(`회사 분석: ${Object.keys(insight.items).length}곳`);
+  const { buildAgencyInsight } = await import('./agency-insight.mjs');
+  const agencies = buildAgencyInsight(results.items || [], bids.items || [], forecast);
+  console.log(`기관 분석: ${agencies.items.length}곳 (개방성 ${agencies.items.filter((x) => x.t).length}곳) · 시험 ${JSON.stringify(agencies.check)}`);
 
   await Promise.all([
+    writeFile(path.join(DATA, 'agencies.json'), JSON.stringify(agencies) + '\n'),
     writeFile(path.join(DATA, 'company-insight.json'), JSON.stringify(insight) + '\n'),
     writeFile(path.join(DATA, 'strategy.json'), JSON.stringify(strategy) + '\n'),
     writeFile(path.join(DATA, 'forecast.json'), JSON.stringify(forecast) + '\n'),

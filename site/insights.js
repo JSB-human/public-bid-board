@@ -647,7 +647,18 @@ async function renderCompanies() {
   const root = $('view-companies');
   if (!root.dataset.ready) {
     root.dataset.ready = '1';
-    root.innerHTML = `<div id="cList"></div><div id="cDetail" hidden></div>`;
+    root.innerHTML = `<div id="cList"></div><div id="cDetail" hidden></div><div id="aList" hidden></div><div id="aDetail" hidden></div>`;
+  }
+  const show = (id) => { for (const k of ['cList', 'cDetail', 'aList', 'aDetail']) $(k).hidden = k !== id; };
+  if (/^#agenc/.test(location.hash)) {
+    const name = location.hash.match(/^#agency\/([^?]+)/)?.[1];
+    show(name ? 'aDetail' : 'aList');
+    try { await load('agencies'); } catch {
+      $(name ? 'aDetail' : 'aList').innerHTML = emptyState('기관 분석을 불러오지 못했어요', '잠시 뒤 다시 열어 주세요.');
+      return;
+    }
+    if (name) { let org = name; try { org = decodeURIComponent(name); } catch {} drawAgency(org); } else drawAgencyList();
+    return;
   }
   try {
     await load('companies');
@@ -656,8 +667,99 @@ async function renderCompanies() {
     return;
   }
   const m = location.hash.match(/^#company\/(\d+)/);
-  if (m) { $('cList').hidden = true; $('cDetail').hidden = false; drawCompany(m[1]); }
-  else { $('cDetail').hidden = true; $('cList').hidden = false; drawCompanyList(); }
+  if (m) { show('cDetail'); drawCompany(m[1]); }
+  else { show('cList'); drawCompanyList(); }
+}
+
+const dirTabs = (on) => `<nav class="dir-tabs" aria-label="업체·기관 전환"><a href="#companies"${on === 'co' ? ' aria-current="page"' : ''}>업체</a><a href="#agencies"${on === 'ag' ? ' aria-current="page"' : ''}>발주기관</a></nav>`;
+
+// ---------- 기관 분석 (scripts/agency-insight.mjs) ----------
+const AG_TIER = { open: '열린 편', mid: '보통', closed: '닫힌 편' };
+const SWAP_TIER = { high: '교체 높은 편', mid: '교체 보통', low: '교체 낮은 편', quote: '견적 경쟁' };
+const as = { q: '', tier: '', sort: 'open', limit: 300 };
+const agBids = (x) => (x.bids || []).filter((b) => (parseDeadline(b.deadline) ?? 0) > Date.now());
+
+function drawAgencyList() {
+  const el = $('aList');
+  if (el.dataset.ready) return;
+  el.dataset.ready = '1';
+  el.innerHTML = `
+    <div class="company-directory-head board-page-head"><h1>기관 분석</h1>${dirTabs('ag')}</div>
+    <div class="company-directory-tools">
+      <div class="search">${SEARCH}<input type="search" id="aq" placeholder="기관명 검색" aria-label="기관 검색"><kbd aria-hidden="true">/</kbd></div>
+      <select class="year-pick" id="aTier" aria-label="새 업체 개방성"><option value="">개방성 전체</option><option value="open">열린 편</option><option value="mid">보통</option><option value="closed">닫힌 편</option></select>
+      <div class="chips" id="aChips" role="group" aria-label="기관 정렬">
+        <button class="chip" data-s="open">새 업체에 열린 순</button><button class="chip" data-s="next">나올 사업 많은 순</button>
+        <button class="chip" data-s="few">경쟁 적은 순</button><button class="chip" data-s="n">공고 많은 순</button>
+      </div>
+    </div>
+    <div class="count" id="aCount" aria-live="polite"></div><div id="aRows"></div>`;
+  $('aq').addEventListener('input', (e) => { as.q = e.target.value; as.limit = 300; drawAgencyRows(); });
+  $('aTier').addEventListener('change', (e) => { as.tier = e.target.value; as.limit = 300; drawAgencyRows(); });
+  $('aChips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-s]');
+    if (b) { as.sort = b.dataset.s; as.limit = 300; drawAgencyRows(); }
+  });
+  $('aRows').addEventListener('click', (e) => {
+    if (e.target.closest('#aMore')) { as.limit += 300; drawAgencyRows(); return; }
+    const tr = e.target.closest('tr[data-org]');
+    if (tr && !e.target.closest('a')) location.hash = tr.querySelector('a.co').hash;
+  });
+  drawAgencyRows();
+}
+
+function drawAgencyRows() {
+  document.querySelectorAll('#aChips [data-s]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === as.sort));
+  const { items, base, check } = data.agencies;
+  const terms = searchTerms(as.q);
+  const key = { open: (x) => x.s ?? -1, next: (x) => x.nextN, few: (x) => (x.avg == null ? -99 : -x.avg), n: (x) => x.n }[as.sort];
+  const rows = items.filter((x) => (!as.tier || x.t === as.tier) && terms.every((t) => searchKey(x.o).includes(t)))
+    .sort((a, b) => key(b) - key(a) || b.n - a.n);
+  $('aCount').innerHTML = `<span>기관 <b>${countText(rows.length)}곳</b></span>
+    <span class="lead-help"><b>새 업체 낙찰</b> 그 기관에서 딴 기록이 없던 업체가 가져간 비율(전체 평균 ${base}%). 과거를 따라가며 시험해 보니 다음 낙찰도 새 업체였던 비율은 열린 편 ${check.open.real}%, 보통 ${check.mid.real}%, 닫힌 편 ${check.closed.real}%였어요. 기록이 5건이 안 되는 기관은 비워 뒀어요.</span>`;
+  if (!rows.length) { $('aRows').innerHTML = emptyState('조건에 맞는 기관이 없어요', '검색어나 개방성을 바꿔 보세요.'); return; }
+  $('aRows').innerHTML = `<div class="board" tabindex="0" role="region" aria-label="기관 목록"><table class="lead">
+    <thead><tr><th class="num rk">#</th><th>기관명</th><th>개방성</th><th class="num">새 업체 낙찰</th><th class="num">평균 참여</th><th class="num" title="낙찰된 입찰 중 한 곳만 참여한 비율">단독 참여</th><th class="num">나올 사업</th><th class="num">모은 공고</th></tr></thead><tbody>
+    ${rows.slice(0, as.limit).map((x, i) => `<tr data-org="${esc(x.o)}">
+      <td class="num rk">${i + 1}</td>
+      <td class="company-list-name"><a class="co" href="#agency/${encodeURIComponent(x.o)}">${esc(x.o)}</a></td>
+      <td data-label="개방성">${x.t ? AG_TIER[x.t] : '–'}</td>
+      <td class="num" data-label="새 업체 낙찰">${x.nw ? `<b>${Math.round((x.nw[0] / x.nw[1]) * 100)}%</b><small>${x.nw[1]}건 중 ${x.nw[0]}건</small>` : '–'}</td>
+      <td class="num" data-label="평균 참여">${x.avg != null ? `${x.avg}곳` : '–'}</td>
+      <td class="num" data-label="단독 참여">${x.solo != null ? `${x.solo}%` : '–'}</td>
+      <td class="num" data-label="나올 사업">${countText(x.nextN)}건</td>
+      <td class="num" data-label="모은 공고">${countText(x.n)}건</td></tr>`).join('')}</tbody></table></div>${rows.length > as.limit ? `<button class="more-btn" id="aMore">${countText(Math.min(300, rows.length - as.limit))}곳 더 보기</button>` : ''}`;
+}
+
+function drawAgency(org) {
+  const el = $('aDetail');
+  const { items, base, check } = data.agencies;
+  const x = items.find((v) => v.o === org);
+  const results = `<a class="company-back" href="#results?org=${encodeURIComponent(org)}">결과 전체 보기</a>`;
+  const head = `<div class="company-header board-page-head"><div class="company-identity"><h1>${esc(org)}</h1>${x ? `<div class="company-meta"><span>모은 공고 ${countText(x.n)}건</span><span>낙찰 ${countText(x.won)}건</span><span>유찰 ${countText(x.failed)}건</span></div>` : ''}</div>
+    <div class="company-identity-actions"><a class="company-back" href="#agencies">← 기관 목록</a>${results}</div></div>`;
+  window.scrollTo(0, 0);
+  if (!x) { el.innerHTML = head + emptyState('분석할 기록이 아직 적어요', '결과가 3건 이상 모이면 분석이 나와요.'); return; }
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const card = (title, sub, rows) => (rows.length ? `<div class="ci-card"><h3>${title}${sub ? `<span>${sub}</span>` : ''}</h3><ul>${rows.join('')}</ul></div>` : '');
+  const li = (href, title, parts, extra = '') => `<li><a href="${href}"${extra}>${esc(title)}</a><small>${parts.filter(Boolean).join(' · ')}</small></li>`;
+  const lines = [
+    x.avg != null && `한 입찰에 보통 <b>${x.avg}곳</b>이 참여하고, <b>${x.solo}%</b>는 한 곳만 들어왔어요.`,
+    x.top && x.won >= 5 && `낙찰 ${countText(x.won)}건을 <b>${countText(x.firms)}개 업체</b>가 나눠 가졌고, 가장 많이 딴 곳은 ${coLink(x.top[0].b, short(x.top[0].name))}(${x.top[0].w}건)예요.`,
+    x.peak && `개찰은 <b>${x.peak[0]}월</b>에 몰려요(최근 3년의 ${x.peak[1]}%).`,
+  ].filter(Boolean);
+  const bids = agBids(x);
+  el.innerHTML = `${head}<section class="company-insight" aria-label="기관 분석">
+    ${x.t ? `<div class="ag-open"><b>${AG_TIER[x.t]}</b><span>기존에 딴 적 없는 업체가 <b style="font-size:inherit">${x.nw[1]}건 중 ${x.nw[0]}건</b>을 가져갔어요(전체 평균 ${base}%). ${AG_TIER[x.t]}으로 나온 기관에서는 다음 낙찰도 100건 중 ${check[x.t].real}건이 새 업체였어요.</span></div>`
+    : '<div class="ag-open"><b>판단 보류</b><span>새 업체가 얼마나 따는지 말하기엔 기록이 아직 적어요.</span></div>'}
+    ${lines.length ? `<div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>` : ''}
+    <div class="ci-grid">${[
+      card('지금 진행 중인 공고', '', bids.map((b) => li(`#?bid=${encodeURIComponent(b.id)}`, b.title, [`${esc(b.deadline.slice(5, 10).replace('-', '.'))} 마감`, b.amount && eok(b.amount)]))),
+      card('앞으로 나올 사업', x.nextN > x.next.length ? `전체 ${x.nextN}건 중` : '여섯 달 안', x.next.map((n) => li(`#forecast?q=${encodeURIComponent(n.title)}`, n.title, [n.when < today ? '곧 나올 듯' : `${Number(n.when.slice(5, 7))}월 예상`, n.amount && eok(n.amount), n.name && `지난번 ${esc(short(n.name))}`, SWAP_TIER[n.tier]]))),
+      card('많이 딴 업체', '', (x.top || []).map((t) => `<li class="ci-line"><span>${coLink(t.b, short(t.name))}</span><b>${t.w}건</b></li>`)),
+      card('최근 새로 들어온 업체', '이 기관에서 처음 수주', x.fresh.map((f) => `<li>${coLink(f.b, short(f.name))}<small><a href="#results" data-goto="${esc(f.id)}">${esc(f.title)}</a><br>${esc(f.date.slice(2, 7).replace('-', '.'))}${f.p ? ` · ${f.p}곳 참여` : ''}</small></li>`)),
+    ].join('')}</div>
+    <p class="note">입찰노트가 2023년 11월부터 모은 결과 기준이에요. 개방성과 참여 수는 소액 견적·최저가처럼 값만 써내는 입찰을 빼고 계산했어요.</p></section>`;
 }
 
 function drawCompanyList() {
@@ -669,7 +771,7 @@ function drawCompanyList() {
   const years = yearsOf(all.flatMap((c) => c.history), resultDate);
   el.innerHTML = `
     <div class="company-directory-head board-page-head">
-      <h1>업체 분석</h1>
+      <h1>업체 분석</h1>${dirTabs('co')}
       <a href="#galaxy" class="more">업체 관계도 보기 →</a>
     </div>
     <div class="company-directory-tools">
@@ -964,12 +1066,11 @@ function companyInsightHtml(x, keepBase) {
   const co = (v) => coLink(v.b, short(v.name));
   const card = (title, sub, body) => (body ? `<div class="ci-card"><h3>${title}${sub ? `<span>${sub}</span>` : ''}</h3>${body}</div>` : '');
   const list = (rows) => (rows.length ? `<ul>${rows.join('')}</ul>` : '');
-  const TIER = { high: '교체 높은 편', mid: '교체 보통', low: '교체 낮은 편', quote: '견적 경쟁' };
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
   const next = list((x.next || []).map((n) => `<li><a href="${n.bid ? `#?bid=${encodeURIComponent(n.bid)}` : `#forecast?q=${encodeURIComponent(n.title)}`}">${esc(n.title)}</a>
-    <small>${[esc(n.org), n.bid ? '공고 떴어요' : n.when < today ? '곧 나올 듯' : `${Number(n.when.slice(5, 7))}월 예상`, n.amount && eok(n.amount), TIER[n.tier]].filter(Boolean).join(' · ')}</small></li>`));
-  const org = (o) => `<li class="ci-line"><a href="#results?org=${encodeURIComponent(o.org)}">${esc(o.org)}</a><b>${o.n}번 중 ${o.w}번 수주</b></li>`;
+    <small>${[esc(n.org), n.bid ? '공고 떴어요' : n.when < today ? '곧 나올 듯' : `${Number(n.when.slice(5, 7))}월 예상`, n.amount && eok(n.amount), SWAP_TIER[n.tier]].filter(Boolean).join(' · ')}</small></li>`));
+  const org = (o) => `<li class="ci-line"><a href="#agency/${encodeURIComponent(o.org)}">${esc(o.org)}</a><b>${o.n}번 중 ${o.w}번 수주</b></li>`;
   const strong = list((x.strong || []).map(org));
   const cold = list((x.cold || []).map(org));
   const vs = list((x.vs || []).map((v) => `<li class="ci-line"><span>${co(v)}${v.l === 0 ? ' <em>전승</em>' : v.w === 0 ? ' <em>전패</em>' : ''}</span><b>${v.w}승 ${v.l}패</b></li>`));
@@ -1144,7 +1245,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncSpace)
 
 function route() {
   const h = location.hash;
-  const tab = /^#saved/.test(h) ? 'saved' : /^#forecast/.test(h) ? 'forecast' : /^#results/.test(h) ? 'results' : /^#compan/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
+  const tab = /^#saved/.test(h) ? 'saved' : /^#forecast/.test(h) ? 'forecast' : /^#results/.test(h) ? 'results' : /^#(?:compan|agenc)/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
   for (const t of ['open', 'saved', 'forecast', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
   document.body.classList.toggle('gx-page', tab === 'galaxy');
   syncSpace();

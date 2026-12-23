@@ -1495,7 +1495,7 @@ function forecastDetailHtml(x) {
     ${x.acc ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>${escH(ACC_TEXT[x.acc.bucket] || '')} 이런 사업은 지난 자료로 시험해 보니 <strong>10건 중 ${Math.round(x.acc.hit14 / 10)}건</strong>이 ±2주, ${Math.round(x.acc.hit30 / 10)}건이 ±한 달 안에 공고됐어요.</span>${x.late ? '<span class="fc-late">예상 범위를 지났는데 아직 공고가 없어요. 올해는 늦어지거나 다른 이름·방식(수의계약 등)으로 나올 수 있어요.</span>' : ''}</div>` : ''}
     <div class="pane-actions">
       ${x.daysUntil >= 1 && !x.posted ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}" title="구글·아웃룩·아이폰 캘린더에 넣을 수 있는 일정 파일(.ics)을 받아요">내 캘린더에 추가</button>` : ''}
-      <a class="cta ghost" href="#results?org=${encodeURIComponent(x.org)}">이 기관 결과 보기</a>
+      <a class="cta ghost" href="#agency/${encodeURIComponent(x.org)}">이 기관 분석 보기</a>
     </div>
     ${incBox ? `<h3 class="psec">수주 업체</h3>${incBox}` : ''}
     ${takeoverHtml(x.takeover)}
