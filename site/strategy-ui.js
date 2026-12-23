@@ -573,12 +573,43 @@ function renderRowBadges(bid) {
     const message = fit.issue.tone === 'info' ? '관심 조건 외' : fit.issue.label + ' 확인';
     out.push(`<span class="flag ${fit.status === 'no' ? 'bad' : 'fit-check'}">${escH(message)}</span>`);
   }
-  const wc = winChance(bid);
-  if (wc?.mine && wc.tone === 'good') out.push(`<span class="flag fit-ok" title="우리 회사가 참여하면 낙찰될 확률">낙찰 확률 ${wc.score}%</span>`);
   const inc = store.strategy?.byBid?.[bid.id]?.incumbent;
   if (inc && inc.type !== 'regular') out.push(`<span class="flag inc" title="유사 사업 수주사 ${escH(inc.name)}">유사 수주 ${escH(shortCo(inc.name))}</span>`);
   if (bid.doc?.eval?.briefingMandatory && fit.issue?.label !== '설명회') out.push('<span class="flag bad">설명회 확인</span>');
   return out.join('');
+}
+
+// 목록 오른쪽, 금액 아래: 회사를 골랐으면 낙찰 확률, 아니면 예상 참여 업체 수
+function rowOdds(bid) {
+  const w = winChance(bid);
+  if (w?.mine && w.score != null) return `<small class="rodds ${w.blocked ? '' : w.tone}" title="우리 회사가 참여하면 낙찰될 확률">${w.blocked ? '참가 어려움' : `낙찰 확률 ${w.score}%`}</small>`;
+  const parts = w?.sole ? null : store.strategy?.byBid?.[bid.id]?.pricing?.parts;
+  return parts ? `<small class="rodds" title="유찰되지 않으면 참여할 업체 수(예상)">${parts.mid}곳 예상</small>` : '';
+}
+
+// ---------- 상세 맨 위 '한눈에': 이 사이트가 계산한 숫자를 먼저 보여 준다. 누르면 근거로 간다 ----------
+const ringSvg = (v) => `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle class="on" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="${v} 100"/></svg>`;
+function renderGlance(bid) {
+  if (!store.strategy) return store.errors.has('strategy') ? '' : '<section class="glance wait" aria-hidden="true"></section>';
+  const st = store.strategy.byBid?.[bid.id];
+  if (!st) return '';
+  const w = winChance(bid), pr = st.pricing || {}, sole = !!w?.sole || st.ch?.type === 'sole', me = store.profile.bizno;
+  const cell = (k, v, sub = '') => `<button type="button" data-jump="evidence"><small>${k}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</button>`;
+  const cells = sole ? [] : [
+    pr.parts && cell('예상 참여', `${pr.parts.mid}곳`, pr.parts.hi > pr.parts.lo ? `대개 ${pr.parts.lo}~${pr.parts.hi}곳` : ''),
+    st.fail && cell('유찰 가능성', `${st.fail.p}%`, st.fail.re ? '한 번 유찰된 공고' : ''),
+    pr.floor ? cell('낙찰하한율', pctF(pr.floor.rate), '예정가격 대비')
+      : ((r) => (r ? (r.p != null ? cell('기술평가 탈락', `${r.p}%`, `평균 ${r.base}%`) : cell('기술평가 탈락', `${r.base}%`, '요즘 평균')) : pr.n > 0 && pr.median != null ? cell('과거 낙찰률', pct2(pr.median), `${pr.n}건의 가운데값`) : ''))(st.ch?.type === 'nego' ? riskOf(bid.org, !!me && st.ch.inc === me) : null),
+  ].filter(Boolean);
+  const inc = st.incumbent && st.incumbent.type !== 'regular' ? st.incumbent : null;
+  const mine = inc && inc.bizno === me;
+  const who = inc ? `<p class="gl-inc"><span>직전 수행사</span>${store.coByBiz && !store.coByBiz.has(inc.bizno) ? `<b>${escH(shortCo(inc.name))}</b>` : `<a class="co" href="#company/${escH(inc.bizno)}">${escH(shortCo(inc.name))}</a>`}<em>${mine ? '우리 회사' : [st.annual?.incumbent?.bizno === inc.bizno && st.annual.incumbent.streak >= 2 ? `${st.annual.incumbent.streak}년 연속 수주` : '', inc.prevParticipants ? `지난번 ${inc.prevParticipants}곳 참여` : ''].filter(Boolean).join(' · ')}</em></p>`
+    : !sole && st.ch && !st.ch.inc ? '<p class="gl-inc"><span>직전 수행사</span><em>기록에서 찾지 못했어요</em></p>' : '';
+  const main = sole ? '<div class="gl-main sole"><div><b>수의시담</b><small>한 곳을 정해 협의하는 공고예요</small></div></div>'
+    : w?.score != null ? `<div class="gl-main ${w.tone}"><button type="button" class="gl-ring" data-jump="evidence" aria-label="낙찰 확률 ${w.score}% · 근거 보기">${ringSvg(w.score)}<b>${w.score}<i>%</i></b></button>
+      <div><b>${escH(w.label)}</b><small>${w.mine ? '우리 회사가 참여하면' : '보통 업체가 참여하면'} 낙찰될 확률</small>${w.mine ? '' : '<button type="button" class="linkish" data-open-profile>우리 회사로 계산</button>'}</div></div>` : '';
+  if (!main && !cells.length && !who) return '';
+  return `<section class="glance" aria-label="입찰노트가 계산한 숫자">${main}${cells.length ? `<div class="gl-cells">${cells.join('')}</div>` : ''}${who}</section>`;
 }
 
 // ---------- 수주 가능성 ----------
@@ -647,10 +678,12 @@ function winChanceHtml(bid) {
   if (w.sole) return `<div class="winc none"><div class="winc-h"><div><strong>수의시담 공고</strong><span>한 곳을 정해 협의하는 절차라 낙찰 확률을 내지 않아요.</span></div></div></div>`;
   const c = store.strategy.chance.check;
   const bin = c.bins.find((b) => w.score >= b.from && w.score < b.to) || c.bins.at(-1);
+  const top = Math.max(1, ...w.factors.map((x) => Math.abs(x.pts)));
   const fx = w.factors.slice().sort((a, b) => (a.pts === 0 ? -1 : b.pts === 0 ? 1 : Math.abs(b.pts) - Math.abs(a.pts)))
-    .map((x) => `<li class="${x.pts > 0 ? 'up' : x.pts < 0 ? 'down' : 'stop'}"><b>${x.pts ? `${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}%p` : '!'}</b>${escH(x.text)}</li>`).join('');
+    .map((x) => `<li class="${x.pts > 0 ? 'up' : x.pts < 0 ? 'down' : 'stop'}"><span>${escH(x.text)}</span><i aria-hidden="true">${x.pts ? `<s style="width:${Math.max(4, (Math.abs(x.pts) / top) * 50)}%"></s>` : ''}</i><b>${x.pts ? `${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}%p` : '!'}</b></li>`).join('');
+
   return `<div class="winc ${w.tone}">
-    <div class="winc-h"><div class="winc-score"><b>${w.score}<small>%</small></b></div><div><strong>${escH(w.label)}</strong><span>${w.mine ? '우리 회사가 참여하면 낙찰될 확률' : '보통 업체가 참여하면 낙찰될 확률'}</span></div>${w.mine ? '' : '<button type="button" class="winc-set" data-open-profile>우리 회사로 계산</button>'}</div>
+    <div class="winc-h"><strong>낙찰 확률 ${w.score}%</strong><span>${w.mine ? '우리 회사가 참여할 때' : '보통 업체가 참여할 때'} · ${escH(w.label)}</span>${w.mine ? '' : '<button type="button" class="winc-set" data-open-profile>우리 회사로 계산</button>'}</div>
     ${fx ? `<ul class="winc-f">${fx}</ul>` : ''}
     <p class="winc-note">과거 응찰 ${window.countText(store.strategy.chance.n)}건으로 계산했어요.${bin.n >= 50 ? ` 최근 6개월에 ${bin.from}~${bin.to}%로 계산된 응찰은 실제로 ${bin.real}%가 낙찰됐어요.` : ''} 제안서 품질과 투찰 가격은 반영하지 않아요.</p>
   </div>`;
@@ -663,19 +696,18 @@ function renderSaveBar(bid) {
   return `<div class="save-bar" data-save-bid="${escH(bid.id)}">
     <button type="button" class="save-btn ${sv ? 'on' : ''}" data-toggle-save="${escH(bid.id)}" aria-pressed="${!!sv}">
       <svg viewBox="0 0 24 24" fill="${sv ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON_STAR}</svg>
-      <span>${sv ? '관심 저장됨' : '관심 공고 저장'}</span>
+      <span>${sv ? '저장됨' : '관심 저장'}</span>
     </button>
-    ${sv ? `<select class="save-stage" data-save-stage="${escH(bid.id)}" aria-label="진행 단계">${stageOpts}</select>` : ''}
     <button type="button" class="save-ics" data-export-one-ics="${escH(bid.id)}" title="입찰·등록 마감일 캘린더 파일(.ics) 저장" ${bid.deadline || bid.detail?.regDeadline ? '' : 'disabled'}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON_CAL}</svg>
-      <span>일정(.ics)</span>
+      <span>일정 저장</span>
     </button>
     <button type="button" class="save-ics" data-sheet="${escH(bid.id)}" title="참가할지 정할 때 볼 내용을 한 장으로 모아요">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></svg>
       <span>판단 한 장</span>
     </button>
   </div>
-  ${sv ? `<div class="save-memo-wrap"><input type="text" class="save-memo" maxlength="200" data-save-memo="${escH(bid.id)}" value="${escH(sv.memo || '')}" placeholder="검토 메모 · 이 브라우저에 자동 저장" aria-label="공고 메모"></div>` : ''}`;
+  ${sv ? `<div class="save-memo-wrap"><select class="save-stage" data-save-stage="${escH(bid.id)}" aria-label="진행 단계">${stageOpts}</select><input type="text" class="save-memo" maxlength="200" data-save-memo="${escH(bid.id)}" value="${escH(sv.memo || '')}" placeholder="검토 메모 · 이 브라우저에 자동 저장" aria-label="공고 메모"></div>` : ''}`;
 }
 
 // ---------- UI 렌더링: 공고 상세 — 내 회사 적합도 요약 ----------
@@ -1236,8 +1268,7 @@ async function renderForecastView() {
               </div>
             </div>
             <div class="list-card">
-              <div class="board-list-head"><h2 id="fcListTitle">예상 공고 목록</h2><span id="fcListCount" aria-live="polite"></span></div>
-              <div class="list-overview" id="fcSummary"></div>
+              <div class="board-list-head"><h2 id="fcListTitle">예상 공고</h2><span id="fcListCount" aria-live="polite"></span><div class="list-overview" id="fcSummary"></div></div>
               <div class="count" id="fcCount" hidden></div>
               <div id="fcList" class="rows" tabindex="0" role="region" aria-label="예상 공고 목록"></div>
             </div>
@@ -1392,7 +1423,8 @@ function appendForecast() {
   const chunk = fsState.rows.slice(fsState.shown, fsState.shown + FC_BATCH);
   const wide = window.wide();
   $('fcMoreRows')?.remove();
-  list.insertAdjacentHTML('beforeend', chunk.map(row => forecastRowHtml(row, wide)).join(''));
+  const box = list.querySelector('.day-rows') || (list.insertAdjacentHTML('beforeend', '<section class="day-g"><div class="day-rows"></div></section>'), list.querySelector('.day-rows'));
+  box.insertAdjacentHTML('beforeend', chunk.map(row => forecastRowHtml(row, wide)).join(''));
   fsState.shown += chunk.length;
   const remaining = fsState.rows.length - fsState.shown;
   if (remaining) list.insertAdjacentHTML('beforeend', `<button type="button" class="more-btn" id="fcMoreRows">다음 ${Math.min(remaining, FC_BATCH)}건 보기 · ${window.countText(remaining)}건 남음</button>`);
@@ -1470,8 +1502,8 @@ function forecastRowHtml(x, W) {
       <span class="when ${whenCls}">${when}</span>
       <span class="rbody">
         <span class="rtitle">${escH(x.title)}</span>
-        <span class="rmeta"><span>${escH(x.org)}</span><span class="rkind"><i class="kd k-${x.kind}"></i>${window.KINDS?.[x.kind] || '기타'}</span></span>
-        <span class="rflags">${flags}</span>
+        <span class="rline"><span class="rmeta"><span>${escH(x.org)}</span><span class="rkind"><i class="kd k-${x.kind}"></i>${window.KINDS?.[x.kind] || '기타'}</span></span>
+        <span class="rflags">${flags}</span></span>
       </span>
       <span class="rside"><b>${eokF(sizeAmt(x) || null)}</b><small>${x.years && !x.size?.spec ? `${x.years}년 치` : '예상 규모'}</small></span>
     </button>
@@ -1555,13 +1587,14 @@ function forecastDetailHtml(x) {
       <span class="ha">${eokF(h.amount)}</span>
     </a>`).join('');
   return `<div class="detail">
-    ${postedBox}${specBox}
+    ${postedBox}
     <div class="keyrow">
       <div class="kf kf-amt"><small>예상 공고일</small><b>${escH(mdKo(x.expectedDate))}쯤</b><span>${escH(dueText)}</span></div>
       <div class="kf"><small>공고될 만한 범위</small><b>${x.rangeFrom ? `${escH(fmtMd(x.rangeFrom))} ~ ${escH(fmtMd(x.rangeTo))}` : '-'}</b><span>${x.expectedOpen ? `개찰은 보통 ${x.lead}일 뒤(${escH(fmtMd(x.expectedOpen))}쯤)` : ''}</span></div>
       <div class="kf"><small>예상 규모</small><b>${eokF(sizeAmt(x) || null)}</b><span>${x.size?.spec ? '사전규격 예산 기준' : x.years ? `지난번 ${x.years}년 치 · 한 해 ${eokF(sizeAmt(x) / x.years)}` : '지난번 금액 기준'}</span></div>
       <div class="kf"><small>평균 참여 업체</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
     </div>
+    ${specBox}
     ${x.prespec && !x.posted ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>사전규격 공개일부터 센 날짜예요.${store.forecast?.specLead ? ` 규격이 뜬 사업 10건 중 8건은 ${store.forecast.specLead.p10}~${store.forecast.specLead.p90}일 뒤에 공고됐어요.` : ''}</span></div>` : x.acc ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>${escH(ACC_TEXT[x.acc.bucket] || '')} 이런 사업은 지난 자료로 시험해 보니 <strong>10건 중 ${Math.round(x.acc.hit14 / 10)}건</strong>이 ±2주, ${Math.round(x.acc.hit30 / 10)}건이 ±한 달 안에 공고됐어요.</span></div>` : ''}
     ${x.size?.lo && !x.posted ? `<div class="fc-acc"><b>규모는 얼마나 맞을까요?</b><span>${x.size.spec ? '규격에 적힌 예산으로 보면' : '비슷한 사업의 지난 변화로 보면'} 10건 중 8건쯤이 <strong>${eokF(x.size.lo)} ~ ${eokF(x.size.hi)}</strong> 안에 들어요.${x.years && !x.size.spec ? ' 이번에 한 해만 계약하면 그만큼 작아져요.' : ''}</span></div>` : ''}
     ${x.come != null && !x.posted ? `<div class="fc-acc"><b>정말 공고로 나올까요?</b><span>${comeText(x)}${x.late ? ' 이미 다른 이름이나 수의계약으로 진행됐을 수 있어, 추천에서는 뺐어요.' : ''}</span></div>` : ''}
@@ -1794,8 +1827,8 @@ function targetRowHtml(x) {
   const when = x.deadline ? [fmtMd(x.deadline), x.due] : [x.when.month, x.when.rel];
   return `<li><details class="tg-item" data-brief="${escH(x.id || x.fc)}"><summary class="tg-row">
     <span class="tg-when"><b>${escH(when[0])}</b><small>${escH(when[1])}</small></span>
-    <span class="tg-body"><b>${escH(x.title)}</b><small>${escH(x.org)} · ${eokF(x.amount)}</small><small>${why.map(escH).join(' · ')}</small></span>
-    <span class="tg-chance"><b>${x.chance}%</b><small>수주 가능성</small></span>
+    <span class="tg-body"><b>${escH(x.title)}</b><small><strong>${eokF(x.amount)}</strong>${escH(x.org)}</small><small class="tg-why">${why.map((t) => `<span>${escH(t)}</span>`).join('')}</small></span>
+    <span class="tg-chance ${x.chance >= 40 ? 'good' : ''}"><b>${x.chance}%</b><small>수주 가능성</small><i aria-hidden="true"><s style="width:${x.chance}%"></s></i></span>
     <svg class="tg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary><div class="tg-brief"></div></details></li>`;
 }
@@ -1910,18 +1943,18 @@ async function renderTargetsView() {
   const c = shapes.model.check;
   const chip = (k, t) => `<button type="button" class="chip" data-tg="${k}" aria-pressed="${tgState.mode === k}">${t}</button>`;
   root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요. 사업을 누르면 참가 전략이 나와요.`) + `
+    <div class="tg-cols">
     ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라온 ${[['공고', newRows.filter((x) => x.id).length], ['사전규격', newRows.filter((x) => !x.id).length]].filter(([, n]) => n).map(([k, n]) => `${k} ${n}건`).join(' · ')}</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
-    ${outlookHtml(rows)}
-    <section class="tg-card"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
+    <aside class="tg-side">${outlookHtml(rows)}<section class="tg-card" id="rivalBox" hidden></section></aside>
+    <section class="tg-card tg-fresh"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
       ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
     </section>
+    ${keep.length ? `<section class="tg-card tg-keep"><div class="tg-h"><h2>지켜야 할 사업</h2><span>지난번에 우리 회사가 맡은 사업</span></div><ol class="tg-list">${keep.slice(0, TG_TOP).map(targetRowHtml).join('')}</ol></section>` : ''}
     ${out.length ? `<details class="tg-card tg-out"><summary>참가할 수 없어 뺀 사업 ${out.length}건</summary>
       <ul>${out.map((x) => `<li><a href="${escH(x.href)}"${x.specOnly ? ' target="_blank" rel="noopener"' : ''}>${escH(x.title)}</a><small>${escH(x.org)} · ${escH(x.why)}</small></li>`).join('')}</ul>
       <p class="note">공고와 규격서에 적힌 지역·업종·기업 규모를 회사 정보와 견줬어요. 회사 정보가 다르면 '회사 바꾸기'에서 고쳐 주세요.</p></details>` : ''}
     ${p.size ? '' : '<p class="note">기업 규모를 입력하면 규모 때문에 참가할 수 없는 사업도 빼 드려요. <button type="button" class="linkish" data-tg-profile>규모 입력하기</button></p>'}
-    ${keep.length ? `<section class="tg-card"><div class="tg-h"><h2>지켜야 할 사업</h2><span>지난번에 우리 회사가 맡은 사업</span></div><ol class="tg-list">${keep.slice(0, TG_TOP).map(targetRowHtml).join('')}</ol></section>` : ''}
-    <section class="tg-card" id="rivalBox" hidden></section>
-    <p class="note tg-note">해 온 일·기관·금액이 얼마나 가까운지, 수주 가능성, 공고될 확률을 함께 봐서 줄 세웠어요. 지난 ${c.months}개월을 석 달씩 모른다고 치고 시험해 보니, 회사들이 새로 딴 사업 ${window.countText(c.won)}건 중 ${c.hit}%가 추천 ${c.top}건 안에 들어 있었어요(석 달 후보 평균 ${window.countText(c.pool)}건). 수주 가능성은 참여했을 때 기준이고 제안서 품질과 투찰 가격은 반영하지 않아요. 사전규격도 안 뜬 사업의 참가 자격은 공고가 떠야 알 수 있어요.</p>`;
+    <p class="note tg-note tg-basis">해 온 일·기관·금액이 얼마나 가까운지, 수주 가능성, 공고될 확률을 함께 봐서 줄 세웠어요. 지난 ${c.months}개월을 석 달씩 모른다고 치고 시험해 보니, 회사들이 새로 딴 사업 ${window.countText(c.won)}건 중 ${c.hit}%가 추천 ${c.top}건 안에 들어 있었어요(석 달 후보 평균 ${window.countText(c.pool)}건). 수주 가능성은 참여했을 때 기준이고 제안서 품질과 투찰 가격은 반영하지 않아요. 사전규격도 안 뜬 사업의 참가 자격은 공고가 떠야 알 수 있어요.</p></div>`;
   fillRivals(rows);
 }
 
@@ -2127,6 +2160,8 @@ window.BidStrategy = {
   openProfileModal,
   updateHeaderProfileBtn,
   renderRowBadges,
+  rowOdds,
+  renderGlance,
   renderSaveBar,
   renderFitBanner,
   renderStrategySection,

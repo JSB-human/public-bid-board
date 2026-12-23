@@ -1,7 +1,7 @@
 // "마감·결과"와 "업체" 화면. 진행 중 공고 화면(index.html 안 스크립트)의 공용 함수
 // (esc, won, svg, ICONS, kindOf, parseDeadline, dueLabel …)를 같이 쓴다.
 
-import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261223-round';
+import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
 import { companyHistoryStats, companyWinSource } from './company-stats.js?v=20261218-amount';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
@@ -133,8 +133,7 @@ async function renderResults() {
           </div>
         </div>
 <div class="list-card">
-            <div class="board-list-head"><h2 id="resultListTitle">결과 목록</h2><button type="button" class="mini-act" id="resultLibrary">검색 저장</button></div>
-            <div class="list-overview" id="rSummary"></div>
+            <div class="board-list-head"><h2 id="resultListTitle" class="sr-only">결과 목록</h2><div class="list-overview" id="rSummary"></div><button type="button" class="mini-act" id="resultLibrary">검색 저장</button></div>
             <div class="count" id="rCount" hidden></div>
             <div id="rList" class="rows" tabindex="0" role="region" aria-label="마감 공고 목록"></div>
           </div></section>
@@ -342,7 +341,7 @@ function drawResults() {
   $('resultListCount').textContent = `${countText(rows.length)}건`;
   $('rSummary').innerHTML = '<div class="list-metrics">' +
     [['won', '낙찰·계약'], ['failed', '유찰'], ['rebid', '재입찰'], ['wait', '결과 대기']].map(([key, name]) =>
-      `<button type="button" data-status="${key}" class="${totals[key] ? '' : 'no-matches'}" aria-pressed="${status === key}"><span>${name}</span><strong>${countText(totals[key])}건</strong></button>`
+      `<button type="button" data-status="${key}" class="${totals[key] ? '' : 'no-matches'}" aria-pressed="${status === key}"><span>${name}</span><strong>${countText(totals[key])}</strong></button>`
     ).join('') + '</div>';
   const active = !!(terms.length || year || status || moreCount || rs.org);
   $('rCount').hidden = !active;
@@ -365,7 +364,9 @@ function drawResults() {
   // 선택한 공고가 첫 묶음에 가까우면 함께 표시한다.
   const at = rows.findIndex((r) => r.id === rs.sel);
   rView = { rows, shown: Math.min(rows.length, at < R_CHUNK * 2 ? Math.max(R_CHUNK, at + 20) : R_CHUNK), W };
-  $('rList').innerHTML = rows.slice(0, rView.shown).map((r) => resultRow(r, W)).join('') + moreSentinel();
+  rView.days = new Map();
+  for (const r of rows) rView.days.set(resultDay(r), (rView.days.get(resultDay(r)) || 0) + 1);
+  $('rList').innerHTML = resultGroups(rows.slice(0, rView.shown)).map(resultGroupHtml).join('') + moreSentinel();
   watchMore();
   showPane(W ? rows.find((r) => r.id === rs.sel) : null);
   renderResultStats();
@@ -375,6 +376,10 @@ function drawResults() {
   }
 }
 
+// 개찰일별로 묶는다. 묶음 머리의 건수는 아직 안 그린 줄까지 센 그날 전체다.
+const resultDay = (r) => resultDate(r).slice(0, 10);
+const resultGroups = (rows) => grouped(rows, resultDay, (r) => resultRow(r, rView.W));
+const resultGroupHtml = (g) => groupHtml(g, dayHead(g[0], rView.days.get(g[0]), Date.now()));
 const R_CHUNK = 60;
 let rView = { rows: [], shown: 0, W: false };
 let rObserver = null;
@@ -388,7 +393,9 @@ function appendResults() {
   if (!s) return;
   const next = rView.rows.slice(rView.shown, rView.shown + R_CHUNK);
   rView.shown += next.length;
-  s.insertAdjacentHTML('beforebegin', next.map((r) => resultRow(r, rView.W)).join(''));
+  const groups = resultGroups(next), last = s.previousElementSibling;
+  if (last?.dataset.day === groups[0]?.[0]) last.querySelector('.day-rows').insertAdjacentHTML('beforeend', groups.shift()[1].join('')); // 같은 날이 이어지면 그 묶음에 붙인다
+  s.insertAdjacentHTML('beforebegin', groups.map(resultGroupHtml).join(''));
   if (rView.shown >= rView.rows.length) s.remove();
   else s.querySelector('.more-btn').textContent = `${rView.rows.length - rView.shown}건 더 보기`;
 }
@@ -484,16 +491,16 @@ function resultRow(r, W) {
   const who = whoOf(r);
   const roster = rosterStatus(r);
   // 왼쪽 칸: 결과(낙찰·유찰·계약…)와 개찰일. 오른쪽: 금액. 가운데 셋째 줄: 누가 가져갔는지.
-  const day = shortDay(r.openedAt || r.deadline).replace(/^\d+\./, '');
+  const day = !W && on ? shortDay(r.openedAt || r.deadline).replace(/^\d+\./, '') : ''; // 날짜는 묶음 머리에 있다. 폰에서 연 상세에만 적는다
   const shortSt = { '개찰 완료': '개찰', '결과 대기': '대기', '재입찰': '재입찰' }[st] || st;
   return `<article class="item ${on ? (W ? 'sel' : 'open') : ''}">
     <button class="row" data-id="${esc(r.id)}" ${W ? `aria-current="${on}"` : `aria-expanded="${on}"`}>
-      <span class="when st-${cls || 'none'}"><b>${esc(shortSt)}</b><small>${day}</small></span>
+      <span class="when st-${cls || 'none'}"><b>${esc(shortSt)}</b>${day ? `<small>${day}</small>` : ''}</span>
       <span class="rbody">
         <span class="rtitle">${esc(r.title)}</span>
+        <span class="rline">${who ? `<span class="rwho">${esc(who)}${r.contract?.joint ? '<span class="flag rg">공동</span>' : ''}</span>` : ''}
         <span class="rmeta"><span>${esc(r.org)}</span>${r.participants != null ? `<span class="rkind">${countText(r.participants)}곳 참여</span>` : ''}</span>
-        ${roster ? `<span class="roster-warning">${roster}</span>` : ''}
-        ${who ? `<span class="rwho">${esc(who)}${r.contract?.joint ? '<span class="flag rg">공동</span>' : ''}</span>` : ''}
+        ${roster ? `<span class="roster-warning">${roster}</span>` : ''}</span>
       </span>
       <span class="rside"><b>${eok(amount)}</b><small>${amountLabel}</small></span>
     </button>
@@ -508,7 +515,7 @@ function resultPane(r) {
   return `<div class="pane-h">
       <div class="pane-tags"><span class="badge"><i class="kd k-${kind}"></i>${KINDS[kind]}</span><span class="badge st-${cls}">${esc(st)}</span>${r.reNotice ? '<span class="badge re">재공고</span>' : ''}</div>
       <h2>${esc(r.title)}</h2>
-      <div class="pane-org">${esc(r.org)}${r.openedAt ? ` · ${esc(dots(r.openedAt.slice(0, 16)))} 개찰` : ''}</div>
+      <div class="pane-org"><a href="#agency/${encodeURIComponent(r.org)}" title="이 기관 분석 보기">${esc(r.org)}</a>${r.openedAt ? ` · ${esc(dots(r.openedAt.slice(0, 16)))} 개찰` : ''}</div>
     </div>
     ${resultDetail(r)}`;
 }
@@ -734,8 +741,10 @@ function drawAgencyRows() {
       <td class="num" data-label="모은 공고">${countText(x.n)}건</td></tr>`).join('')}</tbody></table></div>${rows.length > as.limit ? `<button class="more-btn" id="aMore">${countText(Math.min(300, rows.length - as.limit))}곳 더 보기</button>` : ''}`;
 }
 
+// 도출한 숫자는 문장에 묻지 않고 큰 숫자 + 이름 + 견줄 기준으로 나란히 놓는다: [값, 이름, 덧붙임]
+const factsHtml = (list) => ((f) => (f.length ? `<dl class="ci-facts">${f.map(([v, k, sub]) => `<div><dt>${k}</dt><dd>${v}</dd>${sub ? `<small>${sub}</small>` : ''}</div>`).join('')}</dl>` : ''))(list.filter(Boolean));
 // 기술평가 탈락(scripts/tech-fail.mjs): [제안 수, 떨어진 수, 그 무렵 평균이면 떨어졌을 수]
-const techLine = ([n, bad, exp], what) => `${what} ${countText(n)}건 중 <b>${bad ? `${countText(bad)}건이 기술평가에서 떨어졌어요` : '기술평가에서 떨어진 것은 없어요'}</b>(비슷한 때 전체 평균으로는 ${countText(exp)}건).`;
+const techFact = ([n, bad, exp], what) => [`${Math.round((bad / n) * 100)}%`, '기술평가 탈락', `${what} ${countText(n)}건 중 ${countText(bad)}건 · 같은 때 평균이면 ${countText(exp)}건`];
 
 function drawAgency(org) {
   const el = $('aDetail');
@@ -749,19 +758,19 @@ function drawAgency(org) {
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const card = (title, sub, rows) => (rows.length ? `<div class="ci-card"><h3>${title}${sub ? `<span>${sub}</span>` : ''}</h3><ul>${rows.join('')}</ul></div>` : '');
   const li = (href, title, parts, extra = '') => `<li><a href="${href}"${extra}>${esc(title)}</a><small>${parts.filter(Boolean).join(' · ')}</small></li>`;
-  const lines = [
-    x.avg != null && `한 입찰에 보통 <b>${x.avg}곳</b>이 참여${x.solo ? `하고, <b>${x.solo}%</b>는 한 곳만 들어왔어요` : '했어요'}.`,
-    x.top && x.won >= 5 && `낙찰 ${countText(x.won)}건을 <b>${countText(x.firms)}개 업체</b>가 나눠 가졌고, 가장 많이 딴 곳은 ${coLink(x.top[0].b, short(x.top[0].name))}(${x.top[0].w}건)예요.`,
-    x.after && (x.after[3] < 20 ? `유찰된 사업 ${countText(x.after[0])}건 중 <b>${countText(x.after[0] - x.after[1] - x.after[2])}건</b>은 넉 달 안의 다음 결과가 나라장터에 보이지 않아요.`
-      : `유찰된 사업 ${countText(x.after[0])}건 중 <b>${countText(x.after[1])}건</b>이 넉 달 안에 한 곳과의 수의계약으로 끝났어요${x.after[2] ? `. 다시 겨뤄 낙찰된 것은 ${x.after[2]}건이에요` : ''}.`),
-    x.tech && techLine(x.tech, '협상 계약에서 받은 제안'),
-    x.peak && `개찰은 <b>${x.peak[0]}월</b>에 몰려요(최근 3년의 ${x.peak[1]}%).`,
-  ].filter(Boolean);
+  const facts = factsHtml([
+    x.avg != null && [`${x.avg}곳`, '한 입찰에 보통 참여', x.solo ? `${x.solo}%는 한 곳만 들어왔어요` : ''],
+    x.top && x.won >= 5 && [`${countText(x.firms)}개 업체`, `낙찰 ${countText(x.won)}건을 나눠 가짐`, `가장 많이 딴 곳 ${coLink(x.top[0].b, short(x.top[0].name))} ${x.top[0].w}건`],
+    x.after && (x.after[3] < 20 ? [`${countText(x.after[0] - x.after[1] - x.after[2])}건`, '다음 결과가 안 보이는 유찰', `유찰 ${countText(x.after[0])}건 중 · 넉 달 안 기준`]
+      : [`${countText(x.after[1])}건`, '유찰 뒤 수의계약으로 끝남', `유찰 ${countText(x.after[0])}건 중 · 넉 달 안${x.after[2] ? ` · 다시 겨뤄 낙찰 ${x.after[2]}건` : ''}`]),
+    x.tech && techFact(x.tech, '받은 제안'),
+    x.peak && [`${x.peak[0]}월`, '개찰이 몰리는 달', `최근 3년 개찰의 ${x.peak[1]}%`],
+  ]);
   const bids = agBids(x);
   el.innerHTML = `${head}<section class="company-insight" aria-label="기관 분석">
     ${x.t ? `<div class="ag-open"><b>${{ open: '새 업체에 열린 편', mid: '새 업체에 보통', closed: '새 업체에 닫힌 편' }[x.t]}</b><span>기존에 딴 적 없는 업체가 <b style="font-size:inherit">${x.nw[1]}건 중 ${x.nw[0]}건</b>을 가져갔어요(전체 평균 ${base}%). ${AG_TIER[x.t]}으로 나온 기관에서는 다음 낙찰도 100건 중 ${check[x.t].real}건이 새 업체였어요.</span></div>`
     : '<div class="ag-open"><b>판단 보류</b><span>새 업체가 얼마나 따는지 말하기엔 기록이 아직 적어요.</span></div>'}
-    ${lines.length ? `<div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>` : ''}
+    ${facts}
     <div class="ci-grid">${[
       card('지금 진행 중인 공고', '', bids.map((b) => li(`#?bid=${encodeURIComponent(b.id)}`, b.title, [`${Number(b.deadline.slice(5, 7))}.${Number(b.deadline.slice(8, 10))} ${b.open ? '개찰' : '마감'}`, b.amount && eok(b.amount)]))),
       card('앞으로 나올 사업', x.nextN > x.next.length ? `전체 ${x.nextN}건 중` : '여섯 달 안', x.next.map((n) => li(`#forecast?q=${encodeURIComponent(n.title)}`, n.title, [n.when < today ? '곧 나올 듯' : `${Number(n.when.slice(5, 7))}월 예상`, n.amount && eok(n.amount), n.name && `지난번 ${esc(short(n.name))}`, SWAP_TIER[n.tier]]))),
@@ -1091,13 +1100,13 @@ function companySoleHtml(x, check, wins, bizno) {
   const link = (r) => { const [no, ord, div] = String(r.u || '').split('/'); return div ? `<a href="https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=${esc(no)}&ctrtChgOrd=${esc(ord)}&prcmBsneSeCd=${encodeURIComponent('조')}${esc(div)}&srchName=ctrtCrst&openUrl=Y" target="_blank" rel="noopener">${esc(r.n)}</a>` : esc(r.n); };
   const row = (r) => `<li>${link(r)}${r.due ? ` <em>${Number(r.due.slice(5))}월쯤 다시 계약할 때</em>` : ''}<small>${[esc(r.o), r.y > 1 ? `${r.y}년째` : '', `${esc(dots(r.d.slice(0, 7)))} 계약`, r.a && eok(r.a)].filter(Boolean).join(' · ')}</small></li>`;
   const card = (title, sub, rows) => (rows.length ? `<div class="ci-card"><h3>${title}${sub ? `<span>${sub}</span>` : ''}</h3><ul>${rows.join('')}</ul></div>` : '');
-  const lines = [
-    `최근 2년 남짓 동안 <b>${countText(x.orgN)}개 기관</b>과 수의계약 <b>${countText(x.n)}건</b>을 맺었어요${x.med ? `. 한 건은 보통 ${eok(x.med)}이에요` : ''}.${wins ? '' : ' 입찰로 딴 기록은 없지만 일감은 있는 회사예요.'}`,
-    x.y0 >= 3 || x.y1 >= 3 ? `최근 1년은 <b>${countText(x.y1)}건</b>, 그 전 1년은 ${countText(x.y0)}건이에요.` : '',
-    x.dueN ? `앞으로 석 달 안팎에 다시 계약할 때가 되는 일이 <b>${countText(x.dueN)}건</b> 있어요. <a class="more" href="#renew?co=${bizno}">모두 보기 →</a>` : '',
-  ].filter(Boolean);
+  const facts = factsHtml([
+    [`${countText(x.n)}건`, '최근 2년 남짓 맺은 수의계약', `${countText(x.orgN)}개 기관${x.med ? ` · 한 건은 보통 ${eok(x.med)}` : ''}`],
+    (x.y0 >= 3 || x.y1 >= 3) && [`${countText(x.y1)}건`, '최근 1년', `그 전 1년은 ${countText(x.y0)}건`],
+    x.dueN && [`${countText(x.dueN)}건`, '곧 다시 계약할 때', `석 달 안팎 · <a class="more" href="#renew?co=${bizno}">모두 보기 →</a>`],
+  ]);
   return `<div class="company-section-head"><h2>수의계약 실적</h2><span>입찰 결과에는 안 나오는 일감</span></div>
-    <div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>
+    ${facts}${wins ? '' : '<p class="ci-say">입찰로 딴 기록은 없지만 일감은 있는 회사예요.</p>'}
     <div class="ci-grid">${card('해마다 이어 맡는 일', x.keepN > x.keep.length ? `전체 ${countText(x.keepN)}건 중 일부` : '', x.keep.map(row))}${card(x.keep.length ? '그 밖의 최근 계약' : '최근 계약', '', x.recent.map(row))}${card('자주 거래하는 기관', '', x.orgs.map((o) => `<li class="ci-line">${o.p ? `<a href="#agency/${encodeURIComponent(o.o)}">${esc(o.o)}</a>` : `<span>${esc(o.o)}</span>`}<b>${countText(o.n)}건</b></li>`))}</div>
     <p class="note">나라장터 계약 가운데 이름에 시스템·홈페이지·유지보수 같은 말이 든 500만원 이상만 모았고, 공동계약은 대표 업체로만 셌어요. 회사 전체 매출은 아니에요. 몇 년째인지는 모아 둔 기간 안에서만 센 거라 실제로는 더 오래됐을 수 있어요.${check ? ` 이런 수의계약은 이듬해에 100건 중 ${check.again}건이 다시 나왔고, 그중 ${check.same}%는 같은 업체가 맡았어요.` : ''}</p>`;
 }
@@ -1124,13 +1133,13 @@ function companyInsightHtml(x, keepBase) {
   const moved = (rows, word) => list((rows || []).map((m) => `<li><a href="#results" data-goto="${esc(m.id)}">${esc(m.title)}</a><small>${esc(m.org)} · ${esc(dots(m.date.slice(0, 7)))} · ${word} ${co(m)}</small></li>`));
   const taken = moved(x.taken, '이전 업체'), lost = moved(x.lost, '새 업체');
 
-  const lines = [
-    x.keep && `해마다 나오는 사업을 이듬해에도 지킨 비율은 <b>${x.keep[1]}번 중 ${x.keep[0]}번</b>이에요${keepBase ? `(전체 업체 평균 ${keepBase}%)` : ''}.`,
-    x.top && (x.top.pct >= 40 ? `수주 금액의 <b>${x.top.pct}%</b>가 한 기관(${esc(x.top.org)})에서 나왔어요.` : `수주가 <b>${x.top.orgs}개 기관</b>에 나뉘어 있고, 가장 큰 곳은 ${esc(x.top.org)}(${x.top.pct}%)예요.`),
-    x.price && `협상 계약에서는 보통 배정예산의 <b>${x.price[0]}%</b>로 써내요(최근 ${x.price[3]}번${x.price[2] > x.price[1] ? ` 중 대개 ${x.price[1]}~${x.price[2]}%` : ''}).`,
-    x.tech && techLine(x.tech, '협상 계약에 낸 제안'),
-    x.nextN && `맡고 있던 사업 <b>${x.nextN}건</b>${x.nextAmount ? `(${eok(x.nextAmount)})` : ''}이 여섯 달 안에 다시 나올 것으로 보여요.`,
-  ].filter(Boolean);
+  const facts = factsHtml([
+    x.keep && [`${Math.round((x.keep[0] / x.keep[1]) * 100)}%`, '맡던 사업을 이듬해에도 지킴', `${x.keep[1]}번 중 ${x.keep[0]}번${keepBase ? ` · 업체 평균 ${keepBase}%` : ''}`],
+    x.top && (x.top.pct >= 40 ? [`${x.top.pct}%`, '수주 금액이 한 기관에서 나옴', esc(x.top.org)] : [`${x.top.orgs}개 기관`, '수주가 나뉜 곳', `가장 큰 곳 ${esc(x.top.org)} ${x.top.pct}%`]),
+    x.price && [`${x.price[0]}%`, '협상 계약에 보통 써내는 값', `배정예산 대비 · 최근 ${x.price[3]}번${x.price[2] > x.price[1] ? ` 중 대개 ${x.price[1]}~${x.price[2]}%` : ''}`],
+    x.tech && techFact(x.tech, '낸 제안'),
+    x.nextN && [`${x.nextN}건`, '여섯 달 안에 다시 나올 사업', `지금 맡고 있는 일${x.nextAmount ? ` · ${eok(x.nextAmount)}` : ''}`],
+  ]);
   const cards = [
     card('다시 나올 사업', '지난번에 이 회사가 맡은 것', next),
     card('강한 기관', '두 번 이상 수주', strong),
@@ -1139,9 +1148,9 @@ function companyInsightHtml(x, keepBase) {
     card('새로 가져온 사업', x.takenN > 3 ? `전체 ${x.takenN}건 중 최근` : '', taken),
     card('내준 사업', '최근', lost),
   ].join('');
-  if (!cards && !lines.length) return '';
+  if (!cards && !facts) return '';
   return `<div class="company-section-head"><h2>회사 분석</h2><span>모아 둔 개찰·계약 기록으로 계산</span></div>
-    ${lines.length ? `<div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>` : ''}
+    ${facts}
     ${cards ? `<div class="ci-grid">${cards}</div>` : ''}
     <p class="note">기관·맞대결 전적은 2~10곳이 겨룬 입찰만 세고, 소액 견적, 최저가, 수의시담은 뺐어요. 맞대결은 둘 중 한 곳이 낙찰된 경우만 셌어요.</p>`;
 }

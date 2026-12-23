@@ -1497,7 +1497,8 @@
 <link rel="stylesheet" href="criteria.css?v=20261224-detail">
 <link rel="stylesheet" href="result-evidence.css?v=20261224-detail">
 <link rel="stylesheet" href="company-performance.css?v=20261224-detail">
-<link rel="stylesheet" href="theme-app.css?v=20261224-tech">
+<link rel="stylesheet" href="theme-app.css?v=20261224-design">
+<link rel="stylesheet" href="design.css?v=20261224-design">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
   // 고른 밝기에 맞춰 폰 브라우저의 주소줄 색도 바꾼다.
@@ -1582,16 +1583,19 @@
             </details>
       <div class="list-card">
         <div class="board-list-head">
-          <h2 id="openListTitle">공고 목록</h2>
-          <div class="board-list-actions">
-            <button type="button" class="mini-act" id="openSavedOnly" aria-pressed="false" hidden>관심만</button>
-            <button type="button" class="mini-act" id="openLibrary">검색 저장</button>
-            <button type="button" class="mini-act" id="exportCsvBtn" title="현재 목록 CSV(엑셀)로 내려받기">CSV</button>
-            <button type="button" class="mini-act" id="exportIcsBtn" title="현재 목록 마감일 캘린더(.ics) 내려받기">일정 .ics</button>
-            <button type="button" class="mini-act" id="feedBtn" title="새 공고를 RSS나 캘린더 구독으로 받아보기">구독</button>
-          </div>
+          <h2 id="openListTitle" class="sr-only">공고 목록</h2>
+          <div class="list-overview" id="openSummary"></div>
+          <button type="button" class="quick-pill saved-pill" id="openSavedOnly" aria-pressed="false" hidden>관심만</button>
+          <details class="menu" id="openTools">
+            <summary>저장·구독</summary>
+            <div class="menu-pop">
+              <button type="button" id="openLibrary" data-sub="지금 고른 조건을 저장해 두고 다시 불러와요">검색 저장</button>
+              <button type="button" id="exportCsvBtn" data-sub="지금 보이는 목록을 CSV 파일로 내려받아요">엑셀로 받기</button>
+              <button type="button" id="exportIcsBtn" data-sub="지금 보이는 목록의 마감일을 캘린더 파일로 받아요">마감 일정 받기</button>
+              <button type="button" id="feedBtn" data-sub="새 공고를 RSS나 캘린더로 받아봐요">새 공고 구독</button>
+            </div>
+          </details>
         </div>
-        <div class="list-overview" id="openSummary"></div>
         <div class="count" id="count"></div>
         <div id="list" class="rows" tabindex="0" role="region" aria-label="진행 중 공고 목록"></div>
       </div>
@@ -1628,8 +1632,8 @@
 
 <script type="module" src="viewer.js?v=20261222-unwrap"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261224-tech"></script>
-<script type="module" src="insights.js?v=20261224-tech"></script>
+<script type="module" src="strategy-ui.js?v=20261224-design"></script>
+<script type="module" src="insights.js?v=20261224-design"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
@@ -1731,6 +1735,27 @@ function daysLeft(t, now) {
   const a = kst(now), b = kst(t);
   return Math.round((Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate()) - Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate())) / DAY);
 }
+const WD = '일월화수목금토';
+// 날짜로 줄 세운 목록은 날짜별로 묶는다. 줄마다 같은 날짜를 되풀이하지 않고, 며칠 남았는지를 묶음 머리에서 한 번에 본다.
+function dayHead(key, n, now, hint = '') {
+  if (!key) return `<h3 class="day-h"><b>날짜 미정</b><em>${countText(n)}건</em>${hint}</h3>`;
+  const t = Date.parse(key + 'T12:00:00+09:00'), left = daysLeft(t, now), d = kst(t);
+  const rel = { 0: '오늘', 1: '내일', 2: '모레', '-1': '어제' }[left] ?? (left > 0 ? `D-${left}` : '');
+  const year = d.getUTCFullYear() === kst(now).getUTCFullYear() ? '' : `${d.getUTCFullYear()}년 `;
+  const date = `${year}${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${WD[d.getUTCDay()]}`;
+  return `<h3 class="day-h${left === 0 ? ' today' : ''}">${rel ? `<b>${rel}</b><span>${date}</span>` : `<b>${date}</b>`}<em>${countText(n)}건</em>${hint}</h3>`;
+}
+// rows 를 keyOf 로 묶은 [묶음 이름, 줄 HTML]. keyOf 가 없으면 한 묶음이다.
+function grouped(rows, keyOf, rowOf) {
+  const out = [];
+  for (const x of rows) {
+    const key = keyOf ? keyOf(x) : null;
+    if (!out.length || out.at(-1)[0] !== key) out.push([key, []]);
+    out.at(-1)[1].push(rowOf(x));
+  }
+  return out;
+}
+const groupHtml = ([key, items], head = '') => `<section class="day-g" data-day="${key ?? ''}">${head}<div class="day-rows">${items.join('')}</div></section>`;
 const isOpen = (x, now) => x._dl === null || x._dl >= now;
 const imminent = (t, now) => t !== null && t >= now && t - now <= 3 * DAY;
 const isSoon = (x, now) => imminent(x._bidDeadline, now);
@@ -1868,7 +1893,7 @@ function render() {
     ['re', '재공고', rows.filter(isRe).length, round === 're' || round === 'free'],
   ];
   $('openSummary').innerHTML = '<div class="list-metrics">' + shortcuts.map(([key, name, n, selected]) =>
-    `<button type="button" data-quick="${key}" class="${n ? '' : 'no-matches'}" aria-pressed="${selected}"><span>${name}</span><strong>${countText(n)}건</strong></button>`
+    `<button type="button" data-quick="${key}" class="${n ? '' : 'no-matches'}" aria-pressed="${selected}"><span>${name}</span><strong>${countText(n)}</strong></button>`
   ).join('') + '</div>';
   const active = label || kind || category || moreCount || terms.length || !openOnly || state.savedOnly || state.fitOnly;
   $('count').hidden = !active;
@@ -1885,7 +1910,9 @@ function render() {
     return;
   }
   if (W && !rows.some((x) => x.id === state.sel)) state.sel = rows[0].id;
-  $('list').innerHTML = rows.map((x) => rowHtml(x, now, W)).join('');
+  const byDay = sort === 'deadline' ? (x) => x._bidDeadline : sort === 'registration' ? (x) => x._regDeadline : null;
+  $('list').innerHTML = grouped(rows, byDay && ((x) => { const t = byDay(x); return t == null ? '' : dayKey(t); }), (x) => rowHtml(x, now, W, byDay))
+    .map((g, i) => groupHtml(g, byDay ? dayHead(g[0], g[1].length, now, i ? '' : '<i>추정가격</i>') : '')).join('');
   showPane(W ? rows.find((x) => x.id === state.sel) : null, now);
 }
 
@@ -1943,7 +1970,7 @@ function starButton(x) {
     <svg width="17" height="17" viewBox="0 0 24 24" fill="${marked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m12 2 3 6.3 7 .9-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-.9z"/></svg></button>`;
 }
 
-function rowHtml(x, now, W) {
+function rowHtml(x, now, W, byDay) {
   const kind = kindOf(x), on = W ? state.sel === x.id : state.open.has(x.id);
   const closed = x._dl !== null && x._dl < now;
   // 왼쪽 칸: 입찰 마감까지 남은 날. 목록을 훑을 때 가장 먼저 보는 값이라 크게 둔다.
@@ -1955,14 +1982,20 @@ function rowHtml(x, now, W) {
     if (closed) { when = `<b>마감</b><small>${md}</small>`; whenCls = 'past'; }
     else if (n === 0) { when = `<b>오늘</b><small>${hm}</small>`; whenCls = 'today'; }
     else { when = `<b>D-${n}</b><small>${md}</small>`; whenCls = x._dl - now <= 3 * DAY ? 'soon' : ''; }
+    // 날짜별로 묶였으면 시각만 적는다. 폰에서 연 상세는 묶음 머리가 안 보이므로 그대로 둔다.
+    if (byDay && (W || !on)) {
+      const t = byDay(x);
+      if (t != null) { when = `<b>${shortDate(t).split(' ').pop()}</b>`; whenCls = 'time' + (closed ? ' past' : ''); }
+    }
   }
   // 아래 줄에는 챙겨야 할 표시만 둔다: 참가등록 마감 임박·지남, 재공고, 지역 제한.
   const reg = registrationSchedule(x, now);
   const flags = [];
   // 빨강은 오늘 끝나는 참가등록에만 쓴다. 3일 안이면 회색으로 날짜만 알린다.
-  if (!closed && reg.tone === 'soon') flags.push(`<span class="flag ${daysLeft(x._regDeadline, now) === 0 ? 'urgent' : 'warn'}">참가등록 ${daysLeft(x._regDeadline, now) === 0 ? '오늘 ' + shortDate(x._regDeadline).split(' ').pop() : shortDate(x._regDeadline)}까지</span>`);
-  if (!closed && reg.tone === 'past') flags.push('<span class="flag bad">참가등록 종료</span>');
-  if (!closed && !reg.tone && x._regDeadline !== null) flags.push(`<span class="flag reg">등록 ${shortDate(x._regDeadline)}</span>`);
+  if (byDay && $('openSort').value === 'registration') { if (x._bidDeadline !== null) flags.push(`<span class="flag reg">입찰 마감 ${shortDate(x._bidDeadline)}</span>`); }
+  else if (!closed && reg.tone === 'soon') flags.push(`<span class="flag ${daysLeft(x._regDeadline, now) === 0 ? 'urgent' : 'warn'}">참가등록 ${daysLeft(x._regDeadline, now) === 0 ? '오늘 ' + shortDate(x._regDeadline).split(' ').pop() : shortDate(x._regDeadline)}까지</span>`);
+  else if (!closed && reg.tone === 'past') flags.push('<span class="flag bad">참가등록 종료</span>');
+  else if (!closed && !reg.tone && x._regDeadline !== null) flags.push(`<span class="flag reg">등록 ${shortDate(x._regDeadline)}</span>`);
   if (isRe(x)) flags.push('<span class="flag re">재공고</span>');
   const regions = regionsOfBid(x);
   if (regions.length) flags.push(`<span class="flag rg">${esc(regions.join('·'))} 제한</span>`);
@@ -1972,10 +2005,10 @@ function rowHtml(x, now, W) {
       <span class="when ${whenCls}">${when}</span>
       <span class="rbody">
         <span class="rtitle">${esc(x.title)}</span>
-        <span class="rmeta"><span>${esc(x.org)}</span><span class="rkind"><i class="kd k-${kind}"></i>${KINDS[kind]}</span></span>
-        ${flags.length || extraFlags ? `<span class="rflags">${flags.join('')}${extraFlags}</span>` : ''}
+        <span class="rline"><span class="rmeta"><span>${esc(x.org)}</span><span class="rkind"><i class="kd k-${kind}"></i>${KINDS[kind]}</span></span>
+        ${flags.length || extraFlags ? `<span class="rflags">${flags.join('')}${extraFlags}</span>` : ''}</span>
       </span>
-      <span class="rside"><b>${eokS(x.amount)}</b><small>추정가격</small></span>
+      <span class="rside"><b>${eokS(x.amount)}</b>${window.BidStrategy?.rowOdds?.(x) || ''}</span>
     </button>
     ${starButton(x)}
     ${!W && on ? detailHtml(x, now) : ''}
@@ -1985,11 +2018,10 @@ function rowHtml(x, now, W) {
 // 오른쪽 상세의 머리
 function paneHtml(x, now) {
   const kind = kindOf(x);
-  const meta = [x.org, x.id].filter(Boolean).join(' · ');
   return `<div class="pane-h">
       <div class="pane-tags"><span class="badge"><i class="kd k-${kind}"></i>${KINDS[kind]}</span>${tagsHtml(x)}</div>
       <h2>${esc(x.title)}</h2>
-      <div class="pane-org">${esc(meta)}</div>
+      <div class="pane-org"><a href="#agency/${encodeURIComponent(x.org)}" title="이 기관 분석 보기">${esc(x.org)}</a><span>${esc(x.id)}</span></div>
     </div>${detailHtml(x, now)}`;
 }
 
@@ -2101,6 +2133,7 @@ function detailHtml(x, now) {
     if (n === 0) return ['오늘', shortDate(t), 'today'];
     return [`D-${n}`, shortDate(t), t - now <= 3 * DAY ? 'soon' : ''];
   };
+  const bs = window.BidStrategy;
   const [bidD, bidAt, bidTone] = ddayOf(x._dl);
   const [regD, regAt, regTone] = ddayOf(x._regDeadline);
   // 제안요청서로 분류된 파일 > 이름이 제안요청서 > 과업지시서·규격서 순으로 고른다.
@@ -2111,10 +2144,9 @@ function detailHtml(x, now) {
       <div class="kf ${regTone}"><small>참가등록 마감</small><b>${regAt || '일시 미확인'}</b><span>${regAt ? regD : ''}</span></div>
       <div class="kf ${bidTone}"><small>${x._dlWord === '개찰' ? '개찰 예정' : '입찰 마감'}</small><b>${bidAt || '일시 미확인'}</b><span>${bidAt ? bidD : ''}</span></div>
     </div>
-    <div class="bid-tools"><div class="pane-actions">
+    <div class="bid-tools" data-saved="${bs?.getSaved?.(x.id) ? 1 : ''}"><div class="pane-actions">
       ${rfpIdx >= 0 ? `<button class="cta" data-view="${esc(x.id)}:${rfpIdx}">제안요청서 보기</button>` : ''}
       <a class="cta ${rfpIdx >= 0 ? 'ghost' : ''}" href="${esc(x.url)}" target="_blank" rel="noopener">나라장터 원문 ${svg(OUT)}</a>
-      ${window.shareButton?.(x.id) || ''}
     </div>`;
 
   // ② 들어갈 수 있나요: 참가 조건을 한 목록으로. ✓ 문제없음 · ! 확인 필요 · 회색 정보
@@ -2141,7 +2173,6 @@ function detailHtml(x, now) {
     ? `<div class="ratio-wrap"><div class="ratio-legend"><span>기술 <b>${d.techRate}</b></span><span>가격 <b>${d.priceRate}</b></span></div>
         <div class="ratio"><span style="flex:${d.techRate}"></span><span style="flex:${d.priceRate}"></span></div></div>` : '';
 
-  const bs = window.BidStrategy;
   const saveBar = bs?.renderSaveBar?.(x) || '';
   const fitBanner = bs?.renderFitBanner?.(x) || '';
   const stratSection = bs?.renderStrategySection?.(x) || '';
@@ -2149,10 +2180,11 @@ function detailHtml(x, now) {
 
   return `<div class="detail">
     ${keyrow}
-    ${saveBar}</div>
+    ${saveBar}${window.shareButton?.(x.id) || ''}</div>
+    ${bs?.renderGlance?.(x) || ''}
     <nav class="detail-jumps" aria-label="공고 상세 바로가기">
       <button type="button" data-jump="eligibility">참가 조건</button>
-      ${stratSection ? '<button type="button" data-jump="evidence">유사 사업</button>' : ''}
+      ${stratSection ? '<button type="button" data-jump="evidence">과거 분석</button>' : ''}
       <button type="button" data-jump="scope">사업 내용</button>
       <button type="button" data-jump="evaluation">평가·계약</button>
       ${files ? '<button type="button" data-jump="files">첨부파일</button>' : ''}
@@ -2179,7 +2211,7 @@ $('openSplit').addEventListener('click', (e) => {
   const jump = e.target.closest('[data-jump]');
   if (jump) {
     const target = jump.closest('.detail').querySelector(`[data-section="${jump.dataset.jump}"]`);
-    target?.scrollIntoView({ block: 'start' });
+    target?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }
   const v = e.target.closest('[data-view]');
@@ -2238,13 +2270,34 @@ document.addEventListener('scroll', (e) => {
   }
   pane.classList.toggle('scrolled', on);
 }, true);
+// 상세를 내려 읽는 동안 지금 보고 있는 구역을 위쪽 바로가기에 표시한다(PC 상세 칸, 폰 온 화면 상세 공통)
+document.addEventListener('scroll', (e) => {
+  const box = e.target;
+  if (!(box instanceof Element) || !box.matches('.pane, .item.open')) return;
+  const nav = box.querySelector('.detail-jumps');
+  if (!nav) return;
+  const line = nav.getBoundingClientRect().bottom + 24;
+  const end = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+  let cur = null;
+  for (const b of nav.children) {
+    const sec = box.querySelector(`[data-section="${b.dataset.jump}"]`);
+    if (sec && (end || sec.getBoundingClientRect().top <= line)) cur = b;
+  }
+  if (cur === nav.querySelector('[aria-current]')) return;
+  for (const b of nav.children) b === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+  if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: cur.offsetLeft - 24, behavior: 'smooth' });
+}, true);
+// 접는 메뉴: 고르거나 바깥을 누르면 닫는다
+document.addEventListener('click', (e) => {
+  for (const m of document.querySelectorAll('details.menu[open]')) if (!m.contains(e.target) || e.target.closest('.menu-pop button')) m.open = false;
+});
 document.addEventListener('click', (e) => {
   const top = e.target.closest('.pane-stick button');
   if (top) return top.closest('.pane').scrollTo({ top: 0, behavior: 'smooth' });
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || document.querySelector('.viewer.show, .pmodal.show')) return;
-  for (const d of document.querySelectorAll('.board-split .filter-more[open]')) d.open = false;
+  for (const d of document.querySelectorAll('.board-split :is(.filter-more, .menu)[open]')) d.open = false;
 });
 $('themeBtn').addEventListener('click', () => {
   const root = document.documentElement;
@@ -2427,6 +2480,6 @@ fetch('data/bids.json', { cache: 'no-cache' })
   document.addEventListener('click', () => setTimeout(() => document.querySelectorAll('.board-toolbar').forEach(paint)), true);
 })();
 </script>
-<script type="module" src="phone-detail.js?v=20261224-detail"></script>
+<script type="module" src="phone-detail.js?v=20261224-design"></script>
 </body>
 </html>

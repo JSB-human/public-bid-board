@@ -17,6 +17,7 @@ function closeAll() {
 function sync() {
   const item = phone.matches ? current() : null;
   document.body.classList.toggle('m-detail', !!item);
+  for (const b of document.querySelectorAll('.board-split .item:not(.open) > .m-back')) b.remove(); // 줄을 다시 그리지 않는 목록에 남지 않게
   if (!item || item.querySelector(':scope > .m-back')) return;
   const title = item.querySelector('.rtitle')?.textContent || '';
   const bar = document.createElement('div');
