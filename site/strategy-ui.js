@@ -701,7 +701,7 @@ function renderStrategySection(bid) {
       <div class="annual-years">${an.history.slice(0, 4).reverse().map((h) => `<a href="#results" data-goto="${escH(h.id)}" class="annual-y">
         <small>${escH(h.year)}</small><b>${eokF(h.amount)}</b><span>${escH(shortCo(h.winner) || '낙찰자 미확인')}</span><em>${[h.participants ? `${h.participants}곳` : '', h.rate != null ? pct2(h.rate) : ''].filter(Boolean).join(' · ')}</em>
       </a>`).join('')}</div>
-      <div class="annual-meta">${[an.trend != null ? `규모 전년 대비 ${an.trend > 0 ? '+' : ''}${an.trend}%` : '', an.avgParticipants != null ? `평균 ${an.avgParticipants}곳 참여` : '', gap != null && Math.abs(gap) <= 30 ? `발주 예측보다 ${gap === 0 ? '딱 맞게' : `${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`} 공고` : ''].filter(Boolean).join(' · ')}</div>
+      <div class="annual-meta">${[an.takeover?.real != null ? `수행사 교체 가능성 ${SWAP_LABEL[an.takeover.tier]}(비슷한 사업 100건 중 ${an.takeover.real}건)` : '', an.trend != null ? `규모 전년 대비 ${an.trend > 0 ? '+' : ''}${an.trend}%` : '', an.avgParticipants != null ? `평균 ${an.avgParticipants}곳 참여` : '', gap != null && Math.abs(gap) <= 30 ? `발주 예측보다 ${gap === 0 ? '딱 맞게' : `${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`} 공고` : ''].filter(Boolean).join(' · ')}</div>
     </div>`);
   }
 
@@ -1157,6 +1157,12 @@ async function renderForecastView() {
                     <option value="60" selected>60일 이내</option>
                     <option value="90">90일 이내</option>
                   </select></label>
+                  <label>수행사 교체 <select id="fcSwap">
+                    <option value="">교체 가능성 전체</option>
+                    <option value="high">교체 높은 편</option>
+                    <option value="mid">교체 보통 이상</option>
+                    <option value="quote">견적 경쟁</option>
+                  </select></label>
                   <label>분야 <select id="fcKind"><option value="">전체 분야</option></select></label>
                 </div>
               </div>
@@ -1183,11 +1189,12 @@ async function renderForecastView() {
     const kindSel = $('fcKind');
     for (const [k, label] of Object.entries(window.KINDS || {})) kindSel.add(new Option(label, k));
     ['fcQ', 'fcHighOnly'].forEach((id) => $(id).addEventListener('input', drawForecast));
-    ['fcWindow', 'fcKind', 'fcConf', 'fcMin', 'fcSort'].forEach((id) => $(id).addEventListener('change', drawForecast));
+    ['fcWindow', 'fcSwap', 'fcKind', 'fcConf', 'fcMin', 'fcSort'].forEach((id) => $(id).addEventListener('change', drawForecast));
     $('fcCount').addEventListener('click', (e) => {
       if (e.target.id !== 'fcReset') return;
       $('fcQ').value = '';
       $('fcWindow').value = '';
+      $('fcSwap').value = '';
       $('fcKind').selectedIndex = 0;
       $('fcConf').selectedIndex = 0;
       $('fcMin').selectedIndex = 0;
@@ -1226,8 +1233,10 @@ async function renderForecastView() {
   }
   const scope = data.total > data.items.length ? ` · 후보 ${window.countText(data.total)}건 중 ${window.countText(data.items.length)}건 제공` : '';
   const A = data.accuracy?.all;
+  const T = data.takeover;
   $('fcFoot').textContent = `${data.asOf || ''} 기준${scope}. 해마다 반복된 개찰일(작년에 무게)에서 낙찰 방법별 공고~개찰 기간(협상 ${data.leads?.['협상에의한계약'] ?? 13}일, 수의 ${data.leads?.['수의시담'] ?? 2}일 등)을 빼 공고일을 잡아요.`
-    + (A ? ` 지난 이력으로 시험해 보니 ${window.countText(A.n)}번 중 ${A.hit14}%가 ±2주, ${A.hit30}%가 ±한 달 안에 맞았어요.` : '');
+    + (A ? ` 지난 이력으로 시험해 보니 ${window.countText(A.n)}번 중 ${A.hit14}%가 ±2주, ${A.hit30}%가 ±한 달 안에 맞았어요.` : '')
+    + (T ? ` 수행사 교체 가능성은 이듬해 결과가 확인된 ${window.countText(T.n)}건으로 배웠고, 뒤 시기 ${window.countText(T.check.n)}건을 맞혀 보니 높은 편 ${T.check.tiers.high.real}%, 보통 ${T.check.tiers.mid.real}%, 낮은 편 ${T.check.tiers.low.real}%가 실제로 바뀌었어요.` : '');
   drawForecast();
 }
 
@@ -1235,6 +1244,7 @@ function drawForecast() {
   const all = store.forecast?.items || [];
   const q = String($('fcQ')?.value || '').trim().toLowerCase();
   const win = $('fcWindow').value;
+  const swap = $('fcSwap')?.value || '';
   const kind = $('fcKind')?.value || '';
   const conf = $('fcConf')?.value || '';
   const minAmt = Number($('fcMin')?.value || 0);
@@ -1259,6 +1269,7 @@ function drawForecast() {
     if (win === 'past' && (x.daysUntil >= 0 || x.posted)) return false;
     // 시기 필터는 '아직 안 뜬 것'을 고르는 용도라 이미 공고된 것은 '공고 뜬 것'에서만 보여 준다.
     if (Number(win) && (x.posted || (!x.prespec && (x.daysUntil < 0 || x.daysUntil > Number(win))))) return false;
+    if (swap && x.takeover?.tier !== swap && !(swap === 'mid' && x.takeover?.tier === 'high')) return false;
     if (kind && x.kind !== kind) return false;
     if (highOnly && x.confidence !== 'high') return false;
     if (conf === 'high' && x.confidence !== 'high') return false;
@@ -1285,13 +1296,14 @@ function drawForecast() {
       ? ['예상일과 차이', (() => { const m = medianAbs(rows.map(postedGap).filter((v) => v != null)); return m != null ? `보통 ±${m}일` : '-'; })()]
       : ['이번 달 예상', `${window.countText(rows.filter((x) => !x.posted && x.daysUntil >= 0 && forecastWhen(x).rel === '이번 달').length)}건`],
     ['3억 이상', `${window.countText(rows.filter((x) => (x.avgAmount || 0) >= 3e8).length)}건`],
-    ['같은 업체 연속 수주', `${window.countText(rows.filter((x) => (x.incumbent?.streak || 0) >= 2).length)}건`],
+    ['수행사 교체 높은 편', `${window.countText(rows.filter((x) => x.takeover?.tier === 'high').length)}건`],
   ]);
 
-  const active = !!(q || win || kind || moreN || highOnly);
+  const active = !!(q || win || swap || kind || moreN || highOnly);
   $('fcCount').hidden = !active;
+  const swapText = { high: '수행사가 바뀔 가능성 높은 편', mid: '수행사가 바뀔 가능성 보통 이상', quote: '여러 곳이 값을 써내는 견적 경쟁' }[swap];
   const period = win === 'spec' ? '사전규격이 공개된 예측' : win === 'posted' ? '실제 공고가 뜬 예측' : win === 'past' ? '예상일 지남 · 아직 공고 전' : win ? `${win}일 이내 예상` : '';
-  $('fcCount').innerHTML = `<span>${period}</span>${active ? '<button class="chip" id="fcReset">조건 초기화</button>' : ''}`;
+  $('fcCount').innerHTML = `<span>${[period, swapText].filter(Boolean).join(' · ')}</span>${active ? '<button class="chip" id="fcReset">조건 초기화</button>' : ''}`;
 
   const W = !!window.wide?.();
   if (!rows.length) {
@@ -1374,6 +1386,7 @@ function forecastRowHtml(x, W) {
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
     `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}" title="이력이 비슷한 사업을 지난 자료로 시험해 2주 안에 맞힌 비율">${x.cycles}회 반복 · 적중 ${x.acc?.hit14 ?? '-'}%</span>`,
+    x.takeover?.tier === 'high' ? '<span class="flag fit-ok" title="조건이 비슷한 과거 사업에서 수행사가 바뀐 비율">교체 가능성 높은 편</span>' : '',
     x.late ? '<span class="flag warn">늦어지는 중</span>' : '',
     x.prespec ? '<span class="flag fit-ok">사전규격 공개</span>' : '',
     x.trend != null && Math.abs(x.trend) >= 5 ? `<span class="flag">${x.trend > 0 ? '규모 +' : '규모 '}${x.trend}%</span>` : '',
@@ -1421,6 +1434,25 @@ function showForecastPane(cur) {
   pane.scrollTop = 0;
 }
 
+// 하던 업체가 빠질 가능성. 숫자는 모델이 부른 확률이 아니라, 같은 단계로 나온 과거 사업에서 실제로 바뀐 비율이다.
+const SWAP_LABEL = { high: '높은 편', mid: '보통', low: '낮은 편', quote: '견적 경쟁' };
+function takeoverHtml(t) {
+  if (!t || t.real == null) return '';
+  const why = [
+    t.n === 1 ? '지난번에 한 곳만 참여했어요' : t.n ? `지난번에 ${t.n}곳이 겨뤘어요` : '',
+    t.moved ? '전에도 수행사가 바뀐 적이 있어요' : '',
+    t.orgWins >= 3 ? `지금 업체가 이 기관에서 ${t.orgWins}건을 땄어요` : '',
+  ].filter(Boolean);
+  const lead = t.tier === 'quote' ? '여러 곳이 값을 써내는 방식이라 수행사가 자주 바뀌어요.' : '';
+  const base = store.forecast?.takeover?.base;
+  const rivals = (t.rivals || []).map((r) => `<a class="co" href="#company/${escH(r.bizno)}">${escH(r.name)}</a>`).join(', ');
+  return `<h3 class="psec">수행사가 바뀔 가능성</h3>
+    <div class="fc-acc fc-swap"><b>${SWAP_LABEL[t.tier]} · 비슷한 사업 100건 중 ${t.real}건에서 바뀜${base ? ` (전체 평균 ${base}건)` : ''}</b>
+      <span>${[lead, ...why.map((w) => w + '.')].filter(Boolean).join(' ')}</span>
+      ${rivals ? `<span>지난번에 함께 참여한 곳: ${rivals}</span>` : ''}
+    </div>`;
+}
+
 function forecastDetailHtml(x) {
   const dueText = forecastWhen(x).long;
   const gap = postedGap(x);
@@ -1459,6 +1491,7 @@ function forecastDetailHtml(x) {
       <a class="cta ghost" href="#results?org=${encodeURIComponent(x.org)}">이 기관 결과 보기</a>
     </div>
     ${incBox ? `<h3 class="psec">수주 업체</h3>${incBox}` : ''}
+    ${takeoverHtml(x.takeover)}
     <h3 class="psec">과거 발주 이력</h3>
     <div class="orghist">${histRows}</div>
     <div class="note">과거 개찰 시기 기준 · 금액은 계약액, 미확인 시 낙찰액 또는 추정가격입니다.</div>

@@ -195,7 +195,7 @@ export function circularDoySpread(doys) {
   return maxDist;
 }
 
-function leadOf(r) {
+export function leadOf(r) {
   const members = r.contract?.members;
   if (members?.length) return { bizno: members[0].bizno || '', name: members[0].name || '', others: Math.max(0, members.length - 1) };
   if (r.winner?.name) return { bizno: r.winner.bizno || '', name: r.winner.name, others: 0 };
@@ -537,7 +537,31 @@ export function backtestForecast(cycleLists) {
   return out;
 }
 
-export function buildForecast(bids, results, nowMs = Date.now(), prespecs = []) {
+// 해마다 되풀이되는 사업 묶기: (기관 + 연도를 뗀 제목)이 같은 결과를 모으고, 75일 이내 재공고·개찰은 한 회차로 본다.
+export function annualGroups(results) {
+  const groups = new Map();
+  for (const r of results) {
+    const dt = (r.openedAt || r.deadline || '').slice(0, 10);
+    const ms = parseKstDate(dt);
+    if (!ms) continue;
+    const norm = normTitle(r.title);
+    if (norm.length < 4) continue;
+    const key = `${r.org}||${norm}`;
+    if (!groups.has(key)) groups.set(key, { org: r.org, norm, rows: [], cycles: [] });
+    groups.get(key).rows.push({ r, ms, dt });
+  }
+  for (const g of groups.values()) {
+    g.rows.sort((a, b) => a.ms - b.ms);
+    for (const row of g.rows) {
+      const prev = g.cycles.at(-1);
+      if (prev && row.ms - prev.firstMs <= 75 * DAY) { prev.rows.push(row); prev.lastMs = row.ms; }
+      else g.cycles.push({ firstMs: row.ms, lastMs: row.ms, rows: [row] });
+    }
+  }
+  return [...groups.values()];
+}
+
+export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], takeoverOf = null) {
   const leads = postingLeads(bids);
   // 사전규격: 기관별로 묶어 두고, 아직 공고가 안 뜬 예측과 이름이 비슷하면 '곧 공고'로 표시한다.
   const specByOrg = new Map();
@@ -555,23 +579,12 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = []) 
     openByOrg.get(b.org).push(b);
   }
 
-  // (기관 + 정규화 제목) 기준 1차 클러스터링
-  const groups = new Map();
-  for (const r of results) {
-    const dtStr = (r.openedAt || r.deadline || '').slice(0, 10);
-    const ms = parseKstDate(dtStr);
-    if (!ms) continue;
-    const norm = normTitle(r.title);
-    if (norm.length < 4) continue;
-    const key = `${r.org}||${norm}`;
-    if (!groups.has(key)) groups.set(key, { org: r.org, norm, rows: [] });
-    groups.get(key).rows.push({ r, ms, dt: dtStr });
-  }
+  const groups = annualGroups(results);
 
   // 묶음별 적중률(이력 → 다음 해 맞히기)을 먼저 구해 둔다
   const cycleLists = [];
-  for (const g of groups.values()) {
-    const ms = g.rows.map((x) => x.ms).sort((a, b) => a - b);
+  for (const g of groups) {
+    const ms = g.rows.map((x) => x.ms);
     const firsts = [];
     for (const m of ms) if (!firsts.length || m - firsts.at(-1) > 75 * DAY) firsts.push(m);
     cycleLists.push(firsts);
@@ -579,20 +592,8 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = []) 
   const acc = backtestForecast(cycleLists);
 
   const items = [];
-  for (const g of groups.values()) {
-    g.rows.sort((a, b) => a.ms - b.ms);
-    // 75일 이내 재공고·개찰은 같은 연간 사이클로 묶는다.
-    const cycles = [];
-    for (const row of g.rows) {
-      const prev = cycles[cycles.length - 1];
-      if (prev && row.ms - prev.firstMs <= 75 * DAY) {
-        prev.rows.push(row);
-        prev.lastMs = row.ms;
-      } else {
-        cycles.push({ firstMs: row.ms, lastMs: row.ms, rows: [row] });
-      }
-    }
-
+  for (const g of groups) {
+    const { cycles } = g;
     const latestCycle = cycles[cycles.length - 1];
     const latestSample = latestCycle.rows[latestCycle.rows.length - 1].r;
     const isRecurringKeyword = RECURRING_RE.test(latestSample.title || '');
@@ -682,6 +683,8 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = []) 
     const predictedTitle = predictTitle(latestSample.title, titleYear);
     const region = shortRegion((latestSample.regions || [])[0] || g.org);
 
+    const takeover = takeoverOf?.(g) || null;
+
     items.push({
       id: history[0].id,
       org: g.org,
@@ -710,6 +713,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = []) 
       avgRate: rates.length ? round2(rates.reduce((s, v) => s + v, 0) / rates.length) : null,
       region,
       ...(incumbent ? { incumbent } : {}),
+      ...(takeover ? { takeover } : {}),
       ...(postedBid ? { posted: { id: postedBid.id, title: postedBid.title, postedAt: String(postedBid.posted || '').slice(0, 10) || null, deadline: postedBid.deadline || null } } : {}),
       history: history.slice(0, 4),
     });
@@ -742,6 +746,7 @@ export function attachAnnual(strategy, forecast) {
       avgRate: f.avgRate,
       trend: f.trend,
       incumbent: f.incumbent || null,
+      ...(f.takeover ? { takeover: f.takeover } : {}),
       history: (f.history || []).map((h) => ({ year: h.year, id: h.id, amount: h.amount, winner: h.winner, bizno: h.bizno, participants: h.participants, rate: h.rate })),
     };
   }
@@ -830,7 +835,14 @@ async function main() {
 
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
   const prespec = await read('prespec.json').catch(() => ({ items: [] }));
-  const forecast = buildForecast(bids.items || [], results.items || [], Date.now(), prespec.items || []);
+  // 수행사 교체 가능성: 과거 회차로 배우고, 시험에서 단계가 뚜렷이 갈릴 때만 싣는다(takeover.mjs).
+  const { buildTakeoverModel, takeoverFor } = await import('./takeover.mjs');
+  const swap = buildTakeoverModel(annualGroups(results.items || []));
+  const forecast = buildForecast(bids.items || [], results.items || [], Date.now(), prespec.items || [], (g) => takeoverFor(swap, g));
+  if (swap) {
+    if (swap.ok) forecast.takeover = { n: swap.n, base: swap.base, check: swap.check };
+    console.log(`수행사 교체 모델: ${swap.n}건으로 학습 · ${swap.check.n}건 시험 AUC ${swap.check.auc} · 실제 교체율 ${JSON.stringify(swap.check.tiers)}${swap.ok ? '' : ' → 기준 미달, 싣지 않음'}`);
+  }
   const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []), new Set((bids.items || []).map((b) => b.org)));
   attachAnnual(strategy, forecast);
 
