@@ -4,6 +4,7 @@
 import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf } from './match.js?v=20261223-lost';
 import { outlook } from './outlook.js?v=20261223-outlook';
 import { recordOf, isBehind, rivalBoard, BEHIND } from './rival.js?v=20261223-rival';
+import { when, sheetHtml, sheetText } from './sheet.js?v=20261223-sheet';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
@@ -639,6 +640,10 @@ function renderSaveBar(bid) {
     <button type="button" class="save-ics" data-export-one-ics="${escH(bid.id)}" title="입찰·등록 마감일 캘린더 파일(.ics) 저장" ${bid.deadline || bid.detail?.regDeadline ? '' : 'disabled'}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON_CAL}</svg>
       <span>일정(.ics)</span>
+    </button>
+    <button type="button" class="save-ics" data-sheet="${escH(bid.id)}" title="참가할지 정할 때 볼 내용을 한 장으로 모아요">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></svg>
+      <span>판단 한 장</span>
     </button>
   </div>
   ${sv ? `<div class="save-memo-wrap"><input type="text" class="save-memo" maxlength="200" data-save-memo="${escH(bid.id)}" value="${escH(sv.memo || '')}" placeholder="검토 메모 · 이 브라우저에 자동 저장" aria-label="공고 메모"></div>` : ''}`;
@@ -1871,6 +1876,101 @@ async function renderTargetsView() {
   fillRivals(rows);
 }
 
+// ---------- 참가 판단 한 장 (sheet.js) ----------
+function sheetData(bid, ins, brief) {
+  const p = store.profile, d = bid.detail || {}, doc = bid.doc || {}, st = store.strategy?.byBid?.[bid.id] || {}, pr = st.pricing || {};
+  const fit = evaluateFit(bid), w = winChance(bid), sole = !!w?.sole, me = p.bizno;
+  const issues = fit.reasons.filter((r) => r.tone === 'bad'), checks = fit.reasons.filter((r) => r.tone === 'warn');
+  const verdict = !fit.active ? { tone: 'warn', text: '내 회사를 고르면 참가 자격까지 견줘 드려요.' }
+    : issues.length ? { tone: 'bad', text: `참가하기 어려워요 · ${issues.map((r) => `${r.label}: ${r.text}`).join(' / ')}` }
+      : checks.length ? { tone: 'warn', text: `참가 전에 ${checks.length}가지를 확인하세요 · ${checks.map((r) => r.label).join(', ')}` }
+        : { tone: 'ok', text: '입력한 회사 조건으로는 참가할 수 있어요.' };
+  const f = w && !sole ? w.factors.filter((x) => x.pts).sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts)) : [];
+  const pts = (x) => `${x.text} (${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}%p)`;
+  const good = f.filter((x) => x.pts > 0).map(pts), bad = f.filter((x) => x.pts < 0).map(pts);
+  const rec = (b) => (me && b && b !== me ? recordOf(ins?.items, me, b, brief?.vs) : null);
+  const inc = st.incumbent?.type === 'prev' ? st.incumbent : null, theirs = inc && inc.bizno !== me;
+  const swap = st.annual?.takeover;
+  if (theirs) {
+    const r = rec(inc.bizno), keep = ins?.items?.[inc.bizno]?.keep;
+    if (r) (isBehind(r) ? bad : r[0] > r[1] ? good : []).push(`직전 수행사 ${shortCo(inc.name)}와 맞대결 ${recText(r)}`);
+    if (keep && ins.keepBase) {
+      const rate = (keep[0] / keep[1]) * 100;
+      if (keep[1] >= 4 && Math.abs(rate - ins.keepBase) >= 15) (rate > ins.keepBase ? bad : good).push(`${shortCo(inc.name)}는 맡던 사업의 다음 입찰 ${keep[1]}번 중 ${keep[0]}번을 지킴 (평균 ${ins.keepBase}%)`);
+    }
+    if (swap?.tier === 'high') good.push(`수행사 교체 가능성 높은 편 (비슷한 사업 100건 중 ${swap.real}건에서 바뀜)`);
+    if (swap?.tier === 'low') bad.push(`수행사 교체 가능성 낮은 편 (비슷한 사업 100건 중 ${swap.real}건에서 바뀜)`);
+  }
+  const left = ((bid._dl ?? window.parseDeadline?.(bid.deadline)) - Date.now()) / 864e5;
+  if (left > 0 && left < 5) bad.push(`준비할 시간이 짧음 · 입찰 마감 ${when(bid.deadline)}`);
+  if (doc.eval?.briefingMandatory) bad.push('설명회 참석 의무가 적혀 있음');
+  const ev = doc.eval || {}, ch = doc.checks || {}, prep = doc.prep || {};
+  const rivals = (st.rivals || []).filter((r) => r.bizno !== me).slice(0, 4);
+  // 나라장터에 등록된 공동수급 여부가 먼저다. 문서와 다르면 다르다고 적는다.
+  const banned = /불허|불가/.test(d.joint || ''), limit = ch.jointLimit || '';
+  const joint = banned ? `불가${limit && limit !== '불가' ? ` · 문서에는 ${limit}, 원문 확인` : ''}`
+    : d.joint ? `${d.joint.replace(/^\([^)]*\)/, '')}${limit === '불가' ? ' · 문서에는 불가, 원문 확인' : limit ? ` · ${limit}` : ''}` : limit;
+  const pastRow = (r) => [r.date.slice(0, 7).replace('-', '.'), `${r.title} · ${[r.lead ? `${shortCo(r.lead.name)}${r.lead.others ? ` 외 ${r.lead.others}곳` : ''}` : r.status, r.participants ? `${r.participants}곳 참여` : '', r.amount ? eokF(r.amount) : '', r.rate != null ? pct2(r.rate) : ''].filter(Boolean).join(' · ')}`];
+  return {
+    title: bid.title, org: bid.org, id: bid.id, url: bid.url, company: p.name || '', memo: getSaved(bid.id)?.memo || '',
+    made: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.'), verdict, good, bad,
+    tiles: [
+      ['수주 가능성', sole ? '내지 않음' : w?.score != null ? `${w.score}%` : '', sole ? '한 곳과 협의하는 수의시담' : w?.mine ? '우리 회사가 참여하면' : '보통 업체가 참여하면'],
+      ['추정가격', bid.amount != null ? eokF(bid.amount) : '', d.budget != null ? `배정예산 ${eokF(d.budget)}` : ''],
+      ['유찰 가능성', !sole && st.fail ? `${st.fail.p}%` : '', st.fail?.re ? '한 번 유찰된 공고' : ''],
+      ['예상 참여', !sole && pr.parts ? `${pr.parts.mid}곳` : '', pr.parts && pr.parts.hi > pr.parts.lo ? `대개 ${pr.parts.lo}~${pr.parts.hi}곳` : ''],
+      pr.floor ? ['낙찰하한율', pctF(pr.floor.rate), `낙찰은 대개 ${pct2(pr.floor.p25)}~${pct2(pr.floor.p75)}`]
+        : ['과거 투찰률', pr.n > 0 && pr.median != null ? pct2(pr.median) : '', pr.n > 0 && pr.median != null ? `가운데 절반 ${pct2(pr.p25)}~${pct2(pr.p75)}` : ''],
+    ],
+    groups: [
+      { h: '일정', half: true, rows: [['참가등록 마감', when(d.regDeadline)], ['입찰 시작', when(d.bidBegin).replace('지남', '시작됨')], ['입찰 마감', when(bid.deadline)], ['개찰', when(d.opening)]] },
+      { h: '참가 자격', half: true, rows: fit.reasons.filter((r) => !['입찰 마감', '등록 마감', '참가등록'].includes(r.label)).map((r) => [r.label, r.text, r.tone]) },
+      { h: '경쟁', rows: [
+        inc && ['직전 수행사', [shortCo(inc.name) + (theirs ? '' : ' (우리 회사)'), inc.prevDate && `${inc.prevDate.slice(0, 7).replace('-', '.')} 개찰`, inc.prevParticipants && `${inc.prevParticipants}곳 참여`].filter(Boolean).join(' · ')],
+        ...rivals.map((r) => [shortCo(r.name), [r.p != null ? `다시 참여할 확률 ${r.p}%` : r.orgBids ? `이 기관 ${r.orgBids}번 참여` : '', r.won ? `비슷한 사업 ${r.won}번 수주` : '', rec(r.bizno) ? `우리와 ${recText(rec(r.bizno))}` : ''].filter(Boolean).join(' · ')]),
+      ] },
+      { h: '평가와 준비', rows: [
+        ['계약 방법', d.award || bid.method],
+        ['기술 : 가격', d.techRate != null && d.priceRate != null ? `${d.techRate} : ${d.priceRate}${ev.quant != null ? ` (정량 ${ev.quant}점)` : ''}` : ''],
+        ['사업기간', doc.period],
+        ['공동수급', joint],
+        ['하도급', ch.subcontract],
+        ['투입 인력', [prep.onsiteN != null ? `상주 ${prep.onsiteN}명` : ch.onsite ? '상주 요구 언급' : '', (prep.pmGrade || prep.pmYears) && `PM ${[prep.pmGrade, prep.pmYears && `경력 ${prep.pmYears}년+`].filter(Boolean).join(' ')}`].filter(Boolean).join(' · ')],
+        ['제안서', [prep.pages != null && `${prep.pages}쪽 이내`, prep.presentMin != null && `발표 ${prep.presentMin}분`].filter(Boolean).join(' · ')],
+      ] },
+      { h: '지난 비슷한 공고', rows: (st.similar || []).slice(0, 3).map(pastRow) },
+    ],
+  };
+}
+let sheetDlg = null;
+async function openSheet(id) {
+  const bid = window.state?.items?.find((x) => x.id === id);
+  if (!bid) return;
+  if (!sheetDlg) {
+    sheetDlg = document.createElement('dialog');
+    sheetDlg.className = 'sheet-dlg';
+    sheetDlg.setAttribute('aria-label', '참가 판단 한 장');
+    sheetDlg.addEventListener('keydown', (e) => e.stopPropagation()); // 뒤 화면의 목록 넘기기 단축키가 같이 눌리지 않게
+    sheetDlg.addEventListener('click', async (e) => {
+      if (e.target === sheetDlg || e.target.closest('[data-sheet-close]')) return sheetDlg.close();
+      if (e.target.closest('[data-sheet-print]')) return window.print();
+      const cp = e.target.closest('[data-sheet-copy]');
+      if (!cp) return;
+      try { await navigator.clipboard.writeText(sheetDlg.text); cp.textContent = '복사했어요'; setTimeout(() => { cp.textContent = '글로 복사'; }, 1600); }
+      catch { window.prompt('이 글을 복사하세요.', sheetDlg.text); }
+    });
+    document.body.appendChild(sheetDlg);
+  }
+  sheetDlg.dataset.id = id;
+  sheetDlg.innerHTML = '<div class="v-spin"></div>';
+  sheetDlg.showModal();
+  const [, , ins, brief] = await Promise.all([fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('companyInsight', 'data/company-insight.json'), fetchJson('brief', 'data/target-brief.json')]);
+  if (!sheetDlg.open || sheetDlg.dataset.id !== id) return;
+  const data = sheetData(bid, ins, brief);
+  sheetDlg.text = sheetText(data);
+  sheetDlg.innerHTML = `<div class="sheet-bar"><button type="button" class="chip" data-sheet-print>인쇄 · PDF 저장</button><button type="button" class="chip" data-sheet-copy>글로 복사</button><button type="button" class="feed-x" data-sheet-close aria-label="닫기">×</button></div>${sheetHtml(data, escH)}`;
+}
+
 // ---------- 새 공고 구독(RSS·캘린더) ----------
 // 정적 사이트라 사람마다 걸러 줄 수 없어서, 배포 때 만든 전체·업종별·지역별 주소 중 내 조건에 맞는 것을 골라 보여 준다.
 let feedDlg = null;
@@ -1940,6 +2040,8 @@ document.addEventListener('click', (e) => {
     toggleSave(tog.dataset.toggleSave);
     return;
   }
+  const sheet = e.target.closest('[data-sheet]');
+  if (sheet) { openSheet(sheet.dataset.sheet); return; }
   const oneIcs = e.target.closest('[data-export-one-ics]');
   if (oneIcs) {
     const bid = window.state?.items?.find((x) => x.id === oneIcs.dataset.exportOneIcs);
