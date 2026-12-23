@@ -1102,7 +1102,7 @@ export function buildCompanyIndex(companies, nameToCode = new Map(), openOrgs = 
     }
     const topKinds = [...kindCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
     const topOrgs = [...orgCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([o]) => o);
-    const topPartners = (c.partners || []).slice(0, 8).map((p) => p.bizno);
+    const topPartners = (c.partners || []).slice(0, 20).map((p) => p.bizno);
     const emp = c.nps?.length ? c.nps[c.nps.length - 1].cnt : c.basic?.employees ?? null;
     return {
       b: c.bizno,
@@ -1167,6 +1167,18 @@ async function main() {
   }
   const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []), new Set([...(bids.items || []), ...forecast.items].map((b) => b.org)));
   attachAnnual(strategy, forecast);
+
+  // 함께할 업체: 공동수급이 되는 공고마다 비슷한 지난 사업의 업체들(mates.mjs)
+  const { matesOf, mateCheck } = await import('./mates.mjs');
+  const byOrg = new Map();
+  for (const r of results.items || []) (byOrg.get(r.org) || byOrg.set(r.org, []).get(r.org)).push(r);
+  for (const b of bids.items || []) {
+    if (!b.detail?.joint || /불허|불가/.test(b.detail.joint)) continue;
+    const m = matesOf(b, byOrg.get(b.org) || []);
+    if (Object.keys(m).length) (strategy.byBid[b.id] ??= {}).mates = m;
+  }
+  strategy.mates = mateCheck(results.items || []);
+  console.log(`함께할 업체 시험: ${JSON.stringify(strategy.mates)}`);
 
   // 수주 가능성: 과거 개찰로 배운 확률 모델(chance.mjs)
   const chance = await import('./chance.mjs');

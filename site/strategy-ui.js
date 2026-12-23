@@ -5,6 +5,7 @@ import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, li
 import { outlook } from './outlook.js?v=20261223-outlook';
 import { recordOf, isBehind, rivalBoard, BEHIND } from './rival.js?v=20261223-rival';
 import { when, sheetHtml, sheetText } from './sheet.js?v=20261223-sheet';
+import { mateTier, MATE_LABEL, MATE_MIN } from './mates.js?v=20261223-mates';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
@@ -291,52 +292,21 @@ function recommendPartners(bid) {
   const myPartners = new Set(myCo?.p || []);
   const reqRegions = [...new Set([...(bid.regions || []), ...(bid.doc?.regionReq || [])])];
   const needRegions = reqRegions.includes(p.region) ? [] : reqRegions;
-  const bidKind = window.kindOf ? window.kindOf(bid) : 'it';
-  const strat = store.strategy?.byBid?.[bid.id];
-  const incumbentBiz = strat?.incumbent?.type === 'prev' ? strat.incumbent.bizno : '';
-
-  const scored = [];
-  for (const c of idx) {
-    if (c.b === myBiz) continue;
-    if (c.x) continue; // 휴업·폐업한 회사는 공동수급 후보에서 뺀다
+  const found = store.strategy?.byBid?.[bid.id]?.mates || {}, check = store.strategy?.mates;
+  if (!check) return { allowed: true, items: [] };
+  const mates = [];
+  // 근거마다 '실제로 함께한 비율'이 뚜렷한 곳만 추천한다. 이 기관에 참여한 적만 있는 곳은 2%라 넣지 않는다.
+  for (const b of new Set([...(found.m || []), ...(found.w || []), ...(found.j || []), ...myPartners])) {
+    const c = store.coByBiz.get(b);
+    if (!c || b === myBiz || c.x || idleMonths(c) >= 24) continue;
     if (needRegions.length && !needRegions.includes(c.r)) continue;
-    if (!c.w && !c.j && !myPartners.has(c.b)) continue;
-
-    let score = 0;
-    const tags = [];
-
-    if (reqRegions.includes(c.r)) {
-      score += needRegions.length ? 35 : 18;
-      tags.push(`${c.r} 소재`);
-    }
-
-    const hasOrg = (c.o || []).includes(bid.org);
-    if (hasOrg) { score += 26; tags.push('이 기관 참여'); }
-
-    const isDirectPartner = myPartners.has(c.b) || (myBiz && (c.p || []).includes(myBiz));
-    if (isDirectPartner) { score += 24; tags.push('기존 협업 파트너'); }
-
-    if (c.j > 0) { score += Math.min(18, 6 + c.j * 2); tags.push(`공동수급 ${c.j}건`); }
-    if ((c.k || []).includes(bidKind)) { score += 10; tags.push(`${window.KINDS?.[bidKind] || bidKind} 참여`); }
-    if (c.b === incumbentBiz) { score += 8; tags.push('유사 사업 수주'); }
-
-    if (score < 22) continue;
-    score += Math.min(10, Math.log10((c.w || 0) + 1) * 6);
-    // 1년 넘게 입찰이 없는 회사는 뒤로 미루고, 2년 넘었으면 기존 협업 파트너가 아닌 한 뺀다.
-    const idle = idleMonths(c);
-    if (idle >= 24 && !isDirectPartner) continue;
-    if (idle >= IDLE_MONTHS) { score -= 30; tags.unshift('최근 1년 입찰 없음'); }
-    scored.push({
-      bizno: c.b,
-      name: c.n,
-      wins: c.w,
-      tags: tags.slice(0, 3),
-      score,
-    });
+    const tier = mateTier({ partner: myPartners.has(b), member: found.m?.includes(b), lead: found.w?.includes(b), joined: found.j?.includes(b), org: (c.o || []).includes(bid.org) });
+    const real = check.tiers[tier]?.real;
+    if (!MATE_LABEL[tier] || !(real >= MATE_MIN)) continue;
+    mates.push({ bizno: b, name: c.n, wins: c.w, real, tags: [...(idleMonths(c) >= IDLE_MONTHS ? ['최근 1년 입찰 없음'] : []), MATE_LABEL[tier], c.r ? `${c.r} 소재` : ''].filter(Boolean) });
   }
-
-  scored.sort((a, b) => b.score - a.score || b.wins - a.wins);
-  return { allowed: true, needRegions, items: scored.slice(0, 5) };
+  mates.sort((a, b) => b.real - a.real || b.wins - a.wins);
+  return { allowed: true, needRegions, items: mates.slice(0, 5) };
 }
 
 // ---------- 관심 공고 ----------
@@ -817,15 +787,17 @@ function renderStrategySection(bid) {
   if (partners.allowed && partners.items?.length) {
     const pNote = partners.needRegions?.length
       ? `${partners.needRegions.join('·')} 소재 · 업종과 보유 자격은 별도 확인`
-      : '참여·협력 이력 기준 · 보유 자격은 별도 확인';
+      : '비율은 지난 공동계약에서 같은 조건의 업체가 실제로 함께한 정도 · 자격은 별도 확인';
     const pRows = partners.items.map((c) => `<a class="strat-co" href="#company/${escH(c.bizno)}">
       <span class="strat-co-n">
         <b>${escH(c.name)}</b>
         <span class="strat-ptags">${c.tags.map((t) => `<em${t.startsWith('최근 1년') ? ' class="idle"' : ''}>${escH(t)}</em>`).join('')}</span>
       </span>
-      <span class="strat-co-meta">수주 ${c.wins}건</span>
+      <span class="rv-p${c.real >= 40 ? ' hi' : ''}" title="지난 공동계약에서 같은 조건의 업체가 실제로 함께한 비율"><small>함께한 비율</small><b>${c.real}%</b></span>
     </a>`).join('');
     blocks.push(`<div class="strat-sub">공동수급 후보 <small>${escH(pNote)}</small></div><div class="strat-cos">${pRows}</div>`);
+  } else if (partners.allowed && !partners.loading && store.strategy.mates) {
+    blocks.push('<div class="strat-sub">공동수급 후보</div><p class="note">지난 자료에서 근거가 뚜렷한 후보를 찾지 못했어요.</p>');
   } else if (partners.allowed && store.errors.has('companyIndex')) {
     blocks.push('<div class="note">공동수급 후보를 불러오지 못했습니다. <button class="chip" type="button" data-retry-analysis>다시 시도</button></div>');
   }
