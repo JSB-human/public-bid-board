@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import * as match from '../site/match.js';
 import { outlook } from '../site/outlook.js';
+import * as rival from '../site/rival.js';
 
 const source = readFileSync(new URL('../site/strategy-ui.js', import.meta.url), 'utf8').replace(/^import .*\.js.*$/gm, '');
 const sample = {
@@ -22,7 +23,7 @@ function board(settings, storage = new Map()) {
     dispatchEvent() {}, addEventListener() {}, confirm: () => false,
   };
   runInNewContext(source, {
-    ...match, outlook,
+    ...match, ...rival, outlook,
     window, CustomEvent,
     document: { addEventListener() {}, getElementById: id => id === 'view-open' ? { hidden: true } : null },
     localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) },

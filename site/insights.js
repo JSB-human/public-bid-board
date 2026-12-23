@@ -952,6 +952,7 @@ function drawCompany(bizno) {
         <div id="companyTrend"></div>
       </figure>
     </section>
+    <section class="company-insight" id="companyVersus" aria-label="우리 회사와 비교" hidden></section>
     <section class="company-insight" id="companyInsight" aria-label="회사 분석" hidden></section>
     <div class="company-workspace board-split">
         <section class="company-history" id="companyHistory">
@@ -1051,6 +1052,14 @@ function drawCompany(bizno) {
   historyQuery.addEventListener('input', drawHistory);
   drawPerformance();
   window.scrollTo(0, 0);
+  const versus = async () => {
+    const html = await window.BidStrategy?.rivalHtml?.(bizno).catch(() => ''), box = $('companyVersus');
+    if (!box || !location.hash.startsWith(`#company/${bizno}`)) return;
+    box.innerHTML = html || '';
+    box.hidden = !html;
+  };
+  versus();
+  drawVersus = versus;
   load('company-insight').then((ins) => {
     const box = $('companyInsight');
     if (!box || !location.hash.startsWith(`#company/${bizno}`)) return;
@@ -1059,6 +1068,11 @@ function drawCompany(bizno) {
     box.hidden = !html;
   }).catch(() => {}); // 분석은 덧붙이는 정보라, 못 받아도 업체 화면은 그대로 둔다
 }
+
+// 공고 목록이 늦게 오거나 내 회사를 바꾸면 비교를 다시 그린다
+let drawVersus = null;
+window.addEventListener('bids:ready', () => { if ($('companyVersus')) drawVersus?.(); });
+window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile' && $('companyVersus')) drawVersus?.(); });
 
 // 회사 분석(scripts/company-insight.mjs). '강한 기관'·'전승'은 과거 시험에서 다음 결과까지 맞은 조건에만 붙인다.
 function companyInsightHtml(x, keepBase) {

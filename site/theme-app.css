@@ -501,3 +501,12 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
   .olk-bars { gap: 4px; }
   .olk-bars b { font-size: 11px; letter-spacing: -.03em; }
 }
+
+/* 경쟁사 한눈에 */
+#rivalBox h3 { margin: 14px 0 2px; color: var(--sub); font-size: 13px; }
+.rivl-list { margin: 0; padding: 0; list-style: none; }
+.rivl-list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 -10px; padding: 11px 10px; border-radius: 14px; color: var(--text); text-decoration: none; }
+.rivl-list a:hover { background: var(--field); }
+.rivl-list b { font-size: 15px; }
+.rivl-list small { display: block; color: var(--sub); font-size: 13px; font-weight: 400; line-height: 1.5; }
+.rivl-list em { flex: none; font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }

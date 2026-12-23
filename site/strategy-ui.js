@@ -3,6 +3,7 @@
 
 import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf } from './match.js?v=20261223-lost';
 import { outlook } from './outlook.js?v=20261223-outlook';
+import { recordOf, isBehind, rivalBoard, BEHIND } from './rival.js?v=20261223-rival';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
@@ -1558,7 +1559,7 @@ function targetRows(shape, model) {
     const why = w.blocked ? evaluateFit(bid).issue?.text || '참가 자격이 맞지 않음' : mine || !need ? '' : cannotJoin(me, need);
     const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc, joined: new Set(ch.joined) });
     // 아직 공고 전이면 공고로 나올 확률만큼 뒤로 물린다
-    (why ? out : rows).push({ ...x, ...extra, why, mine, lost, words, orgN: org, p: (w.sort / 100) * ((extra.come ?? 100) / 100), inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
+    (why ? out : rows).push({ ...x, ...extra, why, mine, lost, words, orgN: org, p: (w.sort / 100) * ((extra.come ?? 100) / 100), inc: mine ? '' : ch.incName || '', incNo: ch.inc || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
   };
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
@@ -1678,6 +1679,47 @@ const outlookHtml = (rows) => {
   const body = store.forecast?.outlook ? outlookBodyHtml(rows) : '';
   return body && `<section class="tg-card olk"><div class="tg-h"><h2>6개월 수주 전망</h2><span>고른 사업에 모두 참여할 때</span></div><div id="olkBody">${body}</div></section>`;
 };
+// ---------- 경쟁사 분석 (rival.js) ----------
+const recText = (r) => (r ? `${r[0]}승 ${r[1]}패` : '기록 없음');
+async function fillRivals(rows) {
+  const p = store.profile, ins = await fetchJson('companyInsight', 'data/company-insight.json'), box = $('rivalBox');
+  if (!ins || !box || p !== store.profile) return;
+  const { met, held } = rivalBoard(rows, ins.items, p.bizno);
+  if (!met.length && !held.length) return;
+  const row = (c) => {
+    const keep = ins.items[c.b]?.keep;
+    return `<li><a href="#company/${escH(c.b)}"><span><b>${escH(shortCo(c.name))}</b><small>${[c.rec && `맞대결 ${recText(c.rec)}`, keep && `맡던 사업 ${keep[1]}번 중 ${keep[0]}번 지킴`].filter(Boolean).join(' · ')}</small></span>
+      <em>${c.n}건<small>노릴 만한 사업</small></em></a></li>`;
+  };
+  const group = (title, list) => (list.length ? `<h3>${title}</h3><ul class="rivl-list">${list.map(row).join('')}</ul>` : '');
+  box.innerHTML = `<div class="tg-h"><h2>경쟁사 한눈에</h2><span>누르면 우리 회사와 비교해 보여요</span></div>
+    ${group('자주 맞붙는 곳', met)}${group('우리가 노릴 만한 사업을 여럿 맡은 곳', held)}
+    <p class="note">맞대결은 둘이 함께 참여해 한 곳이 낙찰된 입찰만 세요.${ins.keepBase ? ` 맡던 사업을 지키는 비율은 평균 ${ins.keepBase}%예요.` : ''}</p>`;
+  box.hidden = false;
+}
+// 업체 화면의 '우리 회사와 비교'. 내 회사를 골랐을 때만 나온다.
+async function rivalHtml(bizno) {
+  const p = store.profile;
+  if (!p.bizno || p.bizno === bizno || !window.state?.items?.length) return '';
+  const [shapes, strategy, index, forecast, , ins, brief] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json'), fetchJson('specDocs', 'data/spec-docs.json'), fetchJson('companyInsight', 'data/company-insight.json'), fetchJson('brief', 'data/target-brief.json')]);
+  if (p !== store.profile || !strategy || !index || !forecast || !ins) return '';
+  const them = ins.items[bizno] || {}, rec = recordOf(ins.items, p.bizno, bizno, brief?.vs), shape = shapes?.items?.[p.bizno];
+  const { rows, out } = shape && shapes.model ? targetRows(shape, shapes.model) : { rows: [], out: [] };
+  const held = (x) => x.incNo === bizno;
+  const can = rows.filter(held).sort((a, b) => b.p - a.p), no = out.filter(held);
+  if (!rec && !can.length && !no.length) return '';
+  const lead = [
+    rec ? `맞대결은 <b>${recText(rec)}</b>예요.${isBehind(rec) ? ` 전적에서 뒤지는 상대가 맡던 사업은 더 따기 어려웠어요. 지난 시험 ${BEHIND.n}번 중 ${BEHIND.real}%만 땄어요(계산은 ${BEHIND.said}%).${can.length ? ' 아래 수주 가능성은 조금 낮춰 보세요.' : ''}` : ''}` : '함께 겨뤄 승패가 갈린 기록이 없어요.',
+    them.strong?.length && `<b>${them.strong.map((o) => escH(o.org)).join(', ')}</b>에서는 이 회사가 강해요. 두 번 이상 딴 기관에서는 다음에도 100번 중 60번 넘게 이겼어요.`,
+  ].filter(Boolean);
+  const row = (x) => `<li><a href="${escH(x.href)}"${x.specOnly ? ' target="_blank" rel="noopener"' : ''}>${escH(x.title)}</a>
+    <small>${[escH(x.org), x.deadline ? `${fmtMd(x.deadline)} 입찰 마감` : `${x.when.month} ${x.when.rel}`, eokF(x.amount), x.why ? escH(x.why) : `수주 가능성 <b>${x.chance}%</b>`, x.tier && `수행사 교체 ${SWAP_LABEL[x.tier]}`, x.come != null && `공고될 확률 ${x.come}%`].filter(Boolean).join(' · ')}</small></li>`;
+  return `<div class="company-section-head"><h2>우리 회사와 비교</h2><span>${escH(p.name || '내 회사')} 기준</span></div>
+    <div class="ci-lead">${lead.map((l) => `<p>${l}</p>`).join('')}</div>
+    <div class="ci-grid">${can.length ? `<div class="ci-card"><h3>우리가 노릴 만한 사업<span>지금 이 회사가 맡은 것</span></h3><ul>${can.slice(0, 8).map(row).join('')}</ul></div>` : ''}${no.length ? `<div class="ci-card"><h3>참가하기 어려운 사업<span>자격이 맞지 않음</span></h3><ul>${no.slice(0, 4).map(row).join('')}</ul></div>` : ''}</div>
+    ${can.length || no.length ? '' : '<p class="note">이 회사가 맡은 사업 중 여섯 달 안에 다시 나오면서 우리 회사가 해 온 일과 가까운 것은 없어요.</p>'}`;
+}
+
 function toggleOutlook(id, on) {
   const all = loadJson(OUTLOOK_KEY, {}), biz = store.profile.bizno;
   saveStorage(OUTLOOK_KEY, { ...all, [biz]: { ...all[biz], [id]: on ? 1 : 0 } });
@@ -1824,7 +1866,9 @@ async function renderTargetsView() {
       <p class="note">공고와 규격서에 적힌 지역·업종·기업 규모를 회사 정보와 견줬어요. 회사 정보가 다르면 '회사 바꾸기'에서 고쳐 주세요.</p></details>` : ''}
     ${p.size ? '' : '<p class="note">기업 규모를 입력하면 규모 때문에 참가할 수 없는 사업도 빼 드려요. <button type="button" class="linkish" data-tg-profile>규모 입력하기</button></p>'}
     ${keep.length ? `<section class="tg-card"><div class="tg-h"><h2>지켜야 할 사업</h2><span>지난번에 우리 회사가 맡은 사업</span></div><ol class="tg-list">${keep.slice(0, TG_TOP).map(targetRowHtml).join('')}</ol></section>` : ''}
+    <section class="tg-card" id="rivalBox" hidden></section>
     <p class="note tg-note">해 온 일·기관·금액이 얼마나 가까운지, 수주 가능성, 공고될 확률을 함께 봐서 줄 세웠어요. 지난 ${c.months}개월을 석 달씩 모른다고 치고 시험해 보니, 회사들이 새로 딴 사업 ${window.countText(c.won)}건 중 ${c.hit}%가 추천 ${c.top}건 안에 들어 있었어요(석 달 후보 평균 ${window.countText(c.pool)}건). 수주 가능성은 참여했을 때 기준이고 제안서 품질과 투찰 가격은 반영하지 않아요. 사전규격도 안 뜬 사업의 참가 자격은 공고가 떠야 알 수 있어요.</p>`;
+  fillRivals(rows);
 }
 
 // ---------- 새 공고 구독(RSS·캘린더) ----------
@@ -1936,6 +1980,7 @@ window.BidStrategy = {
   renderRfpDeepSection,
   renderForecastView,
   renderTargetsView,
+  rivalHtml,
   exportCsv,
   exportIcs,
   STAGES,
