@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-23T08:38:57.370Z",
- "lastTriedAt": "2026-12-23T08:38:57.370Z",
+ "updatedAt": "2026-12-23T09:34:07.902Z",
+ "lastTriedAt": "2026-12-23T09:34:07.903Z",
  "source": "조달청 나라장터 낙찰정보·계약정보서비스",
  "items": [
   {
@@ -23,9 +23,32 @@
    ],
    "reNotice": true,
    "regions": [],
-   "status": "개찰 전",
+   "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:48.602Z"
+   "checkedAt": "2026-12-23T09:33:42.384Z",
+   "openedAt": "2026-12-23 18:00:00",
+   "participants": 1,
+   "note": "",
+   "openingKey": "0/0/0",
+   "winner": {
+    "name": "주식회사 이웃",
+    "bizno": "6708603493",
+    "ceo": "이치호",
+    "amount": 460000000,
+    "rate": 100,
+    "date": "2026-12-23"
+   },
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "주식회사 이웃",
+     "bizno": "6708603493",
+     "ceo": "이치호",
+     "amount": 460000000,
+     "rate": 100,
+     "note": "정상"
+    }
+   ]
   },
   {
    "id": "R26BK01896600",
@@ -191,7 +214,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.284Z"
+   "checkedAt": "2026-12-23T09:33:42.894Z"
   },
   {
    "id": "R26BK01892058",
@@ -1294,7 +1317,7 @@
    ],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.688Z"
+   "checkedAt": "2026-12-23T09:33:43.059Z"
   },
   {
    "id": "R26BK01911989",
@@ -1939,6 +1962,33 @@
    "openingKey": "0/1/0"
   },
   {
+   "id": "R26BK01913053",
+   "ord": "000",
+   "title": "2027년 투명페트병 무인회수기 운영 및 유지관리 용역",
+   "org": "경상남도 산청군",
+   "amount": 22909091,
+   "deadline": "2026-12-23 10:00:00",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913053&bidPbancOrd=000",
+   "keywords": [
+    "유지관리"
+   ],
+   "award": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+   "category": [
+    "SW 및 시스템 개발",
+    "패키지소프트웨어개발및도입서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "재입찰",
+   "final": false,
+   "checkedAt": "2026-12-23T09:33:43.039Z",
+   "openedAt": "2026-12-23 11:00:00",
+   "participants": 0,
+   "note": "무응찰",
+   "openingKey": "0/0/0"
+  },
+  {
    "id": "R26BK01890926",
    "ord": "000",
    "title": "2027년 청양군 정보시스템 통합유지보수",
@@ -1967,29 +2017,6 @@
    "checkedAt": "2026-12-23T02:39:40.183Z"
   },
   {
-   "id": "R26BK01913053",
-   "ord": "000",
-   "title": "2027년 투명페트병 무인회수기 운영 및 유지관리 용역",
-   "org": "경상남도 산청군",
-   "amount": 22909091,
-   "deadline": "2026-12-23 10:00:00",
-   "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913053&bidPbancOrd=000",
-   "keywords": [
-    "유지관리"
-   ],
-   "award": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
-   "category": [
-    "SW 및 시스템 개발",
-    "패키지소프트웨어개발및도입서비스"
-   ],
-   "reNotice": true,
-   "regions": [],
-   "status": "개찰 전",
-   "final": false,
-   "checkedAt": "2026-12-23T08:38:49.648Z"
-  },
-  {
    "id": "R26BK01899392",
    "ord": "000",
    "title": "2027년 원양어선 조업감시시스템 유지관리 및 운영  용역",
@@ -2011,7 +2038,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.646Z"
+   "checkedAt": "2026-12-23T09:33:45.722Z"
   },
   {
    "id": "R26BK01899098",
@@ -2036,7 +2063,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.708Z"
+   "checkedAt": "2026-12-23T09:33:45.809Z"
   },
   {
    "id": "R26BK01894902",
@@ -2059,7 +2086,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.473Z"
+   "checkedAt": "2026-12-23T09:33:46.595Z"
   },
   {
    "id": "R26BK01894631",
@@ -2083,7 +2110,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.477Z"
+   "checkedAt": "2026-12-23T09:33:46.596Z"
   },
   {
    "id": "R26BK01882698",
@@ -2107,7 +2134,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.965Z"
+   "checkedAt": "2026-12-23T09:33:49.505Z"
   },
   {
    "id": "R26BK01877960",
@@ -2130,7 +2157,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.403Z"
+   "checkedAt": "2026-12-23T09:33:50.667Z"
   },
   {
    "id": "R26BK01873272",
@@ -2153,7 +2180,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.814Z"
+   "checkedAt": "2026-12-23T09:33:51.602Z"
   },
   {
    "id": "R26BK01867702",
@@ -2176,7 +2203,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.195Z"
+   "checkedAt": "2026-12-23T09:33:52.991Z"
   },
   {
    "id": "R26BK01914441",
@@ -2619,7 +2646,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:54.953Z",
+   "checkedAt": "2026-12-23T09:33:43.177Z",
    "openedAt": "2026-12-22 16:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -2658,7 +2685,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:55.168Z",
+   "checkedAt": "2026-12-23T09:33:43.296Z",
    "openedAt": "2026-12-22 16:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -2937,7 +2964,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:55.799Z",
+   "checkedAt": "2026-12-23T09:33:43.482Z",
    "openedAt": "2026-12-22 15:01:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -3015,11 +3042,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:18.832Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:57.326Z",
    "openedAt": "2026-12-22 14:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -3040,7 +3067,36 @@
      "rate": null,
      "note": "규격서평가부적격"
     }
-   ]
+   ],
+   "winner": {
+    "name": "오엠알스캔 주식회사",
+    "bizno": "2128186707",
+    "ceo": "김택진",
+    "amount": 126072000,
+    "rate": 97.797,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21294485",
+    "name": "2027. 경남대입정보센터 소프트웨어(SW) 유지보수 용역 ",
+    "date": null,
+    "amount": 126072000,
+    "thisYear": 126072000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "추정가격 1억원이상 고시금액미만 물품.용역(중소기업자)",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02599351&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "오엠알스캔 주식회사",
+      "ceo": "김택진",
+      "share": 100,
+      "bizno": "2128186707"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01886965",
@@ -3063,7 +3119,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.936Z"
+   "checkedAt": "2026-12-23T09:33:48.464Z"
   },
   {
    "id": "R26BK01912017",
@@ -3156,7 +3212,7 @@
    "status": "개찰완료",
    "openedAt": "2026-12-22 13:00:00",
    "participants": 1,
-   "note": "전자시담 개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -3169,8 +3225,37 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:31:55.590Z"
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:45.663Z",
+   "winner": {
+    "name": "(주)라이온플러스",
+    "bizno": "6078163504",
+    "ceo": "강정욱",
+    "amount": 752520000,
+    "rate": 99.476,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21294357",
+    "name": "2027년 e-푸른바다 및 홈페이지 유지관리",
+    "date": null,
+    "amount": 0,
+    "thisYear": 752520000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "재공고입찰등과 수의계약",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02599210&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "(주)라이온플러스",
+      "ceo": "강정욱",
+      "share": 100,
+      "bizno": "6078163504"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01907513",
@@ -3220,7 +3305,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:56.729Z",
+   "checkedAt": "2026-12-23T09:33:44.216Z",
    "winner": {
     "name": "주식회사 내가시스템",
     "bizno": "1078776160",
@@ -3254,7 +3339,7 @@
    "status": "개찰완료",
    "openedAt": "2026-12-22 13:00:00",
    "participants": 1,
-   "note": "전자시담 개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -3267,8 +3352,37 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:31:57.747Z"
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:45.120Z",
+   "winner": {
+    "name": "더아이티 주식회사",
+    "bizno": "2668600415",
+    "ceo": "정훈",
+    "amount": 188040000,
+    "rate": 99.968,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TA0259979100",
+    "name": "[국가트라우마센터] 2027년 국가 재난 정신건강 전산시스템 유지관리 용역",
+    "date": "2026-12-23",
+    "amount": 0,
+    "thisYear": 188040000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "경쟁입찰을 실시했으나 입찰자가 1인뿐인 경우 수의계약(기재부장관 고시기간)",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02599791&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "더아이티 주식회사",
+      "ceo": "정훈",
+      "share": 100,
+      "bizno": "2668600415"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01914515",
@@ -3502,8 +3616,29 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:31:54.758Z"
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:43.038Z",
+   "contract": {
+    "no": "R26TE21294399",
+    "name": "2027년 충북형 대기실 진단.평가 시스템 유지보수 용역",
+    "date": null,
+    "amount": 37060000,
+    "thisYear": 37060000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "소액수의공고를 실시했으나 견적서 제출자가 1인밖에 없을 것으로 명백히 예상되는 경우",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02593342&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "이투엠쓰리(주)",
+      "ceo": "김성태",
+      "share": 100,
+      "bizno": "1388601929"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01914132",
@@ -3609,7 +3744,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:55.574Z"
+   "checkedAt": "2026-12-23T09:33:43.502Z"
   },
   {
    "id": "R26BK01911754",
@@ -3743,7 +3878,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:56.902Z"
+   "checkedAt": "2026-12-23T09:33:44.513Z"
   },
   {
    "id": "R26BK01914572",
@@ -3767,7 +3902,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:55.163Z",
+   "checkedAt": "2026-12-23T09:33:42.847Z",
    "openedAt": "2026-12-22 12:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -3833,7 +3968,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:56.420Z",
+   "checkedAt": "2026-12-23T09:33:44.069Z",
    "openedAt": "2026-12-22 11:00:00",
    "participants": 4,
    "note": "낙찰자없음",
@@ -3898,8 +4033,8 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:31:57.035Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:44.499Z",
    "openedAt": "2026-12-22 11:00:00",
    "participants": 2,
    "note": "",
@@ -3931,6 +4066,27 @@
     "amount": 40990000,
     "rate": 97.804,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21309730",
+    "name": "2027년 대기환경측정망 전산시스템 유지보수 용역",
+    "date": null,
+    "amount": 40990000,
+    "thisYear": 40990000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "추정가격 2천만원 초과 1억원 이하 물품·용역(소기업 소상공인 계약)",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02598044&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "네이쳐텍주식회사",
+      "ceo": "권영일",
+      "share": 100,
+      "bizno": "1298134663"
+     }
+    ]
    }
   },
   {
@@ -3954,7 +4110,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:57.365Z",
+   "checkedAt": "2026-12-23T09:33:44.661Z",
    "openedAt": "2026-12-22 11:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -4449,7 +4605,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.317Z"
+   "checkedAt": "2026-12-23T09:33:46.463Z"
   },
   {
    "id": "R26BK01890868",
@@ -4473,7 +4629,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.104Z"
+   "checkedAt": "2026-12-23T09:33:47.305Z"
   },
   {
    "id": "R26BK01897994",
@@ -5329,7 +5485,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.496Z"
+   "checkedAt": "2026-12-23T09:33:45.580Z"
   },
   {
    "id": "R26BK01899466",
@@ -5354,7 +5510,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.510Z"
+   "checkedAt": "2026-12-23T09:33:45.711Z"
   },
   {
    "id": "R26BK01898505",
@@ -5377,7 +5533,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.855Z"
+   "checkedAt": "2026-12-23T09:33:45.871Z"
   },
   {
    "id": "R26BK01898160",
@@ -5400,7 +5556,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.850Z"
+   "checkedAt": "2026-12-23T09:33:45.954Z"
   },
   {
    "id": "R26BK01898151",
@@ -5423,7 +5579,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.894Z"
+   "checkedAt": "2026-12-23T09:33:45.988Z"
   },
   {
    "id": "R26BK01896518",
@@ -5446,7 +5602,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.920Z"
+   "checkedAt": "2026-12-23T09:33:46.103Z"
   },
   {
    "id": "R26BK01895535",
@@ -5470,7 +5626,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.147Z"
+   "checkedAt": "2026-12-23T09:33:46.425Z"
   },
   {
    "id": "R26BK01895158",
@@ -5494,7 +5650,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.331Z"
+   "checkedAt": "2026-12-23T09:33:46.536Z"
   },
   {
    "id": "R26BK01892711",
@@ -5519,7 +5675,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.728Z"
+   "checkedAt": "2026-12-23T09:33:46.885Z"
   },
   {
    "id": "R26BK01891075",
@@ -5542,7 +5698,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.977Z"
+   "checkedAt": "2026-12-23T09:33:47.204Z"
   },
   {
    "id": "R26BK01890769",
@@ -5566,7 +5722,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.150Z"
+   "checkedAt": "2026-12-23T09:33:47.320Z"
   },
   {
    "id": "R26BK01891062",
@@ -5589,7 +5745,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.105Z"
+   "checkedAt": "2026-12-23T09:33:47.287Z"
   },
   {
    "id": "R26BK01891110",
@@ -5614,7 +5770,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.958Z"
+   "checkedAt": "2026-12-23T09:33:47.189Z"
   },
   {
    "id": "R26BK01888296",
@@ -5637,7 +5793,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.404Z"
+   "checkedAt": "2026-12-23T09:33:47.797Z"
   },
   {
    "id": "R26BK01888140",
@@ -5660,7 +5816,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.517Z"
+   "checkedAt": "2026-12-23T09:33:47.890Z"
   },
   {
    "id": "R26BK01887775",
@@ -5685,7 +5841,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.571Z"
+   "checkedAt": "2026-12-23T09:33:48.036Z"
   },
   {
    "id": "R26BK01887477",
@@ -5709,7 +5865,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.605Z"
+   "checkedAt": "2026-12-23T09:33:48.180Z"
   },
   {
    "id": "R26BK01887527",
@@ -5733,7 +5889,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.595Z"
+   "checkedAt": "2026-12-23T09:33:48.155Z"
   },
   {
    "id": "R26BK01887361",
@@ -5757,7 +5913,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.722Z"
+   "checkedAt": "2026-12-23T09:33:48.303Z"
   },
   {
    "id": "R26BK01885825",
@@ -5780,7 +5936,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.349Z"
+   "checkedAt": "2026-12-23T09:33:49.035Z"
   },
   {
    "id": "R26BK01885147",
@@ -5807,7 +5963,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.403Z"
+   "checkedAt": "2026-12-23T09:33:49.058Z"
   },
   {
    "id": "R26BK01883402",
@@ -5830,7 +5986,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.767Z"
+   "checkedAt": "2026-12-23T09:33:49.481Z"
   },
   {
    "id": "R26BK01882680",
@@ -5856,7 +6012,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.966Z"
+   "checkedAt": "2026-12-23T09:33:49.626Z"
   },
   {
    "id": "R26BK01882826",
@@ -5881,7 +6037,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.869Z"
+   "checkedAt": "2026-12-23T09:33:49.508Z"
   },
   {
    "id": "R26BK01882122",
@@ -5905,7 +6061,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.983Z"
+   "checkedAt": "2026-12-23T09:33:49.639Z"
   },
   {
    "id": "R26BK01879103",
@@ -5928,7 +6084,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.286Z"
+   "checkedAt": "2026-12-23T09:33:50.395Z"
   },
   {
    "id": "R26BK01872810",
@@ -5951,7 +6107,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.983Z"
+   "checkedAt": "2026-12-23T09:33:51.726Z"
   },
   {
    "id": "R26BK01864639",
@@ -5976,7 +6132,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.432Z"
+   "checkedAt": "2026-12-23T09:33:53.866Z"
   },
   {
    "id": "R26BK01864486",
@@ -5999,7 +6155,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.552Z"
+   "checkedAt": "2026-12-23T09:33:53.892Z"
   },
   {
    "id": "R26BK01857428",
@@ -6024,7 +6180,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.140Z"
+   "checkedAt": "2026-12-23T09:33:56.447Z"
   },
   {
    "id": "R26BK01855524",
@@ -6048,7 +6204,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.472Z"
+   "checkedAt": "2026-12-23T09:33:57.158Z"
   },
   {
    "id": "R26BK01854393",
@@ -6072,7 +6228,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.556Z"
+   "checkedAt": "2026-12-23T09:33:57.318Z"
   },
   {
    "id": "R26BK01854249",
@@ -6096,7 +6252,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.601Z"
+   "checkedAt": "2026-12-23T09:33:57.507Z"
   },
   {
    "id": "R26BK01847208",
@@ -6120,7 +6276,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.093Z"
+   "checkedAt": "2026-12-23T09:33:59.986Z"
   },
   {
    "id": "R26BK01838879",
@@ -6145,7 +6301,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.679Z"
+   "checkedAt": "2026-12-23T09:34:02.470Z"
   },
   {
    "id": "R26BK01830146",
@@ -6170,7 +6326,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.109Z"
+   "checkedAt": "2026-12-23T09:34:04.696Z"
   },
   {
    "id": "R26BK01887420",
@@ -6194,7 +6350,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.732Z"
+   "checkedAt": "2026-12-23T09:33:48.186Z"
   },
   {
    "id": "R26BK01890492",
@@ -6301,7 +6457,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.772Z"
+   "checkedAt": "2026-12-23T09:33:47.028Z"
   },
   {
    "id": "R26BK01891747",
@@ -6325,7 +6481,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.894Z"
+   "checkedAt": "2026-12-23T09:33:47.161Z"
   },
   {
    "id": "R26BK01890616",
@@ -6350,7 +6506,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.182Z"
+   "checkedAt": "2026-12-23T09:33:47.433Z"
   },
   {
    "id": "R26BK01892198",
@@ -6480,7 +6636,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.300Z"
+   "checkedAt": "2026-12-23T09:33:42.911Z"
   },
   {
    "id": "R26BK01916353",
@@ -6729,8 +6885,8 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:31:58.107Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:45.436Z",
    "winner": {
     "name": "네이쳐텍주식회사",
     "bizno": "1298134663",
@@ -6738,6 +6894,27 @@
     "amount": 75460000,
     "rate": 98.404,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21317190",
+    "name": "2027년 대기오염정보관리시스템 통합유지보수 용역",
+    "date": null,
+    "amount": 75460000,
+    "thisYear": 75460000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "추정가격 2천만원 초과 1억원 이하 물품·용역(소기업 소상공인 계약)",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02598969&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "네이쳐텍주식회사",
+      "ceo": "권영일",
+      "share": 100,
+      "bizno": "1298134663"
+     }
+    ]
    }
   },
   {
@@ -6791,7 +6968,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.311Z"
+   "checkedAt": "2026-12-23T09:33:47.466Z"
   },
   {
    "id": "R26BK01887233",
@@ -6815,7 +6992,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.801Z"
+   "checkedAt": "2026-12-23T09:33:48.333Z"
   },
   {
    "id": "R26BK01887305",
@@ -6840,7 +7017,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.776Z"
+   "checkedAt": "2026-12-23T09:33:48.321Z"
   },
   {
    "id": "R26BK01903192",
@@ -7091,7 +7268,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:03.378Z",
+   "checkedAt": "2026-12-23T09:33:48.777Z",
    "openedAt": "2026-12-21 13:30:00",
    "participants": 2,
    "note": "개찰완료",
@@ -7224,7 +7401,7 @@
    ],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:56.835Z",
+   "checkedAt": "2026-12-23T09:33:44.385Z",
    "openedAt": "2026-12-21 13:00:00",
    "participants": 7,
    "note": "개찰완료",
@@ -7444,7 +7621,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.356Z"
+   "checkedAt": "2026-12-23T09:33:46.567Z"
   },
   {
    "id": "R26BK01891841",
@@ -7468,7 +7645,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.890Z"
+   "checkedAt": "2026-12-23T09:33:47.128Z"
   },
   {
    "id": "R26BK01914618",
@@ -7655,7 +7832,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.235Z"
+   "checkedAt": "2026-12-23T09:33:43.943Z"
   },
   {
    "id": "R26BK01884253",
@@ -7681,7 +7858,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.556Z"
+   "checkedAt": "2026-12-23T09:33:49.201Z"
   },
   {
    "id": "R26BK01906904",
@@ -8134,7 +8311,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.064Z"
+   "checkedAt": "2026-12-23T09:33:46.250Z"
   },
   {
    "id": "R26BK01895819",
@@ -8159,7 +8336,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.058Z"
+   "checkedAt": "2026-12-23T09:33:46.281Z"
   },
   {
    "id": "R26BK01895662",
@@ -8182,7 +8359,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.101Z"
+   "checkedAt": "2026-12-23T09:33:46.308Z"
   },
   {
    "id": "R26BK01895576",
@@ -8205,7 +8382,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.125Z"
+   "checkedAt": "2026-12-23T09:33:46.390Z"
   },
   {
    "id": "R26BK01895347",
@@ -8230,7 +8407,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.262Z"
+   "checkedAt": "2026-12-23T09:33:46.450Z"
   },
   {
    "id": "R26BK01895290",
@@ -8253,7 +8430,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.273Z"
+   "checkedAt": "2026-12-23T09:33:46.450Z"
   },
   {
    "id": "R26BK01894068",
@@ -8277,7 +8454,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.550Z"
+   "checkedAt": "2026-12-23T09:33:46.685Z"
   },
   {
    "id": "R26BK01893934",
@@ -8301,7 +8478,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.680Z"
+   "checkedAt": "2026-12-23T09:33:46.738Z"
   },
   {
    "id": "R26BK01893138",
@@ -8325,7 +8502,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.686Z"
+   "checkedAt": "2026-12-23T09:33:46.828Z"
   },
   {
    "id": "R26BK01888661",
@@ -8350,7 +8527,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.383Z"
+   "checkedAt": "2026-12-23T09:33:47.801Z"
   },
   {
    "id": "R26BK01888106",
@@ -8375,7 +8552,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.518Z"
+   "checkedAt": "2026-12-23T09:33:47.945Z"
   },
   {
    "id": "R26BK01887228",
@@ -8399,7 +8576,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.817Z"
+   "checkedAt": "2026-12-23T09:33:48.452Z"
   },
   {
    "id": "R26BK01865153",
@@ -8422,7 +8599,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.434Z"
+   "checkedAt": "2026-12-23T09:33:53.736Z"
   },
   {
    "id": "R26BK01864116",
@@ -8445,7 +8622,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.600Z"
+   "checkedAt": "2026-12-23T09:33:54.012Z"
   },
   {
    "id": "R26BK01882993",
@@ -8604,7 +8781,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.215Z"
+   "checkedAt": "2026-12-23T09:33:48.916Z"
   },
   {
    "id": "R26BK01885976",
@@ -8682,7 +8859,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.357Z"
+   "checkedAt": "2026-12-23T09:33:49.045Z"
   },
   {
    "id": "R26BK01885596",
@@ -8804,7 +8981,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.193Z"
+   "checkedAt": "2026-12-23T09:33:48.907Z"
   },
   {
    "id": "R26BK01912820",
@@ -8896,7 +9073,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:56.216Z",
+   "checkedAt": "2026-12-23T09:33:43.923Z",
    "openedAt": "2026-12-18 16:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -9002,7 +9179,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:57.691Z",
+   "checkedAt": "2026-12-23T09:33:45.097Z",
    "openedAt": "2026-12-18 14:00:00",
    "participants": 7,
    "note": "개찰완료",
@@ -9094,7 +9271,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.021Z"
+   "checkedAt": "2026-12-23T09:33:43.335Z"
   },
   {
    "id": "R26BK01884358",
@@ -9145,7 +9322,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:56.690Z",
+   "checkedAt": "2026-12-23T09:33:44.196Z",
    "openedAt": "2026-12-18 13:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -9187,7 +9364,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:57.452Z",
+   "checkedAt": "2026-12-23T09:33:44.942Z",
    "openedAt": "2026-12-18 13:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -9228,7 +9405,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:01.529Z",
+   "checkedAt": "2026-12-23T09:33:47.655Z",
    "openedAt": "2026-12-18 13:00:00",
    "participants": 33,
    "note": "개찰완료",
@@ -9581,7 +9758,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:48.816Z"
+   "checkedAt": "2026-12-23T09:33:43.185Z"
   },
   {
    "id": "R26BK01903962",
@@ -9610,7 +9787,7 @@
    ],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.437Z"
+   "checkedAt": "2026-12-23T09:33:44.655Z"
   },
   {
    "id": "R26BK01910539",
@@ -9648,8 +9825,8 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:31:56.057Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:43.630Z",
    "winner": {
     "name": "주식회사 솔리데오",
     "bizno": "1168170775",
@@ -9657,6 +9834,35 @@
     "amount": 1616000000,
     "rate": 99.63,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21294415",
+    "name": "2027년 정부 디지털지갑 서비스 운영 및 유지관리",
+    "date": null,
+    "amount": 0,
+    "thisYear": 1616000000,
+    "joint": true,
+    "method": "수의계약",
+    "reason": "재공고입찰등과 수의계약",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02595499&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "공동",
+      "name": "주식회사 솔리데오",
+      "ceo": "김숙희",
+      "share": 55,
+      "bizno": "1168170775"
+     },
+     {
+      "role": "도급업체",
+      "type": "공동",
+      "name": "주식회사 디어소프트",
+      "ceo": "심재석",
+      "share": 45,
+      "bizno": "5808602605"
+     }
+    ]
    }
   },
   {
@@ -10149,8 +10355,8 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:31:56.052Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:43.800Z",
    "openedAt": "2026-12-18 12:00:00",
    "participants": 1,
    "note": "",
@@ -10173,6 +10379,27 @@
     "amount": 121100000,
     "rate": 99.954,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21295237",
+    "name": "2027년 남북전자출입시스템 유지관리용역",
+    "date": null,
+    "amount": 0,
+    "thisYear": 121100000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "경쟁입찰을 실시했으나 입찰자가 1인뿐인 경우 수의계약(기재부장관 고시기간)",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02593205&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "블랙썬더(주)",
+      "ceo": "곽정곤",
+      "share": 100,
+      "bizno": "7148702715"
+     }
+    ]
    }
   },
   {
@@ -10241,7 +10468,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:02.056Z"
+   "checkedAt": "2026-12-23T09:33:48.023Z"
   },
   {
    "id": "R26BK01895184",
@@ -10556,7 +10783,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:00.628Z",
+   "checkedAt": "2026-12-23T09:33:47.059Z",
    "openedAt": "2026-12-18 11:00:00",
    "participants": 8,
    "note": "개찰완료",
@@ -10657,7 +10884,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:10.343Z",
+   "checkedAt": "2026-12-23T09:33:53.263Z",
    "openedAt": "2026-12-18 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -10786,7 +11013,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:25.485Z",
+   "checkedAt": "2026-12-23T09:33:49.950Z",
    "openedAt": "2026-12-18 11:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -10860,7 +11087,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:14.836Z",
+   "checkedAt": "2026-12-23T09:33:55.236Z",
    "openedAt": "2026-12-18 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -10918,7 +11145,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:05.168Z",
+   "checkedAt": "2026-12-23T09:33:49.955Z",
    "openedAt": "2026-12-18 11:00:00",
    "participants": 7,
    "note": "개찰완료",
@@ -11224,7 +11451,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.005Z"
+   "checkedAt": "2026-12-23T09:33:48.615Z"
   },
   {
    "id": "R26BK01886389",
@@ -11247,7 +11474,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.143Z"
+   "checkedAt": "2026-12-23T09:33:48.762Z"
   },
   {
    "id": "R26BK01886348",
@@ -11270,7 +11497,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.145Z"
+   "checkedAt": "2026-12-23T09:33:48.769Z"
   },
   {
    "id": "R26BK01885905",
@@ -11293,7 +11520,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.266Z"
+   "checkedAt": "2026-12-23T09:33:48.927Z"
   },
   {
    "id": "R26BK01884082",
@@ -11317,7 +11544,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.560Z"
+   "checkedAt": "2026-12-23T09:33:49.214Z"
   },
   {
    "id": "R26BK01882865",
@@ -11341,7 +11568,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.825Z"
+   "checkedAt": "2026-12-23T09:33:49.495Z"
   },
   {
    "id": "R26BK01880109",
@@ -11365,7 +11592,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.187Z"
+   "checkedAt": "2026-12-23T09:33:50.100Z"
   },
   {
    "id": "R26BK01867699",
@@ -11390,7 +11617,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.222Z"
+   "checkedAt": "2026-12-23T09:33:53.139Z"
   },
   {
    "id": "R26BK01817824",
@@ -11414,7 +11641,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.323Z"
+   "checkedAt": "2026-12-23T09:34:05.133Z"
   },
   {
    "id": "R26BK01851546",
@@ -11438,7 +11665,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:20.724Z",
+   "checkedAt": "2026-12-23T09:33:58.572Z",
    "openedAt": "2026-12-18 10:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -12123,7 +12350,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:57.399Z"
+   "checkedAt": "2026-12-23T09:33:44.832Z"
   },
   {
    "id": "R26BK01904136",
@@ -12562,7 +12789,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:59.395Z"
+   "checkedAt": "2026-12-23T09:33:46.311Z"
   },
   {
    "id": "R26BK01886654",
@@ -12826,7 +13053,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:03.472Z"
+   "checkedAt": "2026-12-23T09:33:48.901Z"
   },
   {
    "id": "R26BK01857115",
@@ -12849,7 +13076,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:18.189Z",
+   "checkedAt": "2026-12-23T09:33:57.173Z",
    "openedAt": "2026-12-17 13:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -12898,7 +13125,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:56.035Z",
+   "checkedAt": "2026-12-23T09:33:43.742Z",
    "openedAt": "2026-12-17 12:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -13141,7 +13368,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.228Z"
+   "checkedAt": "2026-12-23T09:33:56.735Z"
   },
   {
    "id": "R26BK01900426",
@@ -13317,7 +13544,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:58.710Z"
+   "checkedAt": "2026-12-23T09:33:45.843Z"
   },
   {
    "id": "R26BK01897729",
@@ -13423,7 +13650,7 @@
    "status": "개찰완료",
    "openedAt": "2026-12-17 11:00:00",
    "participants": 3,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -13454,8 +13681,37 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:02.543Z"
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:48.328Z",
+   "winner": {
+    "name": "주식회사 에이블아이앤씨",
+    "bizno": "4298100229",
+    "ceo": "엄성용",
+    "amount": 57600000,
+    "rate": 94.15,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21296868",
+    "name": "2027년 광진구립도서관 도서 자동화시스템 유지보수 용역",
+    "date": null,
+    "amount": 57600000,
+    "thisYear": 57600000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "[판로지원법 시행령] 소기업,소상공인제한",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02599856&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 에이블아이앤씨",
+      "ceo": "엄성용",
+      "share": 100,
+      "bizno": "4298100229"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01879446",
@@ -13540,7 +13796,7 @@
    ],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:59.162Z",
+   "checkedAt": "2026-12-23T09:33:46.163Z",
    "openedAt": "2026-12-17 11:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -13616,7 +13872,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:38.193Z",
+   "checkedAt": "2026-12-23T09:34:05.288Z",
    "openedAt": "2026-12-17 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -13700,7 +13956,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:16.494Z",
+   "checkedAt": "2026-12-23T09:33:56.124Z",
    "openedAt": "2026-12-17 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -13765,11 +14021,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:16.500Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:56.131Z",
    "openedAt": "2026-12-17 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -13790,7 +14046,44 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "(주)글로벌텔레콤",
+    "bizno": "2208143387",
+    "ceo": "서승현",
+    "amount": 727500000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21310499",
+    "name": "2027년 도시통합운영센터 정비(HW,SW) 유지관리 용역",
+    "date": null,
+    "amount": 0,
+    "thisYear": 727500000,
+    "joint": true,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정 공고한 물품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02602790&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "공동",
+      "name": "(주)글로벌텔레콤",
+      "ceo": "서승현",
+      "share": 51,
+      "bizno": "2208143387"
+     },
+     {
+      "role": "도급업체",
+      "type": "공동",
+      "name": "주식회사 조은기술",
+      "ceo": "박기수",
+      "share": 49,
+      "bizno": "3148621946"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01839850",
@@ -13813,7 +14106,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:30.749Z",
+   "checkedAt": "2026-12-23T09:34:02.290Z",
    "openedAt": "2026-12-17 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -14108,7 +14401,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:09.040Z",
+   "checkedAt": "2026-12-23T09:33:52.065Z",
    "openedAt": "2026-12-17 10:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -14157,7 +14450,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.609Z"
+   "checkedAt": "2026-12-23T09:33:51.431Z"
   },
   {
    "id": "R26BK01848574",
@@ -14236,7 +14529,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:10.755Z",
+   "checkedAt": "2026-12-23T09:33:53.142Z",
    "openedAt": "2026-12-16 18:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -14432,7 +14725,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:39.219Z"
+   "checkedAt": "2026-12-23T09:34:05.583Z"
   },
   {
    "id": "R26BK01893472",
@@ -14472,7 +14765,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:00.560Z"
+   "checkedAt": "2026-12-23T09:33:47.044Z"
   },
   {
    "id": "R26BK01896255",
@@ -14751,7 +15044,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:19.452Z",
+   "checkedAt": "2026-12-23T09:33:57.835Z",
    "openedAt": "2026-12-16 15:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -14968,7 +15261,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:31:58.075Z",
+   "checkedAt": "2026-12-23T09:33:45.388Z",
    "openedAt": "2026-12-16 13:00:00",
    "participants": 1,
    "note": "전자시담 개찰완료",
@@ -15588,7 +15881,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:59.367Z"
+   "checkedAt": "2026-12-23T09:33:46.300Z"
   },
   {
    "id": "R26BK01901803",
@@ -15819,7 +16112,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:04.121Z",
+   "checkedAt": "2026-12-23T09:33:49.360Z",
    "openedAt": "2026-12-16 11:00:00",
    "participants": 35,
    "note": "개찰완료",
@@ -16225,7 +16518,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:03.476Z"
+   "checkedAt": "2026-12-23T09:33:48.892Z"
   },
   {
    "id": "R26BK01880627",
@@ -16433,7 +16726,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:05.439Z",
+   "checkedAt": "2026-12-23T09:33:50.234Z",
    "openedAt": "2026-12-16 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -16489,7 +16782,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:15.046Z",
+   "checkedAt": "2026-12-23T09:33:55.256Z",
    "openedAt": "2026-12-16 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -16733,7 +17026,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:28.121Z",
+   "checkedAt": "2026-12-23T09:34:01.346Z",
    "openedAt": "2026-12-16 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -16783,7 +17076,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:05.781Z",
+   "checkedAt": "2026-12-23T09:33:50.226Z",
    "openedAt": "2026-12-16 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -17200,7 +17493,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.015Z"
+   "checkedAt": "2026-12-23T09:33:52.155Z"
   },
   {
    "id": "R26BK01845527",
@@ -17223,7 +17516,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.302Z"
+   "checkedAt": "2026-12-23T09:34:00.235Z"
   },
   {
    "id": "R26BK01876258",
@@ -17302,7 +17595,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:07.731Z",
+   "checkedAt": "2026-12-23T09:33:51.456Z",
    "openedAt": "2026-12-15 18:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -17357,7 +17650,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:09.491Z",
+   "checkedAt": "2026-12-23T09:33:52.327Z",
    "openedAt": "2026-12-15 18:00:00",
    "participants": 2,
    "note": "협상 수기입찰 개찰완료",
@@ -17448,7 +17741,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:58.306Z"
+   "checkedAt": "2026-12-23T09:33:45.562Z"
   },
   {
    "id": "R26BK01876822",
@@ -17615,7 +17908,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.476Z"
+   "checkedAt": "2026-12-23T09:34:01.203Z"
   },
   {
    "id": "R26BK01876021",
@@ -18034,7 +18327,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.443Z"
+   "checkedAt": "2026-12-23T09:33:50.673Z"
   },
   {
    "id": "R26BK01872786",
@@ -18057,7 +18350,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.013Z"
+   "checkedAt": "2026-12-23T09:33:51.747Z"
   },
   {
    "id": "R26BK01875762",
@@ -18082,7 +18375,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:07.099Z",
+   "checkedAt": "2026-12-23T09:33:51.117Z",
    "openedAt": "2026-12-15 16:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -18322,7 +18615,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:10.138Z",
+   "checkedAt": "2026-12-23T09:33:52.845Z",
    "openedAt": "2026-12-15 15:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -18389,7 +18682,7 @@
    ],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:06.011Z",
+   "checkedAt": "2026-12-23T09:33:50.526Z",
    "openedAt": "2026-12-15 15:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -19062,7 +19355,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:07.511Z",
+   "checkedAt": "2026-12-23T09:33:51.287Z",
    "openedAt": "2026-12-15 12:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -19129,7 +19422,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:07.511Z",
+   "checkedAt": "2026-12-23T09:33:51.453Z",
    "openedAt": "2026-12-15 12:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -19323,7 +19616,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:58.365Z"
+   "checkedAt": "2026-12-23T09:33:45.724Z"
   },
   {
    "id": "R26BK01866360",
@@ -19346,7 +19639,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:11.623Z",
+   "checkedAt": "2026-12-23T09:33:53.721Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -20358,7 +20651,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:17.995Z",
+   "checkedAt": "2026-12-23T09:33:56.867Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -20435,7 +20728,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:06.012Z",
+   "checkedAt": "2026-12-23T09:33:50.540Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -20559,7 +20852,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:09.915Z",
+   "checkedAt": "2026-12-23T09:33:52.666Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -20607,7 +20900,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:09.038Z",
+   "checkedAt": "2026-12-23T09:33:52.526Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -20730,7 +21023,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:10.758Z",
+   "checkedAt": "2026-12-23T09:33:52.989Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -20786,7 +21079,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:27.947Z",
+   "checkedAt": "2026-12-23T09:34:01.361Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -20835,8 +21128,8 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:32.013Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:02.981Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "",
@@ -20868,6 +21161,35 @@
     "amount": 2685988000,
     "rate": null,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TA0259555600",
+    "name": "2027년도 전산장비 및 정보시스템 통합 유지관리 사업",
+    "date": "2026-12-23",
+    "amount": 0,
+    "thisYear": 2685988000,
+    "joint": true,
+    "method": "일반경쟁",
+    "reason": "협상에 의한 계약",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02595556&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "도급업체",
+      "type": "공동",
+      "name": "티에스라인시스템 주식회사",
+      "ceo": "최국현",
+      "share": 10,
+      "bizno": "1078635181"
+     },
+     {
+      "role": "주계약업체",
+      "type": "공동",
+      "name": "주식회사 인포벨리코리아",
+      "ceo": "김종관",
+      "share": 90,
+      "bizno": "1238641730"
+     }
+    ]
    }
   },
   {
@@ -20891,11 +21213,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:24.843Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:00.091Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 4,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -20934,7 +21256,36 @@
      "rate": null,
      "note": "협상평가부적격자"
     }
-   ]
+   ],
+   "winner": {
+    "name": "주식회사 이포넷",
+    "bizno": "1298123676",
+    "ceo": "이수정",
+    "amount": 485000000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21304244",
+    "name": "2027년 차세대 판로플랫폼 유지관리 용역",
+    "date": null,
+    "amount": 0,
+    "thisYear": 485000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02600640&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 이포넷",
+      "ceo": "이수정",
+      "share": 100,
+      "bizno": "1298123676"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01871314",
@@ -20985,7 +21336,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:06.866Z",
+   "checkedAt": "2026-12-23T09:33:51.004Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -21032,7 +21383,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:07.315Z",
+   "checkedAt": "2026-12-23T09:33:51.134Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 7,
    "note": "개찰완료",
@@ -21124,11 +21475,11 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:10.807Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:52.999Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -21149,7 +21500,44 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "한성정보기술(주)",
+    "bizno": "1178112521",
+    "ceo": "한상웅",
+    "amount": 1693456000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21312193",
+    "name": "27년 PC등 사무용 전산기기 유지관리 용역",
+    "date": null,
+    "amount": 0,
+    "thisYear": 1693456000,
+    "joint": true,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02603131&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "공동",
+      "name": "한성정보기술(주)",
+      "ceo": "한상웅",
+      "share": 65,
+      "bizno": "1178112521"
+     },
+     {
+      "role": "도급업체",
+      "type": "공동",
+      "name": "(주) 필라테크",
+      "ceo": "박동현",
+      "share": 35,
+      "bizno": "2118713620"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01849605",
@@ -21174,7 +21562,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:22.247Z",
+   "checkedAt": "2026-12-23T09:33:59.016Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -21516,7 +21904,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:08.168Z",
+   "checkedAt": "2026-12-23T09:33:51.564Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -21563,7 +21951,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:31.264Z",
+   "checkedAt": "2026-12-23T09:34:02.469Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -21630,7 +22018,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:34.171Z",
+   "checkedAt": "2026-12-23T09:34:03.629Z",
    "openedAt": "2026-12-15 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -21728,7 +22116,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:08.417Z"
+   "checkedAt": "2026-12-23T09:33:51.878Z"
   },
   {
    "id": "R26BK01809340",
@@ -23038,7 +23426,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.769Z"
+   "checkedAt": "2026-12-23T09:33:50.099Z"
   },
   {
    "id": "R26BK01873710",
@@ -23061,7 +23449,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.592Z"
+   "checkedAt": "2026-12-23T09:33:51.290Z"
   },
   {
    "id": "R26BK01838911",
@@ -23084,7 +23472,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.659Z"
+   "checkedAt": "2026-12-23T09:34:02.464Z"
   },
   {
    "id": "R26BK01856943",
@@ -23162,7 +23550,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:20.702Z",
+   "checkedAt": "2026-12-23T09:33:58.424Z",
    "openedAt": "2026-12-15 10:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -23562,7 +23950,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:31:58.039Z"
+   "checkedAt": "2026-12-23T09:33:45.284Z"
   },
   {
    "id": "R26BK01870547",
@@ -23717,7 +24105,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:09.693Z",
+   "checkedAt": "2026-12-23T09:33:52.510Z",
    "openedAt": "2026-12-14 17:00:00",
    "participants": 9,
    "note": "개찰완료",
@@ -24581,7 +24969,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:01.907Z"
+   "checkedAt": "2026-12-23T09:33:47.862Z"
   },
   {
    "id": "R26BK01856930",
@@ -25258,7 +25646,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:08.798Z",
+   "checkedAt": "2026-12-23T09:33:52.010Z",
    "openedAt": "2026-12-14 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -25315,7 +25703,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:12.246Z",
+   "checkedAt": "2026-12-23T09:33:53.886Z",
    "openedAt": "2026-12-14 11:00:00",
    "participants": 1,
    "note": "협상 수기입찰 개찰완료",
@@ -25353,10 +25741,10 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:06.844Z",
+   "checkedAt": "2026-12-23T09:33:50.996Z",
    "openedAt": "2026-12-14 11:00:00",
    "participants": 4,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -25395,7 +25783,15 @@
      "rate": null,
      "note": "협상평가부적격자"
     }
-   ]
+   ],
+   "winner": {
+    "name": "주식회사 에스엔비플러스",
+    "bizno": "4468600215",
+    "ceo": "김주",
+    "amount": 155700000,
+    "rate": null,
+    "date": "2026-12-23"
+   }
   },
   {
    "id": "R26BK01876197",
@@ -25738,7 +26134,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.794Z"
+   "checkedAt": "2026-12-23T09:33:51.584Z"
   },
   {
    "id": "R26BK01873060",
@@ -25763,7 +26159,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.860Z"
+   "checkedAt": "2026-12-23T09:33:51.625Z"
   },
   {
    "id": "R26BK01849575",
@@ -25787,7 +26183,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.797Z"
+   "checkedAt": "2026-12-23T09:33:58.727Z"
   },
   {
    "id": "R26BK01860685",
@@ -26376,11 +26772,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:11.448Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:53.587Z",
    "openedAt": "2026-12-11 17:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "1/0/0",
    "bidders": [
     {
@@ -26401,7 +26797,36 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "주식회사 에스온시스템",
+    "bizno": "8308702768",
+    "ceo": "김시영",
+    "amount": 325000000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21321080",
+    "name": "학교안전지원시스템 유지보수 용역 사업",
+    "date": null,
+    "amount": 330000000,
+    "thisYear": 330000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "[판로지원법 시행령] 중기업,소기업,소상공인 제한",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02605663&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 에스온시스템",
+      "ceo": "김시영",
+      "share": 100,
+      "bizno": "8308702768"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01864032",
@@ -26426,7 +26851,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:13.205Z",
+   "checkedAt": "2026-12-23T09:33:54.340Z",
    "openedAt": "2026-12-11 17:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -26662,7 +27087,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:19.869Z",
+   "checkedAt": "2026-12-23T09:33:57.980Z",
    "openedAt": "2026-12-11 14:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -27714,7 +28139,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.931Z"
+   "checkedAt": "2026-12-23T09:33:46.130Z"
   },
   {
    "id": "R26BK01888815",
@@ -27948,11 +28373,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:23.156Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:59.470Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -27973,7 +28398,36 @@
      "rate": null,
      "note": "협상평가부적격자"
     }
-   ]
+   ],
+   "winner": {
+    "name": "(주)위치스",
+    "bizno": "4108619976",
+    "ceo": "고미아",
+    "amount": 55400000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21320873",
+    "name": "사직동 시간우체국 시간편지 관리시스템 구축 용역(협상에 의한 계약)",
+    "date": null,
+    "amount": 55400000,
+    "thisYear": 55400000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "[판로지원법 시행령] 중기업,소기업,소상공인 제한",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02605594&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "(주)위치스",
+      "ceo": "고미아",
+      "share": 100,
+      "bizno": "4108619976"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01885684",
@@ -28176,7 +28630,7 @@
    "status": "개찰완료",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 20,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -28361,7 +28815,15 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:04.407Z"
+   "checkedAt": "2026-12-23T09:33:49.492Z",
+   "winner": {
+    "name": "주식회사 엘제이이엔지",
+    "bizno": "2048626080",
+    "ceo": "임성희",
+    "amount": 26280350,
+    "rate": 88.813,
+    "date": "2026-12-23"
+   }
   },
   {
    "id": "R26BK01882934",
@@ -28933,7 +29395,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:06.067Z"
+   "checkedAt": "2026-12-23T09:33:50.541Z"
   },
   {
    "id": "R26BK01875516",
@@ -29311,7 +29773,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:36.531Z",
+   "checkedAt": "2026-12-23T09:34:04.691Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -29359,11 +29821,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:13.816Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:54.615Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -29384,7 +29846,52 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "반디에스앤씨 주식회사",
+    "bizno": "1448120964",
+    "ceo": "김봉석",
+    "amount": 987650000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21306399",
+    "name": "2027년 우주항공청 정보시스템 통합운영 및 유지관리",
+    "date": null,
+    "amount": 0,
+    "thisYear": 987650000,
+    "joint": true,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02600994&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "도급업체",
+      "type": "공동",
+      "name": "에스네트웍스 주식회사",
+      "ceo": "오세환",
+      "share": 20,
+      "bizno": "6138159228"
+     },
+     {
+      "role": "주계약업체",
+      "type": "공동",
+      "name": "반디에스앤씨 주식회사",
+      "ceo": "김봉석",
+      "share": 50,
+      "bizno": "1448120964"
+     },
+     {
+      "role": "도급업체",
+      "type": "공동",
+      "name": "서림정보통신 주식회사",
+      "ceo": "장온정",
+      "share": 30,
+      "bizno": "4298800422"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01865743",
@@ -29493,7 +30000,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:13.330Z",
+   "checkedAt": "2026-12-23T09:33:54.343Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -29541,7 +30048,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:11.449Z",
+   "checkedAt": "2026-12-23T09:33:53.451Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -29588,7 +30095,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:16.925Z",
+   "checkedAt": "2026-12-23T09:33:56.266Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -29635,7 +30142,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:26.377Z",
+   "checkedAt": "2026-12-23T09:34:00.678Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -29682,7 +30189,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:27.267Z",
+   "checkedAt": "2026-12-23T09:34:01.031Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -29730,7 +30237,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:28.776Z",
+   "checkedAt": "2026-12-23T09:34:01.626Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -29778,7 +30285,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:35.244Z",
+   "checkedAt": "2026-12-23T09:34:04.237Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -29853,7 +30360,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:14.209Z",
+   "checkedAt": "2026-12-23T09:33:54.795Z",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 8,
    "note": "개찰완료",
@@ -29955,7 +30462,7 @@
    "status": "개찰완료",
    "openedAt": "2026-12-11 11:00:00",
    "participants": 3,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -29986,8 +30493,37 @@
      "note": "협상평가부적격자"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:12.733Z"
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:54.041Z",
+   "winner": {
+    "name": "주식회사 마크앤컴퍼니",
+    "bizno": "7728801489",
+    "ceo": "홍경표",
+    "amount": 76882000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21299588",
+    "name": "서울 스타트업 영문 DB 구축, 품질관리 및 글로벌 플랫폼 연계 용역",
+    "date": null,
+    "amount": 76882000,
+    "thisYear": 76882000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정 공고한 물품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02600522&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 마크앤컴퍼니",
+      "ceo": "홍경표",
+      "share": 100,
+      "bizno": "7728801489"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01839451",
@@ -30645,7 +31181,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.229Z"
+   "checkedAt": "2026-12-23T09:33:53.283Z"
   },
   {
    "id": "R26BK01830887",
@@ -30669,7 +31205,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.079Z"
+   "checkedAt": "2026-12-23T09:34:04.545Z"
   },
   {
    "id": "R26BK01850817",
@@ -30692,11 +31228,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:21.603Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:58.881Z",
    "openedAt": "2026-12-11 10:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -30717,7 +31253,36 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "스마트엑스 주식회사",
+    "bizno": "6118129960",
+    "ceo": "최하영",
+    "amount": 67600000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TA0260262800",
+    "name": "2027년 전북개발공사 통합정보시스템 유지보수 용역(협상에의한계약)",
+    "date": "2026-12-23",
+    "amount": 67600000,
+    "thisYear": 67600000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "[판로지원법 시행령] 중기업,소기업,소상공인 제한",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02602628&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "스마트엑스 주식회사",
+      "ceo": "최하영",
+      "share": 100,
+      "bizno": "6118129960"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01842638",
@@ -31294,7 +31859,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:06.664Z"
+   "checkedAt": "2026-12-23T09:33:50.838Z"
   },
   {
    "id": "R26BK01890380",
@@ -31387,7 +31952,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:27.522Z",
+   "checkedAt": "2026-12-23T09:34:01.126Z",
    "openedAt": "2026-12-10 16:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -31568,7 +32133,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:00.417Z",
+   "checkedAt": "2026-12-23T09:33:47.009Z",
    "openedAt": "2026-12-10 13:50:00",
    "participants": 1,
    "note": "",
@@ -31755,7 +32320,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:01.702Z"
+   "checkedAt": "2026-12-23T09:33:47.747Z"
   },
   {
    "id": "R26BK01891009",
@@ -31805,7 +32370,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:05.190Z",
+   "checkedAt": "2026-12-23T09:33:50.079Z",
    "openedAt": "2026-12-10 12:00:00",
    "participants": 71,
    "note": "개찰완료",
@@ -32541,7 +33106,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.181Z"
+   "checkedAt": "2026-12-23T09:33:49.782Z"
   },
   {
    "id": "R26BK01872333",
@@ -33152,7 +33717,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:17.791Z",
+   "checkedAt": "2026-12-23T09:33:56.721Z",
    "openedAt": "2026-12-10 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -33564,7 +34129,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:31.374Z",
+   "checkedAt": "2026-12-23T09:34:02.289Z",
    "openedAt": "2026-12-10 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -33716,7 +34281,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:41.255Z",
+   "checkedAt": "2026-12-23T09:33:58.280Z",
    "openedAt": "2026-12-10 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -34203,7 +34768,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.061Z"
+   "checkedAt": "2026-12-23T09:33:59.764Z"
   },
   {
    "id": "R26BK01860395",
@@ -34227,7 +34792,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:15.874Z",
+   "checkedAt": "2026-12-23T09:33:55.702Z",
    "openedAt": "2026-12-09 18:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -34292,7 +34857,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:30.013Z",
+   "checkedAt": "2026-12-23T09:34:02.051Z",
    "openedAt": "2026-12-09 18:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -34340,7 +34905,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:30.642Z",
+   "checkedAt": "2026-12-23T09:34:02.292Z",
    "openedAt": "2026-12-09 18:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -34397,7 +34962,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:14.433Z",
+   "checkedAt": "2026-12-23T09:33:55.067Z",
    "openedAt": "2026-12-09 18:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -34978,7 +35543,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:09.711Z",
+   "checkedAt": "2026-12-23T09:33:52.511Z",
    "openedAt": "2026-12-09 11:00:00",
    "participants": 19,
    "note": "낙찰자없음",
@@ -35621,11 +36186,11 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:19.224Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:57.672Z",
    "openedAt": "2026-12-09 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -35646,7 +36211,36 @@
      "rate": null,
      "note": "협상평가부적격자"
     }
-   ]
+   ],
+   "winner": {
+    "name": "케이엘정보통신 주식회사",
+    "bizno": "3148141684",
+    "ceo": "최종윤",
+    "amount": 909000000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21310632",
+    "name": "2027~2028년도 학교 및 기관 홈페이지 웹호스팅 유지관리",
+    "date": null,
+    "amount": 909000000,
+    "thisYear": 457235680,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정 공고한 물품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02603186&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "케이엘정보통신 주식회사",
+      "ceo": "최종윤",
+      "share": 100,
+      "bizno": "3148141684"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01860571",
@@ -35671,7 +36265,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:15.839Z",
+   "checkedAt": "2026-12-23T09:33:55.677Z",
    "openedAt": "2026-12-09 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -35842,7 +36436,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:27.004Z",
+   "checkedAt": "2026-12-23T09:34:00.880Z",
    "openedAt": "2026-12-09 11:00:00",
    "participants": 2,
    "note": "",
@@ -36826,7 +37420,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:15.264Z",
+   "checkedAt": "2026-12-23T09:33:55.368Z",
    "openedAt": "2026-12-08 18:00:00",
    "participants": 3,
    "note": "",
@@ -36891,7 +37485,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:35.879Z",
+   "checkedAt": "2026-12-23T09:34:04.397Z",
    "openedAt": "2026-12-08 18:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -37468,7 +38062,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:32.942Z",
+   "checkedAt": "2026-12-23T09:34:03.171Z",
    "openedAt": "2026-12-08 17:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -37517,7 +38111,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:33:28.821Z",
+   "checkedAt": "2026-12-23T09:34:04.990Z",
    "openedAt": "2026-12-08 17:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -37566,7 +38160,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:17.550Z",
+   "checkedAt": "2026-12-23T09:33:56.718Z",
    "openedAt": "2026-12-08 17:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -37669,8 +38263,8 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:15.220Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:55.236Z",
    "openedAt": "2026-12-08 17:00:00",
    "participants": 2,
    "note": "",
@@ -37702,6 +38296,27 @@
     "amount": 206700000,
     "rate": null,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21297925",
+    "name": "2027년 서울시 임신·출산정보센터 기능개선 및 유지관리 용역",
+    "date": null,
+    "amount": 206700000,
+    "thisYear": 206700000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정 공고한 물품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02598809&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 아이큐브시스템즈",
+      "ceo": "김태영",
+      "share": 100,
+      "bizno": "4518801767"
+     }
+    ]
    }
   },
   {
@@ -38007,7 +38622,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:02.542Z"
+   "checkedAt": "2026-12-23T09:33:48.302Z"
   },
   {
    "id": "R26BK01883347",
@@ -38167,7 +38782,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.764Z"
+   "checkedAt": "2026-12-23T09:33:54.635Z"
   },
   {
    "id": "R26BK01861071",
@@ -38191,7 +38806,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.802Z"
+   "checkedAt": "2026-12-23T09:33:55.234Z"
   },
   {
    "id": "R26BK01856096",
@@ -38215,7 +38830,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.433Z"
+   "checkedAt": "2026-12-23T09:33:57.013Z"
   },
   {
    "id": "R26BK01854858",
@@ -38350,7 +38965,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:40.547Z",
+   "checkedAt": "2026-12-23T09:34:05.741Z",
    "openedAt": "2026-12-08 15:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -38407,7 +39022,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:21.849Z",
+   "checkedAt": "2026-12-23T09:33:59.014Z",
    "openedAt": "2026-12-08 15:00:00",
    "participants": 9,
    "note": "개찰완료",
@@ -38643,7 +39258,7 @@
    ],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:13.824Z",
+   "checkedAt": "2026-12-23T09:33:54.636Z",
    "openedAt": "2026-12-08 13:00:00",
    "participants": 36,
    "note": "",
@@ -39004,7 +39619,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:14.379Z",
+   "checkedAt": "2026-12-23T09:33:54.932Z",
    "openedAt": "2026-12-08 13:00:00",
    "participants": 44,
    "note": "",
@@ -39468,7 +40083,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:15.677Z",
+   "checkedAt": "2026-12-23T09:33:55.531Z",
    "openedAt": "2026-12-08 13:00:00",
    "participants": 3,
    "note": "",
@@ -39663,8 +40278,8 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:13.412Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:54.341Z",
    "openedAt": "2026-12-08 12:00:00",
    "participants": 8,
    "note": "",
@@ -39750,6 +40365,27 @@
     "amount": 72000000,
     "rate": null,
     "date": "2026-12-21"
+   },
+   "contract": {
+    "no": "R26TE21298558",
+    "name": "열간 곡가공 멀티센서 데이터 통합 가시화 및 분석 UI 개발 ",
+    "date": null,
+    "amount": 72000000,
+    "thisYear": 72000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "[판로지원법 시행령] 소기업,소상공인제한",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02589211&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "(주)스위트파워",
+      "ceo": "김민철",
+      "share": 100,
+      "bizno": "1968803965"
+     }
+    ]
    }
   },
   {
@@ -40347,7 +40983,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:11.374Z",
+   "checkedAt": "2026-12-23T09:33:53.442Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -41520,7 +42156,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:34.994Z",
+   "checkedAt": "2026-12-23T09:34:04.083Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -41646,8 +42282,8 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:17.135Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:56.153Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 3,
    "note": "",
@@ -41688,6 +42324,27 @@
     "amount": 504400000,
     "rate": null,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21315156",
+    "name": "2027년 내부정보시스템 유지관리 사업",
+    "date": null,
+    "amount": 0,
+    "thisYear": 504400000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02598844&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 아이웨이브",
+      "ceo": "이지현",
+      "share": 100,
+      "bizno": "7028600866"
+     }
+    ]
    }
   },
   {
@@ -41790,7 +42447,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:28.745Z",
+   "checkedAt": "2026-12-23T09:34:01.582Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -41864,8 +42521,8 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:32.124Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:02.857Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "",
@@ -41897,6 +42554,27 @@
     "amount": 475000000,
     "rate": null,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TA0259790200",
+    "name": "2027~2028년도 디지털포렌식 센터 유지관리 사업",
+    "date": "2026-12-23",
+    "amount": 476000000,
+    "thisYear": 237000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02597902&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "에스큐앤티 주식회사(SQ&amp;T Inc.)",
+      "ceo": "민병국",
+      "share": 100,
+      "bizno": "6918100014"
+     }
+    ]
    }
   },
   {
@@ -41924,7 +42602,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:33.363Z",
+   "checkedAt": "2026-12-23T09:34:03.329Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "",
@@ -42008,7 +42686,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:20.084Z",
+   "checkedAt": "2026-12-23T09:33:58.134Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 6,
    "note": "개찰완료",
@@ -42092,7 +42770,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:20.573Z",
+   "checkedAt": "2026-12-23T09:33:58.433Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -42378,11 +43056,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:32.313Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:03.019Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -42403,7 +43081,36 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "(주)오투",
+    "bizno": "1138604757",
+    "ceo": "박상철",
+    "amount": 1281000000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21308656",
+    "name": "클라우드 네이티브 전환 시스템(정부24 1차) 운영관리",
+    "date": null,
+    "amount": 0,
+    "thisYear": 1281000000,
+    "joint": false,
+    "method": "일반경쟁",
+    "reason": "협상에 의한 계약",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02601225&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "(주)오투",
+      "ceo": "박상철",
+      "share": 100,
+      "bizno": "1138604757"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01833359",
@@ -42503,7 +43210,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:24.462Z",
+   "checkedAt": "2026-12-23T09:33:59.914Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -42568,7 +43275,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:32.983Z",
+   "checkedAt": "2026-12-23T09:34:03.317Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -42616,7 +43323,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:33.502Z",
+   "checkedAt": "2026-12-23T09:34:03.435Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -42691,11 +43398,11 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:19.036Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:57.672Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -42716,7 +43423,36 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "주식회사 블루스페이스엠앤디",
+    "bizno": "1228601676",
+    "ceo": "박성주",
+    "amount": 1262400000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21294356",
+    "name": "해양위성정보 관리시스템 및 정보화 자원 운영관리(`27~`28)",
+    "date": null,
+    "amount": 1262400000,
+    "thisYear": 631200000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02599191&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 블루스페이스엠앤디",
+      "ceo": "박성주",
+      "share": 100,
+      "bizno": "1228601676"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01860773",
@@ -42740,7 +43476,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:15.668Z",
+   "checkedAt": "2026-12-23T09:33:55.681Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -42788,11 +43524,11 @@
    "reNotice": true,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:17.102Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:56.279Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/1/0",
    "bidders": [
     {
@@ -42813,7 +43549,36 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "에스큐앤티 주식회사(SQ&T Inc.)",
+    "bizno": "6918100014",
+    "ceo": "민병국",
+    "amount": 465000000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21319124",
+    "name": "2027년 정보시스템 통합 유지관리 용역",
+    "date": null,
+    "amount": 0,
+    "thisYear": 465000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02605195&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "에스큐앤티 주식회사(SQ&amp;T Inc.)",
+      "ceo": "민병국",
+      "share": 100,
+      "bizno": "6918100014"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01861598",
@@ -42836,7 +43601,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:14.833Z",
+   "checkedAt": "2026-12-23T09:33:55.090Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -42970,7 +43735,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:21.227Z",
+   "checkedAt": "2026-12-23T09:33:58.580Z",
    "openedAt": "2026-12-08 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -44848,6 +45613,53 @@
    "checkedAt": "2026-12-23T05:29:09.221Z"
   },
   {
+   "id": "R26BK01858607",
+   "ord": "000",
+   "title": "2027년도 인천공항기상레이더 유지관리 용역",
+   "org": "기상청 기상레이더센터",
+   "amount": 218181818,
+   "deadline": "2026-12-08 10:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858607&bidPbancOrd=000",
+   "keywords": [
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정",
+   "category": [
+    "수리",
+    "기타수리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰완료",
+   "final": false,
+   "checkedAt": "2026-12-23T09:33:56.717Z",
+   "openedAt": "2026-12-08 11:00:00",
+   "participants": 2,
+   "note": "개찰완료",
+   "openingKey": "0/1/0",
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "주식회사 파코코리아인더스",
+     "bizno": "1208134161",
+     "ceo": "송재혁",
+     "amount": null,
+     "rate": null,
+     "note": "정상"
+    },
+    {
+     "rank": 2,
+     "name": "주식회사 킴스앤",
+     "bizno": "7298600518",
+     "ceo": "김동선",
+     "amount": null,
+     "rate": null,
+     "note": "정상"
+    }
+   ]
+  },
+  {
    "id": "R26BK01851635",
    "ord": "000",
    "title": "2027년 업무지원시스템 유지관리 용역",
@@ -45483,30 +46295,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.639Z"
-  },
-  {
-   "id": "R26BK01858607",
-   "ord": "000",
-   "title": "2027년도 인천공항기상레이더 유지관리 용역",
-   "org": "기상청 기상레이더센터",
-   "amount": 218181818,
-   "deadline": "2026-12-08 10:00:00",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858607&bidPbancOrd=000",
-   "keywords": [
-    "유지관리"
-   ],
-   "award": "협상에의한계약-협상에 의한 낙찰자 결정",
-   "category": [
-    "수리",
-    "기타수리서비스"
-   ],
-   "reNotice": true,
-   "regions": [],
-   "status": "개찰 전",
-   "final": false,
-   "checkedAt": "2026-12-23T08:38:54.977Z"
+   "checkedAt": "2026-12-23T09:33:54.162Z"
   },
   {
    "id": "R26BK01858135",
@@ -45534,7 +46323,7 @@
    ],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.051Z"
+   "checkedAt": "2026-12-23T09:33:56.295Z"
   },
   {
    "id": "R26BK01857298",
@@ -45558,7 +46347,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.181Z"
+   "checkedAt": "2026-12-23T09:33:56.591Z"
   },
   {
    "id": "R26BK01853001",
@@ -46415,7 +47204,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.015Z"
+   "checkedAt": "2026-12-23T09:33:56.284Z"
   },
   {
    "id": "R26BK01854811",
@@ -46673,7 +47462,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:13.383Z"
+   "checkedAt": "2026-12-23T09:33:54.347Z"
   },
   {
    "id": "R26BK01851705",
@@ -46724,7 +47513,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:21.598Z",
+   "checkedAt": "2026-12-23T09:33:58.882Z",
    "openedAt": "2026-12-07 13:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -46825,7 +47614,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.260Z"
+   "checkedAt": "2026-12-23T09:33:56.869Z"
   },
   {
    "id": "R26BK01852370",
@@ -47075,7 +47864,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:18.822Z",
+   "checkedAt": "2026-12-23T09:33:57.316Z",
    "openedAt": "2026-12-07 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -47566,10 +48355,10 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:20.082Z",
+   "checkedAt": "2026-12-23T09:33:58.132Z",
    "openedAt": "2026-12-07 10:00:00",
    "participants": 2,
-   "note": "협상 수기입찰 개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -47590,7 +48379,15 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "주식회사 코아아이티",
+    "bizno": "3018616490",
+    "ceo": "신동용",
+    "amount": 44516340,
+    "rate": null,
+    "date": "2026-12-23"
+   }
   },
   {
    "id": "R26BK01880157",
@@ -47795,7 +48592,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:22.467Z",
+   "checkedAt": "2026-12-23T09:33:59.174Z",
    "openedAt": "2026-12-04 18:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -47856,7 +48653,7 @@
    ],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:22.945Z",
+   "checkedAt": "2026-12-23T09:33:59.469Z",
    "openedAt": "2026-12-04 18:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -48279,7 +49076,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.816Z"
+   "checkedAt": "2026-12-23T09:33:59.024Z"
   },
   {
    "id": "R26BK01848451",
@@ -48303,7 +49100,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.041Z"
+   "checkedAt": "2026-12-23T09:33:59.619Z"
   },
   {
    "id": "R26BK01836788",
@@ -48810,8 +49607,8 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:09.072Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:33:52.048Z",
    "winner": {
     "name": "주식회사 베데스다소프트",
     "bizno": "4728101178",
@@ -48819,6 +49616,27 @@
     "amount": 230000000,
     "rate": 99.362,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21294866",
+    "name": "[정보화/중앙/헬스케어인공지능연구과] 2027년 임상연구관리시스템 유지관리 및 운영 지원",
+    "date": null,
+    "amount": 0,
+    "thisYear": 230000000,
+    "joint": false,
+    "method": "수의계약",
+    "reason": "재공고입찰등과 수의계약",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02597589&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 베데스다소프트",
+      "ceo": "문외환",
+      "share": 100,
+      "bizno": "4728101178"
+     }
+    ]
    }
   },
   {
@@ -48949,7 +49767,7 @@
    "status": "개찰완료",
    "openedAt": "2026-12-04 11:00:00",
    "participants": 38,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -49296,7 +50114,15 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:12.071Z"
+   "checkedAt": "2026-12-23T09:33:53.889Z",
+   "winner": {
+    "name": "주식회사 금화이엔씨",
+    "bizno": "7718700985",
+    "ceo": "이태규",
+    "amount": 52397838,
+    "rate": 88.592,
+    "date": "2026-12-23"
+   }
   },
   {
    "id": "R26BK01865513",
@@ -50013,7 +50839,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:16.291Z",
+   "checkedAt": "2026-12-23T09:33:55.820Z",
    "openedAt": "2026-12-04 11:00:00",
    "participants": 33,
    "note": "개찰완료",
@@ -50588,8 +51414,8 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:29.401Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:01.795Z",
    "openedAt": "2026-12-04 11:00:00",
    "participants": 3,
    "note": "",
@@ -50630,6 +51456,27 @@
     "amount": 124000000,
     "rate": null,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TA0259735000",
+    "name": "광주권역부본부 소방학교 2027년 지휘훈련시스템 유지보수 용역",
+    "date": "2026-12-23",
+    "amount": 0,
+    "thisYear": 124000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정 공고한 물품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02597350&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 지오앤",
+      "ceo": "권찬오",
+      "share": 100,
+      "bizno": "4748800887"
+     }
+    ]
    }
   },
   {
@@ -50794,7 +51641,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:23.635Z",
+   "checkedAt": "2026-12-23T09:33:59.615Z",
    "openedAt": "2026-12-04 11:00:00",
    "participants": 13,
    "note": "개찰완료",
@@ -51247,7 +52094,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:22.700Z",
+   "checkedAt": "2026-12-23T09:33:59.328Z",
    "openedAt": "2026-12-04 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -51294,7 +52141,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:25.109Z",
+   "checkedAt": "2026-12-23T09:34:00.307Z",
    "openedAt": "2026-12-04 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -51342,7 +52189,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:24.016Z",
+   "checkedAt": "2026-12-23T09:33:59.858Z",
    "openedAt": "2026-12-04 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -52669,7 +53516,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.849Z"
+   "checkedAt": "2026-12-23T09:33:59.169Z"
   },
   {
    "id": "R26BK01839274",
@@ -52692,7 +53539,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:31.403Z",
+   "checkedAt": "2026-12-23T09:34:02.517Z",
    "openedAt": "2026-12-03 18:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -52739,7 +53586,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:25.735Z",
+   "checkedAt": "2026-12-23T09:34:00.441Z",
    "openedAt": "2026-12-03 18:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -53204,7 +54051,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.718Z"
+   "checkedAt": "2026-12-23T09:34:02.468Z"
   },
   {
    "id": "R26BK01845410",
@@ -53907,7 +54754,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.642Z"
+   "checkedAt": "2026-12-23T09:33:57.511Z"
   },
   {
    "id": "R26BK01862813",
@@ -54002,7 +54849,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:13.966Z"
+   "checkedAt": "2026-12-23T09:33:54.789Z"
   },
   {
    "id": "R26BK01845105",
@@ -56155,7 +57002,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.273Z"
+   "checkedAt": "2026-12-23T09:34:00.134Z"
   },
   {
    "id": "R26BK01785985",
@@ -57737,7 +58584,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:26.132Z",
+   "checkedAt": "2026-12-23T09:34:00.589Z",
    "openedAt": "2026-12-02 11:00:00",
    "participants": 6,
    "note": "개찰완료",
@@ -57983,8 +58830,8 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:35.060Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:04.093Z",
    "openedAt": "2026-12-02 11:00:00",
    "participants": 2,
    "note": "",
@@ -58016,6 +58863,27 @@
     "amount": 957000000,
     "rate": null,
     "date": "2026-12-22"
+   },
+   "contract": {
+    "no": "R26TE21299262",
+    "name": "2027년 중앙사회서비스원 전산시스템 통합 유지관리",
+    "date": null,
+    "amount": 0,
+    "thisYear": 957000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정.고시한 제품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02593719&ctrtChgOrd=00&prcmBsneSeCd=조070002&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "(주) 쿼리시스템즈",
+      "ceo": "현원필",
+      "share": 100,
+      "bizno": "2158703537"
+     }
+    ]
    }
   },
   {
@@ -60102,7 +60970,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.323Z"
+   "checkedAt": "2026-12-23T09:34:05.132Z"
   },
   {
    "id": "R26BK01839523",
@@ -61023,11 +61891,11 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:37.568Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:05.149Z",
    "openedAt": "2026-12-01 17:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "1/0/0",
    "bidders": [
     {
@@ -61048,7 +61916,36 @@
      "rate": null,
      "note": "정상"
     }
-   ]
+   ],
+   "winner": {
+    "name": "주식회사튠시스템",
+    "bizno": "1388162921",
+    "ceo": "이승민",
+    "amount": 83226000,
+    "rate": null,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21307374",
+    "name": "2027년 공간정보시스템 통합유지보수 용역",
+    "date": null,
+    "amount": 83226000,
+    "thisYear": 83226000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정 공고한 물품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02602418&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사튠시스템",
+      "ceo": "이승민",
+      "share": 100,
+      "bizno": "1388162921"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01838798",
@@ -61254,8 +62151,8 @@
    "reNotice": false,
    "regions": [],
    "status": "개찰완료",
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:34.019Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:03.635Z",
    "openedAt": "2026-12-01 17:00:00",
    "participants": 3,
    "note": "",
@@ -61296,6 +62193,27 @@
     "amount": 607000000,
     "rate": null,
     "date": "2026-12-21"
+   },
+   "contract": {
+    "no": "R26TE21295217",
+    "name": "2027년 스마트 서울뷰 운영 및 유지관리 용역",
+    "date": null,
+    "amount": 607000000,
+    "thisYear": 607000000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "중소벤처기업부장관이 지정 공고한 물품",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02589748&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 와이디엔에스",
+      "ceo": "윤문환",
+      "share": 100,
+      "bizno": "2158649123"
+     }
+    ]
    }
   },
   {
@@ -61730,7 +62648,7 @@
    ],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:26.622Z",
+   "checkedAt": "2026-12-23T09:34:00.753Z",
    "openedAt": "2026-12-01 15:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -61786,7 +62704,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:29.396Z",
+   "checkedAt": "2026-12-23T09:34:01.808Z",
    "openedAt": "2026-12-01 15:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -61961,7 +62879,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.266Z"
+   "checkedAt": "2026-12-23T09:33:56.874Z"
   },
   {
    "id": "R26BK01856316",
@@ -61984,7 +62902,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.345Z"
+   "checkedAt": "2026-12-23T09:33:56.881Z"
   },
   {
    "id": "R26BK01859016",
@@ -62338,6 +63256,82 @@
    ],
    "final": false,
    "checkedAt": "2026-12-23T05:29:13.796Z"
+  },
+  {
+   "id": "R26BK01836237",
+   "ord": "000",
+   "title": "2027년~2028년 산림행정미디어센터 운영 및 유지관리",
+   "org": "산림청",
+   "amount": 90909091,
+   "deadline": "2026-12-01 11:00:00",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01836237&bidPbancOrd=000",
+   "keywords": [
+    "유지관리"
+   ],
+   "award": "협상에의한계약-협상에 의한 낙찰자 결정",
+   "category": [
+    "운영 및 유지관리",
+    "정보시스템유지관리서비스"
+   ],
+   "reNotice": true,
+   "regions": [],
+   "status": "개찰완료",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:03.785Z",
+   "openedAt": "2026-12-01 12:00:00",
+   "participants": 2,
+   "note": "",
+   "openingKey": "0/0/0",
+   "bidders": [
+    {
+     "rank": 1,
+     "name": "주식회사 타이드플로",
+     "bizno": "6528101134",
+     "ceo": "차명건",
+     "amount": 86010000,
+     "rate": 86.474,
+     "note": "정상"
+    },
+    {
+     "rank": null,
+     "name": "주식회사 엠브이소프텍",
+     "bizno": "3148659253",
+     "ceo": "이승기",
+     "amount": 100000000,
+     "rate": 100.54,
+     "note": "예가초과"
+    }
+   ],
+   "winner": {
+    "name": "주식회사 타이드플로",
+    "bizno": "6528101134",
+    "ceo": "차명건",
+    "amount": 86010000,
+    "rate": 86.474,
+    "date": "2026-12-23"
+   },
+   "contract": {
+    "no": "R26TE21321203",
+    "name": "2027년~2028년 산림행정미디어센터 운영 및 유지관리(장기계속 1년차)",
+    "date": null,
+    "amount": 86010000,
+    "thisYear": 43005000,
+    "joint": false,
+    "method": "제한경쟁",
+    "reason": "추정가격 1억원 미만 물품·용역(소기업, 소상공인, 벤처기업, 창업자)",
+    "url": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02605797&ctrtChgOrd=00&prcmBsneSeCd=조070003&srchName=ctrtCrst&openUrl=Y",
+    "members": [
+     {
+      "role": "주계약업체",
+      "type": "단독",
+      "name": "주식회사 타이드플로",
+      "ceo": "차명건",
+      "share": 100,
+      "bizno": "6528101134"
+     }
+    ]
+   }
   },
   {
    "id": "R26BK01815023",
@@ -63578,29 +64572,6 @@
    "checkedAt": "2026-12-01T12:21:44.860Z"
   },
   {
-   "id": "R26BK01836237",
-   "ord": "000",
-   "title": "2027년~2028년 산림행정미디어센터 운영 및 유지관리",
-   "org": "산림청",
-   "amount": 90909091,
-   "deadline": "2026-12-01 11:00:00",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01836237&bidPbancOrd=000",
-   "keywords": [
-    "유지관리"
-   ],
-   "award": "협상에의한계약-협상에 의한 낙찰자 결정",
-   "category": [
-    "운영 및 유지관리",
-    "정보시스템유지관리서비스"
-   ],
-   "reNotice": true,
-   "regions": [],
-   "status": "개찰 전",
-   "final": false,
-   "checkedAt": "2026-12-23T08:38:56.876Z"
-  },
-  {
    "id": "R26BK01836161",
    "ord": "000",
    "title": "2027-2028년 환경공간정보시스템 통합유지관리사업",
@@ -64788,7 +65759,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:36.530Z",
+   "checkedAt": "2026-12-23T09:34:04.696Z",
    "openedAt": "2026-12-01 11:00:00",
    "participants": 5,
    "note": "개찰완료",
@@ -65329,7 +66300,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:25.941Z",
+   "checkedAt": "2026-12-23T09:34:00.584Z",
    "openedAt": "2026-12-01 11:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -65377,7 +66348,7 @@
    "status": "개찰완료",
    "openedAt": "2026-12-01 11:00:00",
    "participants": 2,
-   "note": "개찰완료",
+   "note": "",
    "openingKey": "0/0/0",
    "bidders": [
     {
@@ -65400,7 +66371,15 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:26.831Z"
+   "checkedAt": "2026-12-23T09:34:00.884Z",
+   "winner": {
+    "name": "경성문화사",
+    "bizno": "1160178265",
+    "ceo": "박진태",
+    "amount": 244200000,
+    "rate": null,
+    "date": "2026-12-23"
+   }
   },
   {
    "id": "R26BK01841955",
@@ -68166,7 +69145,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.392Z"
+   "checkedAt": "2026-12-23T09:33:57.013Z"
   },
   {
    "id": "R26BK01837724",
@@ -68190,7 +69169,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.719Z"
+   "checkedAt": "2026-12-23T09:34:02.684Z"
   },
   {
    "id": "R26BK01839794",
@@ -68587,7 +69566,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:34.420Z",
+   "checkedAt": "2026-12-23T09:34:03.798Z",
    "openedAt": "2026-11-30 17:00:00",
    "participants": 2,
    "note": "협상 수기입찰 개찰완료",
@@ -68635,7 +69614,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:34.644Z",
+   "checkedAt": "2026-12-23T09:34:03.908Z",
    "openedAt": "2026-11-30 17:00:00",
    "participants": 2,
    "note": "개찰완료",
@@ -69314,7 +70293,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:19.951Z",
+   "checkedAt": "2026-12-23T09:33:57.977Z",
    "openedAt": "2026-11-30 11:00:00",
    "participants": 13,
    "note": "개찰완료",
@@ -69882,7 +70861,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:32.870Z",
+   "checkedAt": "2026-12-23T09:34:03.160Z",
    "openedAt": "2026-11-30 11:00:00",
    "participants": 4,
    "note": "개찰완료",
@@ -70025,7 +71004,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:29.608Z",
+   "checkedAt": "2026-12-23T09:34:01.958Z",
    "openedAt": "2026-11-30 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -71302,7 +72281,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.925Z"
+   "checkedAt": "2026-12-23T09:34:03.947Z"
   },
   {
    "id": "R26BK01847867",
@@ -72358,7 +73337,7 @@
    "regions": [],
    "status": "개찰완료",
    "final": false,
-   "checkedAt": "2026-12-22T21:32:36.120Z",
+   "checkedAt": "2026-12-23T09:34:04.546Z",
    "openedAt": "2026-11-27 11:00:00",
    "participants": 3,
    "note": "개찰완료",
@@ -72438,7 +73417,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:35.869Z"
+   "checkedAt": "2026-12-23T09:34:04.517Z"
   },
   {
    "id": "R26BK01829292",
@@ -74681,7 +75660,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.325Z"
+   "checkedAt": "2026-12-23T09:34:05.278Z"
   },
   {
    "id": "R26BK01798220",
@@ -74833,7 +75812,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:39.922Z"
+   "checkedAt": "2026-12-23T09:34:05.744Z"
   },
   {
    "id": "R26BK01812749",
@@ -75806,7 +76785,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:39.922Z"
+   "checkedAt": "2026-12-23T09:34:05.740Z"
   },
   {
    "id": "R26BK01830470",
@@ -85067,7 +86046,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:37.152Z"
+   "checkedAt": "2026-12-23T09:34:04.978Z"
   },
   {
    "id": "R26BK01806387",
@@ -94026,7 +95005,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:38.397Z"
+   "checkedAt": "2026-12-23T09:34:05.293Z"
   },
   {
    "id": "R26BK01793452",
@@ -103662,7 +104641,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.343Z"
+   "checkedAt": "2026-12-23T09:34:05.303Z"
   },
   {
    "id": "R26BK01809385",
@@ -109593,7 +110572,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.128Z"
+   "checkedAt": "2026-12-23T09:34:04.839Z"
   },
   {
    "id": "R26BK01817436",
@@ -128339,7 +129318,7 @@
     "date": "2026-11-13"
    },
    "final": false,
-   "checkedAt": "2026-12-22T21:32:41.673Z",
+   "checkedAt": "2026-12-23T09:34:06.050Z",
    "openingKey": "0/0/0"
   },
   {
@@ -138416,7 +139395,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:40.548Z",
+   "checkedAt": "2026-12-23T09:34:05.751Z",
    "openingKey": "1/0/0"
   },
   {
@@ -142981,7 +143960,7 @@
     "date": "2026-10-21"
    },
    "final": false,
-   "checkedAt": "2026-12-22T21:32:40.956Z",
+   "checkedAt": "2026-12-23T09:34:05.882Z",
    "openingKey": "0/0/0"
   },
   {
@@ -143940,7 +144919,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:41.622Z",
+   "checkedAt": "2026-12-23T09:34:06.195Z",
    "openingKey": "0/0/0"
   },
   {
@@ -147741,7 +148720,7 @@
     "date": "2026-11-09"
    },
    "final": false,
-   "checkedAt": "2026-12-22T21:32:40.958Z",
+   "checkedAt": "2026-12-23T09:34:06.041Z",
    "openingKey": "0/0/0"
   },
   {
@@ -148565,7 +149544,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:41.615Z",
+   "checkedAt": "2026-12-23T09:34:06.194Z",
    "openingKey": "1/0/0"
   },
   {
@@ -155578,7 +156557,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:42.317Z",
+   "checkedAt": "2026-12-23T09:34:06.496Z",
    "openingKey": "0/0/0"
   },
   {
@@ -155718,7 +156697,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:43.990Z",
+   "checkedAt": "2026-12-23T09:34:07.293Z",
    "openingKey": "0/0/0"
   },
   {
@@ -158322,7 +159301,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:42.320Z",
+   "checkedAt": "2026-12-23T09:34:06.506Z",
    "openingKey": "0/0/0"
   },
   {
@@ -159811,7 +160790,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:42.317Z",
+   "checkedAt": "2026-12-23T09:34:06.337Z",
    "openingKey": "0/0/0"
   },
   {
@@ -164649,7 +165628,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:44.402Z",
+   "checkedAt": "2026-12-23T09:34:07.293Z",
    "openingKey": "0/0/0"
   },
   {
@@ -166314,7 +167293,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:44.411Z",
+   "checkedAt": "2026-12-23T09:34:07.448Z",
    "openingKey": "0/0/0"
   },
   {
@@ -168779,7 +169758,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:42.945Z",
+   "checkedAt": "2026-12-23T09:34:06.654Z",
    "openingKey": "0/0/0"
   },
   {
@@ -171871,7 +172850,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:43.154Z",
+   "checkedAt": "2026-12-23T09:34:06.792Z",
    "openingKey": "0/0/0"
   },
   {
@@ -172714,7 +173693,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:42.738Z",
+   "checkedAt": "2026-12-23T09:34:06.641Z",
    "openingKey": "0/0/0"
   },
   {
@@ -173120,7 +174099,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:42.949Z",
+   "checkedAt": "2026-12-23T09:34:06.650Z",
    "openingKey": "0/0/0"
   },
   {
@@ -173967,7 +174946,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:44.816Z",
+   "checkedAt": "2026-12-23T09:34:07.880Z",
    "openingKey": "1/0/0"
   },
   {
@@ -174288,7 +175267,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:43.778Z",
+   "checkedAt": "2026-12-23T09:34:07.098Z",
    "openingKey": "0/0/0"
   },
   {
@@ -175146,7 +176125,7 @@
     }
    ],
    "final": false,
-   "checkedAt": "2026-12-22T21:32:43.989Z",
+   "checkedAt": "2026-12-23T09:34:07.110Z",
    "openingKey": "0/0/3"
   },
   {
@@ -176429,8 +177408,8 @@
      "note": "정상"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:43.361Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:06.946Z",
    "openingKey": "0/0/0"
   },
   {
@@ -176612,8 +177591,8 @@
      "note": "입찰보증금 미수납"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:43.360Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:06.859Z",
    "openingKey": "0/0/0"
   },
   {
@@ -176812,8 +177791,8 @@
      "note": "협상평가부적격자"
     }
    ],
-   "final": false,
-   "checkedAt": "2026-12-22T21:32:44.190Z",
+   "final": true,
+   "checkedAt": "2026-12-23T09:34:07.169Z",
    "openingKey": "0/0/0"
   },
   {
@@ -1152961,7 +1153940,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.138Z"
+   "checkedAt": "2026-12-23T09:34:04.834Z"
   },
   {
    "id": "R26BK01834284",
@@ -1152984,7 +1153963,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.895Z"
+   "checkedAt": "2026-12-23T09:34:03.780Z"
   },
   {
    "id": "R26BK01842607",
@@ -1153007,7 +1153986,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.451Z"
+   "checkedAt": "2026-12-23T09:34:01.176Z"
   },
   {
    "id": "R26BK01837291",
@@ -1153029,7 +1154008,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.877Z"
+   "checkedAt": "2026-12-23T09:34:02.684Z"
   },
   {
    "id": "R26BK01841442",
@@ -1153051,7 +1154030,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.510Z"
+   "checkedAt": "2026-12-23T09:34:01.501Z"
   },
   {
    "id": "R26BK01841719",
@@ -1153074,7 +1154053,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.510Z"
+   "checkedAt": "2026-12-23T09:34:01.348Z"
   },
   {
    "id": "R26BK01843399",
@@ -1153097,7 +1154076,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.296Z"
+   "checkedAt": "2026-12-23T09:34:00.900Z"
   },
   {
    "id": "R26BK01848610",
@@ -1153120,7 +1154099,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.889Z"
+   "checkedAt": "2026-12-23T09:33:59.474Z"
   },
   {
    "id": "R26BK01848489",
@@ -1153144,7 +1154123,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.037Z"
+   "checkedAt": "2026-12-23T09:33:59.701Z"
   },
   {
    "id": "R26BK01847142",
@@ -1153166,7 +1154145,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.245Z"
+   "checkedAt": "2026-12-23T09:34:00.000Z"
   },
   {
    "id": "R26BK01846801",
@@ -1153189,7 +1154168,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.248Z"
+   "checkedAt": "2026-12-23T09:34:00.140Z"
   },
   {
    "id": "R26BK01848002",
@@ -1153211,7 +1154190,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.092Z"
+   "checkedAt": "2026-12-23T09:33:59.844Z"
   },
   {
    "id": "R26BK01859835",
@@ -1153233,7 +1154212,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.844Z"
+   "checkedAt": "2026-12-23T09:33:55.827Z"
   },
   {
    "id": "R26BK01859773",
@@ -1153257,7 +1154236,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.933Z"
+   "checkedAt": "2026-12-23T09:33:55.844Z"
   },
   {
    "id": "R26BK01855443",
@@ -1153281,7 +1154260,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.471Z"
+   "checkedAt": "2026-12-23T09:33:57.158Z"
   },
   {
    "id": "R26BK01850989",
@@ -1153307,7 +1154286,7 @@
    ],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.676Z"
+   "checkedAt": "2026-12-23T09:33:58.425Z"
   },
   {
    "id": "R26BK01848773",
@@ -1153329,7 +1154308,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.883Z"
+   "checkedAt": "2026-12-23T09:33:59.319Z"
   },
   {
    "id": "R26BK01833464",
@@ -1153351,7 +1154330,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.924Z"
+   "checkedAt": "2026-12-23T09:34:04.060Z"
   },
   {
    "id": "R26BK01832321",
@@ -1153373,7 +1154352,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:57.080Z"
+   "checkedAt": "2026-12-23T09:34:04.228Z"
   },
   {
    "id": "R26BK01862551",
@@ -1153397,7 +1154376,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.639Z"
+   "checkedAt": "2026-12-23T09:33:54.485Z"
   },
   {
    "id": "R26BK01860228",
@@ -1153420,7 +1154399,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.843Z"
+   "checkedAt": "2026-12-23T09:33:55.676Z"
   },
   {
    "id": "R26BK01857644",
@@ -1153442,7 +1154421,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.050Z"
+   "checkedAt": "2026-12-23T09:33:56.427Z"
   },
   {
    "id": "R26BK01840085",
@@ -1153465,7 +1154444,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.668Z"
+   "checkedAt": "2026-12-23T09:34:01.776Z"
   },
   {
    "id": "R26BK01866290",
@@ -1153487,7 +1154466,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.344Z"
+   "checkedAt": "2026-12-23T09:33:53.431Z"
   },
   {
    "id": "R26BK01865245",
@@ -1153510,7 +1154489,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:54.394Z"
+   "checkedAt": "2026-12-23T09:33:53.595Z"
   },
   {
    "id": "R26BK01878139",
@@ -1153533,7 +1154512,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.384Z"
+   "checkedAt": "2026-12-23T09:33:50.527Z"
   },
   {
    "id": "R26BK01873476",
@@ -1153555,7 +1154534,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.655Z"
+   "checkedAt": "2026-12-23T09:33:51.431Z"
   },
   {
    "id": "R26BK01881565",
@@ -1153577,7 +1154556,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.033Z"
+   "checkedAt": "2026-12-23T09:33:49.638Z"
   },
   {
    "id": "R26BK01881337",
@@ -1153601,7 +1154580,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.080Z"
+   "checkedAt": "2026-12-23T09:33:49.783Z"
   },
   {
    "id": "R26BK01842910",
@@ -1153623,7 +1154602,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:56.453Z"
+   "checkedAt": "2026-12-23T09:34:01.056Z"
   },
   {
    "id": "R26BK01850946",
@@ -1153646,7 +1154625,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:55.687Z"
+   "checkedAt": "2026-12-23T09:33:58.570Z"
   },
   {
    "id": "R26BK01886487",
@@ -1153669,7 +1154648,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.021Z"
+   "checkedAt": "2026-12-23T09:33:48.619Z"
   },
   {
    "id": "R26BK01884985",
@@ -1153692,7 +1154671,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.419Z"
+   "checkedAt": "2026-12-23T09:33:49.071Z"
   },
   {
    "id": "R26BK01884750",
@@ -1153714,7 +1154693,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.761Z"
+   "checkedAt": "2026-12-23T09:33:49.187Z"
   },
   {
    "id": "R26BK01883777",
@@ -1153738,7 +1154717,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.760Z"
+   "checkedAt": "2026-12-23T09:33:49.359Z"
   },
   {
    "id": "R26BK01879214",
@@ -1153761,7 +1154740,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:53.237Z"
+   "checkedAt": "2026-12-23T09:33:50.371Z"
   },
   {
    "id": "R26BK01893997",
@@ -1153783,7 +1154762,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.560Z"
+   "checkedAt": "2026-12-23T09:33:46.715Z"
   },
   {
    "id": "R26BK01889415",
@@ -1153807,7 +1154786,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.310Z"
+   "checkedAt": "2026-12-23T09:33:47.575Z"
   },
   {
    "id": "R26BK01891593",
@@ -1153829,7 +1154808,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.944Z"
+   "checkedAt": "2026-12-23T09:33:47.170Z"
   },
   {
    "id": "R26BK01883992",
@@ -1153852,7 +1154831,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.621Z"
+   "checkedAt": "2026-12-23T09:33:49.337Z"
   },
   {
    "id": "R26BK01894365",
@@ -1153875,7 +1154854,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.522Z"
+   "checkedAt": "2026-12-23T09:33:46.608Z"
   },
   {
    "id": "R26BK01887207",
@@ -1153897,7 +1154876,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.927Z"
+   "checkedAt": "2026-12-23T09:33:48.450Z"
   },
   {
    "id": "R26BK01886780",
@@ -1153919,7 +1154898,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.989Z"
+   "checkedAt": "2026-12-23T09:33:48.472Z"
   },
   {
    "id": "R26BK01898752",
@@ -1153941,7 +1154920,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:49.729Z"
+   "checkedAt": "2026-12-23T09:33:45.859Z"
   },
   {
    "id": "R26BK01883863",
@@ -1153963,7 +1154942,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:52.627Z"
+   "checkedAt": "2026-12-23T09:33:49.343Z"
   },
   {
    "id": "R26BK01890635",
@@ -1153986,7 +1154965,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.172Z"
+   "checkedAt": "2026-12-23T09:33:47.331Z"
   },
   {
    "id": "R26BK01892624",
@@ -1154010,7 +1154989,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:50.757Z"
+   "checkedAt": "2026-12-23T09:33:46.982Z"
   },
   {
    "id": "R26BK01888919",
@@ -1154036,7 +1155015,7 @@
    "regions": [],
    "status": "개찰 전",
    "final": false,
-   "checkedAt": "2026-12-23T08:38:51.366Z"
+   "checkedAt": "2026-12-23T09:33:47.654Z"
   }
  ]
 }
