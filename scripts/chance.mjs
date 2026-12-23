@@ -4,7 +4,7 @@
 // 과거 공고의 조건은 그 공고 '이전' 이력만으로 만든다(나중 결과가 섞이면 성적이 부풀려진다).
 // 수의시담은 이미 정해진 한 곳과 협의하는 절차라 확률을 내지 않는다.
 
-import { titleSim, pickPrevious, amountBand, kindOf, contestType } from './strategy.mjs';
+import { titleSim, pickPrevious, amountBand, kindOf, contestType, isRenotice } from './strategy.mjs';
 export { contestType };
 
 const DAY = 86400e3;
@@ -31,7 +31,7 @@ export function marketFeatures(x, hist) {
     sim: pick?.sim ?? 0,
     avg: parts.length >= 3 ? parts.reduce((a, p) => a + p.participants, 0) / parts.length : null,
     band: amountBand(x.amount),
-    re: !!x.reNotice,
+    re: isRenotice(x),
   };
 }
 

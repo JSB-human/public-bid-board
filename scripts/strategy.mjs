@@ -289,8 +289,8 @@ export function summarizePricing(bid, buckets, similarRates = []) {
   // 같은 기관의 비슷한 사업 투찰률은 한 건을 표본의 35%만큼 무겁게 센다.
   const heavy = Math.max(1, Math.round(base.length * 0.35));
   const rs = similarRates.length && base.length ? [...base, ...similarRates.flatMap((v) => Array(heavy).fill(v))].sort((a, b) => a - b) : base;
-  const avgP = compB?.parts?.length ? compB.parts.reduce((s, v) => s + v, 0) / compB.parts.length : null;
-  const failRate = compB?.total ? (compB.failed / compB.total) * 100 : null;
+  // 참여 업체 수는 가운데 값으로 본다. 평균은 몇십 곳이 몰린 한두 건에 끌려가, 협상 계약에서 1곳 안쪽으로 맞은 것이 83%가 아니라 63%였다.
+  const parts = [...(compB?.parts || [])].sort((a, b) => a - b);
   return {
     scope,
     n: base.length,
@@ -302,10 +302,44 @@ export function summarizePricing(bid, buckets, similarRates = []) {
     max: rs.length ? round2(rs[rs.length - 1]) : null,
     compScope,
     compN: compB?.total || 0,
-    avgParticipants: round1(avgP),
-    failRate: round1(failRate),
+    ...(parts.length ? { parts: { mid: parts[parts.length >> 1], lo: parts[Math.floor(parts.length * 0.1)], hi: parts[Math.floor(parts.length * 0.9)] } } : {}),
     swFloor80: !!bid.doc?.eval?.priceFloor80 || (ty === 'nego' && (bid.detail?.techRate ?? 0) >= 80),
   };
+}
+
+// ---------- 유찰 가능성 ----------
+// 기관의 유찰률을 그대로 보여 주면 양 끝이 과장된다(87%라고 하면 실제 66%). 방식·규모 → 재공고 여부 → 기관 → 비슷한 지난 사업 순으로
+// 넓은 묶음에서 좁은 묶음으로 조금씩 당긴다. 과거 시험(협상 4,231건): 오차 0.247 → 0.226, 말한 값과 실제가 5%p 안(2026-12-23).
+const FAIL_DAYS = 730;
+// 재공고 여부는 개찰 결과에는 reNotice, 진행 중 공고에는 detail.reNotice 로 들어 있다.
+export const isRenotice = (x) => !!(x.reNotice ?? x.detail?.reNotice);
+export function failModel(results, nowMs = Date.now()) {
+  const tabs = new Map(), hist = new Map();
+  const put = (k, f) => { const e = tabs.get(k) || tabs.set(k, [0, 0]).get(k); e[0]++; e[1] += f; };
+  for (const r of results) {
+    if (r.status !== '유찰' && r.status !== '개찰완료') continue;
+    const at = openMsOf(r);
+    if (!(at > nowMs - FAIL_DAYS * DAY && at < nowMs)) continue;
+    const ty = contestType(r), band = amountBand(r.amount), f = r.status === '유찰' ? 1 : 0;
+    for (const k of [ty, `${ty}|${band}`, `${ty}|${band}|${isRenotice(r)}`, `${ty}@${r.org}`]) put(k, f);
+    if (ty === 'nego') (hist.get(r.org) || hist.set(r.org, []).get(r.org)).push({ id: r.id, title: r.title, f });
+  }
+  return { tabs, hist };
+}
+export function failChance(bid, { tabs, hist }) {
+  const ty = contestType(bid), band = amountBand(bid.amount);
+  if (!((tabs.get(ty)?.[0] || 0) >= 30)) return null;
+  const pull = (e, prior, w) => ((e?.[1] || 0) + prior * w) / ((e?.[0] || 0) + w);
+  let p = pull(tabs.get(ty), 0.4, 5);
+  p = pull(tabs.get(`${ty}|${band}`), p, 20);
+  p = pull(tabs.get(`${ty}|${band}|${isRenotice(bid)}`), p, 20);
+  const org = tabs.get(`${ty}@${bid.org}`);
+  p = pull(org, p, 10);
+  // 비슷한 지난 사업은 협상 계약에서만 도움이 됐다. 다른 방식에서는 오히려 틀렸다.
+  const past = ty === 'nego' ? (hist.get(bid.org) || []).filter((h) => h.id !== bid.id && alike(h.title, bid.title) >= 0.65) : [];
+  const f = past.reduce((s, h) => s + h.f, 0);
+  p = pull([past.length, f], p, 4);
+  return { p: Math.round(p * 100), ...(past.length ? { past: [past.length, f] } : {}), ...(org?.[0] >= 5 ? { org } : {}), ...(isRenotice(bid) ? { re: 1 } : {}) };
 }
 
 // ---------- 예상 경쟁사의 실제 참여율 ----------
@@ -404,6 +438,7 @@ export function buildStrategy(bids, results, companies) {
 
   const buckets = buildPricingBuckets(results);
   const rates = rivalRates(results);
+  const fails = failModel(results);
   const byBid = {};
 
   for (const bid of bids) {
@@ -510,6 +545,7 @@ export function buildStrategy(bids, results, companies) {
       ...(similar.length ? { similar } : {}),
       ...(pricing ? { pricing } : {}),
       ...(rivals.length ? { rivals } : {}),
+      ...((f) => (f ? { fail: f } : {}))(failChance(bid, fails)),
     };
   }
 

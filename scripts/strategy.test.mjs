@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, cycleAmount, sizeTable, sizeOf, specSize, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, failModel, failChance, isRenotice, cycleAmount, sizeTable, sizeOf, specSize, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -51,7 +51,7 @@ const mixed = [...Array(10)].flatMap((_, i) => [rateRow(i, '소액수의견적-�
 const small = buildStrategy([{ id: 'S', title: '새 용역', org: '섞인시', amount: 50000000, deadline: '2026-12-28 10:00:00', method: '수의계약', detail: { award: '소액수의견적-소액수의견적(2인 이상 견적 제출)' } }], mixed, []).byBid.S.pricing;
 assert.equal(small.median, 88);
 assert.equal(small.max, 88);
-assert.equal(small.avgParticipants, 15);
+assert.equal(small.parts.mid, 15);
 
 // 4. 연례 공고 예측: 이미 진행 중인 사업은 빼지 않고 실제 공고(posted)를 붙이고, 2년 반복된 다른 사업은 예측
 const resultsForForecast = [
@@ -211,6 +211,21 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   const sp = specSize(Array.from({ length: 60 }, (_, i) => ({ budget: 1e7, bidNos: ['a' + i] })), Array.from({ length: 60 }, (_, i) => ({ id: 'a' + i, winner: { amount: 9.5e6 } })));
   assert.equal(sp.mid, 0.95);
   assert.equal(specSize([], []), null);
+}
+
+// 유찰 가능성
+{
+  const now = Date.parse('2026-12-01T00:00:00+09:00');
+  const r = (i, org, title, status, reNotice = false) => ({ id: 'f' + i, org, title, status, reNotice, amount: 2e8, award: '협상에의한계약-협상에의한계약', openedAt: '2026-06-01 11:00:00' });
+  const list = [...Array.from({ length: 100 }, (_, i) => r(i, '기관' + i, `사업${i} 구축`, i % 2 ? '유찰' : '개찰완료')), ...Array.from({ length: 4 }, (_, i) => r(200 + i, '나시', '행정정보시스템 유지관리', '유찰')),
+    ...Array.from({ length: 40 }, (_, i) => r(300 + i, '재' + i, `재사업${i} 구축`, '유찰', true))];
+  const m = failModel(list, now), bid = (o) => ({ id: 'b', org: '다시', title: '누리집 개편', amount: 2e8, award: '협상에의한계약-협상에의한계약', detail: {}, ...o });
+  const plain = failChance(bid(), m), past = failChance(bid({ org: '나시', title: '2027년 행정정보시스템 유지관리' }), m), re = failChance(bid({ detail: { reNotice: true } }), m);
+  assert.ok(past.p > plain.p + 10 && past.p < 100);
+  assert.deepEqual(past.past, [4, 4]);
+  assert.ok(re.p > plain.p && re.re === 1); // 진행 중 공고의 재공고 표시를 읽는다
+  assert.equal(isRenotice({ reNotice: false, detail: { reNotice: true } }), false);
+  assert.equal(failChance(bid(), failModel([], now)), null);
 }
 
 console.log('전략·예측 시험 통과');

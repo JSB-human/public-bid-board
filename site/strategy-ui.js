@@ -57,6 +57,12 @@ const escH = (s) => (window.esc ? window.esc(s) : String(s ?? '').replace(/[&<>"
 const shortCo = (name) => String(name || '').replace(/주식회사|\(주\)|㈜/g, '').trim();
 const pct1 = (v) => (v == null ? '-' : `${Number(v).toFixed(1).replace(/\.0$/, '')}%`);
 const pct2 = (v) => (v == null ? '-' : `${Number(v).toFixed(2).replace(/\.?0+$/, '')}%`);
+// 유찰 가능성과 그 까닭
+const failText = (f) => [
+  f.past ? (f.past[0] === 1 ? (f.past[1] ? '이 기관의 비슷한 지난 공고도 유찰됐어요.' : '이 기관의 비슷한 지난 공고는 유찰되지 않았어요.') : f.past[0] === f.past[1] ? `이 기관의 비슷한 지난 공고 ${f.past[0]}건이 모두 유찰됐어요.` : f.past[1] ? `이 기관의 비슷한 지난 공고 ${f.past[0]}건 중 ${f.past[1]}건이 유찰됐어요.` : `이 기관의 비슷한 지난 공고 ${f.past[0]}건은 유찰된 적이 없어요.`) : '',
+  f.re ? '한 번 유찰돼 다시 나온 공고예요.' : '',
+  !f.past && f.org ? `이 기관은 같은 방식의 공고 ${f.org[0]}건 중 ${f.org[1]}건이 유찰됐어요.` : '',
+].filter(Boolean).join(' ');
 const sizeAmt = (x) => x.size?.v || x.lastAmount || x.avgAmount || 0; // 다음 규모(예상)
 const eokF = (n) => (window.eokS ? window.eokS(n) : (n == null ? '-' : n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : Math.round(n / 1e4).toLocaleString('ko-KR') + '만'));
 
@@ -753,11 +759,11 @@ function renderStrategySection(bid) {
       </div>
     </div>` : '';
 
-    const kpis = pr.compN ? `<div class="strat-sub">참여·유찰 현황 <small>${escH(pr.compScope)} · ${window.countText(pr.compN)}건</small></div>
+    const kpis = pr.compN ? `<div class="strat-sub">참여·유찰 예상 <small>참여 수는 ${escH(pr.compScope)} · ${window.countText(pr.compN)}건</small></div>
       <div class="checks strat-kpis">
-        <div class="check"><small>평균 참여 업체 수 · 1곳 이상</small><b>${pr.avgParticipants != null ? `${pr.avgParticipants}곳` : '미확인'}</b></div>
-        <div class="check"><small>유찰 비율</small><b>${pct1(pr.failRate)}</b></div>
-      </div>` : '';
+        <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
+        <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
+      </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}` : '';
     blocks.push(bandBar + kpis);
   }
 
@@ -1675,7 +1681,7 @@ function targetBriefHtml(x) {
   const pr = src?.pricing;
   const price = [
     pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
-    pr?.compN >= 20 && pr.failRate != null ? `유찰은 100건 중 ${Math.round(pr.failRate)}건이에요 (${pr.compScope}).` : '',
+    src?.fail ? `유찰될 가능성은 ${src.fail.p}%예요. ${failText(src.fail)}` : '',
   ].filter(Boolean);
   const sl = store.forecast?.specLead;
   const spec = x.spec ? `<p class="tg-spec">사전규격이 ${fmtMd(x.spec)}에 공개됐어요.${sl ? ` 규격이 뜨면 10건 중 8건은 ${sl.p10}~${sl.p90}일 뒤에 공고가 나와요.` : ''}</p>` : '';
