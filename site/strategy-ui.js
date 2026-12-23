@@ -1,6 +1,7 @@
 // 과거 입찰 분석, 제안요청서, 회사별 조건 대조, 관심 공고·내보내기, 연례 공고 예측.
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
+import { flatTitle, matchVector, targetRank } from './match.js?v=20261223';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 
@@ -545,9 +546,9 @@ function renderRowBadges(bid) {
 // scripts/chance.mjs 가 과거 개찰로 배운 확률 모델을 그대로 계산한다. 점수(score)는 '참여했을 때 낙찰될 확률(%)'.
 // 회사를 고르지 않으면 직전 수행사가 아닌 '보통 참여 업체'로 계산한다.
 const sigmoid = (z) => 1 / (1 + Math.exp(-z));
-function winChance(bid) {
+// ch 를 따로 주면(공고 전 예측) 그 조건으로 계산한다.
+function winChance(bid, ch = store.strategy?.byBid?.[bid.id]?.ch) {
   const model = store.strategy?.chance;
-  const ch = store.strategy?.byBid?.[bid.id]?.ch;
   if (!model || !ch) return null;
   const end = bid._dl ?? window.parseDeadline?.(bid.deadline || bid.detail?.opening); // 입찰 마감일이 없으면 개찰일
   if (end != null && end < Date.now()) return null; // 마감된 공고는 어림하지 않는다
@@ -1505,6 +1506,100 @@ function forecastDetailHtml(x) {
   </div>`;
 }
 
+// ---------- 내 회사가 노릴 사업 (#targets) ----------
+// 순서 = 회사가 실제로 들어갈 만한 정도(match.js, 과거 참여로 배움) × √수주 가능성(chance.mjs). 시험 성적은 shapes.model.check.
+const TG_TOP = 20;
+const tgState = { mode: 'all' };
+const openNow = (b) => { const t = b._dl ?? window.parseDeadline?.(b.deadline); return t != null && t > Date.now(); };
+
+function targetRows(shape, model) {
+  const p = store.profile, rows = [];
+  let blocked = 0;
+  const push = (x, bid, ch, extra) => {
+    if (!ch || ch.type === 'sole') return;
+    if ((p.minAmount && x.amount && x.amount < p.minAmount) || (p.maxAmount && x.amount > p.maxAmount)) return;
+    const w = winChance(bid, ch);
+    if (!w || w.score == null) return;
+    const mine = ch.inc === p.bizno;
+    const flat = flatTitle(x.title);
+    const words = Object.entries(shape.words).filter(([k]) => flat.includes(k)).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+    const org = shape.orgs[x.org];
+    if (!mine && !words.length && !org) return; // 가깝다고 말할 근거가 없으면 권하지 않는다
+    if (w.blocked) { blocked++; return; }
+    const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc });
+    rows.push({ ...x, ...extra, mine, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, rank: targetRank(model.w, v, w.sort / 100) });
+  };
+  for (const b of window.state?.items || []) {
+    if (!openNow(b)) continue;
+    const st = store.strategy.byBid?.[b.id];
+    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, tier: st?.annual?.takeover?.tier });
+  }
+  for (const f of store.forecast?.items || []) {
+    if (f.posted || f.late) continue;
+    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier });
+  }
+  rows.sort((a, b) => b.rank - a.rank);
+  return { rows, blocked };
+}
+
+function targetRowHtml(x) {
+  const why = [
+    x.orgN ? `이 기관 ${x.orgN[0]}번 참여${x.orgN[1] ? ` · ${x.orgN[1]}번 수주` : ''}` : '',
+    x.words.length ? `자주 하는 일: ${x.words.slice(0, 3).join(', ')}` : '해 온 일과 다를 수 있음',
+    x.inc ? `지난번 ${shortCo(x.inc)}` : '',
+    x.tier ? `수행사 교체 ${SWAP_LABEL[x.tier]}` : '',
+  ].filter(Boolean);
+  const when = x.deadline ? [fmtMd(x.deadline), '입찰 마감'] : [x.when.month, x.when.rel];
+  return `<li><a class="tg-row" href="${escH(x.href)}">
+    <span class="tg-when"><b>${escH(when[0])}</b><small>${escH(when[1])}</small></span>
+    <span class="tg-body"><b>${escH(x.title)}</b><small>${escH(x.org)} · ${eokF(x.amount)}</small><small>${why.map(escH).join(' · ')}</small></span>
+    <span class="tg-chance"><b>${x.chance}%</b><small>수주 가능성</small></span>
+  </a></li>`;
+}
+
+async function renderTargetsView() {
+  const root = $('view-targets');
+  if (!root) return;
+  if (!root.dataset.ready) {
+    root.dataset.ready = '1';
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tg]');
+      if (b) { tgState.mode = b.dataset.tg; renderTargetsView(); }
+      if (e.target.closest('[data-tg-profile]')) openProfileModal();
+    });
+    const again = () => { if (!root.hidden) renderTargetsView(); };
+    window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') again(); });
+    window.addEventListener('bids:ready', again);
+  }
+  const p = store.profile;
+  const head = (sub) => `<div class="board-page-head tg-head"><div><h1>노릴 사업</h1><p>${sub}</p></div><button type="button" class="chip" data-tg-profile>${p.bizno ? '회사 바꾸기' : '내 회사 고르기'}</button></div>`;
+  if (!p.bizno) {
+    root.innerHTML = head('우리 회사가 해 온 일과 수주 가능성을 함께 보고 골라 드려요.') + '<div class="empty"><b>먼저 내 회사를 골라 주세요.</b>회사를 고르면 진행 중 공고와 앞으로 나올 사업에서 맞는 것을 찾아요. 고른 회사는 이 브라우저에만 저장돼요.</div>';
+    return;
+  }
+  if (!store.shapes || !store.strategy || !store.companyIndex || !store.forecast) root.innerHTML = head(escH(p.name)) + '<div class="empty"><div class="v-spin"></div></div>';
+  const [shapes, strategy, index] = await Promise.all([fetchJson('shapes', 'data/company-shape.json'), fetchJson('strategy', 'data/strategy.json'), fetchJson('companyIndex', 'data/company-index.json'), fetchJson('forecast', 'data/forecast.json')]);
+  if (p !== store.profile) return; // 받는 사이 회사를 바꿨으면 새로 그리는 쪽에 맡긴다
+  if (!shapes?.model || !strategy || !index) { root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천 자료를 불러오지 못했습니다.</b>잠시 뒤 다시 열어 주세요.</div>'; return; }
+  const shape = shapes.items[p.bizno];
+  if (!shape) {
+    root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천하기엔 최근 입찰 기록이 적어요.</b>최근 1년 안에 입찰했고 모은 기록이 5건 이상인 회사만 골라 드려요. <a href="#">진행 중 공고 보기</a></div>';
+    return;
+  }
+  const { rows, blocked } = targetRows(shape, shapes.model);
+  const keep = rows.filter((x) => x.mine);
+  const fresh = rows.filter((x) => !x.mine && (tgState.mode === 'all' || (tgState.mode === 'open') === !!x.deadline)).slice(0, TG_TOP);
+  const c = shapes.model.check;
+  const chip = (k, t) => `<button type="button" class="chip" data-tg="${k}" aria-pressed="${tgState.mode === k}">${t}</button>`;
+  root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요.`) + `
+    <section class="tg-card"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
+      ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
+      ${blocked ? `<p class="note">참가 자격이 맞지 않는 공고 ${blocked}건은 뺐어요.</p>` : ''}
+    </section>
+    ${keep.length ? `<section class="tg-card"><div class="tg-h"><h2>지켜야 할 사업</h2><span>지난번에 우리 회사가 맡은 사업</span></div><ol class="tg-list">${keep.slice(0, TG_TOP).map(targetRowHtml).join('')}</ol></section>` : ''}
+    <p class="note tg-note">해 온 일·기관·금액이 얼마나 가까운지와 수주 가능성을 함께 봐서 줄 세웠어요. 지난 ${c.months}개월을 석 달씩 모른다고 치고 시험해 보니, 회사들이 새로 딴 사업 ${window.countText(c.won)}건 중 ${c.hit}%가 추천 ${c.top}건 안에 들어 있었어요(석 달 후보 평균 ${window.countText(c.pool)}건). 수주 가능성은 참여했을 때 기준이고 제안서 품질과 투찰 가격은 반영하지 않아요. 앞으로 나올 사업의 참가 자격은 공고가 떠야 알 수 있어요.</p>`;
+}
+
 // ---------- 새 공고 구독(RSS·캘린더) ----------
 // 정적 사이트라 사람마다 걸러 줄 수 없어서, 배포 때 만든 전체·업종별·지역별 주소 중 내 조건에 맞는 것을 골라 보여 준다.
 let feedDlg = null;
@@ -1613,6 +1708,7 @@ window.BidStrategy = {
   winChance,
   renderRfpDeepSection,
   renderForecastView,
+  renderTargetsView,
   exportCsv,
   exportIcs,
   STAGES,

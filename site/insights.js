@@ -1245,14 +1245,15 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncSpace)
 
 function route() {
   const h = location.hash;
-  const tab = /^#saved/.test(h) ? 'saved' : /^#forecast/.test(h) ? 'forecast' : /^#results/.test(h) ? 'results' : /^#(?:compan|agenc)/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
-  for (const t of ['open', 'saved', 'forecast', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
+  const tab = /^#saved/.test(h) ? 'saved' : /^#forecast/.test(h) ? 'forecast' : /^#targets/.test(h) ? 'targets' : /^#results/.test(h) ? 'results' : /^#(?:compan|agenc)/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
+  for (const t of ['open', 'saved', 'targets', 'forecast', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
   document.body.classList.toggle('gx-page', tab === 'galaxy');
   syncSpace();
   if (tab === 'galaxy') renderGalaxy(); else galaxy?.then((g) => g.pause()).catch(() => {});
   document.querySelectorAll('.tabs [data-tab]').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (tab === 'saved') renderSaved();
   if (tab === 'forecast') window.BidStrategy?.renderForecastView?.();
+  if (tab === 'targets') window.BidStrategy?.renderTargetsView?.();
   if (tab === 'results') renderResults();
   if (tab === 'companies') renderCompanies();
   if (tab === 'open') {

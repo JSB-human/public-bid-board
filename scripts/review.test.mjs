@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import * as match from '../site/match.js';
 
-const source = readFileSync(new URL('../site/strategy-ui.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../site/strategy-ui.js', import.meta.url), 'utf8').replace(/^import .*match\.js.*$/m, '');
 const sample = {
   id: 'example', title: '검토용 공고', org: '발주기관',
   _bidDeadline: 30, _regDeadline: 20, regions: ['경북'],
@@ -20,6 +21,7 @@ function board(settings, storage = new Map()) {
     dispatchEvent() {}, addEventListener() {}, confirm: () => false,
   };
   runInNewContext(source, {
+    ...match,
     window, CustomEvent,
     document: { addEventListener() {}, getElementById: id => id === 'view-open' ? { hidden: true } : null },
     localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) },

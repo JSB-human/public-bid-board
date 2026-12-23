@@ -397,3 +397,32 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .rv-p.hi b { color: var(--blue-text); }
 .winc-h .winc-set { margin-left: auto; flex: none; padding: 9px 13px; border: 0; border-radius: 10px; background: var(--card); color: var(--blue-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 @media (max-width: 480px) { .winc-h { flex-wrap: wrap; } .winc-h .winc-set { margin-left: 0; width: 100%; } }
+
+/* 노릴 사업 */
+#view-targets { max-width: 980px; padding-top: 18px; padding-bottom: 40px; }
+.tg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.tg-head h1 { margin: 0; }
+.tg-head p { margin: 4px 0 0; color: var(--sub); font-size: 14px; }
+.tg-head .chip { flex: none; }
+.tg-card { margin-bottom: 14px; padding: 18px 20px; border-radius: 26px; background: var(--card); }
+.tg-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 6px; }
+.tg-h h2 { margin: 0; font-size: 18px; }
+.tg-h > span { color: var(--sub); font-size: 13px; }
+.tg-h .chips { margin: 0; padding: 0; }
+.tg-h .chip { background: var(--field); }
+.tg-h .chip[aria-pressed="true"] { background: var(--text); color: var(--card); }
+.tg-list { margin: 0; padding: 0; list-style: none; }
+.tg-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 0 -10px; padding: 13px 10px; border-radius: 14px; color: var(--text); text-decoration: none; }
+.tg-row:hover { background: var(--field); }
+.tg-row small { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
+.tg-when, .tg-chance { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tg-when b, .tg-chance b { font-size: 17px; }
+.tg-body b { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.tg-note { padding: 0 6px; }
+@media (max-width: 640px) {
+  .tg-card { padding: 16px; }
+  .tg-row { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+  .tg-when b, .tg-chance b { font-size: 15px; }
+  .tg-when small, .tg-chance small { font-size: 12px; white-space: normal; word-break: keep-all; }
+  .tg-chance { max-width: 52px; }
+}

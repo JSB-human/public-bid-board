@@ -1,0 +1,31 @@
+// 회사와 사업이 얼마나 가까운지 재는 식. 배우는 쪽(scripts/match.mjs)과 화면(strategy-ui.js)이 똑같이 쓴다.
+const STOP = new Set(['용역', '사업', '구축', '운영', '유지관리', '유지보수', '고도화', '시스템', '통합', '위한', '기반', '서비스', '위탁', '관리', '지원', '개발', '개선', '기능개선', '통합유지관리', '통합유지보수', '정보시스템', '위탁운영', '긴급', '재공고', '및', '등', '년', '년도', '단가', '계약', '추진', '수립', '제작', '설치', '구매', '연간', '신규', '추가', '업무', '정보', '기능', '전산', '차세대', '상반기', '하반기']);
+// 지역 이름은 하는 일이 아니다
+const PLACE = /^(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|충청[북남]|전라[북남]|경상[북남])(?:특별|광역|특별자치)?[시도]?$/;
+const TAIL = /(?:통합)?(?:유지관리|유지보수|고도화|시스템|용역|사업|구축|운영|서비스|관리)$/;
+
+// 제목에서 뜻이 있는 낱말만 남긴다. '홈페이지유지관리'처럼 붙여 쓴 것은 흔한 꼬리를 뗀다.
+export function titleWords(title) {
+  const out = new Set();
+  for (let w of String(title || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\b\d+(?:년도?|차|월|단계)?\b/g, ' ').split(/\s+/)) {
+    for (let i = 0; i < 3 && !STOP.has(w) && TAIL.test(w); i++) w = w.replace(TAIL, '');
+    if (w.length >= 2 && !STOP.has(w) && !PLACE.test(w) && !/^\d/.test(w)) out.add(w);
+  }
+  return out;
+}
+export const flatTitle = (title) => String(title || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+export const MATCH_FEATURES = ['bias', 'word', 'wordNone', 'org', 'orgWon', 'kind', 'amount', 'amountNa', 'region', 'mine'];
+// c: { words: {낱말: 무게}, orgs: {기관: [참여, 수주]}, kinds: {분야: 비율}, amount: 보통 금액, region }
+// x: { flat, org, kind, amount, incumbent }
+export function matchVector(c, x) {
+  let s = 0;
+  for (const w in c.words) if (x.flat.includes(w)) s += c.words[w];
+  const o = c.orgs[x.org] || [0, 0];
+  const gap = c.amount && x.amount ? Math.min(3, Math.abs(Math.log(x.amount / c.amount))) : 0;
+  return [1, Math.min(2, s), +(s === 0), Math.log(1 + o[0]), +(o[1] > 0), c.kinds[x.kind] || 0, gap, +!(c.amount && x.amount), +(!!c.region && x.org.includes(c.region)), +(!!x.incumbent && x.incumbent === c.bizno)];
+}
+export const matchScore = (w, v) => 1 / (1 + Math.exp(-v.reduce((a, q, i) => a + q * w[i], 0)));
+// 줄 세우는 점수: 들어갈 만한 정도 × √수주 가능성(0~1).
+// 하는 일이 하나도 겹치지 않으면(같은 기관이라는 이유뿐이면) 절반만 친다. 과거 시험에서 적중률은 거의 그대로고 엉뚱한 추천이 3분의 1쯤 줄었다.
+export const targetRank = (w, v, chance) => matchScore(w, v) * Math.sqrt(chance) * (v[2] ? 0.5 : 1);

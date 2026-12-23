@@ -843,11 +843,12 @@ async function main() {
     if (swap.ok) forecast.takeover = { n: swap.n, base: swap.base, check: swap.check };
     console.log(`수행사 교체 모델: ${swap.n}건으로 학습 · ${swap.check.n}건 시험 AUC ${swap.check.auc} · 실제 교체율 ${JSON.stringify(swap.check.tiers)}${swap.ok ? '' : ' → 기준 미달, 싣지 않음'}`);
   }
-  const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []), new Set((bids.items || []).map((b) => b.org)));
+  const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []), new Set([...(bids.items || []), ...forecast.items].map((b) => b.org)));
   attachAnnual(strategy, forecast);
 
   // 수주 가능성: 과거 개찰로 배운 확률 모델(chance.mjs)
-  const { buildChanceModel, chanceFor } = await import('./chance.mjs');
+  const chance = await import('./chance.mjs');
+  const { buildChanceModel, chanceFor } = chance;
   const model = buildChanceModel(results.items || []);
   if (model) {
     strategy.chance = model;
@@ -855,6 +856,14 @@ async function main() {
     for (const r of results.items || []) (hist.get(r.org) || hist.set(r.org, []).get(r.org)).push(r);
     for (const h of hist.values()) h.sort((a, b) => String(a.openedAt || a.deadline || '').localeCompare(String(b.openedAt || b.deadline || '')));
     for (const b of bids.items || []) (strategy.byBid[b.id] ??= {}).ch = chanceFor(b, hist.get(b.org) || []);
+    // 아직 공고 전인 예측에도 같은 식을 쓴다. 지난번이 수의시담이어도 다시 나올 때는 보통 경쟁부터 하므로 방식을 비워 둔다.
+    const lastAward = new Map((results.items || []).map((r) => [r.id, r]));
+    for (const f of forecast.items) {
+      if (f.posted) continue;
+      const prev = lastAward.get(f.id);
+      const award = prev && contestType(prev) !== 'sole' ? prev.award : '';
+      f.ch = chanceFor({ title: f.baseTitle, org: f.org, amount: f.lastAmount || f.avgAmount, award }, hist.get(f.org) || []);
+    }
     console.log(`수주 가능성 모델: 응찰 ${model.n}건으로 학습 · 최근 ${model.check.n}건 검증 AUC ${model.check.auc}`);
   }
 
@@ -865,7 +874,15 @@ async function main() {
   const agencies = buildAgencyInsight(results.items || [], bids.items || [], forecast);
   console.log(`기관 분석: ${agencies.items.length}곳 (개방성 ${agencies.items.filter((x) => x.t).length}곳) · 시험 ${JSON.stringify(agencies.check)}`);
 
+  // 내 회사가 노릴 사업: 회사별 '일하는 모습'과 다음 참여를 맞히는 식(match.mjs)
+  const { buildMatchModel, buildShapes } = await import('./match.mjs');
+  const regions = new Map(companyIndex.items.map((c) => [c.b, c.r]));
+  const match = buildMatchModel(results.items || [], regions, chance);
+  const shapes = { updatedAt: new Date().toISOString(), model: match, items: match ? buildShapes(results.items || [], regions) : {} };
+  if (match) console.log(`노릴 사업: 회사 ${Object.keys(shapes.items).length}곳 · 시험 ${JSON.stringify(match.check)}`);
+
   await Promise.all([
+    writeFile(path.join(DATA, 'company-shape.json'), JSON.stringify(shapes) + '\n'),
     writeFile(path.join(DATA, 'agencies.json'), JSON.stringify(agencies) + '\n'),
     writeFile(path.join(DATA, 'company-insight.json'), JSON.stringify(insight) + '\n'),
     writeFile(path.join(DATA, 'strategy.json'), JSON.stringify(strategy) + '\n'),
