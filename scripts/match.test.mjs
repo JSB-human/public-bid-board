@@ -6,6 +6,7 @@ import { buildShapes, companyShape } from './match.mjs';
 test('제목에서 흔한 말과 연도를 빼고 붙여 쓴 꼬리를 뗀다', () => {
   assert.deepEqual([...titleWords('2027년 홈페이지유지관리 용역')], ['홈페이지']);
   assert.deepEqual([...titleWords('2026년 서울 관광포털 통합 유지보수')], ['관광포털']);
+  assert.deepEqual([...titleWords('(긴급)(협상)김해시 재해복구 시스템 견적제출 안내공고')], ['재해복구', '안내공고']);
   assert.deepEqual([...titleWords('정보시스템 통합유지관리 사업')], []);
 });
 test('해 온 일과 같은 기관이면 더 가깝다', () => {

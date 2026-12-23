@@ -1,7 +1,7 @@
 // 과거 입찰 분석, 제안요청서, 회사별 조건 대조, 관심 공고·내보내기, 연례 공고 예측.
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
-import { flatTitle, matchVector, targetRank } from './match.js?v=20261223';
+import { flatTitle, matchVector, targetRank } from './match.js?v=20261223b';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 
