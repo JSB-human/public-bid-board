@@ -562,13 +562,43 @@ export function annualGroups(results) {
   return [...groups.values()];
 }
 
+// ---------- 사전규격 ----------
+// 규격이 공개되고 본 공고까지 보통 5~65일(2026-12-23, 778건: 가운데 22일, 80%가 6~57일). 더 지나면 무산됐거나 따로 나온 것으로 본다.
+export const SPEC_DAYS = 65;
+const specAt = (x) => Date.parse(String(x.openedAt || '').replace(' ', 'T') + '+09:00');
+// 예산을 천 원 단위로 적은 곳이 있어 너무 작은 값은 버린다. 배정예산은 부가세가 들어 있어 추정가격으로 바꿀 때 1.1로 나눈다.
+const specAmount = (x) => (x.budget >= 5e6 ? Math.round(x.budget / 1.1) : null);
+function specFits(title, amount, x) {
+  const sim = titleSim(x.title, title), a = specAmount(x);
+  const gap = a && amount ? Math.abs(Math.log(a / amount)) : null;
+  // 이름을 조금 바꿔 내는 일도 있어, 규모가 거의 같으면 조금 덜 비슷해도 같은 사업으로 본다
+  if (sim < 0.72 && !(sim >= 0.6 && gap != null && gap < Math.log(1.2))) return 0;
+  // 이름이 똑같지 않은데 규모까지 크게 다르면 다른 사업이다(정보시스템 ↔ 사무기기 유지관리)
+  if (sim < 0.95 && gap != null && gap > Math.log(2.5)) return 0;
+  return sim;
+}
+// 규격 공개 → 본 공고 날 수. 공고 번호로 이어진 것만 센다.
+export function specLead(prespecs, bids) {
+  const at = new Map(bids.map((b) => [b.id, Date.parse(String(b.posted || '').replace(' ', 'T') + '+09:00')]));
+  const d = prespecs.flatMap((x) => (x.bidNos || []).map((n) => (at.get(n) - specAt(x)) / DAY)).filter((v) => v >= 0).sort((a, b) => a - b);
+  return d.length >= 50 ? { n: d.length, p10: Math.round(percentile(d, 0.1)), p50: Math.round(percentile(d, 0.5)), p90: Math.round(percentile(d, 0.9)) } : null;
+}
+// 이력으로 예측하지 못한 사업의 규격: 아직 공고 번호가 없고, 최근 것이고, 정보화 사업인 것만.
+export function newSpecs(prespecs, forecast, bids, nowMs = Date.now()) {
+  const used = new Set(forecast.items.map((f) => f.prespec?.no).filter(Boolean));
+  const open = new Map();
+  for (const b of bids) (open.get(b.org) || open.set(b.org, []).get(b.org)).push(b.title);
+  return prespecs.filter((x) => !x.bidNos?.length && !used.has(x.no) && nowMs - specAt(x) < SPEC_DAYS * DAY && (x.sw || kindOf(x) !== 'etc')
+    && !/수의계약|수의시담|연장\s*$/.test(x.title) // 경쟁 없이 이어 가는 계약
+    && !(open.get(x.org) || []).some((t) => titleSim(t, x.title) >= 0.8))
+    .map((x) => ({ no: x.no, org: x.org, title: x.title, budget: x.budget >= 5e6 ? x.budget : null, amount: specAmount(x), openedAt: x.openedAt, closeAt: x.closeAt, kind: kindOf(x) }));
+}
+
 export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], takeoverOf = null) {
   const leads = postingLeads(bids);
   // 사전규격: 기관별로 묶어 두고, 아직 공고가 안 뜬 예측과 이름이 비슷하면 '곧 공고'로 표시한다.
   const specByOrg = new Map();
   for (const x of prespecs) {
-    const at = Date.parse(String(x.openedAt || '').replace(' ', 'T') + '+09:00');
-    if (Number.isFinite(at) && at < nowMs - 120 * DAY) continue;
     for (const o of new Set([x.org, x.orderOrg].filter(Boolean))) (specByOrg.get(o) || specByOrg.set(o, []).get(o)).push(x);
   }
   // 현재 진행 중(마감 전) 공고 목록 — 이미 뜬 사업은 예측에서 제외한다.
@@ -591,6 +621,19 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     cycleLists.push(firsts);
   }
   const acc = backtestForecast(cycleLists);
+
+  // 규격 하나는 가장 비슷한 사업 하나에만 붙인다(같은 기관의 '유지관리'와 '고도화'에 함께 붙지 않게).
+  const lastOf = (g) => { const rows = g.cycles.at(-1).rows; return rows.at(-1).r; };
+  const specOf = new Map();
+  const pairs = groups.flatMap((g) => (specByOrg.get(g.org) || []).map((x) => ({ g, x, sim: specFits(lastOf(g).title, lastOf(g).amount, x) })))
+    // 지난 회차의 규격이 아니라 그 뒤에 새로 나온 것만
+    .filter((m) => m.sim && specAt(m.x) > m.g.cycles.at(-1).firstMs + 120 * DAY && !m.g.rows.some((row) => m.x.bidNos?.includes(row.r.id)))
+    .sort((a, b) => b.sim - a.sim || specAt(b.x) - specAt(a.x));
+  const usedSpec = new Set();
+  for (const m of pairs) if (!specOf.has(m.g) && !usedSpec.has(m.x.no)) { specOf.set(m.g, m.x); usedSpec.add(m.x.no); }
+  const openById = new Map(bids.map((b) => [b.id, b]));
+  let issued = 0;
+  const lead0 = specLead(prespecs, bids) || { p10: 6, p50: 22, p90: 57 };
 
   const items = [];
   for (const g of groups) {
@@ -626,14 +669,19 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
 
     // 이미 진행 중 공고에 떴으면 빼지 않고 그 공고를 이어 붙인다(예측이 맞았는지 보여 주려고).
     const activeSameOrg = openByOrg.get(g.org) || [];
-    const postedBid = activeSameOrg
+    const linked = specOf.get(g);
+    const postedBid = linked?.bidNos?.map((n) => openById.get(n)).find(Boolean) || activeSameOrg
       .map((b) => ({ b, sim: titleSim(b.title, latestSample.title) }))
       .filter((x) => x.sim >= 0.65 && !g.rows.some((row) => row.r.id === x.b.id))
       .sort((a, c) => c.sim - a.sim)[0]?.b;
-    const spec = postedBid ? null : (specByOrg.get(g.org) || [])
-      .map((x) => ({ x, sim: titleSim(x.title, latestSample.title) }))
-      .filter((m) => m.sim >= 0.55)
-      .sort((a, c) => c.sim - a.sim)[0]?.x;
+    // 규격에 공고 번호가 있는데 진행 중 목록에 없으면, 올해 공고는 이미 나왔다가 끝난 것이다. '나올 사업'이 아니다.
+    if (!postedBid && linked?.bidNos?.length) { issued++; continue; }
+    const spec = !postedBid && linked && nowMs - specAt(linked) < SPEC_DAYS * DAY ? linked : null;
+
+    // 규격이 떴으면 예상 공고일은 작년 날짜가 아니라 규격 공개일에서 센다. 이미 지난 날은 오늘로 당긴다.
+    const from = spec ? specAt(spec) : null;
+    const when = spec ? { at: Math.max(nowMs, from + lead0.p50 * DAY), a: Math.max(nowMs, from + lead0.p10 * DAY), b: Math.max(nowMs, from + lead0.p90 * DAY) }
+      : { at: expectedMs, a: expectedMs - win * DAY, b: expectedMs + win * DAY };
 
     // 사이클별 대표(낙찰 우선) 기록 정리
     const history = cycles.map((c) => {
@@ -674,7 +722,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     const confidence = cycles.length < 2 ? 'low' : a.hit14 >= 52 && a.hit30 >= 85 ? 'high' : a.hit14 >= 42 && a.hit30 >= 68 ? 'medium' : 'low';
 
     // 예상 사업명: 연말(10~12월) 공고는 보통 다음 연도 사업이므로 사업연도를 자연스럽게 맞춘다.
-    const expectedDate = fmtKstDate(expectedMs);
+    const expectedDate = fmtKstDate(when.at);
     const expYear = Number(expectedDate.slice(0, 4));
     const expMonth = Number(expectedDate.slice(5, 7));
     const origYearM = latestSample.title.match(/^\s*(20\d{2})\s*년/);
@@ -689,18 +737,18 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     items.push({
       id: history[0].id,
       org: g.org,
-      title: predictedTitle,
+      title: spec?.title || predictedTitle, // 규격이 떴으면 올해 이름을 그대로 쓴다
       baseTitle: latestSample.title,
       kind: kindOf(latestSample),
       category: categoryOf(latestSample),
       method: latestSample.method || '',
       expectedDate,
       expectedMonth: expectedDate.slice(0, 7),
-      expectedOpen: fmtKstDate(openMs),
-      rangeFrom: fmtKstDate(expectedMs - win * DAY),
-      rangeTo: fmtKstDate(expectedMs + win * DAY),
+      expectedOpen: fmtKstDate(when.at + lead * DAY),
+      rangeFrom: fmtKstDate(when.a),
+      rangeTo: fmtKstDate(when.b),
       lead,
-      daysUntil,
+      daysUntil: Math.round((when.at - nowMs) / DAY),
       late: !postedBid && !spec && daysUntil < -win,
       ...(spec ? { prespec: { no: spec.no, title: spec.title, openedAt: spec.openedAt, closeAt: spec.closeAt, budget: spec.budget || null } } : {}),
       acc: { bucket, hit14: a.hit14, hit30: a.hit30, p50: a.p50, n: a.n },
@@ -729,6 +777,8 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     asOf: fmtKstDate(nowMs),
     accuracy: acc,
     leads,
+    issued,
+    specLead: specLead(prespecs, bids),
     total: items.length,
     items: items.slice(0, 1600),
   };
@@ -840,6 +890,8 @@ async function main() {
   const { buildTakeoverModel, takeoverFor } = await import('./takeover.mjs');
   const swap = buildTakeoverModel(annualGroups(results.items || []));
   const forecast = buildForecast(bids.items || [], results.items || [], Date.now(), prespec.items || [], (g) => takeoverFor(swap, g));
+  forecast.specs = newSpecs(prespec.items || [], forecast, bids.items || []);
+  console.log(`사전규격: 예측에 붙음 ${forecast.items.filter((x) => x.prespec).length}건 · 이미 공고돼 뺀 예측 ${forecast.issued}건 · 새 사업 ${forecast.specs.length}건 · 공고까지 ${JSON.stringify(forecast.specLead)}`);
   if (swap) {
     if (swap.ok) forecast.takeover = { n: swap.n, base: swap.base, check: swap.check };
     console.log(`수행사 교체 모델: ${swap.n}건으로 학습 · ${swap.check.n}건 시험 AUC ${swap.check.auc} · 실제 교체율 ${JSON.stringify(swap.check.tiers)}${swap.ok ? '' : ' → 기준 미달, 싣지 않음'}`);
@@ -865,6 +917,7 @@ async function main() {
       const award = prev && contestType(prev) !== 'sole' ? prev.award : '';
       f.ch = chanceFor({ title: f.baseTitle, org: f.org, amount: f.lastAmount || f.avgAmount, award }, hist.get(f.org) || []);
     }
+    for (const x of forecast.specs) x.ch = chanceFor({ title: x.title, org: x.org, amount: x.amount, award: '' }, hist.get(x.org) || []);
     console.log(`수주 가능성 모델: 응찰 ${model.n}건으로 학습 · 최근 ${model.check.n}건 검증 AUC ${model.check.auc}`);
   }
 

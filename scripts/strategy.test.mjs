@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -84,6 +84,23 @@ const fcSpec = buildForecast(bids, resultsForForecast, Date.parse('2026-12-18T09
 const predSpec = fcSpec.items.find((x) => x.org === '예측시');
 assert.equal(predSpec.prespec?.no, 'S-1');
 assert.equal(predSpec.late, false);
+assert.equal(predSpec.title, '2027년 도시계획정보시스템 유지관리 용역');
+assert.equal(predSpec.expectedDate, '2027-01-01'); // 규격 공개 12.10 + 보통 22일
+// 규격에 공고 번호가 있으면: 진행 중 공고면 이어 붙이고, 목록에 없으면 이미 끝난 것이라 예측에서 뺀다
+const specWith = (extra) => buildForecast(bids, resultsForForecast, Date.parse('2026-12-18T09:00:00+09:00'), [
+  { no: 'S-1', title: '2027년 도시계획정보시스템 유지관리 용역', org: '예측시', openedAt: '2026-12-10 10:00', ...extra }]);
+const gone = specWith({ bidNos: ['X-1'] });
+assert.ok(!gone.items.some((x) => x.org === '예측시'));
+assert.equal(gone.issued, 1);
+assert.equal(specWith({ bidNos: ['B-2027'] }).items.find((x) => x.org === '예측시').posted.id, 'B-2027');
+assert.ok(!specWith({ openedAt: '2026-09-01 10:00' }).items.find((x) => x.org === '예측시').prespec); // 오래된 규격
+assert.ok(!specWith({ title: '2027년 도시계획 사무기기 유지관리 용역', budget: 30000000 }).items.find((x) => x.org === '예측시').prespec); // 다른 사업
+const fresh = newSpecs([
+  { no: 'N-1', title: '챗봇 시스템 구축', org: '새기관', openedAt: '2026-12-10 10:00', budget: 110000000 },
+  { no: 'N-2', title: '챗봇 시스템 구축', org: '딴기관', openedAt: '2026-12-10 10:00', bidNos: ['Z'] },
+  { no: 'N-3', title: '녹지대 관리', org: '새기관', openedAt: '2026-12-10 10:00' },
+], fcSpec, bids, Date.parse('2026-12-18T09:00:00+09:00'));
+assert.deepEqual(fresh.map((x) => [x.no, x.amount]), [['N-1', 100000000]]);
 
 // 4-1. 예상 사업명: 앞의 연도·연도 범위를 떼고 예상 연도를 붙인다
 assert.equal(predictTitle('2026년-2027년 홈페이지 유지보수', 2027), '2027년 홈페이지 유지보수');

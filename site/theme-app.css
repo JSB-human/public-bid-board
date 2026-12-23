@@ -454,3 +454,4 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
   .tg-brief { margin-left: 0; padding: 14px; }
   .tg-sides { grid-template-columns: 1fr; }
 }
+.tg-brief .tg-spec { margin-top: 4px; color: var(--sub); }

@@ -64,7 +64,10 @@ async function fetchWindow(b, e) {
 }
 
 const now = Date.now();
-const from = prev.scannedTo ? Date.parse(prev.scannedTo) - DAY : now - FIRST_DAYS * DAY;
+// 본 공고가 나오면 규격에 공고 번호가 붙는다. 새 규격만 받으면 그걸 영영 모르므로, 하루 한 번은 최근 것을 다시 훑는다.
+const RESCAN_DAYS = 70;
+const full = !prev.fullAt || now - Date.parse(prev.fullAt) > 20 * 3600e3;
+const from = !prev.scannedTo ? now - FIRST_DAYS * DAY : full ? now - RESCAN_DAYS * DAY : Date.parse(prev.scannedTo) - DAY;
 const byNo = new Map((prev.items || []).map((x) => [x.no, x]));
 let got = 0, kept = 0;
 try {
@@ -90,6 +93,6 @@ const items = [...byNo.values()]
   .filter((x) => !x.openedAt || Date.parse(x.openedAt.replace(' ', 'T') + '+09:00') >= cutoff)
   .sort((a, b) => String(b.openedAt).localeCompare(String(a.openedAt)));
 await mkdir(path.dirname(OUT), { recursive: true });
-await writeFile(OUT, JSON.stringify({ updatedAt: new Date(now).toISOString(), scannedTo: new Date(now).toISOString(), operation: op, items }) + '\n');
+await writeFile(OUT, JSON.stringify({ updatedAt: new Date(now).toISOString(), scannedTo: new Date(now).toISOString(), fullAt: full ? new Date(now).toISOString() : prev.fullAt, operation: op, items }) + '\n');
 await saveUsage?.();
 console.log(`사전규격: 이번에 ${got}건 받아 ${kept}건이 조건에 맞음 · 보관 ${items.length}건`);

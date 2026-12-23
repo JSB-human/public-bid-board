@@ -1372,6 +1372,11 @@ const ACC_TEXT = {
 const CONF_LABEL = { high: ['높음', 'good'], medium: ['보통', 'warn'], low: ['참고', ''] };
 
 // 예측은 '몇 월쯤'까지만 믿을 만하므로 날짜(오늘·D-n) 대신 달 단위로 말한다.
+// 사전규격이 뜬 사업의 예상 공고 달: 공개일 + 보통 걸리는 날(가운데값). 이미 지났으면 이번 달.
+function specMonth(openedAt) {
+  const at = Date.parse(`${String(openedAt || '').slice(0, 10)}T00:00:00+09:00`) + (store.forecast?.specLead?.p50 ?? 22) * 86400e3;
+  return `${new Date(Math.max(at || 0, Date.now()) + 9 * 3600e3).getUTCMonth() + 1}월`;
+}
 function forecastWhen(x) {
   const now = new Date(Date.now() + 9 * 3600000);
   const nowIdx = now.getUTCFullYear() * 12 + now.getUTCMonth();
@@ -1379,7 +1384,7 @@ function forecastWhen(x) {
   const diff = y * 12 + (m - 1) - nowIdx;
   const month = `${m}월`;
   if (x.posted) return { month, rel: '공고 떴어요', long: `공고 떴어요${x.posted.postedAt ? ` · ${fmtMd(x.posted.postedAt)} 게시` : ''}` };
-  if (x.prespec) return { month, rel: '사전규격 공개', long: `사전규격이 ${x.prespec.openedAt ? fmtMd(x.prespec.openedAt) + '에 ' : ''}공개됐어요 · 곧 공고` };
+  if (x.prespec) return { month: specMonth(x.prespec.openedAt), rel: '사전규격 공개', long: `사전규격이 ${x.prespec.openedAt ? fmtMd(x.prespec.openedAt) + '에 ' : ''}공개됐어요 · 곧 공고` };
   if (x.late) return { month, rel: '늦어지는 중', long: '예상 범위를 지났는데 아직 공고 전이에요' };
   if (x.daysUntil < 0) return { month, rel: '곧 나올 듯', long: '예상일이 지났지만 아직 오차 범위 안이에요' };
   if (diff <= 0) return { month, rel: '이번 달', long: '이번 달 중 공고 예상' };
@@ -1469,7 +1474,7 @@ function forecastDetailHtml(x) {
       <span class="fc-posted-k">사전규격이 공개됐어요 · 보통 몇 주 안에 본 공고</span>
       <b>${escH(x.prespec.title)}</b>
       <small>${[x.prespec.openedAt && `${fmtMd(x.prespec.openedAt)} 공개`, x.prespec.closeAt && `의견 마감 ${fmtMd(x.prespec.closeAt)}`, x.prespec.budget && `배정예산 ${eokF(x.prespec.budget)}`, x.prespec.no && `등록번호 ${x.prespec.no}`].filter(Boolean).map(escH).join(' · ')}</small>
-      <span class="fc-spec-tip">규격서에 의견을 내면 요구사항에 반영될 수 있어요. 나라장터 '사전규격'에서 등록번호로 찾을 수 있어요.</span>
+      <span class="fc-spec-tip">규격서에 의견을 내면 요구사항에 반영될 수 있어요. <a href="https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(x.prespec.no)}" target="_blank" rel="noopener">나라장터에서 규격 보기</a></span>
     </div>` : '';
   const postedBox = x.posted ? `<a class="fc-posted-box" href="#?bid=${encodeURIComponent(x.posted.id)}">
       <span class="fc-posted-k">예측했던 공고가 실제로 올라왔어요${gap != null ? ` · ${gap === 0 ? '예상일 그대로' : `예상보다 ${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`}` : ''}</span>
@@ -1494,7 +1499,7 @@ function forecastDetailHtml(x) {
       <div class="kf"><small>작년 규모</small><b>${eokF(x.lastAmount || x.avgAmount)}</b><span>${x.trend != null ? `전년보다 ${x.trend > 0 ? '+' : ''}${x.trend}%` : escH(x.method || '')}</span></div>
       <div class="kf"><small>평균 참여 업체</small><b>${x.avgParticipants != null ? `${x.avgParticipants}곳` : '-'}</b><span>${x.avgRate != null ? `투찰률 ${pct2(x.avgRate)}` : ''}</span></div>
     </div>
-    ${x.acc ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>${escH(ACC_TEXT[x.acc.bucket] || '')} 이런 사업은 지난 자료로 시험해 보니 <strong>10건 중 ${Math.round(x.acc.hit14 / 10)}건</strong>이 ±2주, ${Math.round(x.acc.hit30 / 10)}건이 ±한 달 안에 공고됐어요.</span>${x.late ? '<span class="fc-late">예상 범위를 지났는데 아직 공고가 없어요. 올해는 늦어지거나 다른 이름·방식(수의계약 등)으로 나올 수 있어요.</span>' : ''}</div>` : ''}
+    ${x.prespec && !x.posted ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>사전규격 공개일부터 센 날짜예요.${store.forecast?.specLead ? ` 규격이 뜬 사업 10건 중 8건은 ${store.forecast.specLead.p10}~${store.forecast.specLead.p90}일 뒤에 공고됐어요.` : ''}</span></div>` : x.acc ? `<div class="fc-acc"><b>얼마나 믿을 만한가요?</b><span>${escH(ACC_TEXT[x.acc.bucket] || '')} 이런 사업은 지난 자료로 시험해 보니 <strong>10건 중 ${Math.round(x.acc.hit14 / 10)}건</strong>이 ±2주, ${Math.round(x.acc.hit30 / 10)}건이 ±한 달 안에 공고됐어요.</span>${x.late ? '<span class="fc-late">예상 범위를 지났는데 아직 공고가 없어요. 올해는 늦어지거나 다른 이름·방식(수의계약 등)으로 나올 수 있어요.</span>' : ''}</div>` : ''}
     <div class="pane-actions">
       ${x.daysUntil >= 1 && !x.posted ? `<button type="button" class="cta" data-fc-ics="${escH(x.id)}" title="구글·아웃룩·아이폰 캘린더에 넣을 수 있는 일정 파일(.ics)을 받아요">내 캘린더에 추가</button>` : ''}
       <a class="cta ghost" href="#agency/${encodeURIComponent(x.org)}">이 기관 분석 보기</a>
@@ -1537,7 +1542,11 @@ function targetRows(shape, model) {
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
-    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier });
+    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier, spec: f.prespec?.openedAt });
+  }
+  // 이력에는 없지만 사전규격이 뜬 사업
+  for (const s of store.forecast?.specs || []) {
+    push({ title: s.title, org: s.org, amount: s.amount, kind: s.kind }, { title: s.title, org: s.org }, s.ch, { fc: s.no, specOnly: true, href: `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${encodeURIComponent(s.no)}`, when: { month: specMonth(s.openedAt), rel: '사전규격 공개' }, spec: s.openedAt });
   }
   rows.sort((a, b) => b.rank - a.rank);
   return { rows, blocked };
@@ -1583,6 +1592,7 @@ function targetRowHtml(x) {
     x.words.length ? `자주 하는 일: ${x.words.slice(0, 3).join(', ')}` : '해 온 일과 다를 수 있음',
     x.inc ? `지난번 ${shortCo(x.inc)}` : '',
     x.tier ? `수행사 교체 ${SWAP_LABEL[x.tier]}` : '',
+    x.spec ? `${fmtMd(x.spec)} 규격 공개` : '',
   ].filter(Boolean);
   const when = x.deadline ? [fmtMd(x.deadline), '입찰 마감'] : [x.when.month, x.when.rel];
   return `<li><details class="tg-item" data-brief="${escH(x.id || x.fc)}"><summary class="tg-row">
@@ -1611,13 +1621,15 @@ function targetBriefHtml(x) {
     pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
     pr?.compN >= 20 && pr.failRate != null ? `유찰은 100건 중 ${Math.round(pr.failRate)}건이에요 (${pr.compScope}).` : '',
   ].filter(Boolean);
-  return `<p class="tg-lead">${lead}</p>
+  const sl = store.forecast?.specLead;
+  const spec = x.spec ? `<p class="tg-spec">사전규격이 ${fmtMd(x.spec)}에 공개됐어요.${sl ? ` 규격이 뜨면 10건 중 8건은 ${sl.p10}~${sl.p90}일 뒤에 공고가 나와요.` : ''}</p>` : '';
+  return `<p class="tg-lead">${lead}</p>${spec}
     <div class="tg-sides"><div><h3>유리한 점 <small>수주 가능성에 주는 영향</small></h3><ul>${side(by.filter((f) => f.pts > 0).slice(0, 3), 'up', '+')}</ul></div>
       <div><h3>불리한 점</h3><ul>${side(by.filter((f) => f.pts < 0).slice(0, 3), 'down', '−')}</ul></div></div>
     ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno)].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
     ${past ? `<h3>이 기관의 지난 사업</h3><ul class="tg-past">${past}</ul>` : ''}
     ${price.length ? `<h3>가격과 유찰</h3><p>${price.map(escH).join('<br>')}</p>` : ''}
-    <a class="chip tg-go" href="${escH(x.href)}">${x.id ? '공고 자세히 보기' : '발주 예측에서 보기'}</a>`;
+    <a class="chip tg-go" href="${escH(x.href)}"${x.specOnly ? ' target="_blank" rel="noopener"' : ''}>${x.id ? '공고 자세히 보기' : x.specOnly ? '나라장터에서 규격 보기' : '발주 예측에서 보기'}</a>`;
 }
 async function openTargetBrief(el) {
   const box = el.querySelector('.tg-brief'), x = tgState.rows.get(el.dataset.brief);

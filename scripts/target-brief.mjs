@@ -27,13 +27,16 @@ export function headToHead(results, rivals) {
   return vs;
 }
 
+// 이력에 없던 사업의 사전규격도 같은 꼴로 바꾼다.
+const specsAsBids = (specs) => specs.map((x) => ({ id: PRE + x.no, title: x.title, org: x.org, amount: x.amount, deadline: x.closeAt, award: '' }));
+
 export function buildTargetBrief(byBid, forecast, results, companies, shapes) {
   const slim = (s) => ({
     ...(s.similar ? { similar: s.similar } : {}),
     ...(s.rivals ? { rivals: s.rivals.map(({ bizno, name, p, times, won }) => ({ bizno, name, p, times, won })) } : {}),
     ...(s.pricing ? { pricing: s.pricing } : {}),
   });
-  const soon = Object.fromEntries(Object.entries(buildStrategy(forecastAsBids(forecast.items, results), results, companies).byBid).map(([id, s]) => [id.slice(PRE.length), slim(s)]));
+  const soon = Object.fromEntries(Object.entries(buildStrategy([...forecastAsBids(forecast.items, results), ...specsAsBids(forecast.specs || [])], results, companies).byBid).map(([id, s]) => [id.slice(PRE.length), slim(s)]));
   const rivals = new Set([...Object.values(byBid), ...Object.values(soon)].flatMap((s) => (s.rivals || []).map((r) => r.bizno)));
   const vs = headToHead(results, rivals);
   for (const b of Object.keys(vs)) if (!shapes[b]) delete vs[b]; // 추천이 나오는 회사만
