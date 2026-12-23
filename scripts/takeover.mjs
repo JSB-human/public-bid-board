@@ -2,12 +2,12 @@
 // 조건은 다음 공고가 나오기 전에 알 수 있는 것만 쓴다. 화면에 내는 숫자는 모델이 부른 확률이 아니라,
 // 과거를 차례로 따라가며 '그때까지의 자료만으로' 맞혀 본 시험에서 실제로 바뀐 비율이다.
 
-import { leadOf, contestType, amountBand } from './strategy.mjs';
+import { leadOf, contestType, amountBand, contractYears } from './strategy.mjs';
 import { fitLogistic, predict, evaluate } from './chance.mjs';
 
 const DAY = 86400e3;
 const LEAD_DAYS = 60; // 개찰 두 달 전까지 나온 결과만 쓴다(공고가 뜨기 전에 하는 예측이라서)
-const MIN_GAP = 200, MAX_GAP = 550; // 이듬해 회차로 볼 간격(일)
+const MIN_GAP = 200, SLACK = 185; // 계약이 끝난 다음 회차로 볼 간격(일). 한 해 계약이면 200~550일
 const L2 = 8; // 표본이 천 건 남짓이라 세게 눌러 과신을 줄인다
 const wonRow = (c) => [...c.rows].reverse().find((x) => leadOf(x.r)?.bizno)?.r;
 const day = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
@@ -30,8 +30,26 @@ export function winsByOrg(groups) {
   return m;
 }
 
+// 이어서 볼 수 있는 두 회차인가
+function step(g, i) {
+  const a = wonRow(g.cycles[i - 1]), b = wonRow(g.cycles[i]);
+  const gap = (g.cycles[i].firstMs - g.cycles[i - 1].firstMs) / DAY;
+  return a && b && gap >= MIN_GAP && Math.abs(gap - 365 * contractYears(g.cycles[i - 1].rows)) <= SLACK ? { a, b } : null;
+}
+// 업체마다 '맡던 사업의 다음 회차'에서 지켰나 놓쳤나: { 업체: [{ at, lost }] }
+export function renewalsOf(groups) {
+  const m = new Map();
+  for (const g of groups) for (let i = 1; i < g.cycles.length; i++) {
+    const s = step(g, i);
+    if (!s) continue;
+    const inc = leadOf(s.a).bizno;
+    (m.get(inc) || m.set(inc, []).get(inc)).push({ at: g.cycles[i].lastMs, lost: isReplaced(s.a, s.b) ? 1 : 0 });
+  }
+  return m;
+}
+
 // g 의 i 번째 회차가 나오기 전에 보이는 모습. before: 이 시각 전의 결과만 본다.
-export function takeoverFacts(g, i, wins, before) {
+export function takeoverFacts(g, i, wins, before, renewals) {
   const prev = g.cycles[i - 1] && wonRow(g.cycles[i - 1]);
   if (!prev) return null;
   const inc = leadOf(prev).bizno;
@@ -44,25 +62,30 @@ export function takeoverFacts(g, i, wins, before) {
   }
   const type = contestType(prev);
   const n = prev.participants > 0 ? prev.participants : null;
+  const past = (renewals?.get(inc) || []).filter((x) => x.at < before);
   return {
     inc, streak, moved, n, big: amountBand(prev.amount) === '15p',
     // 여러 곳이 값만 써내는 견적·최저가 경쟁. 해마다 바뀌는 게 보통이라 '기회'와는 뜻이 다르다.
     lottery: type === 'small' || type === 'price' || n > 10,
     orgWins: (wins.get(`${g.org}|${inc}`) || []).filter((t) => t < before).length,
+    renew: [past.length, past.reduce((s, x) => s + x.lost, 0)], // 맡던 사업의 다음 회차가 나온 횟수, 그중 놓친 횟수
+    joint: (prev.contract?.members || []).length > 1,
     rivals: (prev.bidders || []).filter((b) => b.bizno && b.bizno !== inc).slice(0, 3).map((b) => ({ bizno: b.bizno, name: b.name })),
   };
 }
-export const FEATURES = ['bias', 'rivals', 'moved', 'lottery', 'big', 'orgWins'];
-export const takeoverVector = (f) => [1, Math.log(Math.min(f.n || 1, 40)), +f.moved, +f.lottery, +f.big, Math.log(1 + f.orgWins)];
+export const FEATURES = ['bias', 'rivals', 'moved', 'lottery', 'big', 'orgWins', 'loses', 'joint'];
+// 업체가 다른 사업에서 놓친 비율. 이력이 적으면 평균(25%) 쪽으로 당긴다. 넣으니 판별력이 0.654 → 0.678, 앞뒤 기간 모두 올랐다(2026-12-23).
+const logit = (q) => Math.log(q / (1 - q));
+const losesOf = ([n, lost]) => logit((lost + 1) / (n + 4)) - logit(0.25);
+export const takeoverVector = (f) => [1, Math.log(Math.min(f.n || 1, 40)), +f.moved, +f.lottery, +f.big, Math.log(1 + f.orgWins), losesOf(f.renew), +f.joint];
 
-export function takeoverRows(groups, wins = winsByOrg(groups)) {
+export function takeoverRows(groups, wins = winsByOrg(groups), renewals = renewalsOf(groups)) {
   const out = [];
   for (const g of groups) for (let i = 1; i < g.cycles.length; i++) {
-    const a = wonRow(g.cycles[i - 1]), b = wonRow(g.cycles[i]);
-    const gap = (g.cycles[i].firstMs - g.cycles[i - 1].firstMs) / DAY;
-    if (!a || !b || gap < MIN_GAP || gap > MAX_GAP) continue;
-    const f = takeoverFacts(g, i, wins, g.cycles[i].firstMs - LEAD_DAYS * DAY);
-    out.push({ day: day(g.cycles[i].lastMs), y: isReplaced(a, b) ? 1 : 0, f, x: takeoverVector(f) });
+    const s = step(g, i);
+    if (!s) continue;
+    const f = takeoverFacts(g, i, wins, g.cycles[i].firstMs - LEAD_DAYS * DAY, renewals);
+    out.push({ day: day(g.cycles[i].lastMs), y: isReplaced(s.a, s.b) ? 1 : 0, f, x: takeoverVector(f) });
   }
   return out.sort((p, q) => p.day.localeCompare(q.day));
 }
@@ -90,12 +113,12 @@ export function walkForward(rows) {
 }
 
 export function buildTakeoverModel(groups) {
-  const wins = winsByOrg(groups);
-  const rows = takeoverRows(groups, wins);
+  const wins = winsByOrg(groups), renewals = renewalsOf(groups);
+  const rows = takeoverRows(groups, wins, renewals);
   if (rows.length < MIN_TRAIN * 2) return null;
   const seen = walkForward(rows);
   const contest = seen.filter((r) => !r.f.lottery);
-  const logit = contest.map((r) => ({ y: r.y, x: [Math.log(r.p / (1 - r.p))] }));
+  const said = contest.map((r) => ({ y: r.y, x: [Math.log(r.p / (1 - r.p))] }));
   const tiers = Object.fromEntries(TIERS.map((k) => {
     const q = seen.filter((r) => tierOf(r.p, r.f) === k);
     return [k, { n: q.length, real: q.length ? Math.round((q.reduce((a, r) => a + r.y, 0) / q.length) * 100) : null }];
@@ -103,17 +126,17 @@ export function buildTakeoverModel(groups) {
   // 시험에서 단계 순서대로 뚜렷이 갈리지 않으면 화면에 내지 않는다.
   const ok = tiers.low.n >= 50 && tiers.high.n >= 50 && tiers.low.real + 5 <= tiers.mid.real && tiers.mid.real + 5 <= tiers.high.real;
   return {
-    ok, wins, w: fitLogistic(rows, L2), n: rows.length,
+    ok, wins, renewals, w: fitLogistic(rows, L2), n: rows.length,
     base: Math.round((rows.reduce((a, r) => a + r.y, 0) / rows.length) * 100),
-    check: { from: seen[0].day, n: seen.length, auc: Math.round(evaluate([1], logit).auc * 1000) / 1000, tiers },
+    check: { from: seen[0].day, n: seen.length, auc: Math.round(evaluate([1], said).auc * 1000) / 1000, tiers },
   };
 }
 
 // 다음 회차 예측 한 건
 export function takeoverFor(model, g, nowMs = Date.now()) {
   if (!model?.ok) return null;
-  const f = takeoverFacts(g, g.cycles.length, model.wins, nowMs);
+  const f = takeoverFacts(g, g.cycles.length, model.wins, nowMs, model.renewals);
   if (!f) return null;
   const tier = tierOf(predict(model.w, takeoverVector(f)), f);
-  return { tier, real: model.check.tiers[tier].real, n: f.n, streak: f.streak, moved: f.moved, orgWins: f.orgWins, rivals: f.rivals };
+  return { tier, real: model.check.tiers[tier].real, n: f.n, streak: f.streak, moved: f.moved, orgWins: f.orgWins, ...(f.renew[0] ? { renew: f.renew } : {}), rivals: f.rivals };
 }

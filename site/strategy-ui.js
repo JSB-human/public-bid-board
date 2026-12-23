@@ -1472,6 +1472,7 @@ function takeoverHtml(t) {
     t.n === 1 ? '지난번에 한 곳만 참여했어요' : t.n ? `지난번에 ${t.n}곳이 겨뤘어요` : '',
     t.moved ? '전에도 수행사가 바뀐 적이 있어요' : '',
     t.orgWins >= 3 ? `지금 업체가 이 기관에서 ${t.orgWins}건을 땄어요` : '',
+    t.renew?.[0] >= 4 ? (t.renew[1] ? `지금 업체는 맡던 사업의 다음 입찰 ${t.renew[0]}번 중 ${t.renew[1]}번은 다른 곳이 땄어요` : `지금 업체는 맡던 사업의 다음 입찰 ${t.renew[0]}번을 모두 지켰어요`) : '',
   ].filter(Boolean);
   const lead = t.tier === 'quote' ? '여러 곳이 값을 써내는 방식이라 수행사가 자주 바뀌어요.' : '';
   const base = store.forecast?.takeover?.base;

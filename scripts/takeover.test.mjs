@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { annualGroups } from './strategy.mjs';
-import { isReplaced, takeoverFacts, takeoverRows, tierOf, walkForward, winsByOrg } from './takeover.mjs';
+import { isReplaced, takeoverFacts, takeoverRows, tierOf, renewalsOf, walkForward, winsByOrg } from './takeover.mjs';
 
 const co = (n) => ({ bizno: String(n), name: `회사${n}` });
 const res = (id, date, win, extra = {}) => ({ id, org: '가기관', title: `${date.slice(0, 4)}년 민원시스템 유지관리`, openedAt: `${date} 11:00:00`, amount: 3e8, award: '협상에의한계약', participants: 2, winner: co(win), bidders: [co(win), co(9)], ...extra });
@@ -18,6 +18,8 @@ test('그 회차 전에 보이는 것만 조건으로 쓴다', () => {
   assert.equal(rows[0].f.orgWins, 1);
   assert.equal(rows[1].f.orgWins, 2);
   assert.equal(rows[1].f.moved, false);
+  assert.deepEqual(rows.map((r) => r.f.renew), [[0, 0], [1, 0]]); // 이번 회차 결과는 섞이지 않는다
+  assert.deepEqual(takeoverFacts(gs[0], 2, winsByOrg(gs), Infinity, renewalsOf(gs)).renew, [2, 1]);
   const f = takeoverFacts(gs[0], 3, winsByOrg(gs), Infinity);
   assert.equal(f.moved, true);
   assert.equal(f.inc, '2');
