@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 선도아이씨티",
+  "ceo": "오용택",
+  "opened": "2026-02-03",
+  "region": "경상남도 거제시 고현동",
+  "address": "경상남도 거제시 거제중앙로 1844 (고현동). 101동 A호",
+  "employees": 4,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:38.621Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:38.791Z",
+ "nps": {
+  "months": {
+   "202611": 7
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:39.157Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:39.157Z"
+ }
+}

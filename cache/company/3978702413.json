@@ -1,0 +1,35 @@
+{
+ "basic": {
+  "name": "주식회사 와이씨코퍼레이션",
+  "ceo": "김유천",
+  "opened": "2022-03-25",
+  "region": "서울특별시 성동구 행당동",
+  "address": "서울특별시 성동구 마조로3길 10 (행당동)",
+  "employees": 15,
+  "homepage": "www.ycgroup.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:09.837Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:10.010Z",
+ "nps": {
+  "months": {
+   "202609": 18
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:10.370Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:10.370Z"
+ }
+}

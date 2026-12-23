@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 닐슨앤컴퍼니",
+  "ceo": "김상일",
+  "opened": "2018-08-01",
+  "region": "경기도 성남시 수정구",
+  "address": "경기도 성남시 수정구 복정로 76 (복정동) 동서울대학교 창업보육센터 5414호",
+  "employees": 6,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:33:51.326Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:33:51.492Z",
+ "nps": {
+  "months": {
+   "202611": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:33:51.850Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:33:51.850Z"
+ }
+}

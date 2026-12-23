@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 엔티에스",
+  "ceo": "김현기",
+  "opened": "2017-09-20",
+  "region": "경기도 안양시 동안구",
+  "address": "경기도 안양시 동안구 시민대로109번길 29, 1001호,1002호(호계동, 에이스하이테크시티범계)",
+  "employees": 44,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:27.844Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:28.019Z",
+ "nps": {
+  "months": {
+   "202611": 46
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:28.381Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:28.841Z"
+ }
+}

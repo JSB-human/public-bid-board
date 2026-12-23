@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 플러스랩스",
+  "ceo": "김학재",
+  "opened": "2024-06-21",
+  "region": "서울특별시 영등포구 당산동3가",
+  "address": "서울특별시 영등포구 선유동1로 50 (당산동3가) 더파크 1동 1409호",
+  "employees": 0,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:37.913Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:38.102Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:38.458Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:38.458Z"
+ }
+}

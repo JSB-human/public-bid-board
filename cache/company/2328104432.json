@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 네오테크",
+  "ceo": "이준명",
+  "opened": "2006-07-15",
+  "region": "경상북도 김천시",
+  "address": "경상북도 김천시 어모면 산업단지9로 31",
+  "employees": 36,
+  "homepage": "www.neosus.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:45.537Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기업부설연구소",
+   "code": "3554",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:45.699Z",
+ "nps": {
+  "months": {
+   "202611": 41
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:46.196Z"
+ },
+ "dart": {
+  "corpCode": "01766875",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:46.815Z"
+ }
+}

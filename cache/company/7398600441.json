@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 유토퍼스",
+  "ceo": "이종혁",
+  "opened": "2016-06-01",
+  "region": "서울특별시 금천구",
+  "address": "서울특별시 금천구 벚꽃로 278-0, 506호(가산동, 에스제이테크노빌)",
+  "employees": 35,
+  "homepage": "www.eutopos.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:44.847Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:45.011Z",
+ "nps": {
+  "months": {
+   "202611": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:45.373Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:45.373Z"
+ }
+}

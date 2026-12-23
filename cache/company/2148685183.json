@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 엠투소프트",
+  "ceo": "전승민",
+  "opened": "2001-07-02",
+  "region": "서울특별시 성동구",
+  "address": "서울특별시 성동구 성수이로7길 27(성수동2가, 서울숲코오롱디지털타워 2차 7층)",
+  "employees": 78,
+  "homepage": "www.m2soft.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:10.537Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:10.704Z",
+ "nps": {
+  "months": {
+   "202611": 76
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:11.086Z"
+ },
+ "dart": {
+  "corpCode": "00598426",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:12.853Z"
+ }
+}

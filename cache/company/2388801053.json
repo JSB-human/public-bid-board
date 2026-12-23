@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 수호아이오",
+  "ceo": "박지수",
+  "opened": "2019-03-25",
+  "region": "서울특별시 강남구",
+  "address": "서울특별시 강남구 테헤란로 126, 지하1층 수호아이오(역삼동, 대공빌딩)",
+  "employees": 40,
+  "homepage": "https://sooho.io",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:05.704Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:05.875Z",
+ "nps": {
+  "months": {
+   "202611": 28
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:06.232Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:06.232Z"
+ }
+}

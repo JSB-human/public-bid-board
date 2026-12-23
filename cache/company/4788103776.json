@@ -1,0 +1,47 @@
+{
+ "basic": {
+  "name": "주식회사 넥스가드",
+  "ceo": "배주표",
+  "opened": "2026-02-06",
+  "region": "경기도 남양주시 다산동",
+  "address": "경기도 남양주시 다산중앙로 105-18 (다산동) 지앤지비즈타워 801호",
+  "employees": 1,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:32:51.592Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:32:51.757Z",
+ "nps": {
+  "months": {
+   "202609": 4,
+   "202610": 6,
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:32:52.487Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:32:52.487Z"
+ }
+}

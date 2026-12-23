@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 니나노컴퍼니",
+  "ceo": "김건홍",
+  "opened": "2017-09-01",
+  "region": "경상북도 김천시",
+  "address": "경상북도 김천시 혁신로 315-11, 2층 201호(율곡동, 헥스테크노피아)",
+  "employees": 18,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:09.150Z"
+ },
+ "industries": [
+  {
+   "name": "초경량비행장치사용사업",
+   "code": "6039",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:09.313Z",
+ "nps": {
+  "months": {
+   "202611": 31
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:09.670Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:09.670Z"
+ }
+}

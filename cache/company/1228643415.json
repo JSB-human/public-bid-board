@@ -1,0 +1,65 @@
+{
+ "basic": {
+  "name": "주식회사 어큐진",
+  "ceo": "권순재",
+  "opened": "2014-10-27",
+  "region": "인천광역시 연수구",
+  "address": "인천광역시 연수구 갯벌로 73 (송도동)",
+  "employees": 22,
+  "homepage": "http://www.accugenelab.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:35.818Z"
+ },
+ "industries": [
+  {
+   "name": "의료기기제조업",
+   "code": "5309",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "기업부설연구소",
+   "code": "3554",
+   "main": false
+  },
+  {
+   "name": "유전자검사기관",
+   "code": "5331",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:35.980Z",
+ "nps": {
+  "months": {
+   "202611": 22
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:36.361Z"
+ },
+ "dart": {
+  "corpCode": "01542929",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:36.982Z"
+ }
+}

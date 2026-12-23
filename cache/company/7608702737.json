@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "하와이컴퍼니(주)",
+  "ceo": "박종화",
+  "opened": "2022-06-08",
+  "region": "서울특별시 서초구 양재동",
+  "address": "서울특별시 서초구 매헌로8길 47 (양재동), 서울AI허브 C동 402호",
+  "employees": 8,
+  "homepage": "www.howhyclass.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:20.024Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:20.184Z",
+ "nps": {
+  "months": {
+   "202611": 9
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:20.553Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:20.553Z"
+ }
+}

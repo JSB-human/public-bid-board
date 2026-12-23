@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "(주)아이티맨",
+  "ceo": "임종목",
+  "opened": "2003-08-01",
+  "region": "전남광주통합특별시 나주시",
+  "address": "전남광주통합특별시 나주시 문화로 211(빛가람동)",
+  "employees": 25,
+  "homepage": "http://www.itman.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:33:57.302Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:33:57.530Z",
+ "nps": {
+  "months": {
+   "202611": 26
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:33:57.909Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:33:57.909Z"
+ }
+}

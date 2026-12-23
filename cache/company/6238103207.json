@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 이즈넷",
+  "ceo": "박형조",
+  "opened": "2023-09-19",
+  "region": "대전광역시 유성구 문지동",
+  "address": "대전광역시 유성구 엑스포로 419 (문지동), 408호 409호",
+  "employees": 5,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:05.006Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:05.176Z",
+ "nps": {
+  "months": {
+   "202611": 13
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:05.539Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:05.539Z"
+ }
+}

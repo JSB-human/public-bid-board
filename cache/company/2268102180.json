@@ -1,0 +1,70 @@
+{
+ "basic": {
+  "name": "정화통신(주)",
+  "ceo": "우동명",
+  "opened": "1979-02-19",
+  "region": "강원특별자치도 강릉시",
+  "address": "강원특별자치도 강릉시 사천면 과학단지로 137-134",
+  "employees": 24,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:03.294Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "전문소방시설공사업",
+   "code": "0040",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기상장비업",
+   "code": "3562",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보통신)",
+   "code": "3572",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:03.479Z",
+ "nps": {
+  "months": {
+   "202611": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:04.137Z"
+ },
+ "dart": {
+  "corpCode": "01734283",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:04.838Z"
+ }
+}

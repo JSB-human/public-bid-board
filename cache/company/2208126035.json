@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "(주)마인정보기술",
+  "ceo": "유재호",
+  "opened": "1994-10-01",
+  "region": "서울특별시 서초구",
+  "address": "서울특별시 서초구 강남대로107길 21, 5층 (잠원동, 대능빌딩)",
+  "employees": 9,
+  "homepage": "www.mineit.co.kr",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:26.943Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:27.110Z",
+ "nps": {
+  "months": {
+   "202611": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:27.645Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:27.645Z"
+ }
+}

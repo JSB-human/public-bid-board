@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 동남시스템즈",
+  "ceo": "권경호",
+  "opened": "2016-07-04",
+  "region": "경기도 고양시 덕양구",
+  "address": "경기도 고양시 덕양구 행주로 108-1 (행주내동)",
+  "employees": 12,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:32.313Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:32.478Z",
+ "nps": {
+  "months": {
+   "202611": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:32.844Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:32.844Z"
+ }
+}

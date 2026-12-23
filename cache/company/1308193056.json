@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "주식회사디지텍코리아",
+  "ceo": "김광회",
+  "opened": "2002-12-01",
+  "region": "경기도 광명시",
+  "address": "경기도 광명시 소하로 190-0 (소하동) 광명G타워 A동 1207~1208호",
+  "employees": 28,
+  "homepage": "www.dk121.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:18.577Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:18.769Z",
+ "nps": {
+  "months": {
+   "202611": 18
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:19.148Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:19.148Z"
+ }
+}

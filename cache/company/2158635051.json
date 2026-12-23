@@ -1,0 +1,60 @@
+{
+ "basic": {
+  "name": "엘아이지디펜스앤에어로스페이스 주식회사",
+  "ceo": "신익현",
+  "opened": "2002-11-11",
+  "region": "경기도 용인시 기흥구",
+  "address": "경기도 용인시 기흥구 마북로 207(마북동)",
+  "employees": 5000,
+  "homepage": "www.ligdefenseaerospace.com",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:33:45.020Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "주요방산업체",
+   "code": "2910",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보통신)",
+   "code": "3572",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:33:45.188Z",
+ "nps": {
+  "months": {
+   "202611": 3705
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:33:45.730Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:33:45.730Z"
+ }
+}

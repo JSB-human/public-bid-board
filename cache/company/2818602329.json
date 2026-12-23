@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "앤케이 주식회사",
+  "ceo": "공희경",
+  "opened": "2021-12-15",
+  "region": "경기도 고양시 덕양구 향동동",
+  "address": "경기도 고양시 덕양구 향동로 217 (향동동) KB1225호",
+  "employees": 5,
+  "homepage": "",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:22.039Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:22.240Z",
+ "nps": {
+  "months": {
+   "202611": 7
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:22.614Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:22.614Z"
+ }
+}

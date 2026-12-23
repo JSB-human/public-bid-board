@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 현대기전",
+  "ceo": "이수욱",
+  "opened": "2009-02-06",
+  "region": "경기도 군포시",
+  "address": "경기도 군포시 고산로 166, 101동 804호(당정동, 에스케이벤티움)",
+  "employees": 7,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:33:54.876Z"
+ },
+ "industries": [
+  {
+   "name": "엔지니어링사업(전기전자응용)",
+   "code": "3571",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:33:55.038Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:33:55.417Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:33:55.562Z"
+ }
+}

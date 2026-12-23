@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 디에이블",
+  "ceo": "소지영",
+  "opened": "2021-02-03",
+  "region": "경기도 하남시",
+  "address": "경기도 하남시 검단산로 239-0 (창우동) 403호",
+  "employees": 13,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:34:13.764Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "동물용의료기기임대업",
+   "code": "5394",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:34:13.923Z",
+ "nps": {
+  "months": {
+   "202611": 11
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:34:14.290Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:34:14.290Z"
+ }
+}

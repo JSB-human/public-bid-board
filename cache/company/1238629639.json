@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 와이즈콘",
+  "ceo": "홍두영",
+  "opened": "2011-11-01",
+  "region": "경기도 안양시 동안구",
+  "address": "경기도 안양시 동안구 흥안대로 415, 420호,424호(평촌동, 126-1 두산벤처다임)",
+  "employees": 11,
+  "homepage": "www.wisecon.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:33:44.172Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:33:44.338Z",
+ "nps": {
+  "months": {
+   "202611": 10
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:33:44.838Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:33:44.838Z"
+ }
+}
