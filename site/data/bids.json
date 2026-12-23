@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T06:13:09.694Z",
+ "updatedAt": "2026-12-23T06:32:41.292Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -61309,15 +61309,15 @@
    }
   },
   {
-   "id": "R26BK01872840",
+   "id": "R26BK01921813",
    "ord": "000",
    "title": "2027년 정책도움e 운영 및 유지관리",
    "org": "한국지역정보개발원",
    "amount": 1979996364,
-   "deadline": "2026-12-15 10:00:00",
-   "posted": "2026-12-02 15:53:28",
-   "method": "일반경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01872840&bidPbancOrd=000",
+   "deadline": "2026-12-29 12:00:00",
+   "posted": "2026-12-23 15:17:49",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921813&bidPbancOrd=000",
    "keywords": [
     "유지관리"
    ],
@@ -61329,29 +61329,32 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 2192916810,
-    "regDeadline": "2026-12-14 18:00",
-    "bidBegin": "2026-12-11 10:00:00",
-    "opening": "2026-12-15 11:00:00",
+    "regDeadline": "2026-12-28 18:00",
+    "bidBegin": "2026-12-29 11:00:00",
+    "opening": "2026-12-29 13:00:00",
     "refNo": "",
     "files": [
      {
       "name": "[붙임2] 제안요청서(수정).hwpx",
       "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066374&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
+      "kind": "제안요청서",
+      "from": "R26BK01872840"
      },
      {
       "name": "입찰공고서2-1468_유지관리(국가_온발_공동_차등_20~40억).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872840&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872840&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01872840"
      },
      {
       "name": "입찰공고서2-1468_유지관리(국가_온발_공동_차등_20~40억).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872840&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872840&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01872840"
      }
     ]
    },
@@ -61362,6 +61365,29 @@
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
    ],
+   "prior": {
+    "id": "R26BK01872840",
+    "posted": "2026-12-02 15:53:28",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01872840&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "[붙임2] 제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066374&rfpOrd=000&rfpUntyAtchFileNo=1",
+      "kind": "제안요청서",
+      "from": "R26BK01872840"
+     },
+     {
+      "name": "입찰공고서2-1468_유지관리(국가_온발_공동_차등_20~40억).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872840&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01872840"
+     },
+     {
+      "name": "입찰공고서2-1468_유지관리(국가_온발_공동_차등_20~40억).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872840&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01872840"
+     }
+    ]
+   },
    "doc": {
     "scope": [
      "가. 정책도움e DA, AI 시스템 추진 방향",
@@ -84097,15 +84123,15 @@
    }
   },
   {
-   "id": "R26BK01911989",
+   "id": "R26BK01921957",
    "ord": "000",
    "title": "2027년도 경북형대기질진단시스템 유지관리 용역",
    "org": "경상북도 보건환경연구원",
    "amount": 39090909,
-   "deadline": "2026-12-23 10:00:00",
-   "posted": "2026-12-17 16:39:29",
+   "deadline": "2026-12-29 10:00:00",
+   "posted": "2026-12-23 15:27:55",
    "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01911989&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921957&bidPbancOrd=000",
    "keywords": [
     "시스템",
     "유지관리"
@@ -84118,24 +84144,24 @@
     "kind": "등록공고",
     "reNotice": false,
     "noticeOrg": "경상북도 보건환경연구원",
-    "award": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-수의시담",
+    "bidMethod": "전자시담",
     "joint": "(없음)공동수급불허",
     "techRate": null,
     "priceRate": null,
     "budget": 43000000,
-    "regDeadline": "2026-12-22 18:00",
-    "bidBegin": "2026-12-18 10:00:00",
-    "opening": "2026-12-23 11:00:00",
-    "refNo": "경상북도 보건환경연구원 공고 제2026 -69호",
+    "regDeadline": "2026-12-28 18:00",
+    "bidBegin": "2026-12-24 10:00:00",
+    "opening": "2026-12-29 11:00:00",
+    "refNo": "경상북도 보건환경연구원 공고 제2026 -82호",
     "files": [
      {
-      "name": "공고문(2027년도경북형대기질진단시스템유지관리 용역) 2차.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911989&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "name": "과업지시서(2027년 경북형대기질진단시스템 유지관리 용역) (5).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921957&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
      },
      {
-      "name": "과업지시서(2027년 경북형대기질진단시스템 유지관리 용역) (5).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911989&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+      "name": "수의시담공고문(2027년도경북형대기질진단시스템유지관리 용역) (1).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921957&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
      }
     ]
    },
@@ -84148,14 +84174,20 @@
    ],
    "doc": {
     "scope": [
+     "가. 대기질 예측 모델의 기술지원 및 유지관리",
+     "나. 대기질 분석을 위한 기상·대기·모델링 등 자료연계 수집 시스템",
+     "다. 대기질 분석진단을 위한 데이터의 정확도 등 대기 예측 전문분야 지원",
+     "라. 대기질 예측 모델링 계산서버 및 스토리지 유지관리",
+     "마. 멀티비젼 및 컨트롤러 유지관리",
+     "바. 진단평가시스템과 관련된 분야별 기술지원 및 교육",
      "3. 용어의 정의와 일반사항",
      "가. 본 과업지시서에 명시되는 용어는 아래와 같이 정의한다. ⦁“계약자”이라 함은 본 사업을 발주한 경상북도보건환경연구원을 말한다. ⦁ “계약상대자(사업자)”라 함은 본 사업을 계약자와 계약하여 이를 수행하는 자연인 또는 법인을 말한다. ⦁“계약서”라 함은 계약조건 등의 계약약관과 과업지시서, 제안서, 협상서 등과 함께 이것을 보충하는 관련 제반 서류 일체를 말한다. ⦁ “지적재산권”이라 함은 본 사업에서 산출되는 문서, 도서, 소프트웨어, 시스템 설치 및 운영, 유지관리기법 등 포괄적으로 정의한다."
     ],
     "background": [
-     "Ⅱ 사업 내용",
-     "1. 유지관리 대상 시스템",
-     "구분 상세기능 비고",
-     "기상 모델링 시스템 Auto Run Scripts 운영"
+     "가. 2019년도에 구축되어 운영중인 경북형 대기질 진단시스템의 유지관리",
+     "나. 대기질 분석 및 예측을 위한 대기과학적 기술지원",
+     "다. 다수 자료의 원인 해석 및 분석을 위한 대기질 분석 시스템 관리",
+     "라. 대기질 모델링 시스템의 원활한 운영을 위한 서버시스템 및 멀티비전 관리"
     ],
     "regionReq": [],
     "regionEvidence": "",
@@ -84166,14 +84198,14 @@
       "code": "8111189901"
      }
     ],
-    "period": "",
+    "period": "계약일로부터 ~ 2027. 12. 31.",
     "checks": {
      "smeOnly": "소기업·소상공인",
      "subcontract": "불가"
     },
     "files": [
-     "공고문(2027년도경북형대기질진단시스템유지관리 용역) 2차.pdf",
-     "과업지시서(2027년 경북형대기질진단시스템 유지관리 용역) (5).pdf"
+     "수의시담공고문(2027년도경북형대기질진단시스템유지관리 용역) (1).hwpx",
+     "과업지시서(2027년 경북형대기질진단시스템 유지관리 용역) (5).hwpx"
     ],
     "skipped": []
    }
@@ -119128,6 +119160,103 @@
      "(제안요청서) 해양과학조사 관리시스템 구축 ISP 및 ISMP 수립_1223.hwpx"
     ],
     "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01921794",
+   "ord": "000",
+   "title": "2027년 투명페트병 무인회수기 유지관리 용역",
+   "org": "강원특별자치도 평창군",
+   "amount": 55158382,
+   "deadline": "2026-12-30 10:00:00",
+   "posted": "2026-12-23 15:15:07",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921794&bidPbancOrd=000",
+   "keywords": [
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "폐기물 재활용",
+     "폐기물재활용서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "강원특별자치도 평창군",
+    "award": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+    "bidMethod": "전자입찰",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 60674220,
+    "regDeadline": "2026-12-29 18:00",
+    "bidBegin": "2026-12-24 10:00:00",
+    "opening": "2026-12-30 11:00:00",
+    "refNo": "평창군 공고 제2026-1944호",
+    "files": [
+     {
+      "name": "공고문(2027년 투명페트병 무인회수기 유지관리 용역).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921794&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "공고문(2027년 투명페트병 무인회수기 유지관리 용역).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921794&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "과업지시서(투명페트병 무인회수기 유지관리 용역).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921794&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     },
+     {
+      "name": "설계내역서(2027년 투명페트병 무인회수기 유지관리 용역).xlsx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01921794&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)/1426"
+    },
+    {
+     "group": "1",
+     "name": "폐기물처리(수집,운반) 신고(폐포장재)/7480"
+    }
+   ],
+   "doc": {
+    "scope": [
+     ": 과업대상 및 범위는 순환자원 회수로봇 관리, 회수, 물류, 클리닝, A/S, 민원상담, 보상 서비스 및 리포트 제공 으로 규정하고 그 상세 내용은 아래와 같다.",
+     "1. 순환자원(페트병) 수거 및 판매",
+     "가. 순환자원 회수로봇의 투명페트병 수거",
+     "나. 수거한 순환자원 화물차량에 적재 및 판매",
+     "2. 순환자원 회수로봇 점검 및 유지관리",
+     "가. 온라인 기반 장비 상태 기본 점검",
+     "나. 장비 관리, 외관 세척, 순환자원 수거 상태 확인 등 전반적인 관리",
+     "다. 기기의 원활한 운영에 필요한 소프트웨어 업데이트 및 관련 유지보수",
+     "3. 포인트 보상서비스",
+     "가. 전환 신청한 포인트에 대한 보상서비스",
+     "나. 장비 관리시스템의 적립포인트, 전환포인트 등 시스템 연계사항 유지관리",
+     "4. 기타 지원 서비스",
+     "가. 장비 이용자 온․오프라인 대응(CX 업무 담당)",
+     "나. 장비 관리시스템의 투입량 및 이용자 통계 등 정보 제공"
+    ],
+    "background": [],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [],
+    "period": "계약체결일 ~ 2027. 12. 31.",
+    "checks": {
+     "smeOnly": "소기업·소상공인",
+     "subcontract": "불가"
+    },
+    "files": [
+     "공고문(2027년 투명페트병 무인회수기 유지관리 용역).pdf",
+     "과업지시서(투명페트병 무인회수기 유지관리 용역).hwpx"
+    ],
+    "skipped": [
+     "설계내역서(2027년 투명페트병 무인회수기 유지관리 용역).xlsx"
+    ]
    }
   }
  ]
