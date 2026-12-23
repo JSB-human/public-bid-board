@@ -1,7 +1,7 @@
 // 과거 입찰 분석, 제안요청서, 회사별 조건 대조, 관심 공고·내보내기, 연례 공고 예측.
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
-import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf } from './match.js?v=20261223-join';
+import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf } from './match.js?v=20261223-lost';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
 const TARGETS_KEY = 'bidBoardTargets:v1'; // 회사별로 어디까지 봤는지
@@ -1539,16 +1539,16 @@ function targetRows(shape, model) {
     if ((p.minAmount && x.amount && x.amount < p.minAmount) || (p.maxAmount && x.amount > p.maxAmount)) return;
     const w = winChance(bid, ch);
     if (!w || w.score == null) return;
-    const mine = ch.inc === p.bizno;
+    const mine = ch.inc === p.bizno, lost = !mine && !!ch.joined?.includes(p.bizno);
     const flat = flatTitle(x.title);
     const words = Object.entries(shape.words).filter(([k]) => flat.includes(k)).sort((a, b) => b[1] - a[1]).map(([k]) => k);
     const org = shape.orgs[x.org];
-    if (!mine && !words.length && !org) return; // 가깝다고 말할 근거가 없으면 권하지 않는다
+    if (!mine && !lost && !words.length && !org) return; // 가깝다고 말할 근거가 없으면 권하지 않는다
     // 지난번에 우리 회사가 맡은 사업이면 자격을 잘못 읽었을 가능성이 커서 빼지 않는다
     const why = w.blocked ? evaluateFit(bid).issue?.text || '참가 자격이 맞지 않음' : mine || !need ? '' : cannotJoin(me, need);
-    const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc });
+    const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc, joined: new Set(ch.joined) });
     // 아직 공고 전이면 공고로 나올 확률만큼 뒤로 물린다
-    (why ? out : rows).push({ ...x, ...extra, why, mine, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
+    (why ? out : rows).push({ ...x, ...extra, why, mine, lost, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) * ((extra.come ?? 100) / 100) });
   };
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
@@ -1622,6 +1622,7 @@ function comeText(x) {
 function targetRowHtml(x) {
   const why = [
     x.isNew && x.mine ? '지난번에 우리 회사가 맡은 사업' : '',
+    x.lost ? '비슷한 지난 사업에 참여했던 곳' : '',
     x.orgN ? `이 기관 ${x.orgN[0]}번 참여${x.orgN[1] ? ` · ${x.orgN[1]}번 수주` : ''}` : '',
     x.words.length ? `자주 하는 일: ${x.words.slice(0, 3).join(', ')}` : '해 온 일과 다를 수 있음',
     x.inc ? `지난번 ${shortCo(x.inc)}` : '',

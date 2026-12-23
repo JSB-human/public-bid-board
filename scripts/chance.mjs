@@ -13,11 +13,13 @@ const sigmoid = (z) => 1 / (1 + Math.exp(-z));
 
 // 공고 쪽 조건(기관 이력·직전 수행사). hist 는 같은 기관의 앞선 결과.
 export function marketFeatures(x, hist) {
-  const cands = [];
+  const cands = [], joined = new Set(); // joined: 비슷한 지난 사업에 참여했던 업체
   for (const p of hist) {
-    if (!p.winner?.bizno || p.id === x.id) continue;
+    if (p.id === x.id || !(p.winner?.bizno || p.bidders?.length)) continue;
     const sim = titleSim(x.title, p.title);
-    if (sim >= 0.55) cands.push({ sim, date: dayOf(p), p });
+    if (sim < 0.55) continue;
+    for (const b of p.bidders || []) if (b.bizno) joined.add(b.bizno);
+    if (p.winner?.bizno) cands.push({ sim, date: dayOf(p), p });
   }
   const pick = pickPrevious(cands, Date.parse(dayOf(x)) || Date.now());
   const prev = pick?.p;
@@ -25,6 +27,7 @@ export function marketFeatures(x, hist) {
   const parts = last.filter((p) => p.participants > 0);
   return {
     type: contestType(x),
+    joined,
     incumbent: prev?.winner.bizno || null,
     incumbentName: prev?.winner.name || null,
     prevN: prev?.participants ?? null,
@@ -168,8 +171,9 @@ export function buildChanceModel(results, nowMs = Date.now()) {
 }
 
 export function chanceFor(bid, orgHist) {
-  const m = marketFeatures(bid, orgHist);
+  const m = marketFeatures(bid, orgHist), joined = [...m.joined].filter((b) => b !== m.incumbent);
   return { type: m.type, x: vector(m, null).slice(0, FEATURES.indexOf('meInc')).map((v) => Math.round(v * 1e3) / 1e3),
     ...(m.incumbent ? { inc: m.incumbent, incName: m.incumbentName, sim: Math.round(m.sim * 100) / 100 } : {}),
-    ...(m.prevN != null ? { prevN: m.prevN } : {}), ...(m.avg != null ? { avg: Math.round(m.avg * 10) / 10 } : {}) };
+    ...(m.prevN != null ? { prevN: m.prevN } : {}), ...(m.avg != null ? { avg: Math.round(m.avg * 10) / 10 } : {}),
+    ...(joined.length ? { joined } : {}) }; // 지난번에 들어왔다가 떨어진 업체
 }

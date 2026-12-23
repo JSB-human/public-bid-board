@@ -19,6 +19,9 @@ test('해 온 일과 같은 기관이면 더 가깝다', () => {
   assert.ok(near > far);
   assert.equal(x('드론 측량', '나기관', '1')[MATCH_FEATURES.indexOf('mine')], 1);
   assert.equal(x('드론 측량', '나기관')[MATCH_FEATURES.indexOf('wordNone')], 1);
+  const j = (incumbent) => matchVector(c, { flat: '', org: '나', kind: 'it', amount: 1e8, incumbent, joined: new Set(['1']) })[MATCH_FEATURES.indexOf('joined')];
+  assert.equal(j('2'), 1); // 지난번에 참여했다가 떨어진 사업
+  assert.equal(j('1'), 0); // 우리가 맡고 있는 사업은 따로 센다
 });
 test('기록이 적거나 1년 넘게 쉰 회사는 만들지 않는다', () => {
   const r = (n, date, b) => Array.from({ length: n }, (_, i) => ({ id: `${b}${i}`, title: '홈페이지 구축', org: '가', openedAt: `${date} 10:00:00`, bidders: [{ bizno: b }], winner: { bizno: b } }));

@@ -35,6 +35,7 @@ export function buildTargetBrief(byBid, forecast, results, companies, shapes) {
     ...(s.similar ? { similar: s.similar } : {}),
     ...(s.rivals ? { rivals: s.rivals.map(({ bizno, name, p, times, won }) => ({ bizno, name, p, times, won })) } : {}),
     ...(s.pricing ? { pricing: s.pricing } : {}),
+    ...(s.fail ? { fail: s.fail } : {}),
   });
   const soon = Object.fromEntries(Object.entries(buildStrategy([...forecastAsBids(forecast.items, results), ...specsAsBids(forecast.specs || [])], results, companies).byBid).map(([id, s]) => [id.slice(PRE.length), slim(s)]));
   const rivals = new Set([...Object.values(byBid), ...Object.values(soon)].flatMap((s) => (s.rivals || []).map((r) => r.bizno)));

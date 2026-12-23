@@ -45,7 +45,7 @@ function snapshot(list, date, regions, marketFeatures) {
   const idf = wordIdf(before.map((r) => r.title));
   const xs = list.filter((r) => dayOf(r) >= date && dayOf(r) < add(date, SPAN)).map((r) => {
     const m = marketFeatures(r, org.get(r.org) || []);
-    return { m, r, flat: flatTitle(r.title), org: r.org, kind: kindOf(r), amount: r.amount, incumbent: m.incumbent, ids: new Set(r.bidders.map((b) => b.bizno)) };
+    return { m, r, flat: flatTitle(r.title), org: r.org, kind: kindOf(r), amount: r.amount, incumbent: m.incumbent, joined: m.joined, ids: new Set(r.bidders.map((b) => b.bizno)) };
   }).filter((x) => x.m.type !== 'sole');
   const cos = [];
   for (const [b, h] of historyOf(before)) {
