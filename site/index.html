@@ -2211,7 +2211,9 @@ $('openSplit').addEventListener('click', (e) => {
   const jump = e.target.closest('[data-jump]');
   if (jump) {
     const target = jump.closest('.detail').querySelector(`[data-section="${jump.dataset.jump}"]`);
-    target?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // 먼 구역까지 부드럽게 굴리면 한참 걸리므로 가까울 때만 굴린다
+    const near = target && Math.abs(target.getBoundingClientRect().top) < innerHeight * 1.5 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target?.scrollIntoView({ block: 'start', behavior: near ? 'smooth' : 'auto' });
     return;
   }
   const v = e.target.closest('[data-view]');
