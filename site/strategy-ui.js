@@ -1386,7 +1386,7 @@ function forecastRowHtml(x, W) {
   const [cLbl, cCls] = CONF_LABEL[x.confidence] || ['참고', ''];
   const flags = [
     `<span class="flag ${cCls === 'good' ? 'fit-ok' : cCls === 'warn' ? 'warn' : ''}" title="이력이 비슷한 사업을 지난 자료로 시험해 2주 안에 맞힌 비율">${x.cycles}회 반복 · 적중 ${x.acc?.hit14 ?? '-'}%</span>`,
-    x.takeover?.tier === 'high' ? '<span class="flag fit-ok" title="조건이 비슷한 과거 사업에서 수행사가 바뀐 비율">교체 가능성 높은 편</span>' : '',
+    x.takeover?.tier === 'high' ? '<span class="flag" title="조건이 비슷한 과거 사업에서 수행사가 바뀐 비율">교체 가능성 높은 편</span>' : '',
     x.late ? '<span class="flag warn">늦어지는 중</span>' : '',
     x.prespec ? '<span class="flag fit-ok">사전규격 공개</span>' : '',
     x.trend != null && Math.abs(x.trend) >= 5 ? `<span class="flag">${x.trend > 0 ? '규모 +' : '규모 '}${x.trend}%</span>` : '',
