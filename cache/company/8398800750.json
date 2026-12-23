@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 유니타스",
+  "ceo": "조재덕",
+  "opened": "2017-06-01",
+  "region": "서울특별시 영등포구",
+  "address": "서울특별시 영등포구 양산로 53-0 (양평동3가,월드메르디앙비즈센터)",
+  "employees": 24,
+  "homepage": "www.unitas.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:45:04.777Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:45:04.965Z",
+ "nps": {
+  "months": {
+   "202611": 20
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:45:05.365Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:45:05.365Z"
+ }
+}

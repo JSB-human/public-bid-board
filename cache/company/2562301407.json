@@ -1,0 +1,48 @@
+{
+ "basic": {
+  "name": "하이브넷",
+  "ceo": "권수현",
+  "opened": "2022-03-24",
+  "region": "경기도 화성시 효행구 봉담읍 동화리",
+  "address": "경기도 화성시 효행구 봉담읍 동화길 51 A동 7층 713호",
+  "employees": 2,
+  "homepage": "http://www.hivenet.ai.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:35.262Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:35.453Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-23T05:43:35.636Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:35.636Z"
+ }
+}

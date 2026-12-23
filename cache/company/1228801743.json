@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "스피치로그 주식회사",
+  "ceo": "한능우",
+  "opened": "2020-04-22",
+  "region": "서울특별시 용산구 청파동3가",
+  "address": "서울특별시 용산구 청파로45길 14 (청파동3가)  2층",
+  "employees": 11,
+  "homepage": "speechlog.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:49.991Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:50.173Z",
+ "nps": {
+  "months": {
+   "202611": 10
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:50.567Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:50.567Z"
+ }
+}

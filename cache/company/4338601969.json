@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 에프원파트너스",
+  "ceo": "이철",
+  "opened": "2020-06-01",
+  "region": "세종특별자치시",
+  "address": "세종특별자치시  조치원읍 세종로 2511, 산학협력관 503호(고려대학교 세종캠퍼스)",
+  "employees": 5,
+  "homepage": "",
+  "kinds": "일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:44:20.512Z"
+ },
+ "industries": [
+  {
+   "name": "창업기획자",
+   "code": "6883",
+   "main": true
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:44:20.692Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:44:21.086Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:44:21.086Z"
+ }
+}

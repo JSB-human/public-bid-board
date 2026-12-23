@@ -1,0 +1,85 @@
+{
+ "basic": {
+  "name": "주식회사 엘에스컴퍼니",
+  "ceo": "강대철",
+  "opened": "2014-04-18",
+  "region": "제주특별자치도 제주시",
+  "address": "제주특별자치도 제주시 청사로 11,  4층 (도남동)",
+  "employees": 73,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:53.165Z"
+ },
+ "industries": [
+  {
+   "name": "종합여행업",
+   "code": "1261",
+   "main": true
+  },
+  {
+   "name": "국내여행업",
+   "code": "1263",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": false
+  },
+  {
+   "name": "통신판매업",
+   "code": "4403",
+   "main": false
+  },
+  {
+   "name": "산업디자인전문회사(시각디자인분야)",
+   "code": "4440",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업(광고대행업)",
+   "code": "9902",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:53.357Z",
+ "nps": {
+  "months": {
+   "202611": 67
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:53.763Z"
+ },
+ "dart": {
+  "corpCode": "01727007",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:55.205Z"
+ }
+}

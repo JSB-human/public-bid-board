@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "블루어드에임즈(주)",
+  "ceo": "김종익",
+  "opened": "2025-01-01",
+  "region": "경기도 안양시 동안구 관양동",
+  "address": "경기도 안양시 동안구 동편로183번길 59-2 (관양동) 1층",
+  "employees": 21,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:44:37.570Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:44:37.755Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:44:38.145Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:44:38.145Z"
+ }
+}

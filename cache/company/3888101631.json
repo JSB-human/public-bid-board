@@ -1,0 +1,35 @@
+{
+ "basic": {
+  "name": "주식회사 아이앤씨기술",
+  "ceo": "이대원",
+  "opened": "2019-11-01",
+  "region": "서울특별시 서초구 서초동",
+  "address": "서울특별시 서초구 서운로 11 (서초동) 613호",
+  "employees": 13,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:44:54.090Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  }
+ ],
+ "industriesOk": "2026-12-23T05:44:54.279Z",
+ "nps": {
+  "months": {
+   "202611": 14
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:44:54.672Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:44:54.672Z"
+ }
+}

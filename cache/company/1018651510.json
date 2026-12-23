@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "주식회사 커넥트에듀",
+  "ceo": "황경호",
+  "opened": "2009-12-08",
+  "region": "경기도 성남시 분당구",
+  "address": "경기도 성남시 분당구 황새울로200번길 36-0 (수내동) 분당동부루트빌딩 1202호1203호",
+  "employees": 8,
+  "homepage": "http://www.connectedu.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:44.305Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "이러닝콘텐츠업",
+   "code": "6527",
+   "main": false
+  },
+  {
+   "name": "이러닝서비스업",
+   "code": "6529",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:44.525Z",
+ "nps": {
+  "months": {
+   "202611": 4
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:44.926Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:44.926Z"
+ }
+}

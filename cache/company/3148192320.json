@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 하우빌드",
+  "ceo": "이승기",
+  "opened": "2007-08-23",
+  "region": "서울특별시 강남구 삼성동",
+  "address": "서울특별시 강남구 테헤란로 439 (삼성동) 14층",
+  "employees": 60,
+  "homepage": "WWW.HOWBUILD.COM",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:49.207Z"
+ },
+ "industries": [
+  {
+   "name": "건설엔지니어링업(설계,사업관리-일반)",
+   "code": "4967",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:49.400Z",
+ "nps": {
+  "months": {
+   "202611": 36
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:49.813Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:49.813Z"
+ }
+}

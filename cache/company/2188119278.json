@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "한국씨네텍 주식회사",
+  "ceo": "김현철",
+  "opened": "1996-08-26",
+  "region": "경기도 용인시 기흥구",
+  "address": "경기도 용인시 기흥구 흥덕2로117번길 19, 1007호(영덕동, 흥덕리치안레이크타워)",
+  "employees": 5,
+  "homepage": "www.cinetek.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:44:30.880Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:44:31.067Z",
+ "nps": {
+  "months": {
+   "202611": 4
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:44:31.472Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:44:31.472Z"
+ }
+}

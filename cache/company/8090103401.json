@@ -1,0 +1,38 @@
+{
+ "basic": {
+  "name": "소프트웨어공작소",
+  "ceo": "CHO PETER SUNGIL",
+  "opened": "2024-09-23",
+  "region": "서울특별시 중구 수표동",
+  "address": "서울특별시 중구 청계천로 100 (수표동), 서관 9층 939호",
+  "employees": 5,
+  "homepage": "https://softwarecreation.studio",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:45:15.857Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:45:16.038Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-23T05:45:16.224Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:45:16.224Z"
+ }
+}

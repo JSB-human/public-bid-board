@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 티아이지코리아",
+  "ceo": "허진석",
+  "opened": "2012-08-27",
+  "region": "서울특별시 영등포구 문래동3가",
+  "address": "서울특별시 영등포구 경인로 775 (문래동3가), 에이스하이테크시티 1-815호, 1-805호, 1-807호",
+  "employees": 20,
+  "homepage": "www.tigkorea.com",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:37.729Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:37.920Z",
+ "nps": {
+  "months": {
+   "202611": 31
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:38.344Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:38.344Z"
+ }
+}

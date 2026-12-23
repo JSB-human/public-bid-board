@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "(주)성일",
+  "ceo": "배창용",
+  "opened": "2005-07-05",
+  "region": "대구광역시 북구 검단동",
+  "address": "대구광역시 북구 검단순환로9길 63 (검단동)",
+  "employees": 80,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:45:00.317Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:45:00.496Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:45:00.914Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:45:02.079Z"
+ }
+}

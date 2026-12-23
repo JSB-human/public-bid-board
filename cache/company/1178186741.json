@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "(주)엘케이엠엔씨",
+  "ceo": "이현희",
+  "opened": "2014-01-20",
+  "region": "서울특별시 영등포구",
+  "address": "서울특별시 영등포구 선유로49길 23 (양평동4가) 아이에스비즈타워 2차 1103호",
+  "employees": 6,
+  "homepage": "www.lkmnc.com",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:44:30.106Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:44:30.295Z",
+ "nps": {
+  "months": {
+   "202611": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:44:30.695Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:44:30.695Z"
+ }
+}

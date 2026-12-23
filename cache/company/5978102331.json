@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 티아이티소프트웨어",
+  "ceo": "이미영",
+  "opened": "2021-04-20",
+  "region": "대전광역시 동구",
+  "address": "대전광역시 동구 우암로 133-1 (삼성동, 주공삼성타운아파트) 201동 501호",
+  "employees": 2,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:41.279Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:41.466Z",
+ "nps": {
+  "months": {
+   "202611": 3
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:41.872Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:41.872Z"
+ }
+}

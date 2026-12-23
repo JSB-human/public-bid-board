@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "주식회사 상명아이앤씨",
+  "ceo": "원종화",
+  "opened": "2021-01-01",
+  "region": "경기도 남양주시",
+  "address": "경기도 남양주시 진건읍 진건오남로390번길 53-3",
+  "employees": 5,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:38.550Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:38.740Z",
+ "nps": {
+  "months": {
+   "202611": 7
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:39.139Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:39.139Z"
+ }
+}

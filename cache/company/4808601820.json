@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 페어랩스",
+  "ceo": "손종진",
+  "opened": "2020-07-09",
+  "region": "서울특별시 영등포구 여의도동",
+  "address": "서울특별시 영등포구 여의대로 108, 4층 414호 (여의도동, 파크원타워1)",
+  "employees": 6,
+  "homepage": "fairlabs.io",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:44:59.560Z"
+ },
+ "industries": [
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:44:59.741Z",
+ "nps": {
+  "months": {
+   "202611": 5
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:45:00.135Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:45:00.135Z"
+ }
+}

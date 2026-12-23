@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "주식회사 에이테크솔루션",
+  "ceo": "김호진",
+  "opened": "2016-11-07",
+  "region": "경기도 의왕시",
+  "address": "경기도 의왕시 이미로 40, A동 516호 (포일동, 인덕원IT밸리)",
+  "employees": 10,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:45:14.103Z"
+ },
+ "industries": [
+  {
+   "name": "엔지니어링사업(구조)",
+   "code": "3585",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:45:14.288Z",
+ "nps": {
+  "months": {
+   "202611": 12
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:45:14.749Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:45:14.910Z"
+ }
+}

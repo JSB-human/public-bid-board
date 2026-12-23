@@ -1,0 +1,38 @@
+{
+ "basic": {
+  "name": "합자회사 미래통신공사",
+  "ceo": "김영길",
+  "opened": "1991-09-15",
+  "region": "충청남도 아산시",
+  "address": "충청남도 아산시 시장길25번길 9 지하1층, 3층(온천동)",
+  "employees": 20,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:39.328Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:39.515Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-23T05:43:39.753Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:39.753Z"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "엔포스 주식회사",
+  "ceo": "장병호",
+  "opened": "2009-06-15",
+  "region": "경상남도 창원시 성산구",
+  "address": "경상남도 창원시 성산구 완암로 50,  창원SK테크노파크 넥스동 806호 (성산동)",
+  "employees": 13,
+  "homepage": "www.enforce.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:44:44.349Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:44:44.532Z",
+ "nps": {
+  "months": {
+   "202611": 17
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:44:44.947Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:44:44.947Z"
+ }
+}

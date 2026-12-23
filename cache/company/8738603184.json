@@ -1,0 +1,75 @@
+{
+ "basic": {
+  "name": "주식회사 호랑에듀",
+  "ceo": "유도희",
+  "opened": "2023-06-13",
+  "region": "경기도 안산시 상록구 사동",
+  "address": "경기도 안산시 상록구 한양대학로 55, 한양대학교 창업보육센터 608호 (사동)",
+  "employees": 6,
+  "homepage": "https://horang.it",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:45:06.316Z"
+ },
+ "industries": [
+  {
+   "name": "이러닝서비스업",
+   "code": "6529",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "이러닝콘텐츠업",
+   "code": "6527",
+   "main": false
+  },
+  {
+   "name": "이러닝솔루션업",
+   "code": "6528",
+   "main": false
+  },
+  {
+   "name": "기타이러닝업",
+   "code": "6530",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:45:06.502Z",
+ "nps": {
+  "months": {
+   "202611": 9
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:45:06.912Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:45:06.912Z"
+ }
+}

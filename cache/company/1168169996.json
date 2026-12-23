@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "세리정보기술 주식회사",
+  "ceo": "이금모",
+  "opened": "1998-10-15",
+  "region": "서울특별시 영등포구",
+  "address": "서울특별시 영등포구 영신로 220-0 (영등포동8가, KnK디지털타워)",
+  "employees": 132,
+  "homepage": "www.seritech.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T05:43:21.857Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T05:43:22.040Z",
+ "nps": {
+  "months": {
+   "202611": 133
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T05:43:22.658Z"
+ },
+ "dart": {
+  "corpCode": "00713779",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T05:43:24.065Z"
+ }
+}
