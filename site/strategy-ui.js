@@ -1893,10 +1893,10 @@ function sheetData(bid, ins, brief) {
   const swap = st.annual?.takeover;
   if (theirs) {
     const r = rec(inc.bizno), keep = ins?.items?.[inc.bizno]?.keep;
-    if (r) (isBehind(r) ? bad : r[0] > r[1] ? good : []).push(`직전 수행사 ${shortCo(inc.name)}와 맞대결 ${recText(r)}`);
+    if (r) (isBehind(r) ? bad : r[0] > r[1] ? good : []).push(`직전 수행사(${shortCo(inc.name)})와 맞대결 ${recText(r)}`);
     if (keep && ins.keepBase) {
       const rate = (keep[0] / keep[1]) * 100;
-      if (keep[1] >= 4 && Math.abs(rate - ins.keepBase) >= 15) (rate > ins.keepBase ? bad : good).push(`${shortCo(inc.name)}는 맡던 사업의 다음 입찰 ${keep[1]}번 중 ${keep[0]}번을 지킴 (평균 ${ins.keepBase}%)`);
+      if (keep[1] >= 4 && Math.abs(rate - ins.keepBase) >= 15) (rate > ins.keepBase ? bad : good).push(`직전 수행사(${shortCo(inc.name)})는 맡던 사업의 다음 입찰 ${keep[1]}번 중 ${keep[0]}번을 지킴 (평균 ${ins.keepBase}%)`);
     }
     if (swap?.tier === 'high') good.push(`수행사 교체 가능성 높은 편 (비슷한 사업 100건 중 ${swap.real}건에서 바뀜)`);
     if (swap?.tier === 'low') bad.push(`수행사 교체 가능성 낮은 편 (비슷한 사업 100건 중 ${swap.real}건에서 바뀜)`);
