@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "주식회사 더컴퍼니로고스",
+  "ceo": "김대균",
+  "opened": "2025-09-15",
+  "region": "경기도 하남시 풍산동",
+  "address": "경기도 하남시 조정대로 45 (풍산동), 공장동 108호",
+  "employees": 6,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T08:40:37.397Z"
+ },
+ "industries": [
+  {
+   "name": "의료기기판매업",
+   "code": "5312",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "이러닝콘텐츠업",
+   "code": "6527",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T08:40:37.614Z",
+ "nps": {
+  "months": {
+   "202611": 10
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T08:40:38.085Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T08:40:38.085Z"
+ }
+}

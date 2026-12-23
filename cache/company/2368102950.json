@@ -1,0 +1,35 @@
+{
+ "basic": {
+  "name": "주식회사 위이",
+  "ceo": "범지민",
+  "opened": "2022-10-12",
+  "region": "인천광역시 연수구 송도동",
+  "address": "인천광역시 연수구 하모니로 158 (송도동) 317호-148",
+  "employees": 6,
+  "homepage": "https://www.codecompany.co.kr/",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T08:40:35.641Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  }
+ ],
+ "industriesOk": "2026-12-23T08:40:35.864Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T08:40:36.511Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T08:40:36.511Z"
+ }
+}
