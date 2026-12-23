@@ -17,7 +17,10 @@ const STOP_WORDS = new Set([
   '기능개선', '통합유지관리', '통합유지보수', '정보시스템', '위탁운영', '긴급', '재공고',
 ]);
 
-export function normTitle(t) {
+// 같은 이름을 수십 번 다시 쪼개지 않게 결과를 기억해 둔다
+const memo = (fn) => { const seen = new Map(); return (t) => { let v = seen.get(t); if (v === undefined) seen.set(t, v = fn(t)); return v; }; };
+export const normTitle = memo(normTitleOf);
+function normTitleOf(t) {
   return String(t || '')
     .replace(/\b20\d{2}\s*[-~∼～]\s*(?:20)?\d{2}\s*년?(?:도)?/g, ' ')
     .replace(/\b20\d{2}\s*년?(?:도)?/g, ' ')
@@ -31,11 +34,13 @@ export function normTitle(t) {
     .toLowerCase();
 }
 
+const tokenSet = memo((s) => new Set(titleTokens(s)));
 function titleTokens(s) {
   return normTitle(s).split(/\s+/).filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
 }
 
-function titleBigrams(s) {
+const titleBigrams = memo(bigramsOf);
+function bigramsOf(s) {
   const clean = normTitle(s).replace(/\s+/g, '');
   const set = new Set();
   for (let i = 0; i < clean.length - 1; i++) set.add(clean.slice(i, i + 2));
@@ -65,12 +70,25 @@ export function titleSim(a, b) {
   let inter = 0;
   for (const x of ba) if (bb.has(x)) inter++;
   const dice = (2 * inter) / (ba.size + bb.size);
-  const ta = new Set(titleTokens(na)), tb = new Set(titleTokens(nb));
+  const ta = tokenSet(na), tb = tokenSet(nb);
   let tInter = 0;
   for (const x of ta) if (tb.has(x)) tInter++;
   const tok = ta.size && tb.size ? (2 * tInter) / (ta.size + tb.size) : dice;
   return dice * 0.65 + tok * 0.35;
 }
+
+// 띄어쓰기·가운뎃점·'유지보수/유지관리' 차이를 없앤 알맹이끼리의 비슷한 정도. 알맹이가 너무 짧으면(다섯 자 미만) 재지 않는다.
+const coreText = memo((t) => normTitle(t).replace(/(?:^|\s)\d{2}\s*(?:\d{2}\s*)?년도?/g, ' ').replace(/유지\s*보수/g, '유지관리').replace(/용역|사업|위탁|\s/g, ''));
+const core = memo((t) => { const c = coreText(t); return new Set(Array.from({ length: Math.max(0, c.length - 1) }, (_, i) => c.slice(i, i + 2))); });
+export function coreSim(a, b) {
+  const x = core(a), y = core(b);
+  if (x.size < 4 || y.size < 4) return 0;
+  let n = 0;
+  for (const g of x) if (y.has(g)) n++;
+  return (2 * n) / (x.size + y.size);
+}
+// 표기만 다른 같은 이름이면 알맹이로, 아니면 원래대로 잰다
+const alike = (a, b) => { const c = coreSim(a, b); return Math.max(titleSim(a, b), c >= 0.9 ? c : 0); };
 
 // '직전 사업' 고르기: 가장 비슷한 것과 비슷한 정도가 거의 같은 후보들 중 가장 최근 것.
 // 넉 달 안의 것은 같은 해의 다른 사업일 때가 많아(다시 딴 비율 33%, 그 밖은 73%) 다른 후보가 있으면 뒤로 미룬다.
@@ -554,7 +572,7 @@ export function annualGroups(results) {
     if (!ms) continue;
     const norm = normTitle(r.title);
     if (norm.length < 4) continue;
-    const key = `${r.org}||${norm}`;
+    const name = coreText(r.title), key = `${r.org}||${name.length >= 5 ? name : norm}`;
     if (!groups.has(key)) groups.set(key, { org: r.org, norm, rows: [], cycles: [] });
     groups.get(key).rows.push({ r, ms, dt });
   }
@@ -566,7 +584,36 @@ export function annualGroups(results) {
       else g.cycles.push({ firstMs: row.ms, lastMs: row.ms, rows: [row] });
     }
   }
-  return [...groups.values()];
+  return linkRenamed([...groups.values()]);
+}
+// 이름을 조금 바꿔 이어 가는 사업 잇기('유지보수'→'유지관리', '유도선'→'유·도선').
+// 이름이 똑같은 사업은 수행사가 76% 이어지고 다른 사업끼리는 3%다. 이어지는 비율로 되짚어, 열에 여덟아홉은 같은 사업인 조건만 쓴다(2026-12-23, 1,400쌍).
+export function sameProject(sim, amountA, amountB, core = 0) {
+  if (sim >= 0.8 || core >= 0.9) return true;
+  const gap = amountA > 0 && amountB > 0 ? Math.max(amountA, amountB) / Math.min(amountA, amountB) : null;
+  return gap != null && (((sim >= 0.65 || core >= 0.7) && gap < 2) || (sim >= 0.55 && gap < 1.2));
+}
+function linkRenamed(groups) {
+  const byOrg = new Map();
+  for (const g of groups) (byOrg.get(g.org) || byOrg.set(g.org, []).get(g.org)).push(g);
+  const amountOf = (c) => c.rows.map((x) => x.r.amount).filter((v) => v > 0).at(-1);
+  const pairs = [];
+  for (const list of byOrg.values()) for (const a of list) for (const b of list) {
+    const from = a.cycles.at(-1), to = b.cycles[0], d = (to.firstMs - from.firstMs) / DAY;
+    if (a === b || d < 240 || d > 490) continue; // 다음 해 회차로 볼 만한 간격
+    const names = [from.rows.at(-1).r.title, to.rows[0].r.title], sim = titleSim(...names), core = coreSim(...names);
+    if (sameProject(sim, amountOf(from), amountOf(to), core)) pairs.push({ a, b, sim: Math.max(sim, core * 0.95) });
+  }
+  // 가장 비슷한 것끼리 하나씩만 잇는다
+  pairs.sort((x, y) => y.sim - x.sim);
+  const next = new Map(), prev = new Map();
+  for (const { a, b } of pairs) if (!next.has(a) && !prev.has(b)) { next.set(a, b); prev.set(b, a); }
+  return groups.filter((g) => !prev.has(g)).map((g) => {
+    if (!next.has(g)) return g;
+    const chain = [g];
+    while (next.has(chain.at(-1))) chain.push(next.get(chain.at(-1)));
+    return { org: g.org, norm: chain.at(-1).norm, rows: chain.flatMap((x) => x.rows), cycles: chain.flatMap((x) => x.cycles) };
+  });
 }
 
 // ---------- 사전규격 ----------
@@ -650,7 +697,7 @@ export function comeSamples(results, times, endMs) {
     for (const f of buildForecast([], rows.filter((x) => x.ms < T).map((x) => x.r), T).items) {
       const until = T + (Math.max(0, f.daysUntil) + COME_DAYS) * DAY;
       if (until + f.lead * DAY > endMs) continue; // 아직 결과를 다 모르는 것
-      const hits = (after.get(f.org) || []).filter((x) => titleSim(x.r.title, f.baseTitle) >= 0.65).map((x) => x.ms - f.lead * DAY);
+      const hits = (after.get(f.org) || []).filter((x) => alike(x.r.title, f.baseTitle) >= 0.65).map((x) => x.ms - f.lead * DAY);
       if (hits.some((ms) => ms <= T)) continue; // 그때 이미 공고가 떠 있던 것
       out.push({ T, stage: comeStage(f.daysUntil, Number(f.expectedDate.slice(5, 7))), again: f.cycles > 1, hit: hits.some((ms) => ms <= until) });
     }
@@ -748,7 +795,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     const activeSameOrg = openByOrg.get(g.org) || [];
     const linked = specOf.get(g);
     const postedBid = linked?.bidNos?.map((n) => openById.get(n)).find(Boolean) || activeSameOrg
-      .map((b) => ({ b, sim: titleSim(b.title, latestSample.title) }))
+      .map((b) => ({ b, sim: alike(b.title, latestSample.title) }))
       .filter((x) => x.sim >= 0.65 && !g.rows.some((row) => row.r.id === x.b.id))
       .sort((a, c) => c.sim - a.sim)[0]?.b;
     // 규격에 공고 번호가 있는데 진행 중 목록에 없으면, 올해 공고는 이미 나왔다가 끝난 것이다. '나올 사업'이 아니다.
@@ -768,6 +815,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
       return {
         year: firstDate.slice(0, 4),
         id: wonRow.r.id,
+        ...(coreText(wonRow.r.title) !== coreText(latestSample.title) ? { title: wonRow.r.title } : {}), // 이름이 달랐던 해
         date: firstDate,
         amount: wonRow.r.contract?.amount || wonRow.r.winner?.amount || wonRow.r.amount || null,
         winner: lead?.name || '',

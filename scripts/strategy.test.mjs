@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -158,6 +158,23 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(type({ none: ['수의계약 사유서.pdf'] }), 'sole');
   assert.equal(type({ method: '협상에 의한 계약', files: ['긴급입찰 사유서.hwpx'] }), 'nego');
   assert.equal(type(undefined), 'ref');
+}
+
+// 이름을 조금 바꿔 이어 가는 사업은 한 묶음으로 잇는다
+{
+  const res = (id, title, openedAt, amount) => ({ id, org: '가시', title, openedAt, amount });
+  const cyc = (list) => annualGroups(list).map((g) => g.cycles.length).sort();
+  assert.deepEqual(cyc([res('a', '2025년 유도선정보시스템 유지보수', '2024-11-20', 1e8), res('b', '2026년 유·도선정보시스템 유지관리', '2025-11-10', 1.1e8), res('c', '2027년 유·도선정보시스템 유지관리', '2026-11-12', 1.1e8)]), [3]);
+  assert.deepEqual(cyc([res('a', '유도선정보시스템 유지보수', '2024-11-20', 1e8), res('b', '유·도선정보시스템 유지관리', '2024-12-20', 1e8)]), [1]); // 표기만 다른 재공고
+  assert.deepEqual(cyc([res('a', '교통신호시스템 유지보수', '2024-11-20', 1e8), res('b', '교통신호시스템 장비 유지보수', '2024-12-20', 1e8)]), [1, 1]); // 같은 해에 나란히 나온 닮은 사업은 잇지 않는다
+  assert.deepEqual(cyc([res('a', '도서관 홈페이지 유지관리', '2024-11-20', 1e8), res('b', '버스정보시스템 고도화', '2025-11-20', 1e8)]), [1, 1]);
+  // 닮은 후보가 둘이면 더 닮은 쪽 하나에만 잇는다
+  assert.deepEqual(cyc([res('a', '교통신호시스템 유지보수', '2024-11-20', 1e8), res('b', '교통신호시스템 유지관리', '2025-11-20', 1e8), res('c', '교통신호시스템 장비 유지관리', '2025-11-20', 1e8)]), [1, 2]);
+  // 해마다 띄어쓰기가 오락가락해도 한 묶음
+  assert.deepEqual(cyc([res('a', '2025년 빅데이터플랫폼 유지관리 사업', '2024-12-17', 1e8), res('b', '2026년 빅데이터 플랫폼 유지관리', '2026-01-15', 1e8), res('c', '2027년 빅데이터플랫폼 유지관리 사업', '2026-11-26', 1e8)]), [3]);
+  assert.equal(sameProject(0.7, 1e8, 3e8), false);
+  assert.equal(sameProject(0.7, 1e8, 1.5e8), true);
+  assert.equal(sameProject(0.6, 1e8, null), false);
 }
 
 console.log('전략·예측 시험 통과');

@@ -471,3 +471,6 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .tg-out li a { color: var(--text); font-weight: 600; }
 .tg-out li small { display: block; margin-top: 2px; color: var(--sub); font-size: 13px; }
 .linkish { padding: 0; border: 0; background: none; color: var(--blue-text); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* 발주 이력: 이름이 달랐던 해는 자르지 않고 다 보여 준다 */
+.ht small.h-was{white-space:normal;overflow:visible}

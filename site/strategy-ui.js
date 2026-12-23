@@ -1491,7 +1491,7 @@ function forecastDetailHtml(x) {
     </div>` : '';
   const histRows = (x.history || []).map((h) => `<a href="#results" data-goto="${escH(h.id)}">
       <span class="hs ok">${escH(h.year)}</span>
-      <span class="ht"><b>${escH(h.date)} 기준</b><small>${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
+      <span class="ht"><b>${escH(h.date)} 기준</b>${h.title ? `<small class="h-was">그때 이름: ${escH(h.title)}</small>` : ''}<small>${escH(h.winner || '낙찰자 미확인')}${h.participants ? ` · ${h.participants}곳 참여` : ''}${h.rate != null ? ` · 투찰률 ${pct2(h.rate)}` : ''}</small></span>
       <span class="ha">${eokF(h.amount)}</span>
     </a>`).join('');
   return `<div class="detail">
