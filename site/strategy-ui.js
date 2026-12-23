@@ -63,6 +63,20 @@ const pct1 = (v) => (v == null ? '-' : `${Number(v).toFixed(1).replace(/\.0$/, '
 const pct2 = (v) => (v == null ? '-' : `${Number(v).toFixed(2).replace(/\.?0+$/, '')}%`);
 // 낙찰하한율: 87.745%처럼 셋째 자리까지 쓴다
 const pctF = (v) => `${Number(v.toFixed(3))}%`;
+// 협상 계약의 제안 가격(scripts/price-habit.mjs). 비율은 모두 배정예산 대비다.
+const habitOf = (b) => (b && store.strategy?.price?.habits?.[b]) || null;
+const habitText = (b) => ((h) => (h ? `보통 예산의 ${h[0]}%로 제안` : ''))(habitOf(b));
+function priceHtml(bid, st) {
+  if (st.ch?.type !== 'nego') return '';
+  const c = store.strategy.price?.check, rate = bid.detail?.priceRate, me = habitOf(store.profile.bizno);
+  const lines = [
+    c && `기존 업체를 뺀 도전 업체 가운데 예산의 93%보다 낮게 쓴 곳은 <b>${c.low.win}%</b>, 97% 이상 쓴 곳은 <b>${c.high.win}%</b>가 수주했어요. 참여한 업체 수로 따진 평균은 ${c.low.even}%와 ${c.high.even}%라, 싸게 써서 더 이긴 흔적은 없어요.`,
+    rate > 0 && rate <= 30 && `가격 점수는 ${rate}점이에요. 가장 싼 곳이 예산의 90%, 우리가 100%를 쓰면 보통 <b>${rate / 10}점</b> 차이예요.`,
+    me && `우리 회사는 보통 예산의 <b>${me[0]}%</b>로 써냈어요(최근 ${me[3]}번${me[2] > me[1] ? ` 중 대개 ${me[1]}~${me[2]}%` : ''}).`,
+  ].filter(Boolean);
+  if (!lines.length) return '';
+  return `<div class="strat-sub">얼마나 깎을까 <small>배정예산 대비${c ? ` · 지난 제안 ${window.countText(c.low.n + c.high.n)}건` : ''}</small></div><ul class="after-list">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>${c ? '<p class="note">잘하는 업체가 값을 덜 깎는 영향도 있어서, 높게 쓰면 이긴다는 뜻은 아니에요.</p>' : ''}`;
+}
 const floorText = (f) => `이보다 낮게 쓰면 탈락해요. 같은 방식의 지난 입찰에서 업체 100곳 중 <b>${f.miss}곳</b>이 하한 미달로 떨어졌고, 여러 곳이 겨룬 ${f.n}건의 낙찰은 대개 하한 바로 위 <b>${pct2(f.p25)}~${pct2(f.p75)}</b>에서 나왔어요. 예정가격은 개찰할 때 정해져 미리 알 수 없어요.`;
 // 유찰 가능성과 그 까닭
 const failText = (f) => [
@@ -781,7 +795,7 @@ function renderStrategySection(bid) {
         <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
         <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
       </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<div class="strat-sub">${t.head}</div><ul class="after-list">${t.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''))(afterFail(bid.org, st.fail, st.ch?.type, isReBid(bid), st.ch?.inc))}` : '';
-    blocks.push(floorBox + bandBar + kpis);
+    blocks.push(floorBox + bandBar + priceHtml(bid, st) + kpis);
   }
 
   // 유사 사업 목록
@@ -805,6 +819,7 @@ function renderStrategySection(bid) {
       const detail = [
         r.p != null ? `비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}` : r.orgBids ? `이 기관 참여 ${r.orgBids}건 · 수주 ${r.orgWins}건` : '',
         r.winRate != null ? `전체 수주율 ${r.winRate}%` : '',
+        st.ch?.type === 'nego' ? habitText(r.bizno) : '',
         r.region || '',
       ].filter(Boolean).join(' · ');
       return `<a class="strat-co" href="#company/${escH(r.bizno)}">
@@ -1819,7 +1834,7 @@ function targetBriefHtml(x) {
   return `<p class="tg-lead">${lead}</p>${spec}${x.come != null ? `<p class="tg-spec">${comeText(x)}</p>` : ''}${x.specNo ? specDocHtml(x.specNo) : ''}
     <div class="tg-sides"><div><h3>유리한 점 <small>수주 가능성에 주는 영향</small></h3><ul>${side(by.filter((f) => f.pts > 0).slice(0, 3), 'up', '+')}</ul></div>
       <div><h3>불리한 점</h3><ul>${side(by.filter((f) => f.pts < 0).slice(0, 3), 'down', '−')}</ul></div></div>
-    ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno)].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
+    ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno), (src?.ch?.type || x.type) === 'nego' ? habitText(r.bizno) : ''].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
     ${past ? `<h3>이 기관의 지난 사업</h3><ul class="tg-past">${past}</ul>` : ''}
     ${price.length ? `<h3>가격과 유찰</h3><p>${price.map(escH).join('<br>')}</p>` : ''}
     ${after ? `<h3>${after.head}</h3><ul class="after-list">${after.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''}

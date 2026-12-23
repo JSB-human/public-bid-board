@@ -1123,6 +1123,7 @@ function companyInsightHtml(x, keepBase) {
   const lines = [
     x.keep && `해마다 나오는 사업을 이듬해에도 지킨 비율은 <b>${x.keep[1]}번 중 ${x.keep[0]}번</b>이에요${keepBase ? `(전체 업체 평균 ${keepBase}%)` : ''}.`,
     x.top && (x.top.pct >= 40 ? `수주 금액의 <b>${x.top.pct}%</b>가 한 기관(${esc(x.top.org)})에서 나왔어요.` : `수주가 <b>${x.top.orgs}개 기관</b>에 나뉘어 있고, 가장 큰 곳은 ${esc(x.top.org)}(${x.top.pct}%)예요.`),
+    x.price && `협상 계약에서는 보통 배정예산의 <b>${x.price[0]}%</b>로 써내요(최근 ${x.price[3]}번${x.price[2] > x.price[1] ? ` 중 대개 ${x.price[1]}~${x.price[2]}%` : ''}).`,
     x.nextN && `맡고 있던 사업 <b>${x.nextN}건</b>${x.nextAmount ? `(${eok(x.nextAmount)})` : ''}이 여섯 달 안에 다시 나올 것으로 보여요.`,
   ].filter(Boolean);
   const cards = [

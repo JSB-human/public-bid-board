@@ -1237,6 +1237,12 @@ async function main() {
     console.log(`다시 계약할 수의계약: ${renew.rows.length}건 · 시험 ${JSON.stringify(renew.check)}`);
     console.log(`수의계약 실적: 업체 ${Object.keys(sole).length}곳 · 이듬해 ${JSON.stringify(check)}`);
   }
+  // 협상 계약의 가격: 싸게 쓰면 더 이기나 · 업체마다 보통 얼마에 써내나
+  const { priceCheck, priceOk, priceHabits } = await import('./price-habit.mjs');
+  const priced = priceCheck(results.items || []), habits = priceHabits(results.items || []);
+  strategy.price = { ...(priceOk(priced) ? { check: priced } : {}), habits };
+  for (const [b, h] of Object.entries(habits)) if (insight.items[b]) insight.items[b].price = h;
+  console.log(`제안 가격: ${JSON.stringify(priced)}${priceOk(priced) ? '' : ' → 기준 미달, 싣지 않음'} · 습관을 아는 업체 ${Object.keys(habits).length}곳`);
   const { buildAfterFail } = await import('./after-fail.mjs');
   const after = buildAfterFail(results.items || []);
   if (after.orgs || after.rounds) strategy.after = after;

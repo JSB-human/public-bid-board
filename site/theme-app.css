@@ -946,3 +946,7 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 :is(.dir-tabs, .seg) { background: light-dark(var(--line), #1b1b20); }
 .dir-tabs a[aria-current], .seg button[aria-pressed="true"] { background: light-dark(var(--card), #383842); }
 @media (max-width: 779px) { .board-split .col-list { padding-top: 2px; } }
+/* 목록 배지에는 주황을 쓰지 않는다: 확인할 것도 회색 */
+.flag.fit-check, .board-split .flag.fit-check { color: var(--text); background: var(--field); }
+.strat-wrap > ul.after-list { margin-block: 0 4px; }
+.strat-wrap > ul.after-list + .note { margin-top: -4px; }
