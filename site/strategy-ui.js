@@ -2,7 +2,7 @@
 // 기존 index.html / insights.js 와 공용 전역 함수(esc, won, eokS, kindOf, KINDS, countText, parseDeadline, dueLabel, shortDate 등)를 사용한다.
 
 import { flatTitle, matchVector, targetRank, newPicks, markPicks, cannotJoin, licenseCodesOf, sizeGap } from './match.js?v=20261223-size';
-import { outlook } from './outlook.js?v=20261223-outlook';
+import { outlook, reachTier } from './outlook.js?v=20261223-reach';
 import { recordOf, isBehind, rivalBoard, BEHIND } from './rival.js?v=20261223-rival';
 import { when, sheetHtml, sheetText } from './sheet.js?v=20261223-sheet';
 import { mateTier, MATE_LABEL, MATE_MIN } from './mates.js?v=20261223-mates';
@@ -1523,6 +1523,9 @@ const TG_TOP = 20;
 const tgState = { mode: 'all', rows: new Map() };
 const openNow = (b) => { const t = b._dl ?? window.parseDeadline?.(b.deadline); return t != null && t > Date.now(); };
 
+// 입찰 마감일이 없는 공고는 개찰일로 적는다
+const dueOf = (b) => (b.deadline ? { deadline: b.deadline, due: '입찰 마감' } : { deadline: b.detail?.opening || '', due: '개찰' });
+
 function targetRows(shape, model) {
   const p = store.profile, rows = [], out = [];
   const me = joinProfile();
@@ -1545,7 +1548,7 @@ function targetRows(shape, model) {
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
     const st = store.strategy.byBid?.[b.id];
-    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, deadline: b.deadline, ym: ymFrom(b._dl ?? window.parseDeadline?.(b.deadline)), size: b.amount ? { v: b.amount * EST_TO_WON } : null, tier: st?.annual?.takeover?.tier }, { regions: b.regions, codes: (b.licenses || []).map((l) => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]).filter(Boolean) });
+    push({ title: b.title, org: b.org, amount: b.amount, kind: window.kindOf?.(b) }, b, st?.ch, { id: b.id, href: `#?bid=${encodeURIComponent(b.id)}`, ...dueOf(b), ym: ymFrom(b._dl ?? window.parseDeadline?.(b.deadline)), size: b.amount ? { v: b.amount * EST_TO_WON } : null, tier: st?.annual?.takeover?.tier }, { regions: b.regions, codes: (b.licenses || []).map((l) => l.name.match(/\/\s*(\d{4})\s*$/)?.[1]).filter(Boolean) });
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
@@ -1649,9 +1652,13 @@ function outlookBodyHtml(rows) {
     more && o.v && more.p * more.v >= o.v * 0.08 ? `빼 둔 '${more.x.title}'에도 참여하면 기대 금액이 ${eokF(more.p * more.v)} 늘어요.` : '',
   ].filter(Boolean);
   const mine = on.filter((r) => r.x.mine).length;
+  // 딴 적이 거의 없는 회사는 전망보다 실제로 적게 땄다(scripts/reach.mjs)
+  const wins = store.coByBiz?.get(store.profile.bizno)?.w || 0, reach = o.v ? c.reach?.[reachTier(wins)] : null;
+  const real = reach ? `<p class="olk-tip olk-real"><b>실제로는 약 ${eokF(Number(((o.v * reach.pct) / 100).toPrecision(2)))}에 가까울 수 있어요.</b> ${wins ? '지금까지 한 번 딴' : '아직 딴 적이 없던'} 회사들은 이렇게 셈한 전망의 ${reach.pct}%만 실제로 땄어요. 추천한 사업 말고 따기 더 어려운 입찰에도 많이 들어갔어요.</p>` : '';
   return `<div class="olk-top"><div><small>기대 수주액</small><b>${on.length ? `약 ${eokF(o.v)}` : '-'}</b></div>
       <div><small>열에 여덟은 이 사이</small><b>${on.length ? `${o.lo ? eokF(o.lo) : '0'} ~ ${eokF(o.hi)}` : '-'}</b></div>
       <div><small>기대 수주 건수</small><b>${on.length ? `${on.length}건 중 ${cnt1(o.w)}건` : '-'}</b></div></div>
+    ${real}
     ${on.length ? `<ol class="olk-bars" aria-label="달별 기대 수주액">${months.map((m) => `<li><b>${m.v ? eokF(m.v) : ''}</b><i style="height:${m.v ? Math.max(3, Math.round((m.v / top) * 84)) : 0}px"></i><span>${Number(m.ym.slice(5))}월</span><small>${m.n ? `${m.n}건` : '-'}</small></li>`).join('')}</ol>` : '<p class="note">아래에서 참여할 사업을 하나 이상 골라 주세요.</p>'}
     ${tips.length ? `<p class="olk-tip">${tips.map(escH).join(' ')}</p>` : ''}
     <details class="olk-pick"${tgState.pick ? ' open' : ''}><summary>참여할 사업 고르기 <span>${mine ? `지켜야 할 사업 ${mine}건 · ` : ''}새 사업 ${on.length - mine}건 넣음</span></summary>
@@ -1696,7 +1703,7 @@ async function rivalHtml(bizno) {
     them.strong?.length && `<b>${them.strong.map((o) => escH(o.org)).join(', ')}</b>에서는 이 회사가 강해요. 두 번 이상 딴 기관에서는 다음에도 100번 중 60번 넘게 이겼어요.`,
   ].filter(Boolean);
   const row = (x) => `<li><a href="${escH(x.href)}"${x.specOnly ? ' target="_blank" rel="noopener"' : ''}>${escH(x.title)}</a>
-    <small>${[escH(x.org), x.deadline ? `${fmtMd(x.deadline)} 입찰 마감` : `${x.when.month} ${x.when.rel}`, eokF(x.amount), x.why ? escH(x.why) : `수주 가능성 <b>${x.chance}%</b>`, x.tier && `수행사 교체 ${SWAP_LABEL[x.tier]}`, x.come != null && `공고될 확률 ${x.come}%`].filter(Boolean).join(' · ')}</small></li>`;
+    <small>${[escH(x.org), x.deadline ? `${fmtMd(x.deadline)} ${x.due}` : `${x.when.month} ${x.when.rel}`, eokF(x.amount), x.why ? escH(x.why) : `수주 가능성 <b>${x.chance}%</b>`, x.tier && `수행사 교체 ${SWAP_LABEL[x.tier]}`, x.come != null && `공고될 확률 ${x.come}%`].filter(Boolean).join(' · ')}</small></li>`;
   return `<div class="company-section-head"><h2>우리 회사와 비교</h2><span>${escH(p.name || '내 회사')} 기준</span></div>
     <div class="ci-lead">${lead.map((l) => `<p>${l}</p>`).join('')}</div>
     <div class="ci-grid">${can.length ? `<div class="ci-card"><h3>우리가 노릴 만한 사업<span>지금 이 회사가 맡은 것</span></h3><ul>${can.slice(0, 8).map(row).join('')}</ul></div>` : ''}${no.length ? `<div class="ci-card"><h3>참가하기 어려운 사업<span>자격이 맞지 않음</span></h3><ul>${no.slice(0, 4).map(row).join('')}</ul></div>` : ''}</div>
@@ -1723,7 +1730,7 @@ function targetRowHtml(x) {
     x.spec ? `${fmtMd(x.spec)} 규격 공개` : '',
     x.come != null ? `공고될 확률 ${x.come}%` : '',
   ].filter(Boolean);
-  const when = x.deadline ? [fmtMd(x.deadline), '입찰 마감'] : [x.when.month, x.when.rel];
+  const when = x.deadline ? [fmtMd(x.deadline), x.due] : [x.when.month, x.when.rel];
   return `<li><details class="tg-item" data-brief="${escH(x.id || x.fc)}"><summary class="tg-row">
     <span class="tg-when"><b>${escH(when[0])}</b><small>${escH(when[1])}</small></span>
     <span class="tg-body"><b>${escH(x.title)}</b><small>${escH(x.org)} · ${eokF(x.amount)}</small><small>${why.map(escH).join(' · ')}</small></span>
@@ -1880,7 +1887,7 @@ function sheetData(bid, ins, brief) {
     if (swap?.tier === 'low') bad.push(`수행사 교체 가능성 낮은 편 (비슷한 사업 100건 중 ${swap.real}건에서 바뀜)`);
   }
   const left = ((bid._dl ?? window.parseDeadline?.(bid.deadline)) - Date.now()) / 864e5;
-  if (left > 0 && left < 5) bad.push(`준비할 시간이 짧음 · 입찰 마감 ${when(bid.deadline)}`);
+  if (left > 0 && left < 5) bad.push(`준비할 시간이 짧음 · ${dueOf(bid).due} ${when(dueOf(bid).deadline)}`);
   if (doc.eval?.briefingMandatory) bad.push('설명회 참석 의무가 적혀 있음');
   const ev = doc.eval || {}, ch = doc.checks || {}, prep = doc.prep || {};
   const rivals = (st.rivals || []).filter((r) => r.bizno !== me).slice(0, 4);

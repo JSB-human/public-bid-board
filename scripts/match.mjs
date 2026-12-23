@@ -39,12 +39,12 @@ const historyOf = (results) => {
   }
   return hist;
 };
-function snapshot(list, date, regions, chance) {
+export function snapshot(list, date, regions, chance, span = SPAN) {
   const { marketFeatures, addSize, usual } = chance;
   const before = list.filter((r) => dayOf(r) < date), org = new Map();
   for (const r of before) (org.get(r.org) || org.set(r.org, []).get(r.org)).push(r);
   const idf = wordIdf(before.map((r) => r.title));
-  const xs = list.filter((r) => dayOf(r) >= date && dayOf(r) < add(date, SPAN)).map((r) => {
+  const xs = list.filter((r) => dayOf(r) >= date && dayOf(r) < add(date, span)).map((r) => {
     const m = marketFeatures(r, org.get(r.org) || []);
     return { m, r, flat: flatTitle(r.title), org: r.org, kind: kindOf(r), amount: r.amount, incumbent: m.incumbent, joined: m.joined, ids: new Set(r.bidders.map((b) => b.bizno)) };
   }).filter((x) => x.m.type !== 'sole');

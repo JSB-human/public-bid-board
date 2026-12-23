@@ -31,3 +31,5 @@ export function outlook(items, runs = RUNS) {
     w: list.reduce((s, x) => s + x.p, 0), wLo: at(wins, 0.1), wHi: at(wins, 0.9),
   };
 }
+// 지금까지 딴 횟수로 나눈 묶음. 묶음마다 전망 대비 실제 비율이 다르다(scripts/reach.mjs)
+export const reachTier = (wins) => (!wins ? 'w0' : wins < 2 ? 'w1' : wins < 4 ? 'w3' : wins < 10 ? 'w9' : 'w10');

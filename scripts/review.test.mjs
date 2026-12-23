@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import * as match from '../site/match.js';
-import { outlook } from '../site/outlook.js';
+import { outlook, reachTier } from '../site/outlook.js';
 import * as rival from '../site/rival.js';
 import * as sheet from '../site/sheet.js';
 import * as mates from '../site/mates.js';
@@ -25,7 +25,7 @@ function board(settings, storage = new Map()) {
     dispatchEvent() {}, addEventListener() {}, confirm: () => false,
   };
   runInNewContext(source, {
-    ...match, ...rival, ...sheet, ...mates, outlook,
+    ...match, ...rival, ...sheet, ...mates, outlook, reachTier,
     window, CustomEvent,
     document: { addEventListener() {}, getElementById: id => id === 'view-open' ? { hidden: true } : null },
     localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) },
@@ -63,4 +63,24 @@ test('여러 탭에서 수정한 검토 단계와 메모를 보존하고 삭제 
   assert.equal(saved.title, sample.title);
   assert.equal(a.toggleSave(sample.id), false);
   assert.equal(a.savedCount(), 1);
+});
+
+test('입찰 마감일 없이 개찰일만 있는 공고가 추천에 들어도 노릴 사업이 뜬다', async () => {
+  const bid = { id: 'A1', title: '2027년 민원시스템 유지관리', org: '가시', amount: 3e8, deadline: null, _dl: Date.now() + 9 * 864e5, detail: { opening: '2027-01-05 11:00:00' }, regions: [], licenses: [] };
+  const files = {
+    'company-shape': { model: { w: match.MATCH_FEATURES.map(() => 0), check: { won: 100, months: 9, hit: 45, top: 20, pool: 700 } }, items: { 111: { words: { 민원: 2 }, orgs: { 가시: [3, 1] }, kinds: { it: 1 }, amount: 3e8, region: '서울', pace: 3 } } },
+    strategy: { byBid: { A1: { ch: { type: 'nego', x: [1] } } }, chance: { features: ['bias'], w: [0], typical: [0], n: 1000, check: { bins: [], auc: 0.8 } } },
+    'company-index': { items: [{ b: '111', n: '우리', r: '서울', w: 1, t: 5 }] }, forecast: { items: [], specs: [] }, 'spec-docs': { items: {} },
+  };
+  const el = { dataset: {}, innerHTML: '', hidden: false, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [] };
+  const window = { state: { items: [bid] }, kindOf: () => 'it', parseDeadline: () => null, dispatchEvent() {}, addEventListener() {}, countText: String };
+  runInNewContext(source, {
+    ...match, ...rival, ...sheet, ...mates, outlook, reachTier, window, CustomEvent, setTimeout,
+    fetch: async (f) => ({ ok: true, json: async () => files[f.match(/([a-z-]+)\.json/)[1]] || { items: {} } }),
+    document: { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: (id) => (id === 'view-targets' ? el : id === 'view-open' ? { hidden: true } : null) },
+    localStorage: { getItem: () => JSON.stringify({ bizno: '111', name: '우리', region: '서울' }), setItem() {} },
+  });
+  await window.BidStrategy.renderTargetsView();
+  assert.match(el.innerHTML, /민원시스템/);
+  assert.match(el.innerHTML, /<small>개찰<\/small>/);
 });

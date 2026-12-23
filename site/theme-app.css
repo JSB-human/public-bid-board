@@ -486,6 +486,7 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .olk-bars span { font-size: 13px; }
 .olk-bars small { color: var(--sub); font-size: 12px; }
 .olk-tip { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--field); font-size: 14px; }
+.olk-real { margin: 0 0 18px; }
 .olk-pick { margin-top: 14px; }
 .olk-pick summary { cursor: pointer; font-weight: 700; font-size: 15px; }
 .olk-pick summary span { color: var(--sub); font-weight: 500; font-size: 13px; }
