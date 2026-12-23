@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T03:58:48.240Z",
+ "updatedAt": "2026-12-23T04:10:24.249Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -139078,10 +139078,10 @@
    "stats": {
     "bids": 52,
     "wins": 32,
-    "wonAmount": 3226190400,
-    "contractCount": 18,
-    "firstBidAmount": 2984870000,
-    "firstBidCount": 13,
+    "wonAmount": 4768790400,
+    "contractCount": 19,
+    "firstBidAmount": 1442270000,
+    "firstBidCount": 12,
     "unpricedCount": 1,
     "partners": 3,
     "lastAt": "2026-12-15 11:00:00"
@@ -139214,9 +139214,9 @@
      "bidAmount": 1542600000,
      "rate": null,
      "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1542600000
     },
     {
      "id": "R26BK01840751",
@@ -365975,12 +365975,12 @@
    "ceo": "이승기",
    "stats": {
     "bids": 18,
-    "wins": 13,
+    "wins": 14,
     "wonAmount": 1039649641,
     "contractCount": 1,
     "firstBidAmount": 5915700000,
     "firstBidCount": 10,
-    "unpricedCount": 2,
+    "unpricedCount": 3,
     "partners": 4,
     "lastAt": "2026-12-15 11:00:00"
    },
@@ -366101,9 +366101,9 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
      "contractAmount": null
     },
     {
@@ -427287,7 +427287,7 @@
     "firstBidAmount": 7876260000,
     "firstBidCount": 6,
     "unpricedCount": 0,
-    "partners": 2,
+    "partners": 3,
     "lastAt": "2026-12-22 17:00:00"
    },
    "basic": {
@@ -427433,8 +427433,8 @@
      "bidAmount": 2754000000,
      "rate": 99.997,
      "won": true,
-     "role": "입찰",
-     "share": null,
+     "role": "주계약업체",
+     "share": 89.3,
      "contractAmount": null
     },
     {
@@ -427634,6 +427634,12 @@
     }
    ],
    "partners": [
+    {
+     "bizno": "2118125425",
+     "name": "주식회사 삼안",
+     "count": 1,
+     "share": 11
+    },
     {
      "bizno": "8548600075",
      "name": "(주)소다시스템",
@@ -521910,6 +521916,333 @@
    ]
   },
   {
+   "bizno": "2248105110",
+   "name": "대신네트웍스주식회사",
+   "ceo": "김천환",
+   "stats": {
+    "bids": 10,
+    "wins": 4,
+    "wonAmount": 2483025200,
+    "contractCount": 3,
+    "firstBidAmount": 655500000,
+    "firstBidCount": 1,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-23 12:00:00"
+   },
+   "basic": {
+    "opened": "1991-07-23",
+    "region": "강원특별자치도 원주시",
+    "address": "강원특별자치도 원주시 갈촌길 104-3 (관설동)",
+    "employees": 55,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": true
+    },
+    {
+     "name": "전기공사업",
+     "code": "0037",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "기상장비업",
+     "code": "3562",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보통신)",
+     "code": "3572",
+     "main": false
+    },
+    {
+     "name": "의료기기판매업",
+     "code": "5312",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 39
+    },
+    {
+     "ym": "202511",
+     "cnt": 39
+    },
+    {
+     "ym": "202512",
+     "cnt": 39
+    },
+    {
+     "ym": "202601",
+     "cnt": 39
+    },
+    {
+     "ym": "202602",
+     "cnt": 41
+    },
+    {
+     "ym": "202603",
+     "cnt": 42
+    },
+    {
+     "ym": "202604",
+     "cnt": 42
+    },
+    {
+     "ym": "202605",
+     "cnt": 41
+    },
+    {
+     "ym": "202606",
+     "cnt": 41
+    },
+    {
+     "ym": "202607",
+     "cnt": 41
+    },
+    {
+     "ym": "202608",
+     "cnt": 41
+    },
+    {
+     "ym": "202609",
+     "cnt": 41
+    },
+    {
+     "ym": "202610",
+     "cnt": 40
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01918845",
+     "title": "2027년 통신시스템 통합 유지관리 용역",
+     "org": "강원특별자치도 원주시",
+     "amount": 159482727,
+     "openedAt": "2026-12-23 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 172000000,
+     "rate": 99.537,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01861540",
+     "title": "2027~2028 정보통신시스템 통합유지보수 용역",
+     "org": "강원특별자치도 횡성군",
+     "amount": 378895127,
+     "openedAt": "2026-12-18 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01683592",
+     "title": "클라우드시스템 고도화 위탁용역",
+     "org": "강원특별자치도교육청 강원특별자치도교육청교육과학정보원",
+     "amount": 596000000,
+     "openedAt": "2026-09-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 655500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01619898",
+     "title": "기록관리시스템(RMS) 장비 교체 증설 용역",
+     "org": "경상북도 상주시",
+     "amount": 229845455,
+     "openedAt": "2026-07-22 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 235000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01541242",
+     "title": "김천시 표준기록관리시스템 고도화",
+     "org": "경상북도 김천시",
+     "amount": 233309091,
+     "openedAt": "2026-06-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 230976000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01255102",
+     "title": "2026~2027년 산림항공본부 전산자원 통합 유지관리",
+     "org": "산림청 산림항공본부",
+     "amount": 321200000,
+     "openedAt": "2026-01-05 15:31:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 348000000,
+     "rate": 99.994,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 348000000
+    },
+    {
+     "id": "R25BK01123334",
+     "title": "2026년 표준기록관리시스템 유지관리 용역",
+     "org": "경상북도교육청",
+     "amount": 178412727,
+     "openedAt": "2025-11-25 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 190366380,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00894448",
+     "title": "국립공원 재난안전 CCTV 및 자동통제시설 유지관리",
+     "org": "국립공원공단",
+     "amount": 1682090909,
+     "openedAt": "2025-07-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1850000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241140319",
+     "title": "2025~2026 정보통신시스템 통합유지보수 용역",
+     "org": "강원특별자치도 횡성군",
+     "amount": 305481818,
+     "openedAt": "2024-12-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 330300300,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 330300300
+    },
+    {
+     "id": "20241108708",
+     "title": "2025~2026년 정보시스템 통합 물적기반 유지관리",
+     "org": "강원특별자치도교육청 강원특별자치도교육청교육과학정보원",
+     "amount": 1703826364,
+     "openedAt": "2024-12-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1835000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1804724900
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "6788100573",
+     "name": "단양이노앤텍 주식회사",
+     "count": 3
+    },
+    {
+     "bizno": "8628600042",
+     "name": "주식회사 아키브소프트",
+     "count": 2
+    },
+    {
+     "bizno": "7588801751",
+     "name": "(주)휴먼시스템즈",
+     "count": 1
+    },
+    {
+     "bizno": "4888703533",
+     "name": "주식회사 서호이노텍",
+     "count": 1
+    },
+    {
+     "bizno": "5088126686",
+     "name": "주식회사 샘터정보기술",
+     "count": 1
+    },
+    {
+     "bizno": "1208742187",
+     "name": "주식회사 미소아이티",
+     "count": 1
+    },
+    {
+     "bizno": "1048157634",
+     "name": "쿠도커뮤니케이션(주)",
+     "count": 1
+    },
+    {
+     "bizno": "6428101326",
+     "name": "(주)비엔에스테크",
+     "count": 1
+    },
+    {
+     "bizno": "2208143387",
+     "name": "(주)글로벌텔레콤",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1188108054",
    "name": "대한신호(주)",
    "ceo": "안지수",
@@ -551904,318 +552237,6 @@
    ]
   },
   {
-   "bizno": "2248105110",
-   "name": "대신네트웍스주식회사",
-   "ceo": "김천환",
-   "stats": {
-    "bids": 9,
-    "wins": 4,
-    "wonAmount": 2483025200,
-    "contractCount": 3,
-    "firstBidAmount": 655500000,
-    "firstBidCount": 1,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-12-18 11:00:00"
-   },
-   "basic": {
-    "opened": "1991-07-23",
-    "region": "강원특별자치도 원주시",
-    "address": "강원특별자치도 원주시 갈촌길 104-3 (관설동)",
-    "employees": 55,
-    "homepage": "",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": true
-    },
-    {
-     "name": "전기공사업",
-     "code": "0037",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "기상장비업",
-     "code": "3562",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(정보통신)",
-     "code": "3572",
-     "main": false
-    },
-    {
-     "name": "의료기기판매업",
-     "code": "5312",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 39
-    },
-    {
-     "ym": "202511",
-     "cnt": 39
-    },
-    {
-     "ym": "202512",
-     "cnt": 39
-    },
-    {
-     "ym": "202601",
-     "cnt": 39
-    },
-    {
-     "ym": "202602",
-     "cnt": 41
-    },
-    {
-     "ym": "202603",
-     "cnt": 42
-    },
-    {
-     "ym": "202604",
-     "cnt": 42
-    },
-    {
-     "ym": "202605",
-     "cnt": 41
-    },
-    {
-     "ym": "202606",
-     "cnt": 41
-    },
-    {
-     "ym": "202607",
-     "cnt": 41
-    },
-    {
-     "ym": "202608",
-     "cnt": 41
-    },
-    {
-     "ym": "202609",
-     "cnt": 41
-    },
-    {
-     "ym": "202610",
-     "cnt": 40
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01861540",
-     "title": "2027~2028 정보통신시스템 통합유지보수 용역",
-     "org": "강원특별자치도 횡성군",
-     "amount": 378895127,
-     "openedAt": "2026-12-18 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01683592",
-     "title": "클라우드시스템 고도화 위탁용역",
-     "org": "강원특별자치도교육청 강원특별자치도교육청교육과학정보원",
-     "amount": 596000000,
-     "openedAt": "2026-09-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 655500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01619898",
-     "title": "기록관리시스템(RMS) 장비 교체 증설 용역",
-     "org": "경상북도 상주시",
-     "amount": 229845455,
-     "openedAt": "2026-07-22 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 235000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01541242",
-     "title": "김천시 표준기록관리시스템 고도화",
-     "org": "경상북도 김천시",
-     "amount": 233309091,
-     "openedAt": "2026-06-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 230976000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01255102",
-     "title": "2026~2027년 산림항공본부 전산자원 통합 유지관리",
-     "org": "산림청 산림항공본부",
-     "amount": 321200000,
-     "openedAt": "2026-01-05 15:31:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 348000000,
-     "rate": 99.994,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 348000000
-    },
-    {
-     "id": "R25BK01123334",
-     "title": "2026년 표준기록관리시스템 유지관리 용역",
-     "org": "경상북도교육청",
-     "amount": 178412727,
-     "openedAt": "2025-11-25 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 190366380,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00894448",
-     "title": "국립공원 재난안전 CCTV 및 자동통제시설 유지관리",
-     "org": "국립공원공단",
-     "amount": 1682090909,
-     "openedAt": "2025-07-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1850000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241140319",
-     "title": "2025~2026 정보통신시스템 통합유지보수 용역",
-     "org": "강원특별자치도 횡성군",
-     "amount": 305481818,
-     "openedAt": "2024-12-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 330300300,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 330300300
-    },
-    {
-     "id": "20241108708",
-     "title": "2025~2026년 정보시스템 통합 물적기반 유지관리",
-     "org": "강원특별자치도교육청 강원특별자치도교육청교육과학정보원",
-     "amount": 1703826364,
-     "openedAt": "2024-12-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1835000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1804724900
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "6788100573",
-     "name": "단양이노앤텍 주식회사",
-     "count": 3
-    },
-    {
-     "bizno": "8628600042",
-     "name": "주식회사 아키브소프트",
-     "count": 2
-    },
-    {
-     "bizno": "7588801751",
-     "name": "(주)휴먼시스템즈",
-     "count": 1
-    },
-    {
-     "bizno": "4888703533",
-     "name": "주식회사 서호이노텍",
-     "count": 1
-    },
-    {
-     "bizno": "5088126686",
-     "name": "주식회사 샘터정보기술",
-     "count": 1
-    },
-    {
-     "bizno": "1208742187",
-     "name": "주식회사 미소아이티",
-     "count": 1
-    },
-    {
-     "bizno": "1048157634",
-     "name": "쿠도커뮤니케이션(주)",
-     "count": 1
-    },
-    {
-     "bizno": "6428101326",
-     "name": "(주)비엔에스테크",
-     "count": 1
-    },
-    {
-     "bizno": "2208143387",
-     "name": "(주)글로벌텔레콤",
-     "count": 1
-    }
-   ]
-  },
-  {
    "bizno": "1138690758",
    "name": "주식회사 에스에스아이코리아",
    "ceo": "박연익",
@@ -574829,7 +574850,7 @@
     "opened": "2015-05-01",
     "region": "경기도 용인시 기흥구",
     "address": "경기도 용인시 기흥구 신구로 56 (구갈동) 302호",
-    "employees": 46,
+    "employees": 32,
     "homepage": "",
     "kinds": "물품,일반용역,용역"
    },
@@ -1211251,6 +1211272,306 @@
    ]
   },
   {
+   "bizno": "2118125425",
+   "name": "주식회사 삼안",
+   "ceo": "최동식",
+   "stats": {
+    "bids": 1,
+    "wins": 1,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 1,
+    "partners": 1,
+    "lastAt": "2026-12-22 17:00:00"
+   },
+   "basic": {
+    "opened": "1968-01-01",
+    "region": "경기도 과천시",
+    "address": "경기도 과천시 별양상가3로 5 (별양동)",
+    "employees": 1300,
+    "homepage": "www.samaneng.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "토목공사업",
+     "code": "0001",
+     "main": false
+    },
+    {
+     "name": "건축공사업",
+     "code": "0002",
+     "main": false
+    },
+    {
+     "name": "전기공사업",
+     "code": "0037",
+     "main": false
+    },
+    {
+     "name": "지하수개발·이용시공업",
+     "code": "0041",
+     "main": false
+    },
+    {
+     "name": "환경전문공사업(대기분야)",
+     "code": "0044",
+     "main": false
+    },
+    {
+     "name": "환경전문공사업(소음진동분야)",
+     "code": "0045",
+     "main": false
+    },
+    {
+     "name": "환경전문공사업(수질분야)",
+     "code": "0046",
+     "main": false
+    },
+    {
+     "name": "설계업(종합설계)",
+     "code": "1105",
+     "main": false
+    },
+    {
+     "name": "감리업(종합감리)",
+     "code": "1108",
+     "main": false
+    },
+    {
+     "name": "교통영향평가대행자",
+     "code": "1132",
+     "main": false
+    },
+    {
+     "name": "학술.연구용역",
+     "code": "1169",
+     "main": false
+    },
+    {
+     "name": "지하수영향조사기관",
+     "code": "1177",
+     "main": false
+    },
+    {
+     "name": "안전진단전문기관(교량 및 터널분야)",
+     "code": "1395",
+     "main": false
+    },
+    {
+     "name": "안전진단전문기관(수리분야)",
+     "code": "1398",
+     "main": false
+    },
+    {
+     "name": "개인하수처리시설설계·시공업(구:오수처리시설설계·시공업)",
+     "code": "1444",
+     "main": false
+    },
+    {
+     "name": "산업·환경설비공사업",
+     "code": "1449",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "일반소방시설설계업(기계)",
+     "code": "1490",
+     "main": false
+    },
+    {
+     "name": "일반소방시설설계업(전기)",
+     "code": "1491",
+     "main": false
+    },
+    {
+     "name": "전문소방공사감리업",
+     "code": "1492",
+     "main": false
+    },
+    {
+     "name": "해외건설업(건설엔지니어링업)",
+     "code": "1516",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(일반산업기계)",
+     "code": "3563",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(차량)",
+     "code": "3564",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(전기설비)",
+     "code": "3570",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(전기전자응용)",
+     "code": "3571",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보통신)",
+     "code": "3572",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보관리)",
+     "code": "3573",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(화공)",
+     "code": "3575",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(도로, 공항)",
+     "code": "3578",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(항만, 해안)",
+     "code": "3579",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(철도)",
+     "code": "3580",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(교통)",
+     "code": "3581",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(농어업토목)",
+     "code": "3582",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(도시계획)",
+     "code": "3583",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(조경)",
+     "code": "3584",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(구조)",
+     "code": "3585",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(수자원개발)",
+     "code": "3586",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(상하수도)",
+     "code": "3587",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(토질, 지질)",
+     "code": "3588",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(측량, 지적)",
+     "code": "3589",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(품질시험)",
+     "code": "3590",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(설비)",
+     "code": "3591",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(대기관리)",
+     "code": "3592",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(수질관리)",
+     "code": "3593",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(소음, 진동)",
+     "code": "3594",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(폐기물처리)",
+     "code": "3595",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(자연,토양환경)",
+     "code": "3596",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(농림)",
+     "code": "3597",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202611",
+     "cnt": 1368
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01913724",
+     "title": "2027년 댐-하천 디지털트윈 물관리플랫폼 유지보수",
+     "org": "기후에너지환경부 한강홍수통제소",
+     "amount": 2541818182,
+     "openedAt": "2026-12-22 17:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 10.7,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "5038149156",
+     "name": "주식회사 이지스",
+     "count": 1,
+     "share": 89
+    }
+   ],
+   "rivals": []
+  },
+  {
    "bizno": "8348703527",
    "name": "주식회사 넥스트젠",
    "ceo": "권일안",
@@ -1225930,10 +1226251,10 @@
    "stats": {
     "bids": 1,
     "wins": 1,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 415000000,
-    "firstBidCount": 1,
+    "wonAmount": 415000000,
+    "contractCount": 1,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
     "unpricedCount": 0,
     "partners": 0,
     "lastAt": "2026-12-01 17:00:00"
@@ -1225978,9 +1226299,9 @@
      "bidAmount": 415000000,
      "rate": null,
      "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 415000000
     }
    ],
    "partners": [],

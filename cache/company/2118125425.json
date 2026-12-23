@@ -1,0 +1,270 @@
+{
+ "basic": {
+  "name": "주식회사 삼안",
+  "ceo": "최동식",
+  "opened": "1968-01-01",
+  "region": "경기도 과천시",
+  "address": "경기도 과천시 별양상가3로 5 (별양동)",
+  "employees": 1300,
+  "homepage": "www.samaneng.com",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-23T04:10:20.775Z"
+ },
+ "industries": [
+  {
+   "name": "토목공사업",
+   "code": "0001",
+   "main": false
+  },
+  {
+   "name": "건축공사업",
+   "code": "0002",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "지하수개발·이용시공업",
+   "code": "0041",
+   "main": false
+  },
+  {
+   "name": "환경전문공사업(대기분야)",
+   "code": "0044",
+   "main": false
+  },
+  {
+   "name": "환경전문공사업(소음진동분야)",
+   "code": "0045",
+   "main": false
+  },
+  {
+   "name": "환경전문공사업(수질분야)",
+   "code": "0046",
+   "main": false
+  },
+  {
+   "name": "설계업(종합설계)",
+   "code": "1105",
+   "main": false
+  },
+  {
+   "name": "감리업(종합감리)",
+   "code": "1108",
+   "main": false
+  },
+  {
+   "name": "교통영향평가대행자",
+   "code": "1132",
+   "main": false
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "지하수영향조사기관",
+   "code": "1177",
+   "main": false
+  },
+  {
+   "name": "안전진단전문기관(교량 및 터널분야)",
+   "code": "1395",
+   "main": false
+  },
+  {
+   "name": "안전진단전문기관(수리분야)",
+   "code": "1398",
+   "main": false
+  },
+  {
+   "name": "개인하수처리시설설계·시공업(구:오수처리시설설계·시공업)",
+   "code": "1444",
+   "main": false
+  },
+  {
+   "name": "산업·환경설비공사업",
+   "code": "1449",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "일반소방시설설계업(기계)",
+   "code": "1490",
+   "main": false
+  },
+  {
+   "name": "일반소방시설설계업(전기)",
+   "code": "1491",
+   "main": false
+  },
+  {
+   "name": "전문소방공사감리업",
+   "code": "1492",
+   "main": false
+  },
+  {
+   "name": "해외건설업(건설엔지니어링업)",
+   "code": "1516",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(일반산업기계)",
+   "code": "3563",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(차량)",
+   "code": "3564",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(전기설비)",
+   "code": "3570",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(전기전자응용)",
+   "code": "3571",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보통신)",
+   "code": "3572",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(정보관리)",
+   "code": "3573",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(화공)",
+   "code": "3575",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(도로, 공항)",
+   "code": "3578",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(항만, 해안)",
+   "code": "3579",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(철도)",
+   "code": "3580",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(교통)",
+   "code": "3581",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(농어업토목)",
+   "code": "3582",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(도시계획)",
+   "code": "3583",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(조경)",
+   "code": "3584",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(구조)",
+   "code": "3585",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(수자원개발)",
+   "code": "3586",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(상하수도)",
+   "code": "3587",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(토질, 지질)",
+   "code": "3588",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(측량, 지적)",
+   "code": "3589",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(품질시험)",
+   "code": "3590",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(설비)",
+   "code": "3591",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(대기관리)",
+   "code": "3592",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(수질관리)",
+   "code": "3593",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(소음, 진동)",
+   "code": "3594",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(폐기물처리)",
+   "code": "3595",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(자연,토양환경)",
+   "code": "3596",
+   "main": false
+  },
+  {
+   "name": "엔지니어링사업(농림)",
+   "code": "3597",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-23T04:10:21.473Z",
+ "nps": {
+  "months": {
+   "202611": 1368
+  },
+  "found": true,
+  "fetchedAt": "2026-12-23T04:10:21.874Z"
+ },
+ "dart": {
+  "corpCode": "00126821",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-23T04:10:22.728Z"
+ }
+}
