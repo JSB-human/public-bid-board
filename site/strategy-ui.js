@@ -1510,7 +1510,7 @@ function forecastDetailHtml(x) {
 // ---------- 내 회사가 노릴 사업 (#targets) ----------
 // 순서 = 회사가 실제로 들어갈 만한 정도(match.js, 과거 참여로 배움) × √수주 가능성(chance.mjs). 시험 성적은 shapes.model.check.
 const TG_TOP = 20;
-const tgState = { mode: 'all' };
+const tgState = { mode: 'all', rows: new Map() };
 const openNow = (b) => { const t = b._dl ?? window.parseDeadline?.(b.deadline); return t != null && t > Date.now(); };
 
 function targetRows(shape, model) {
@@ -1528,7 +1528,7 @@ function targetRows(shape, model) {
     if (!mine && !words.length && !org) return; // 가깝다고 말할 근거가 없으면 권하지 않는다
     if (w.blocked) { blocked++; return; }
     const v = matchVector({ ...shape, bizno: p.bizno }, { flat, org: x.org, kind: x.kind, amount: x.amount, incumbent: ch.inc });
-    rows.push({ ...x, ...extra, mine, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, rank: targetRank(model.w, v, w.sort / 100) });
+    rows.push({ ...x, ...extra, mine, words, orgN: org, inc: mine ? '' : ch.incName || '', chance: w.score, factors: w.factors, rank: targetRank(model.w, v, w.sort / 100) });
   };
   for (const b of window.state?.items || []) {
     if (!openNow(b)) continue;
@@ -1537,7 +1537,7 @@ function targetRows(shape, model) {
   }
   for (const f of store.forecast?.items || []) {
     if (f.posted || f.late) continue;
-    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier });
+    push({ title: f.title, org: f.org, amount: f.lastAmount || f.avgAmount, kind: f.kind }, { title: f.title, org: f.org }, f.ch, { fc: f.id, href: `#forecast?q=${encodeURIComponent(f.title)}`, when: forecastWhen(f), tier: f.takeover?.tier });
   }
   rows.sort((a, b) => b.rank - a.rank);
   return { rows, blocked };
@@ -1585,11 +1585,47 @@ function targetRowHtml(x) {
     x.tier ? `수행사 교체 ${SWAP_LABEL[x.tier]}` : '',
   ].filter(Boolean);
   const when = x.deadline ? [fmtMd(x.deadline), '입찰 마감'] : [x.when.month, x.when.rel];
-  return `<li><a class="tg-row" href="${escH(x.href)}">
+  return `<li><details class="tg-item" data-brief="${escH(x.id || x.fc)}"><summary class="tg-row">
     <span class="tg-when"><b>${escH(when[0])}</b><small>${escH(when[1])}</small></span>
     <span class="tg-body"><b>${escH(x.title)}</b><small>${escH(x.org)} · ${eokF(x.amount)}</small><small>${why.map(escH).join(' · ')}</small></span>
     <span class="tg-chance"><b>${x.chance}%</b><small>수주 가능성</small></span>
-  </a></li>`;
+    <svg class="tg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </summary><div class="tg-brief"></div></details></li>`;
+}
+
+// 사업 하나를 펼쳤을 때 보이는 참가 전략. 진행 중 공고는 strategy.json, 공고 전 사업은 target-brief.json 을 쓴다.
+function targetBriefHtml(x) {
+  const src = x.id ? store.strategy.byBid?.[x.id] : store.brief?.soon?.[x.fc];
+  const vs = store.brief?.vs?.[store.profile.bizno] || {};
+  const rivals = (src?.rivals || []).filter((r) => r.bizno !== store.profile.bizno).slice(0, 3);
+  const record = (b) => (!store.brief ? '' : vs[b] ? `우리와 맞대결 ${vs[b][0]}승 ${vs[b][1]}패` : '우리와 맞대결 기록 없음');
+  const co = (b, name) => (b ? `<a class="co" href="#company/${escH(b)}">${escH(shortCo(name))}</a>` : escH(shortCo(name)));
+  const top = rivals[0];
+  const lead = top?.p >= 40 ? `가장 신경 쓸 곳은 <b>${escH(shortCo(top.name))}</b> · 다시 참여할 확률 ${top.p}%`
+    : rivals.length ? '꼭 다시 들어올 것 같은 업체는 없어요.' : '비슷한 사업에 참여한 업체 기록이 없어 경쟁 상대를 알 수 없어요.';
+  const side = (list, cls, sign) => (list.length ? list.map((f) => `<li class="${cls}"><b>${sign}${Math.abs(f.pts)}%p</b>${escH(f.text)}</li>`).join('') : '<li>뚜렷한 것이 없어요</li>');
+  const by = [...x.factors].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
+  const past = (src?.similar || []).slice(0, 3).map((r) => `<li><a href="#results" data-goto="${escH(r.id)}"><span>${escH(r.title)}</span><small>${[r.date.replace(/^(\d{4})-(\d{2}).*/, (_, y, m) => `${y}년 ${Number(m)}월`), r.lead ? `${shortCo(r.lead.name)}${r.lead.others ? ` 외 ${r.lead.others}곳` : ''} 수주` : r.status, r.participants ? `${r.participants}곳 참여` : '', r.amount ? `${r.est ? '추정가격 ' : ''}${eokF(r.amount)}` : '', r.rate != null ? `투찰률 ${pct2(r.rate)}` : ''].filter(Boolean).map(escH).join(' · ')}</small></a></li>`).join('');
+  const pr = src?.pricing;
+  const price = [
+    pr?.n >= 8 && pr.median != null ? `낙찰한 곳은 대개 투찰률 ${pct2(pr.p25)}~${pct2(pr.p75)}로 써냈어요 (${pr.scope} ${window.countText(pr.n)}건).` : '',
+    pr?.compN >= 20 && pr.failRate != null ? `유찰은 100건 중 ${Math.round(pr.failRate)}건이에요 (${pr.compScope}).` : '',
+  ].filter(Boolean);
+  return `<p class="tg-lead">${lead}</p>
+    <div class="tg-sides"><div><h3>유리한 점 <small>수주 가능성에 주는 영향</small></h3><ul>${side(by.filter((f) => f.pts > 0).slice(0, 3), 'up', '+')}</ul></div>
+      <div><h3>불리한 점</h3><ul>${side(by.filter((f) => f.pts < 0).slice(0, 3), 'down', '−')}</ul></div></div>
+    ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno)].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
+    ${past ? `<h3>이 기관의 지난 사업</h3><ul class="tg-past">${past}</ul>` : ''}
+    ${price.length ? `<h3>가격과 유찰</h3><p>${price.map(escH).join('<br>')}</p>` : ''}
+    <a class="chip tg-go" href="${escH(x.href)}">${x.id ? '공고 자세히 보기' : '발주 예측에서 보기'}</a>`;
+}
+async function openTargetBrief(el) {
+  const box = el.querySelector('.tg-brief'), x = tgState.rows.get(el.dataset.brief);
+  if (!x || box.firstChild) return;
+  if (!store.brief) box.innerHTML = '<div class="v-spin"></div>';
+  await fetchJson('brief', 'data/target-brief.json');
+  if (!store.brief && !x.id) box.innerHTML = '<p>참가 전략 자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
+  else box.innerHTML = targetBriefHtml(x);
 }
 
 async function renderTargetsView() {
@@ -1602,6 +1638,7 @@ async function renderTargetsView() {
       if (b) { tgState.mode = b.dataset.tg; renderTargetsView(); }
       if (e.target.closest('[data-tg-profile]')) openProfileModal();
     });
+    root.addEventListener('toggle', (e) => { if (e.target.open && e.target.matches('.tg-item')) openTargetBrief(e.target); }, true);
     const again = () => { if (!root.hidden) renderTargetsView(); };
     window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') again(); });
     window.addEventListener('bids:ready', again);
@@ -1625,12 +1662,13 @@ async function renderTargetsView() {
   const { rows, blocked } = targetRows(shape, shapes.model);
   const news = freshTargets(rows, true);
   for (const x of rows) x.isNew = news.has(x.id);
+  tgState.rows = new Map(rows.map((x) => [x.id || x.fc, x]));
   const newRows = rows.filter((x) => x.isNew);
   const keep = rows.filter((x) => x.mine && !x.isNew);
   const fresh = rows.filter((x) => !x.mine && !x.isNew && (tgState.mode === 'all' || (tgState.mode === 'open') === !!x.deadline)).slice(0, TG_TOP);
   const c = shapes.model.check;
   const chip = (k, t) => `<button type="button" class="chip" data-tg="${k}" aria-pressed="${tgState.mode === k}">${t}</button>`;
-  root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요. 새 공고가 추천에 들면 메뉴에 숫자로 알려 드려요.`) + `
+  root.innerHTML = head(`${escH(p.name)} 기준 · 진행 중 공고와 여섯 달 안에 나올 사업에서 골랐어요. 사업을 누르면 참가 전략이 나와요.`) + `
     ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 공고 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라왔어요</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
     <section class="tg-card"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
       ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}

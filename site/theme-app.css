@@ -412,7 +412,7 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .tg-h .chip { background: var(--field); }
 .tg-h .chip[aria-pressed="true"] { background: var(--text); color: var(--card); }
 .tg-list { margin: 0; padding: 0; list-style: none; }
-.tg-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 0 -10px; padding: 13px 10px; border-radius: 14px; color: var(--text); text-decoration: none; }
+.tg-row { cursor: pointer; list-style: none; display: grid; grid-template-columns: 74px minmax(0, 1fr) auto 18px; align-items: center; gap: 14px; margin: 0 -10px; padding: 13px 10px; border-radius: 14px; color: var(--text); text-decoration: none; }
 .tg-row:hover { background: var(--field); }
 .tg-row small { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
 .tg-when, .tg-chance { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -421,7 +421,7 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .tg-note { padding: 0 6px; }
 @media (max-width: 640px) {
   .tg-card { padding: 16px; }
-  .tg-row { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+  .tg-row { grid-template-columns: 52px minmax(0, 1fr) auto 16px; gap: 10px; align-items: start; }
   .tg-when b, .tg-chance b { font-size: 15px; }
   .tg-when small, .tg-chance small { font-size: 12px; white-space: normal; word-break: keep-all; }
   .tg-chance { max-width: 52px; }
@@ -429,3 +429,28 @@ body.space .theme-btn:hover { color: #fff; background: rgba(255,255,255,.1); }
 .tg-new em { color: var(--blue-text); font-style: normal; }
 .tabs .tab-n { min-width: 20px; padding: 1px 6px; border-radius: 10px; background: var(--blue-weak); color: var(--blue-text); font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
 .tab-n .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 노릴 사업 · 참가 전략 */
+.tg-row::-webkit-details-marker { display: none; }
+.tg-chev { width: 18px; height: 18px; color: var(--muted); transition: transform .15s; }
+.tg-item[open] .tg-chev { transform: rotate(180deg); }
+.tg-brief { margin: 2px 0 14px 88px; padding: 16px 18px; border-radius: 16px; background: var(--field); font-size: 14px; line-height: 1.55; }
+.tg-brief h3 { margin: 16px 0 6px; font-size: 13px; font-weight: 700; color: var(--sub); }
+.tg-brief p { margin: 0; }
+.tg-brief ul { margin: 0; padding: 0; list-style: none; }
+.tg-brief small { display: block; color: var(--sub); font-size: 13px; }
+.tg-lead { font-size: 15px; }
+.tg-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.tg-sides li { padding: 3px 0; }
+.tg-sides li b { display: inline-block; min-width: 50px; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.tg-sides .up b { color: var(--green); }
+.tg-rivals li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.tg-rivals li > b { flex: none; font-variant-numeric: tabular-nums; }
+.tg-past a { display: block; padding: 5px 0; color: var(--text); text-decoration: none; }
+.tg-past a:hover span { text-decoration: underline; }
+.tg-brief h3 small { display: inline; margin-left: 4px; font-weight: 500; }
+.tg-brief .tg-go { display: inline-flex; align-items: center; margin-top: 16px; background: var(--card); color: var(--text); text-decoration: none; }
+@media (max-width: 640px) {
+  .tg-brief { margin-left: 0; padding: 14px; }
+  .tg-sides { grid-template-columns: 1fr; }
+}

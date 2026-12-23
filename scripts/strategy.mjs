@@ -398,6 +398,7 @@ export function buildStrategy(bids, results, companies) {
         title: r.title,
         date: dt,
         amount: r.contract?.amount || r.winner?.amount || r.amount || null,
+        ...(r.contract?.amount || r.winner?.amount ? {} : { est: 1 }), // 낙찰·계약 금액을 몰라 추정가격으로 대신함
         participants: r.participants ?? null,
         rate: winnerRateOf(r),
         status: lead ? '낙찰' : r.status === '유찰' ? '유찰' : '대기',
@@ -881,7 +882,12 @@ async function main() {
   const shapes = { updatedAt: new Date().toISOString(), model: match, items: match ? buildShapes(results.items || [], regions) : {} };
   if (match) console.log(`노릴 사업: 회사 ${Object.keys(shapes.items).length}곳 · 시험 ${JSON.stringify(match.check)}`);
 
+  const { buildTargetBrief } = await import('./target-brief.mjs');
+  const brief = buildTargetBrief(strategy.byBid, forecast, results.items || [], companies.items || [], shapes.items);
+  console.log(`참가 전략: 예측 ${Object.keys(brief.soon).length}건 · 맞대결 있는 회사 ${Object.keys(brief.vs).length}곳`);
+
   await Promise.all([
+    writeFile(path.join(DATA, 'target-brief.json'), JSON.stringify(brief) + '\n'),
     writeFile(path.join(DATA, 'company-shape.json'), JSON.stringify(shapes) + '\n'),
     writeFile(path.join(DATA, 'agencies.json'), JSON.stringify(agencies) + '\n'),
     writeFile(path.join(DATA, 'company-insight.json'), JSON.stringify(insight) + '\n'),
