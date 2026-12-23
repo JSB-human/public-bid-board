@@ -1481,8 +1481,8 @@
 <link rel="stylesheet" href="workspace.css?v=20261221-a1">
 <link rel="stylesheet" href="criteria.css?v=20261223-outlook">
 <link rel="stylesheet" href="result-evidence.css?v=20261218-review">
-<link rel="stylesheet" href="company-performance.css?v=20261223-sole">
-<link rel="stylesheet" href="theme-app.css?v=20261223-rewin">
+<link rel="stylesheet" href="company-performance.css?v=20261223-renew">
+<link rel="stylesheet" href="theme-app.css?v=20261223-renew">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
   try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
@@ -1494,12 +1494,11 @@
     <a class="brand" href="#"><svg width="29" height="29" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 6.5 16.5 1v21L2 27z" fill="var(--blue)"/><path d="m12 8 14-5v20l-14 4z" fill="currentColor"/><path d="m8 14 4 4 9-10" stroke="var(--card)" stroke-width="2.6" stroke-linejoin="round"/></svg>입찰노트</a>
     <nav class="tabs" aria-label="메뉴">
       <a href="#" data-tab="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h.5M11 8h6M7 12h.5M11 12h6M7 16h.5M11 16h4"/></svg>진행 중</a>
-      <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 15 9l7 .8-5.2 4.8L18.1 22 12 18.4 5.9 22l1.3-7.4L2 9.8 9 9Z"/></svg>관심 공고 <span id="savedCount" hidden></span></a>
       <a href="#targets" data-tab="targets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg>노릴 사업</a>
+      <a href="#forecast" data-tab="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M3 14l6-6 4 4 7-7M14 5h6v6"/></svg>발주 예측</a>
       <a href="#results" data-tab="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 12l3 3 5-6"/></svg>마감·결과</a>
       <a href="#companies" data-tab="companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18m0-13h5v13M9 7h2M9 11h2M9 15h2"/></svg>업체</a>
-      <a href="#forecast" data-tab="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M3 14l6-6 4 4 7-7M14 5h6v6"/></svg>발주 예측</a>
-      <a href="#galaxy" data-tab="galaxy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M10.2 10.4 6.2 7M13.9 10.6 17.8 7.9M13.2 14 16.2 17.7"/></svg>관계도</a>
+      <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 15 9l7 .8-5.2 4.8L18.1 22 12 18.4 5.9 22l1.3-7.4L2 9.8 9 9Z"/></svg>관심 공고 <span id="savedCount" hidden></span></a>
     </nav>
     <div class="updated" id="updated">불러오는 중</div>
     <button class="profile-btn" id="profileBtn" type="button" aria-label="우리 회사 조건 설정" title="우리 회사 조건 설정">내 회사</button>
@@ -1605,14 +1604,15 @@
 </main>
 <main class="wrap" id="view-targets" aria-label="노릴 사업" hidden></main>
 <main class="wrap" id="view-forecast" aria-label="발주 예측" hidden></main>
+<main class="wrap" id="view-renew" aria-label="다시 계약할 수의계약" hidden></main>
 <main class="wrap" id="view-results" aria-label="마감·결과" hidden></main>
 <main class="wrap" id="view-companies" hidden></main>
 <main id="view-galaxy" hidden></main>
 
 <script type="module" src="viewer.js?v=20261222-unwrap"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261223-before"></script>
-<script type="module" src="insights.js?v=20261223-sole"></script>
+<script type="module" src="strategy-ui.js?v=20261223-renew"></script>
+<script type="module" src="insights.js?v=20261223-renew"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.

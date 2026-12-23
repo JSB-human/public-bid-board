@@ -1162,7 +1162,7 @@ async function renderForecastView() {
         <div class="split board-split" id="fcSplit">
           <section class="col-list" aria-labelledby="fcListTitle">
             <div class="board-page-head">
-              <h1>발주 예측</h1>
+              <h1>발주 예측</h1><nav class="dir-tabs" aria-label="입찰·수의계약 전환"><a href="#forecast" aria-current="page">입찰</a><a href="#renew">수의계약</a></nav>
               <p>과거 개찰 시기를 기준으로 다음 발주 시점을 추정합니다.</p>
             </div>
             <details class="overview board-overview" id="fcOverview">
@@ -1691,7 +1691,7 @@ function outlookBodyHtml(rows) {
     ${tips.length ? `<p class="olk-tip">${tips.map(escH).join(' ')}</p>` : ''}
     <details class="olk-pick"${tgState.pick ? ' open' : ''}><summary>참여할 사업 고르기 <span>${mine ? `지켜야 할 사업 ${mine}건 · ` : ''}새 사업 ${on.length - mine}건 넣음</span></summary>
       <ul>${list.map((r) => `<li><label><input type="checkbox" data-olk="${escH(olKey(r.x))}"${r.on ? ' checked' : ''}><span><b>${escH(r.x.title)}</b><small>${escH(r.x.org)} · ${Number(r.month.slice(5))}월 · ${eokF(r.v)}${r.x.mine ? ' · 지난번 우리 회사' : ''}</small></span><em>${eokF(r.p * r.v)}<small>기대 금액</small></em></label></li>`).join('')}</ul></details>
-    <p class="note">${olPace() ? `지난 1년 동안 반년에 ${olPace()}번쯤 입찰해서, 새 사업은 ${olPace() > TG_TOP ? `추천 위쪽 ${TG_TOP}건까지` : '그 횟수에 맞춰'} 먼저 넣어 뒀어요. ` : ''}기대 금액은 예상 규모에 수주 가능성과 공고될 확률을 곱한 값이고, 부가세를 포함해요. 지난 1년으로 돌아가 회사들이 실제로 참여한 ${window.countText(c.n)}건에 맞춰 보니 전망 ${eokF(c.said)}, 실제 ${eokF(c.real)}이었어요. 한 회사씩 보면 ${c.inside}%가 범위 안에 들었어요. 미리 알 수 없던 새 사업은 빠져 있어요. 지난 시험에서 회사들이 딴 금액 중 미리 내다본 사업은 ${c.cover}%였어요.</p>`;
+    <details class="how"><summary>어떻게 계산했나요</summary><p>${olPace() ? `지난 1년 동안 반년에 ${olPace()}번쯤 입찰해서, 새 사업은 ${olPace() > TG_TOP ? `추천 위쪽 ${TG_TOP}건까지` : '그 횟수에 맞춰'} 먼저 넣어 뒀어요. ` : ''}기대 금액은 예상 규모에 수주 가능성과 공고될 확률을 곱한 값이고, 부가세를 포함해요. 지난 1년으로 돌아가 회사들이 실제로 참여한 ${window.countText(c.n)}건에 맞춰 보니 전망 ${eokF(c.said)}, 실제 ${eokF(c.real)}이었어요. 한 회사씩 보면 ${c.inside}%가 범위 안에 들었어요. 미리 알 수 없던 새 사업은 빠져 있어요. 지난 시험에서 회사들이 딴 금액 중 미리 내다본 사업은 ${c.cover}%였어요.</p></details>`;
 }
 const outlookHtml = (rows) => {
   const body = store.forecast?.outlook ? outlookBodyHtml(rows) : '';
@@ -2089,6 +2089,7 @@ window.BidStrategy = {
   setSaveMemo,
   savedCount,
   hasProfile: profileConfiguredByUser,
+  getProfile: () => store.profile,
   openProfileModal,
   updateHeaderProfileBtn,
   renderRowBadges,

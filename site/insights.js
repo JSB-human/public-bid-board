@@ -672,7 +672,7 @@ async function renderCompanies() {
   else { show('cList'); drawCompanyList(); }
 }
 
-const dirTabs = (on) => `<nav class="dir-tabs" aria-label="업체·기관 전환"><a href="#companies"${on === 'co' ? ' aria-current="page"' : ''}>업체</a><a href="#agencies"${on === 'ag' ? ' aria-current="page"' : ''}>발주기관</a></nav>`;
+const dirTabs = (on) => `<nav class="dir-tabs" aria-label="업체·기관 전환"><a href="#companies"${on === 'co' ? ' aria-current="page"' : ''}>업체</a><a href="#agencies"${on === 'ag' ? ' aria-current="page"' : ''}>발주기관</a><a href="#galaxy">관계도</a></nav>`;
 
 // ---------- 기관 분석 (scripts/agency-insight.mjs) ----------
 const AG_TIER = { open: '열린 편', mid: '보통', closed: '닫힌 편' };
@@ -738,7 +738,7 @@ function drawAgency(org) {
   const x = items.find((v) => v.o === org);
   const results = `<a class="company-back" href="#results?org=${encodeURIComponent(org)}">결과 전체 보기</a>`;
   const head = `<div class="company-header board-page-head"><div class="company-identity"><h1>${esc(org)}</h1>${x ? `<div class="company-meta"><span>모은 공고 ${countText(x.n)}건</span><span>낙찰 ${countText(x.won)}건</span><span>유찰 ${countText(x.failed)}건</span></div>` : ''}</div>
-    <div class="company-identity-actions"><a class="company-back" href="#agencies">← 기관 목록</a>${results}</div></div>`;
+    <div class="company-identity-actions"><a class="company-back" href="#agencies">← 기관 목록</a>${x?.rn ? `<a class="company-back" href="#renew?org=${encodeURIComponent(org)}">다시 할 수의계약 ${countText(x.rn)}건</a>` : ''}${results}</div></div>`;
   window.scrollTo(0, 0);
   if (!x) { el.innerHTML = head + emptyState('분석할 기록이 아직 적어요', '결과가 3건 이상 모이면 분석이 나와요.'); return; }
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -775,7 +775,6 @@ function drawCompanyList() {
   el.innerHTML = `
     <div class="company-directory-head board-page-head">
       <h1>업체 분석</h1>${dirTabs('co')}
-      <a href="#galaxy" class="more">업체 관계도 보기 →</a>
     </div>
     <div class="company-directory-tools">
       <div class="search">${SEARCH}<input type="search" id="cq" placeholder="업체명·대표자·사업자번호·지역 검색" aria-label="업체 검색"><kbd aria-hidden="true">/</kbd></div>
@@ -1074,14 +1073,14 @@ function drawCompany(bizno) {
   load('sole/' + String(bizno).slice(-2)).then((s) => {
     const box = $('companySole');
     if (!box || !location.hash.startsWith(`#company/${bizno}`)) return;
-    const html = companySoleHtml(s.items[bizno], s.check, c.stats?.wins);
+    const html = companySoleHtml(s.items[bizno], s.check, c.stats?.wins, bizno);
     box.innerHTML = html;
     box.hidden = !html;
   }).catch(() => {});
 }
 
 // 수의계약 실적(scripts/sole-work.mjs): 입찰 결과에 안 나오는 일감
-function companySoleHtml(x, check, wins) {
+function companySoleHtml(x, check, wins, bizno) {
   if (!x) return '';
   const link = (r) => { const [no, ord, div] = String(r.u || '').split('/'); return div ? `<a href="https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=${esc(no)}&ctrtChgOrd=${esc(ord)}&prcmBsneSeCd=${encodeURIComponent('조')}${esc(div)}&srchName=ctrtCrst&openUrl=Y" target="_blank" rel="noopener">${esc(r.n)}</a>` : esc(r.n); };
   const row = (r) => `<li>${link(r)}${r.due ? ` <em>${Number(r.due.slice(5))}월쯤 다시 계약할 때</em>` : ''}<small>${[esc(r.o), r.y > 1 ? `${r.y}년째` : '', `${esc(r.d.slice(2, 7).replace('-', '.'))} 계약`, r.a && eok(r.a)].filter(Boolean).join(' · ')}</small></li>`;
@@ -1089,7 +1088,7 @@ function companySoleHtml(x, check, wins) {
   const lines = [
     `최근 2년 남짓 동안 <b>${countText(x.orgN)}개 기관</b>과 수의계약 <b>${countText(x.n)}건</b>을 맺었어요${x.med ? `. 한 건은 보통 ${eok(x.med)}이에요` : ''}.${wins ? '' : ' 입찰로 딴 기록은 없지만 일감은 있는 회사예요.'}`,
     x.y0 >= 3 || x.y1 >= 3 ? `최근 1년은 <b>${countText(x.y1)}건</b>, 그 전 1년은 ${countText(x.y0)}건이에요.` : '',
-    x.dueN ? `앞으로 석 달 안팎에 다시 계약할 때가 되는 일이 <b>${countText(x.dueN)}건</b> 있어요.` : '',
+    x.dueN ? `앞으로 석 달 안팎에 다시 계약할 때가 되는 일이 <b>${countText(x.dueN)}건</b> 있어요. <a class="more" href="#renew?co=${bizno}">모두 보기 →</a>` : '',
   ].filter(Boolean);
   return `<div class="company-section-head"><h2>수의계약 실적</h2><span>입찰 결과에는 안 나오는 일감</span></div>
     <div class="ci-lead">${lines.map((l) => `<p>${l}</p>`).join('')}</div>
@@ -1287,14 +1286,16 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncSpace)
 
 function route() {
   const h = location.hash;
-  const tab = /^#saved/.test(h) ? 'saved' : /^#forecast/.test(h) ? 'forecast' : /^#targets/.test(h) ? 'targets' : /^#results/.test(h) ? 'results' : /^#(?:compan|agenc)/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
-  for (const t of ['open', 'saved', 'targets', 'forecast', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
+  const tab = /^#saved/.test(h) ? 'saved' : /^#renew/.test(h) ? 'renew' : /^#forecast/.test(h) ? 'forecast' : /^#targets/.test(h) ? 'targets' : /^#results/.test(h) ? 'results' : /^#(?:compan|agenc)/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
+  for (const t of ['open', 'saved', 'targets', 'forecast', 'renew', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
   document.body.classList.toggle('gx-page', tab === 'galaxy');
   syncSpace();
   if (tab === 'galaxy') renderGalaxy(); else galaxy?.then((g) => g.pause()).catch(() => {});
-  document.querySelectorAll('.tabs [data-tab]').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  const menu = { renew: 'forecast', galaxy: 'companies' }[tab] || tab; // 하위 화면은 윗메뉴를 켠다
+  document.querySelectorAll('.tabs [data-tab]').forEach((a) => (a.dataset.tab === menu ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (tab === 'saved') renderSaved();
   if (tab === 'forecast') window.BidStrategy?.renderForecastView?.();
+  if (tab === 'renew') import('./renew.js?v=20261223-renew').then((m) => m.renderRenew());
   if (tab === 'targets') window.BidStrategy?.renderTargetsView?.();
   if (tab === 'results') renderResults();
   if (tab === 'companies') renderCompanies();

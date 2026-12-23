@@ -1225,10 +1225,16 @@ async function main() {
   const insight = buildCompanyInsight(companies.items || [], results.items || [], forecast);
   console.log(`회사 분석: ${Object.keys(insight.items).length}곳`);
   // 업체 화면의 수의계약 실적
+  const renewByOrg = {};
   if (contracts.length) {
     const { buildSoleWork, soleCheck, writeSoleWork } = await import('./sole-work.mjs');
     const check = soleCheck(contracts, Date.now()), sole = buildSoleWork(contracts, results.items || [], new Set(companyIndex.items.map((c) => c.b)));
     await writeSoleWork(path.join(DATA, 'sole'), sole, check);
+    const { buildRenew, renewCheck } = await import('./renew.mjs');
+    const renew = { updatedAt: new Date().toISOString(), check: renewCheck(contracts, Date.now()), ...buildRenew(contracts, bids.items || [], Date.now(), { cos: new Set(companyIndex.items.map((c) => c.b)), orgs: new Set((results.items || []).map((r) => r.org)) }) };
+    for (const r of renew.rows) renewByOrg[renew.orgs[r[1]][0]] = (renewByOrg[renew.orgs[r[1]][0]] || 0) + 1;
+    await writeFile(path.join(DATA, 'renew.json'), JSON.stringify(renew) + '\n');
+    console.log(`다시 계약할 수의계약: ${renew.rows.length}건 · 시험 ${JSON.stringify(renew.check)}`);
     console.log(`수의계약 실적: 업체 ${Object.keys(sole).length}곳 · 이듬해 ${JSON.stringify(check)}`);
   }
   const { buildAfterFail } = await import('./after-fail.mjs');
@@ -1237,7 +1243,10 @@ async function main() {
   console.log(`유찰되면: ${JSON.stringify({ ...after, orgs: Object.keys(after.orgs || {}).length })}`);
   const { buildAgencyInsight } = await import('./agency-insight.mjs');
   const agencies = buildAgencyInsight(results.items || [], bids.items || [], forecast);
-  for (const x of agencies.items) if (after.orgs?.[x.o]) x.after = after.orgs[x.o];
+  for (const x of agencies.items) {
+    if (after.orgs?.[x.o]) x.after = after.orgs[x.o];
+    if (renewByOrg[x.o]) x.rn = renewByOrg[x.o]; // 다시 계약할 수의계약
+  }
   console.log(`기관 분석: ${agencies.items.length}곳 (개방성 ${agencies.items.filter((x) => x.t).length}곳) · 시험 ${JSON.stringify(agencies.check)}`);
 
   // 내 회사가 노릴 사업: 회사별 '일하는 모습'과 다음 참여를 맞히는 식(match.mjs)
