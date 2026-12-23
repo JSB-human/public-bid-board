@@ -7,6 +7,10 @@ on:
     # 결과적으로 3시간쯤마다 한 번 갱신된다. 정각은 예약이 몰려 피한다.
     - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      try:
+        description: '포털 연결이 안 돼 새 서버로 다시 시작한 횟수'
+        default: '1'
   push:
     branches: [main]
 
@@ -71,6 +75,23 @@ jobs:
     outputs:
       fetch: ${{ steps.fetch.outcome }}
     steps:
+      # 빌린 서버에 따라 공공데이터포털에 아예 닿지 않을 때가 있다(넷 중 하나꼴). 그 서버에서 버티면 20분을 쓰고도 빈손이다.
+      # 먼저 닿는지만 보고, 안 되면 새 서버로 다시 시작한다. 네 번째에도 안 되면 포털이 멈춘 것으로 보고 직전 자료로 배포한다.
+      - name: 포털 연결 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRY: ${{ github.event.inputs.try || '1' }}
+        run: |
+          for i in 1 2 3; do
+            if curl -s -o /dev/null -m 15 https://apis.data.go.kr/; then echo "포털 연결됨"; exit 0; fi
+            echo "연결 안 됨 ($i/3)"; sleep 5
+          done
+          if [ "$TRY" -ge 4 ]; then echo "::warning::서버를 네 번 바꿔도 포털에 닿지 않아 직전 자료로 배포합니다."; exit 0; fi
+          if gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main -f try=$((TRY + 1)); then
+            echo "::warning::이 서버에서는 포털에 닿지 않아 새 서버로 다시 시작합니다($((TRY + 1))번째)."
+            gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" && sleep 120
+          fi
+
       # 앞 수집이 끝나기를 기다렸다 시작하면 이 실행의 커밋은 옛것이다. 최신 main 에서 시작해야 앞 수집 결과를 덮지 않는다.
       - uses: actions/checkout@v4
         with:
