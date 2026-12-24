@@ -3,6 +3,7 @@
 
 import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
 import { companyHistoryStats, companyWinSource } from './company-stats.js?v=20261218-amount';
+import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-ledger';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
 const $ = (id) => document.getElementById(id);
@@ -175,7 +176,7 @@ async function renderResults() {
     window.addEventListener('layoutchange', () => { if (!root.hidden) drawResults(); });
   }
   try {
-    const d = await load('results');
+    const [d] = await Promise.all([load('results'), load('ledger').catch(() => null)]); // 예측 기록은 없어도 결과는 보여 준다
     if (root.hidden) return;
     if ($('rYear').options.length === 1) {
       setOptions($('rYear'), yearsOf(d.items, resultDate).map((year) => [year, `${year}년`]));
@@ -261,7 +262,7 @@ function renderResultStats() {
     ['평균 참여', average],
     [`총계약금액 · ${countText(totals.priced)}건`, totals.priced ? totalAmount : '-'],
   ].map(([k, v]) => `<div class="stat" role="presentation"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('');
-  $('rDash').innerHTML = dashboard(items, $('rYear').value);
+  $('rDash').innerHTML = scoreHtml() + dashboard(items, $('rYear').value);
 }
 
 // 연도·월별 결과, 계약 지분액 상위 업체와 발주 건수 상위 기관
@@ -615,6 +616,26 @@ function resultOutcome(r) {
   </section>`;
 }
 
+const soloNote = (e) => ((s) => (e.k === 'sole' && s?.n >= LEDGER_MIN ? `<p class="note">한 곳을 정해 협의하는 수의시담이에요. 지금까지 지켜본 ${s.n}건 중 ${s.same}건을 직전 수행사가 그대로 맡았어요.</p>` : ''))(data.ledger?.sum.sole);
+// 마감 전에 이 화면이 보여 줬던 예측과 실제 결과
+function ledgerHtml(r) {
+  const e = data.ledger?.items?.[r.id], rows = e ? ledgerRows(r, e) : [];
+  if (!rows.length) return '';
+  const done = rows.some((x) => x.got), at = kst(e.t * 6e4).toISOString();
+  return `<section class="lg"><h3 class="psec">마감 전 예측${done ? '과 결과' : ''} <small>${Number(at.slice(5, 7))}월 ${Number(at.slice(8, 10))}일 ${at.slice(11, 16)}에 계산한 값</small></h3>
+    <table class="lg-t"><thead><tr><th scope="col">항목</th><th scope="col">예측</th>${done ? '<th scope="col">결과</th>' : ''}</tr></thead><tbody>${rows.map((x) => `<tr><th scope="row">${x.k}${x.name ? `<b>${data.byBizno.size && !data.byBizno.has(x.biz) ? esc(x.name) : coLink(x.biz, x.name)}</b>` : ''}</th><td>${x.said || (done ? '<i>-</i>' : '')}</td>
+      ${done ? `<td>${x.got ? `<b>${x.got}</b>${x.ok == null ? '' : x.ok ? '<span class="lg-ok">예상 안</span>' : '<span class="lg-no">예상 밖</span>'}` : `<i>${r.status === '유찰' ? '-' : '기다리는 중'}</i>`}</td>` : ''}</tr>`).join('')}</tbody></table>${soloNote(e)}</section>`;
+}
+// 결과 통계 맨 위: 지금까지의 예측을 결과로 채점한 표. 검색 조건과 상관없이 전체를 센다.
+function scoreHtml() {
+  const l = data.ledger;
+  if (!l?.n) return '';
+  const { rows, wait } = scoreRows(l.sum);
+  return `<div class="dash-card wide lg-score"><div class="dash-h"><b>예측 성적표</b><span>${dots(l.since)}부터 · 결과가 나온 ${countText(l.n)}건</span></div>
+    ${rows.length ? `<table class="lg-t"><thead><tr><th scope="col">마감 전에 한 예측</th><th scope="col">예측</th><th scope="col">실제</th><th scope="col">센 수</th></tr></thead><tbody>${rows.map(([k, said, real, n]) => `<tr><th scope="row">${k}</th><td>${said || '<i>-</i>'}</td><td><b>${real}</b></td><td>${n}</td></tr>`).join('')}</tbody></table>` : ''}
+    <div class="note">마감 전에 보여 준 숫자를 그대로 남겨 두었다가 결과가 나오면 견줘요.${wait.length ? ` ${LEDGER_MIN}건이 모이면 채점할 항목: ${wait.map(([k, n, u]) => `${k} ${n}${u}`).join(' · ')}` : ''}</div></div>`;
+}
+
 function resultDetail(r) {
   const links = [`<a class="cta" href="${esc(r.url)}" target="_blank" rel="noopener">나라장터 공고 보기 ${svg(OUT)}</a>`];
   if (r.contract?.url) links.push(`<a class="cta ghost" href="${esc(r.contract.url)}" target="_blank" rel="noopener">계약 상세 ${svg(OUT)}</a>`);
@@ -645,6 +666,7 @@ function resultDetail(r) {
   return `<div class="detail result-detail">
     ${keyrow}
     ${resultOutcome(r)}
+    ${ledgerHtml(r)}
     ${bidderTable(r)}
     <h3 class="psec">공고 정보</h3>
     <dl class="result-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>

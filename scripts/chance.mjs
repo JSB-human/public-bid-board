@@ -81,7 +81,7 @@ export function chanceRows(results, fromDay) {
         if (!b.bizno) continue;
         const c = byCo.get(b.bizno);
         const me = { bizno: b.bizno, wins: c?.wins || 0, bids: c?.bids || 0, wonOrg: c?.orgs.has(r.org), wonKind: c?.kinds.has(kind), ...usual(c) };
-        rows.push({ day, y: b.bizno === r.winner.bizno ? 1 : 0, x: vector(m, me) });
+        rows.push({ day, id: r.id, y: b.bizno === r.winner.bizno ? 1 : 0, x: vector(m, me) });
       }
     }
     for (const r of list.slice(i, j)) {

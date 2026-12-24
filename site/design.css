@@ -72,13 +72,14 @@
 .board-split .board-options .filter-more[open] > .filter-fields { gap: 12px 10px; margin: 8px 0 4px; padding: 16px; border: 0; border-radius: 18px; background: var(--card); box-shadow: var(--lift); }
 .board-split .board-toolbar .filter-more .filter-fields select { box-shadow: none; }
 .filter-more .filter-fields label { font-size: max(13px, var(--fs-s)); }
-#openOverview[open] { margin-top: 10px; }
-#openOverview .board-overview-content { padding: 16px 18px !important; border-radius: 18px; background: var(--card); box-shadow: var(--lift); }
-#openOverview :is(.stats, .stat) { background: none; }
-#openOverview .stats { padding-bottom: 12px; border-bottom: 1px solid var(--line); border-radius: 0; }
-#openOverview .stat { padding: 2px 8px; }
-#openOverview .stat.orange .value { color: var(--text); }
-#openOverview .source-note { margin-top: 6px !important; }
+:is(.board-overview, #openOverview)[open] { margin-top: 10px; }
+:is(.board-overview, #openOverview) .board-overview-content { padding: 16px 18px !important; border-radius: 18px; background: var(--card); box-shadow: var(--lift); }
+:is(.board-overview, #openOverview) :is(.stats, .stat) { background: none; }
+:is(.board-overview, #openOverview) .stats { padding-bottom: 12px; border-bottom: 1px solid var(--line); border-radius: 0; }
+:is(.board-overview, #openOverview) .stat { padding: 2px 8px; }
+:is(.board-overview, #openOverview) .stat.orange .value { color: var(--text); }
+:is(.board-overview, #openOverview) .source-note { margin-top: 6px !important; }
+:is(.board-overview, #openOverview) .source-note > summary { bottom: calc(100% + 22px); } /* 카드 안 마지막 줄 오른쪽 */
 
 /* ---------- 목록: 날짜별 묶음 한 장 ---------- */
 .board-split .rows { grid-template-columns: minmax(0, 1fr); gap: 0 !important; margin-top: 4px; padding-top: 0 !important; }
@@ -86,6 +87,7 @@
 .board-split .rtitle { overflow-wrap: anywhere; }
 .rline .flag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .day-g + .day-g { margin-top: 8px; }
+@media (min-width: 1101px) and (min-height: 620px) { .board-split .col-list .rows { scrollbar-gutter: stable; } } /* 몇 줄 안 돼 스크롤바가 없어도 줄 너비가 같게 */
 .day-g:not(:has(> .day-h)) { padding-top: 6px; }
 .day-h { position: sticky; top: var(--header-h); z-index: 3; display: flex; align-items: baseline; gap: 7px; margin: 0; padding: 11px 6px 8px; background: var(--bg); font-size: max(14px, var(--fs-b)); font-weight: 600; letter-spacing: -.02em; }
 .day-h b { color: var(--text); font-size: 16px; font-weight: 800; letter-spacing: -.03em; }
@@ -349,10 +351,44 @@
   .tg-cols > * { grid-column: 1; }
   .tg-cols > .tg-side { grid-column: 2; grid-row: 1 / -1; }
 }
+/* 오른쪽 칸은 끝까지 읽으면 그 자리에 멈춰, 왼쪽을 더 내려도 빈자리가 생기지 않는다 */
+@media (min-width: 1101px) and (min-height: 620px) {
+  .tg-cols { align-items: stretch; }
+  .tg-cols > :not(.tg-side) { align-self: start; }
+  .tg-cols > .tg-side { position: sticky; bottom: 16px; align-self: end; min-height: calc(100vh - var(--header-h) - 32px); }
+}
 @media (max-width: 1100px) {
   .tg-cols { display: flex; flex-direction: column; }
   .tg-side { display: contents; }
   .tg-new { order: 1; } .olk { order: 2; } .tg-fresh { order: 3; } .tg-keep { order: 4; } #rivalBox { order: 5; } .tg-out { order: 6; } .tg-cols > .note { order: 7; }
+}
+
+/* ---------- 통계 칸 · 예측과 결과 ---------- */
+:is(#fcOverview, #resultOverview) .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+#resultOverview .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#fcOverview .stats { grid-template-columns: 1fr 1.75fr 1.1fr 1fr 1.15fr; border-bottom: 0; padding-bottom: 0; }
+.board-workspace .board-overview > footer { padding-top: 10px; }
+#fcOverview .stats > :not(.stat) { grid-column: 1 / -1; }
+#resultOverview .dash { gap: 0 24px; }
+#resultOverview .dash-card { padding: 14px 0 4px !important; background: none !important; border-radius: 0 !important; }
+.lg-t { width: 100%; border-collapse: collapse; font-size: max(13px, var(--fs-s)); }
+.lg-t :is(th, td) { padding: 9px 0 9px 12px; border-top: 1px solid var(--line); text-align: right; font-weight: 500; vertical-align: middle; font-variant-numeric: tabular-nums; }
+.lg-t tr > :first-child { padding-left: 0; text-align: left; }
+.lg-t thead th { border-top: 0; padding-block: 0 6px; color: var(--sub); font-size: max(12px, var(--fs-s)); }
+.lg-t tbody th { color: var(--sub); }
+.lg-t tbody th b { display: block; margin-top: 1px; color: var(--text); font-weight: 650; overflow-wrap: anywhere; }
+.lg-t td b { font-weight: 700; }
+.lg-t i { color: var(--muted); font-style: normal; }
+.lg .lg-t { table-layout: fixed; }
+.lg .lg-t thead th:first-child { width: 38%; }
+.lg .lg-t td:nth-child(2) { white-space: nowrap; }
+.lg .lg-t .co { color: var(--blue-text); }
+.lg-ok, .lg-no { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 7px; font-size: max(12px, var(--fs-s)); font-weight: 600; background: var(--field); color: var(--sub); }
+.lg-ok { background: var(--blue-weak); color: var(--blue-text); }
+.lg .psec small { margin-left: 6px; color: var(--sub); font-size: max(12px, var(--fs-s)); font-weight: 500; }
+@media (max-width: 640px) {
+  :is(#fcOverview, #resultOverview):is(#fcOverview, #resultOverview) .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
+  .lg-ok, .lg-no { display: block; width: fit-content; margin: 3px 0 0 auto; }
 }
 
 /* ---------- 관심 공고 ---------- */

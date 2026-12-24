@@ -1293,6 +1293,15 @@ async function main() {
     writeFile(path.join(DATA, 'company-index.json'), JSON.stringify(companyIndex) + '\n'),
   ]);
 
+  // 예측 장부: 마감 전 예측을 남기고, 결과가 나온 것은 채점한다(ledger.mjs). 앞의 파일을 다 쓴 뒤라 여기서 멈춰도 화면은 그대로다.
+  const { keepLedger, publicLedger, ledgerText } = await import('./ledger.mjs');
+  const LEDGER = path.join(DATA, '..', '..', 'cache', 'ledger.json');
+  const ledger = keepLedger(await readFile(LEDGER, 'utf8').then(JSON.parse).catch((e) => { if (e.code === 'ENOENT') return null; throw e; }), bids.items || [], strategy.byBid, strategy.chance?.w, Date.now());
+  const score = publicLedger(ledger, results.items || [], chance, Date.now());
+  await writeFile(LEDGER, ledgerText(ledger));
+  await writeFile(path.join(DATA, 'ledger.json'), JSON.stringify(score) + '\n');
+  console.log(`예측 장부: ${Object.keys(ledger.items).length}건 남김 · 채점 ${score.n}건 ${JSON.stringify(score.sum)}`);
+
   const bidEntries = Object.values(strategy.byBid);
   const incCount = bidEntries.filter((x) => x.incumbent).length;
   const simCount = bidEntries.filter((x) => x.similar?.length).length;
