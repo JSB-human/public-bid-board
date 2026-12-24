@@ -1,6 +1,7 @@
 // 예측 장부: 마감 전에 화면에 보여 준 예측을 그대로 남겨 두었다가, 결과가 나오면 맞았는지 채점한다.
 // 지난 기록으로 되돌려 보는 시험과 달리 '정말로 미리 말한 값'만 센다. 마감 뒤에 계산한 값은 넣지 않는다.
 import { contestType } from './strategy.mjs';
+import { turnout } from '../site/fate.js';
 
 const DAY = 864e5, KEEP = 200, SHOW = 60;
 const kstDay = (ms) => new Date(ms + 9 * 36e5).toISOString().slice(0, 10);
@@ -16,7 +17,8 @@ export function recordOf(bid, st, nowMs) {
   if (k !== 'sole') {
     if (inc && st.annual?.takeover) e.x = st.annual.takeover.real; // 수행사가 바뀔 확률
     if (st?.fail) e.f = st.fail.p;
-    if (pr.parts) e.n = [pr.parts.lo, pr.parts.mid, pr.parts.hi];
+    if (pr.come) e.m = [pr.come.lo, pr.come.mid, pr.come.hi]; // 유찰까지 넣은 참여 수. 예전 기록의 n 은 유찰되지 않을 때만의 값
+    else if (pr.parts) e.n = [pr.parts.lo, pr.parts.mid, pr.parts.hi];
     if (pr.floor) e.b = [pr.floor.p25, pr.floor.p75];
     else if (pr.n >= 8 && pr.p25 != null) e.b = [pr.p25, pr.p75];
     const r = (st?.rivals || []).filter((v) => v.bizno && v.p != null).slice(0, 5).map((v) => [v.bizno, short(v.name), v.p]);
@@ -60,6 +62,8 @@ export function scoreLedger(ledger, results, chance) {
     if (!failed && !opened) continue;
     scored.push(r);
     if (e.f != null) fail.push({ said: e.f, y: failed });
+    const came = turnout(r).n;
+    if (e.m && came != null) { parts.n++; parts.in += came >= e.m[0] && came <= e.m[2]; parts.near += Math.abs(came - e.m[1]) <= 1; }
     if (!opened) continue;
     if (e.n && r.participants > 0) { parts.n++; parts.in += r.participants >= e.n[0] && r.participants <= e.n[2]; parts.near += Math.abs(r.participants - e.n[1]) <= 1; }
     if (e.b && r.winner?.rate > 0) { rate.n++; rate.in += r.winner.rate >= e.b[0] && r.winner.rate <= e.b[1]; }

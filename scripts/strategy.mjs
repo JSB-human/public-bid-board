@@ -248,7 +248,8 @@ function winnerRateOf(r) {
 }
 
 // ---------- 1. 투찰률 · 경쟁강도 코호트 집계 ----------
-function buildPricingBuckets(results) {
+export const PARTS = Symbol('parts'); // 참여 수를 센 원본. 파일에는 쓰이지 않고 예상 참여(fail-bias.mjs)를 낼 때만 쓴다
+export function buildPricingBuckets(results) {
   const buckets = new Map();
   const add = (key, r) => {
     let b = buckets.get(key);
@@ -312,7 +313,7 @@ export function summarizePricing(bid, buckets, similarRates = [], floors = {}) {
     ...(floor ? { floor: { rate: floor, n: fl.n, miss: fl.miss, p25: round2(floor + fl.p25), median: round2(floor + fl.p50), p75: round2(floor + fl.p75) } } : {}),
     compScope,
     compN: compB?.total || 0,
-    ...(parts.length ? { parts: { mid: parts[parts.length >> 1], lo: parts[Math.floor(parts.length * 0.1)], hi: parts[Math.floor(parts.length * 0.9)] } } : {}),
+    ...(parts.length ? { parts: { mid: parts[parts.length >> 1], lo: parts[Math.floor(parts.length * 0.1)], hi: parts[Math.floor(parts.length * 0.9)], [PARTS]: parts } } : {}),
     swFloor80: !!bid.doc?.eval?.priceFloor80 || (ty === 'nego' && (bid.detail?.techRate ?? 0) >= 80),
   };
 }
@@ -1322,6 +1323,8 @@ async function main() {
     if (after.orgs?.[x.o]) x.after = after.orgs[x.o];
     if (strategy.tech?.orgs[x.o]?.[0] >= 10) x.tech = [strategy.tech.orgs[x.o][0], strategy.tech.orgs[x.o][1], strategy.tech.orgs[x.o][3]];
     if (renewByOrg[x.o]) x.rn = renewByOrg[x.o]; // 다시 계약할 수의계약
+    const fd = failed.rows.filter((r) => r.o === x.o).length;
+    if (fd) x.fd = fd; // 최근 유찰돼 아직 주인이 없는 사업
   }
   console.log(`기관 분석: ${agencies.items.length}곳 (개방성 ${agencies.items.filter((x) => x.t).length}곳) · 시험 ${JSON.stringify(agencies.check)}`);
 
@@ -1341,7 +1344,7 @@ async function main() {
   }
 
   const { buildTargetBrief } = await import('./target-brief.mjs');
-  const brief = buildTargetBrief(strategy.byBid, forecast, results.items || [], companies.items || [], shapes.items);
+  const brief = buildTargetBrief(strategy.byBid, forecast, results.items || [], companies.items || [], shapes.items, (s, list) => applyFailBias(s, list, bias));
   console.log(`참가 전략: 예측 ${Object.keys(brief.soon).length}건 · 맞대결 있는 회사 ${Object.keys(brief.vs).length}곳`);
 
   await Promise.all([

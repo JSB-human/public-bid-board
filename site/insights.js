@@ -3,7 +3,7 @@
 
 import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
 import { awardTotal, companyHistoryStats, companyWinSource } from './company-stats.js?v=20261224-amount';
-import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-swap';
+import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-come';
 import { fateOf, fateGroup, fateText, turnout, chainIndex, chainOf } from './fate.js?v=20261224-failed';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
@@ -817,7 +817,7 @@ function drawAgency(org) {
   const x = items.find((v) => v.o === org);
   const results = `<a class="company-back" href="#results?org=${encodeURIComponent(org)}">결과 전체 보기</a>`;
   const head = `<div class="company-header board-page-head"><div class="company-identity"><h1>${esc(org)}</h1>${x ? `<div class="company-meta"><span>모은 공고 ${countText(x.n)}건</span><span>낙찰 ${countText(x.won)}건</span><span>유찰 ${countText(x.failed)}건</span></div>` : ''}</div>
-    <div class="company-identity-actions"><a class="company-back" href="#agencies">← 기관 목록</a>${x?.rn ? `<a class="company-back" href="#renew?org=${encodeURIComponent(org)}">다시 할 수의계약 ${countText(x.rn)}건</a>` : ''}${results}</div></div>`;
+    <div class="company-identity-actions"><a class="company-back" href="#agencies">← 기관 목록</a>${x?.rn ? `<a class="company-back" href="#renew?org=${encodeURIComponent(org)}">다시 할 수의계약 ${countText(x.rn)}건</a>` : ''}${x?.fd ? `<a class="company-back" href="#failed?org=${encodeURIComponent(org)}">유찰된 사업 ${countText(x.fd)}건</a>` : ''}${results}</div></div>`;
   window.scrollTo(0, 0);
   if (!x) { el.innerHTML = head + emptyState('분석할 기록이 아직 적어요', '결과가 3건 이상 모이면 분석이 나와요.'); return; }
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -1373,7 +1373,7 @@ function route() {
   if (tab === 'saved') renderSaved();
   if (tab === 'forecast') window.BidStrategy?.renderForecastView?.();
   if (tab === 'renew') import('./renew.js?v=20261224-failed').then((m) => m.renderRenew());
-  if (tab === 'failed') import('./failed.js?v=20261224-failed').then((m) => m.renderFailed());
+  if (tab === 'failed') import('./failed.js?v=20261224-come').then((m) => m.renderFailed());
   if (tab === 'targets') window.BidStrategy?.renderTargetsView?.();
   if (tab === 'results') renderResults();
   if (tab === 'companies') renderCompanies();

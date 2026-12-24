@@ -20,7 +20,7 @@ export function pick(rows, f) {
   const words = String(f.q || '').toLowerCase().split(/\s+/).filter(Boolean);
   const order = f.sort === 'amount' ? (a, b) => (b.a || 0) - (a.a || 0) : f.g === 'open' ? (a, b) => a.left - b.left : (a, b) => b.at.localeCompare(a.at);
   return rows.filter((x) => (!f.g || x.g === f.g) && (!f.region || (f.region === '-' ? !x.r : x.r === f.region)) && (!f.kind || x.k === f.kind)
-    && (!f.none || x.n === 0) && words.every((w) => x.text.includes(w))).sort(order);
+    && (!f.none || x.n === 0) && (!f.org || x.o === f.org) && (!f.biz || x.inc?.b === f.biz) && words.every((w) => x.text.includes(w))).sort(order);
 }
 
 const came = (n) => (n == null ? '' : n > 1 ? `${n}곳 참여` : n ? '한 곳만 응찰' : '응찰한 곳 없음');
@@ -46,7 +46,8 @@ export function sayOf(x, d) {
   return out;
 }
 
-const blank = () => ({ g: '', q: '', region: '', kind: '', sort: 'near', none: false });
+const blank = () => ({ g: '', q: '', region: '', kind: '', sort: 'near', none: false, org: '', biz: '' });
+const me = () => window.BidStrategy?.getProfile?.() || {};
 let f = blank(), all = [], data = null, limit = PAGE, loading = null;
 const $ = (id) => document.getElementById(id);
 
@@ -73,7 +74,10 @@ function frame(root) {
     if (!b) return;
     if (b.dataset.group) { f.g = b.dataset.group; f.none = false; }
     else if (b.dataset.none !== undefined) f.none = !f.none;
-    else if (b.id === 'fdReset') f = { ...blank(), g: f.g };
+    else if (b.dataset.mine) f.biz = f.biz === b.dataset.mine ? '' : b.dataset.mine;
+    else if (b.dataset.near) f.region = f.region === b.dataset.near ? '' : b.dataset.near;
+    else if (b.dataset.drop) { f[b.dataset.drop] = ''; history.replaceState(null, '', '#failed'); }
+    else if (b.id === 'fdReset') { f = { ...blank(), g: f.g }; history.replaceState(null, '', '#failed'); }
     else if (b.id === 'fdMore') { limit += PAGE; draw(); return; }
     else return;
     redraw();
@@ -110,8 +114,14 @@ function draw() {
   if (f.kind && $('fdKind').value !== f.kind) f.kind = '';
   $('fdSort').value = f.sort;
   if ($('fdQ').value !== f.q) $('fdQ').value = f.q;
-  const none = pick(all, { ...f, none: true }).length, shown = pick(all, f);
-  $('fdOn').innerHTML = none || f.none ? `<button type="button" class="chip" data-none aria-pressed="${f.none}">응찰한 곳 없음 ${num(none)}건</button>` : '';
+  const none = pick(all, { ...f, none: true }).length, shown = pick(all, f), mine = me();
+  const own = mine.bizno ? pick(all, { ...f, biz: mine.bizno }).length : 0, near = inGroup.some((x) => x.r === mine.region) ? mine.region : '';
+  $('fdOn').innerHTML = [
+    f.org ? `<button type="button" class="chip" data-drop="org" aria-pressed="true">${esc(f.org)} ✕</button>` : '',
+    own || (f.biz && f.biz === mine.bizno) ? `<button type="button" class="chip" data-mine="${esc(mine.bizno)}" aria-pressed="${f.biz === mine.bizno}">우리가 하던 사업 ${num(own)}건</button>` : '',
+    near ? `<button type="button" class="chip" data-near="${esc(near)}" aria-pressed="${f.region === near}">우리 지역(${esc(near)})</button>` : '',
+    none || f.none ? `<button type="button" class="chip" data-none aria-pressed="${f.none}">응찰한 곳 없음 ${num(none)}건</button>` : '',
+  ].join('');
   $('fdCount').textContent = `${num(shown.length)}건`;
   $('fdList').innerHTML = shown.length ? `<ul class="rn-list">${shown.slice(0, limit).map(rowHtml).join('')}</ul>
     ${shown.length > limit ? `<button type="button" class="more-rows" id="fdMore">더 보기 (남은 ${num(shown.length - limit)}건)</button>` : ''}`
@@ -130,9 +140,10 @@ export async function renderFailed() {
     return;
   }
   all = unpack(data, Date.now());
-  const g = new URLSearchParams(location.hash.split('?')[1] || '').get('g');
-  if (GROUPS[g]) f = { ...blank(), g };
-  f.g ||= all.some((x) => x.g === 'soon') ? 'soon' : 'open';
+  // #failed?g=갈래, ?org=기관 으로 넘어오면 그 조건만 켜고, 사업이 있는 첫 갈래를 연다
+  const p = new URLSearchParams(location.hash.split('?')[1] || ''), g = p.get('g'), org = p.get('org') || '';
+  if (GROUPS[g] || org) f = { ...blank(), g: GROUPS[g] ? g : '', org };
+  f.g ||= Object.keys(GROUPS).find((k) => all.some((x) => x.g === k && (!org || x.o === org))) || 'soon';
   $('fdHow').textContent = '한 달 반 안에 유찰됐고 그 뒤 낙찰이나 계약이 확인되지 않은 사업이에요. 처음 유찰됐는데 재공고가 아직 없으면 ‘곧 재공고’, 재공고가 떠 있으면 ‘다시 입찰 중’, 재공고까지 유찰됐거나 수의시담이 떠 있으면 ‘수의계약 예상’이에요. '
     + '나올 확률은 2026년 11월 17일부터 12월 10일까지 처음 유찰된 469건이 며칠 만에 다시 떴는지 세어 구했어요. 연말에 센 값이라 다른 때는 조금 다를 수 있어요.';
   limit = PAGE;

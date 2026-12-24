@@ -528,3 +528,6 @@
   .ci-facts > div:first-child { box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* 참여·유찰 예상: 칸이 셋이면 한 줄에 셋 */
+.strat-kpis.checks:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }

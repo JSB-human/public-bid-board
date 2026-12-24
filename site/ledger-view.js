@@ -1,4 +1,6 @@
 // 마감 전에 남겨 둔 예측(scripts/ledger.mjs → data/ledger.json)을 실제 결과 옆에 놓는다.
+import { turnout } from './fate.js?v=20261224-failed';
+
 export const LEDGER_MIN = 30; // 이보다 적게 모인 항목은 비율을 말하지 않는다
 const BIN_MIN = 10;
 const rate = (v) => `${Number(v).toFixed(2).replace(/\.?0+$/, '')}%`;
@@ -11,6 +13,7 @@ export function ledgerRows(r, e) {
   const fate = (b) => (failed ? '' : won === b ? (e.k === 'sole' ? '그대로 맡음' : '낙찰') : came ? (came.has(b) ? (won ? '참여, 떨어짐' : '참여') : '참여 안 함') : won ? '낙찰 못 함' : '');
   if (e.f != null) rows.push({ k: '유찰 가능성', said: `${e.f}%`, got: failed ? '유찰' : opened ? '유찰 안 됨' : '', ok: null });
   if (e.n) rows.push({ k: '참여 업체 수', said: span(e.n[0], e.n[2], '곳'), got: opened && r.participants > 0 ? `${r.participants}곳` : '', ok: opened && r.participants > 0 ? r.participants >= e.n[0] && r.participants <= e.n[2] : null });
+  if (e.m) { const n = failed || opened ? turnout(r).n : null; rows.push({ k: '참여 업체 수', said: span(e.m[0], e.m[2], '곳'), got: n == null ? '' : `${n}곳`, ok: n == null ? null : n >= e.m[0] && n <= e.m[2] }); }
   if (e.b) rows.push({ k: '낙찰률', said: `${rate(e.b[0]).slice(0, -1)}~${rate(e.b[1])}`, got: r.winner?.rate > 0 ? rate(r.winner.rate) : '', ok: r.winner?.rate > 0 ? r.winner.rate >= e.b[0] && r.winner.rate <= e.b[1] : null });
   const mine = e.i && (e.r || []).find(([b]) => b === e.i[0]);
   if (e.i) rows.push({ k: '직전 수행사', name: e.i[1], biz: e.i[0], said: e.s != null ? `그대로 ${e.s}%` : mine ? `참여 ${mine[2]}%` : '', got: fate(e.i[0]), ok: null });

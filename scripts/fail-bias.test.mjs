@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { orgIndex, lastFail, biasGroup, fixed, buildFailBias, applyFailBias } from './fail-bias.mjs';
+import { orgIndex, lastFail, biasGroup, fixed, buildFailBias, applyFailBias, expectTurnout } from './fail-bias.mjs';
+import { PARTS } from './strategy.mjs';
 import { takenAfterFail } from './aftermath.mjs';
 
 const NEGO = '협상에의한계약-협상에의한계약';
@@ -29,6 +30,17 @@ test('나아지지 않으면 확률은 그대로 두고 앞선 유찰만 붙인�
   assert.deepEqual(st.byBid.Z.fail, { p: 60, was: { id: 'A', d: '2026-11-01', n: 1 } });
   applyFailBias(st, [{ id: 'Z', title: '물정보시스템 유지관리', org: '가기관', deadline: '2026-12-10 10:00:00' }], { ...bias, ok: true, shift: { one: 0.5 } });
   assert.equal(st.byBid.Z.fail.p, 71);
+});
+test('예상 참여 수는 유찰될 경우까지 섞는다', () => {
+  const parts = [2, 2, 2, 3, 3, 3, 4, 4, 5, 9];
+  assert.deepEqual(expectTurnout(0.86, parts), { mid: 1, lo: 1, hi: 2 }); // 유찰 가능성이 높으면 한 곳
+  assert.deepEqual(expectTurnout(0.05, parts), { mid: 3, lo: 2, hi: 5 });
+  assert.deepEqual(expectTurnout(0.3, parts), { mid: 2, lo: 1, hi: 5 });
+  assert.deepEqual(expectTurnout(0.2, []), { mid: 1, lo: 1, hi: 1 });
+  const st = { byBid: { Z: { fail: { p: 86 }, pricing: { parts: { mid: 3, lo: 2, hi: 5, [PARTS]: parts } } } } }, b = { id: 'Z', title: '가', org: '가기관', deadline: '2026-12-10 10:00:00', award: NEGO };
+  applyFailBias(st, [b], { ok: false, index: new Map() });
+  assert.deepEqual(st.byBid.Z.pricing.come, { mid: 1, lo: 1, hi: 2 });
+  assert.equal(JSON.stringify(st.byBid.Z.pricing.parts), '{"mid":3,"lo":2,"hi":5}'); // 원본은 파일에 쓰이지 않는다
 });
 test('업체가 유찰된 공고를 이어받은 사업을 한 건씩 센다', () => {
   const won = (id, award = '수의시담') => row(id, '가', '2026-11-20', { status: '개찰완료', award, winner: { bizno: '갑', name: '갑' } });

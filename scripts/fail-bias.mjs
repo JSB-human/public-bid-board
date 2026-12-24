@@ -1,7 +1,7 @@
 // 유찰 가능성의 치우침 보정. 지난 여섯 달을 달마다 '그때까지의 자료만으로' 다시 말해 보고, 실제보다 높거나 낮게 말한 만큼 고친다.
 // 처음 공고와 재공고가 다르고, 재공고는 앞서 유찰될 때 몇 곳이 왔는지에 따라 또 다르다.
 // 2026년 3~12월 5,811건 시험: 오차 0.221 → 0.214, 재공고는 70%라 말하고 실제 80%이던 것이 80%로 맞았다(2026-12-24).
-import { failModel, failChance, titleSim, contestType, isRenotice } from './strategy.mjs';
+import { failModel, failChance, titleSim, contestType, isRenotice, PARTS } from './strategy.mjs';
 import { isFailed } from './aftermath.mjs';
 import { turnout } from '../site/fate.js';
 
@@ -53,7 +53,14 @@ export function buildFailBias(results, nowMs = Date.now(), months = 12) {
   return { check, ok: sum.n >= 500 && check.after < check.before, shift: shiftOf(done.filter((x) => x.ms > nowMs - WINDOW * DAY)), index };
 }
 
-// 진행 중 공고의 유찰 가능성을 고치고, 앞서 유찰된 회차를 붙인다
+// 예상 참여 업체 수: 유찰될 때(거의 다 한 곳)와 아닐 때를 유찰 가능성만큼 섞는다.
+// 유찰을 빼고 세면 '3곳 예상'인데 유찰 가능성 86%처럼 앞뒤가 안 맞는다. 지난 9개월 5,349건 시험: 딱 맞음 19% → 50%, 범위 안 40% → 88%(2026-12-24).
+export function expectTurnout(p, sorted) {
+  const at = (u) => (u <= p || !sorted.length ? 1 : sorted[Math.min(sorted.length - 1, Math.floor((sorted.length * (u - p)) / (1 - p)))]);
+  return { mid: at(0.5), lo: at(0.1), hi: at(0.9) };
+}
+
+// 진행 중 공고의 유찰 가능성을 고치고 예상 참여를 내고, 앞서 유찰된 회차를 붙인다
 export function applyFailBias(strategy, bids, bias) {
   let moved = 0, was = 0;
   for (const b of bids) {
@@ -61,10 +68,13 @@ export function applyFailBias(strategy, bids, bias) {
     if (!f) continue;
     const last = lastFail(b, bias.index);
     if (last) { f.was = last; was++; }
-    if (!bias.ok) continue;
-    const p = Math.round(fixed(f.p / 100, bias.shift[biasGroup(b, last)]) * 100);
-    if (Math.abs(p - f.p) >= 5) moved++;
-    f.p = p;
+    if (bias.ok) {
+      const p = Math.round(fixed(f.p / 100, bias.shift[biasGroup(b, last)]) * 100);
+      if (Math.abs(p - f.p) >= 5) moved++;
+      f.p = p;
+    }
+    const pr = strategy.byBid[b.id].pricing;
+    if (pr?.parts?.[PARTS] && contestType(b) !== 'sole') pr.come = expectTurnout(f.p / 100, pr.parts[PARTS]);
   }
   return { moved, was };
 }

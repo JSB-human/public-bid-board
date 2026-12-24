@@ -12,6 +12,13 @@ test('화면에 보인 숫자만 남기고 수의시담은 직전 수행사만 �
   assert.deepEqual(Object.keys(recordOf(bid('x', '2026-12-24 15:00:00', '수의시담'), st(), now)), ['t', 'k', 'i']);
   assert.equal(recordOf(bid('x', ''), {}, now), null);
 });
+test('유찰까지 넣은 예상 참여 수는 유찰된 공고도 채점한다', () => {
+  const e = recordOf(bid('x', '2026-12-24 15:00:00'), st({ pricing: { parts: { lo: 2, mid: 3, hi: 5 }, come: { lo: 1, mid: 1, hi: 3 } } }), now);
+  assert.deepEqual([e.m, e.n], [[1, 1, 3], undefined]);
+  const l = { w: {}, items: { a: e, b: e, c: e } };
+  const s = scoreLedger(l, [res('a', { status: '유찰', participants: 0, note: '단독응찰' }), res('b', { status: '유찰', participants: 0, note: '예가초과' }), res('c', { status: '개찰완료', participants: 6 })], null);
+  assert.deepEqual(s.sum.parts, { n: 2, in: 1, near: 1 }); // 몇 곳이 왔는지 모르는 유찰은 세지 않는다
+});
 test('마감이 지난 공고의 예측은 다시 쓰지 않는다', () => {
   const a = keepLedger(null, [bid('open', '2026-12-24 15:00:00'), bid('shut', '2026-12-24 11:00:00')], { open: st(), shut: st() }, [1], now);
   assert.deepEqual(Object.keys(a.items), ['open']);

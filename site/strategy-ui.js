@@ -594,8 +594,8 @@ function rowOdds(bid) {
   if (w?.mine && w.score != null) return `<small class="rodds ${w.blocked ? '' : w.tone}" title="우리 회사가 참여하면 낙찰될 확률">${w.blocked ? '참가 어려움' : `낙찰 확률 ${w.score}%`}</small>`;
   const keep = w?.sole && store.strategy?.byBid?.[bid.id]?.keep;
   if (keep) return `<small class="rodds" title="수의시담: 직전 수행사가 그대로 맡을 확률">${keep.b === store.profile.bizno ? '우리가 유지' : '기존 업체'} ${keep.p}%</small>`;
-  const parts = w?.sole ? null : store.strategy?.byBid?.[bid.id]?.pricing?.parts;
-  return parts ? `<small class="rodds" title="유찰되지 않으면 참여할 업체 수(예상)">${parts.mid}곳 예상</small>` : '';
+  const c = w?.sole ? null : store.strategy?.byBid?.[bid.id]?.pricing?.come;
+  return c ? `<small class="rodds" title="예상 참여 업체 수: 대개 ${c.lo === c.hi ? c.lo : `${c.lo}~${c.hi}`}곳">${c.mid}곳 예상</small>` : '';
 }
 
 // ---------- 상세 맨 위 '한눈에': 이 사이트가 계산한 숫자를 먼저 보여 준다. 누르면 근거로 간다 ----------
@@ -607,7 +607,7 @@ function renderGlance(bid) {
   const w = winChance(bid), pr = st.pricing || {}, sole = !!w?.sole || st.ch?.type === 'sole', me = store.profile.bizno;
   const cell = (k, v, sub = '') => `<button type="button" data-jump="evidence"><small>${k}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</button>`;
   const cells = sole ? [] : [
-    pr.parts && cell('예상 참여', `${pr.parts.mid}곳`, pr.parts.hi > pr.parts.lo ? `대개 ${pr.parts.lo}~${pr.parts.hi}곳` : ''),
+    pr.come && cell('예상 참여', `${pr.come.mid}곳`, pr.come.hi > pr.come.lo ? `대개 ${pr.come.lo}~${pr.come.hi}곳` : ''),
     st.fail && cell('유찰 가능성', `${st.fail.p}%`, wasShort(st.fail)),
     pr.floor ? cell('낙찰하한율', pctF(pr.floor.rate), '예정가격 대비')
       : ((r) => (r ? (r.p != null ? cell('기술평가 탈락', `${r.p}%`, `평균 ${r.base}%`) : cell('기술평가 탈락', `${r.base}%`, '요즘 평균')) : pr.n > 0 && pr.median != null ? cell('과거 낙찰률', pct2(pr.median), `${pr.n}건의 가운데값`) : ''))(st.ch?.type === 'nego' ? riskOf(bid.org, !!me && st.ch.inc === me) : null),
@@ -866,6 +866,7 @@ function renderStrategySection(bid) {
     </div>` : '';
     const kpis = pr.compN ? `<div class="strat-sub">참여·유찰 예상 <small>참여 수는 ${escH(pr.compScope)} · ${window.countText(pr.compN)}건</small></div>
       <div class="checks strat-kpis">
+        ${pr.come ? `<div class="check"><small>예상 참여 업체</small><b>${pr.come.mid}곳</b>${pr.come.hi > pr.come.lo ? `<small>10건 중 8건은 ${pr.come.lo}~${pr.come.hi}곳</small>` : ''}</div>` : ''}
         <div class="check"><small>유찰되지 않으면 참여 업체</small><b>${pr.parts ? `${pr.parts.mid}곳` : '미확인'}</b>${pr.parts && pr.parts.hi > pr.parts.lo ? `<small>10건 중 8건은 ${pr.parts.lo}~${pr.parts.hi}곳</small>` : ''}</div>
         <div class="check"><small>유찰 가능성</small><b>${st.fail ? `${st.fail.p}%` : '미확인'}</b></div>
       </div>${st.fail && failText(st.fail) ? `<p class="note">${failText(st.fail)}</p>` : ''}${((t) => (t ? `<div class="strat-sub">${t.head}</div><ul class="after-list">${t.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''))(afterFail(bid.org, st.fail, st.ch?.type, isReBid(bid), st.ch?.inc))}` : '';
@@ -2027,7 +2028,7 @@ function sheetData(bid, ins, brief) {
         : ['수주 가능성', sole ? '내지 않음' : w?.score != null ? `${w.score}%` : '', sole ? '한 곳과 협의하는 수의시담' : w?.mine ? '우리 회사가 참여하면' : '보통 업체가 참여하면'],
       ['추정가격', bid.amount != null ? eokF(bid.amount) : '', d.budget != null ? `배정예산 ${eokF(d.budget)}` : ''],
       ['유찰 가능성', !sole && st.fail ? `${st.fail.p}%` : '', st.fail?.re ? (store.strategy?.after?.rounds && ['nego', 'ref'].includes(st.ch?.type) ? '재공고 · 마지막 경쟁일 수 있음' : '한 번 유찰된 공고') : ''],
-      ['예상 참여', !sole && pr.parts ? `${pr.parts.mid}곳` : '', pr.parts && pr.parts.hi > pr.parts.lo ? `대개 ${pr.parts.lo}~${pr.parts.hi}곳` : ''],
+      ['예상 참여', !sole && pr.come ? `${pr.come.mid}곳` : '', pr.come && pr.come.hi > pr.come.lo ? `대개 ${pr.come.lo}~${pr.come.hi}곳` : ''],
       pr.floor ? ['낙찰하한율', pctF(pr.floor.rate), `낙찰은 대개 ${pct2(pr.floor.p25)}~${pct2(pr.floor.p75)}`]
         : ['과거 투찰률', pr.n > 0 && pr.median != null ? pct2(pr.median) : '', pr.n > 0 && pr.median != null ? `가운데 절반 ${pct2(pr.p25)}~${pct2(pr.p75)}` : ''],
     ],

@@ -44,6 +44,8 @@ test('화면에서 고르기와 설명', () => {
   assert.deepEqual(ids({ g: 'soon' }), ['A1', 'E1']);
   assert.deepEqual(ids({ q: '갑' }), ['A1']);
   assert.deepEqual(ids({ g: 'sole', none: true }), ['C2']);
+  assert.deepEqual(ids({ biz: '갑' }), ['A1']); // 우리가 하던 사업
+  assert.deepEqual([ids({ org: '가기관' }).length, ids({ org: '나기관' }).length], [4, 0]);
   assert.deepEqual(unpack(pack, Date.parse('2027-01-05T00:00:00+09:00')).filter((x) => x.g === 'open'), []); // 마감이 지난 재공고
   const d = { ...pack, gap: 13, keep: { n: 900, pct: 84 }, zero: { n: 42, sole: 24, re: 48 } }, say = (id) => sayOf(rows.find((x) => x.id === id), d).join(' ');
   assert.match(say('A1'), /거의 다 다시 나와요.*13일 뒤에 마감.*84%를 직전 수행사/);

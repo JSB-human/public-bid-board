@@ -12,6 +12,12 @@ test('개찰이 끝나면 예측 옆에 실제를 놓는다', () => {
     ['직전 수행사', '가나', '참여 80%', '참여, 떨어짐', null], ['올 만한 업체', '다라', '참여 20%', '참여 안 함', null],
     ['낙찰한 업체의 확률', '', '62%', '3곳 중 1번째로 높게 봄', null]]);
 });
+test('유찰까지 넣은 예상 참여 수는 유찰되어도 실제와 견준다', () => {
+  const m = (r) => ledgerRows(r, { t: 1, k: 'nego', m: [1, 1, 3] }).map((x) => [x.k, x.said, x.got, x.ok]);
+  assert.deepEqual(m({ status: '유찰', participants: 0, note: '단독응찰' }), [['참여 업체 수', '1~3곳', '1곳', true]]);
+  assert.deepEqual(m({ status: '개찰완료', participants: 5 }), [['참여 업체 수', '1~3곳', '5곳', false]]);
+  assert.deepEqual(m({ status: '개찰 전' }), [['참여 업체 수', '1~3곳', '', null]]);
+});
 test('유찰되거나 아직 열지 않은 공고는 모르는 칸을 비워 둔다', () => {
   assert.deepEqual(ledgerRows({ status: '유찰', participants: 1 }, { ...e, w: undefined }).map((x) => x.got), ['유찰', '', '', '', '']);
   assert.ok(ledgerRows({ status: '개찰 전' }, { ...e, w: undefined }).every((x) => x.got === '' && x.ok === null));
