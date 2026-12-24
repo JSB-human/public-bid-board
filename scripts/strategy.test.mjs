@@ -1,6 +1,6 @@
 // 입찰 전략·예측 규칙 시험.  node scripts/strategy.test.mjs
 import assert from 'node:assert/strict';
-import { normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, floorOf, floorStats, failModel, failChance, isRenotice, cycleAmount, sizeTable, sizeOf, specSize, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
+import { sameWork, cyclesBefore, attachAnnual, normTitle, titleSim, predictTitle, percentile, circularMeanDoy, buildStrategy, buildForecast, newSpecs, comeSamples, comeTable, comeOf, specLead, specCome, specAward, contestType, annualGroups, sameProject, titleYears, contractYears, floorOf, floorStats, failModel, failChance, isRenotice, cycleAmount, sizeTable, sizeOf, specSize, buildCompanyIndex, rivalEvidence, rivalRates } from './strategy.mjs';
 
 // 1. 제목 정규화 및 유사도
 assert.equal(normTitle('2027년 공간정보 통합플랫폼 유지관리사업(긴급)'), normTitle('2026년 공간정보 통합플랫폼 유지관리사업'));
@@ -242,6 +242,26 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(st.price.n, 30);
   assert.equal(st.price.miss, 33); // 미달이 없던 공고도 함께 센다
   assert.equal(floorStats([r]).price, undefined);
+}
+
+// 되풀이되는 사업의 지난 이력: 유찰 뒤 재공고처럼 이번 회차가 이미 결과에 있어도 지난 해들만 붙고, 유지관리에 고도화 이력을 붙이지 않는다
+{
+  assert.ok(!sameWork('2027년 유가보조금관리시스템 유지보수', '2026년 유가보조금관리시스템 고도화'));
+  assert.ok(!sameWork('버스정보시스템 구축사업', '버스정보시스템 구축사업 실시설계용역') && !sameWork('시스템 구축', '시스템 구축 감리') && sameWork('시스템 구축 ISP', '시스템 구축 정보화전략계획(ISP)'));
+  assert.ok(sameWork('시스템 유지, 관리', '시스템 유지관리 용역') && sameWork('시스템 기능개선 및 유지관리', '시스템 고도화') && sameWork('시스템 사업', '시스템 고도화'));
+  const row = (id, title, openedAt, b) => ({ id, title, org: '가기관', openedAt, amount: 1e8, participants: 3, status: b ? '개찰완료' : '유찰', ...(b ? { winner: { bizno: b, name: b } } : {}) });
+  const groups = annualGroups([
+    row('A1', '2025년 물정보시스템 유지관리', '2024-12-10', '1'), row('A2', '2026년 물정보시스템 유지관리', '2025-12-10', '1'), row('A3', '2027년 물정보시스템 유지관리', '2026-12-09', null),
+    row('B1', '2025년 물정보시스템 고도화', '2025-04-10', '2'), row('B2', '2026년 물정보시스템 고도화', '2026-04-10', '2'),
+  ]);
+  const bid = { id: 'A4', title: '2027년 물정보시스템 유지관리(재공고)', org: '가기관', posted: '2026-12-12', deadline: '2026-12-22 10:00:00' };
+  assert.deepEqual(cyclesBefore(bid, groups).cycles.map((c) => c.rows[0].r.id), ['A1', 'A2']);
+  const st = attachAnnual({ byBid: {} }, { items: [] }, [bid], groups, () => 1.5, () => ({ tier: 'low', real: 19, rivals: [] })).byBid.A4.annual;
+  assert.equal(st.incumbent.streak, 2);
+  assert.equal(st.grow, 1.5);
+  assert.deepEqual(st.takeover, { tier: 'low', real: 19 });
+  // 직전 수행사로 고른 업체가 다르면 교체 가능성은 붙이지 않는다
+  assert.equal(attachAnnual({ byBid: { A4: { incumbent: { bizno: '9' } } } }, { items: [] }, [bid], groups, null, () => ({ tier: 'low', real: 19 })).byBid.A4.annual.takeover, undefined);
 }
 
 console.log('전략·예측 시험 통과');

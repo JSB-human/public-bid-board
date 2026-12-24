@@ -91,6 +91,11 @@ export function coreSim(a, b) {
 }
 // 표기만 다른 같은 이름이면 알맹이로, 아니면 원래대로 잰다
 const alike = (a, b) => { const c = coreSim(a, b); return Math.max(titleSim(a, b), c >= 0.9 ? c : 0); };
+// 시스템 이름이 같아도 유지관리와 고도화·구축, 본 사업과 감리·설계·계획 용역은 다른 사업이다. 이름으로 알 수 없으면 막지 않는다.
+const RUN_WORK = /유지\s*[,·ㆍ]?\s*(?:관리|보수)|운영|운용|안정화|상주/, BUILD_WORK = /고도화|구축|개선|개발|구현|확충|도입|재설계|전환|확산|보강/;
+const workOf = memo((t) => (RUN_WORK.test(t) ? 1 : 0) | (BUILD_WORK.test(t) ? 2 : 0));
+const sideOf = memo((t) => (/감리/.test(t) ? '감리' : /영향평가/.test(t) ? '평가' : /설계\s*용역|실시\s*설계|기본\s*설계/.test(t) ? '설계' : /ISP|ISMP|전략계획/i.test(t) ? '계획' : ''));
+export const sameWork = (a, b) => { const p = String(a || ''), q = String(b || ''), x = workOf(p), y = workOf(q); return sideOf(p) === sideOf(q) && (!x || !y || (x & y) > 0); };
 
 // '직전 사업' 고르기: 가장 비슷한 것과 비슷한 정도가 거의 같은 후보들 중 가장 최근 것.
 // 넉 달 안의 것은 같은 해의 다른 사업일 때가 많아(다시 딴 비율 33%, 그 밖은 73%) 다른 후보가 있으면 뒤로 미룬다.
@@ -760,6 +765,7 @@ function specFits(title, amount, x) {
   const gap = a && amount ? Math.abs(Math.log(a / amount)) : null;
   // 이름을 조금 바꿔 내는 일도 있어, 규모가 거의 같으면 조금 덜 비슷해도 같은 사업으로 본다
   if (sim < 0.72 && !(sim >= 0.6 && gap != null && gap < Math.log(1.2))) return 0;
+  if (!sameWork(x.title, title)) return 0; // 유지관리 규격을 고도화 사업에 붙이지 않는다
   // 이름이 똑같지 않은데 규모까지 크게 다르면 다른 사업이다(정보시스템 ↔ 사무기기 유지관리)
   if (sim < 0.95 && gap != null && gap > Math.log(2.5)) return 0;
   return sim;
@@ -851,6 +857,45 @@ export function comeTable(samples) {
 export const comeOf = (table, daysUntil, cycles, month) => table?.[comeStage(daysUntil, month)]?.[cycles > 1 ? 'again' : 'one'] ?? null;
 export const comeTimes = (nowMs) => Array.from({ length: 28 }, (_, i) => nowMs - (75 + i * 30) * DAY);
 
+// 회차마다 한 줄(낙찰된 기록 우선)과, 그 이력에서 셈한 값
+function historyOf(cycles) {
+  const last = cycles.at(-1).rows.at(-1).r;
+  const history = cycles.map((c) => {
+    const wonRow = [...c.rows].reverse().find((x) => leadOf(x.r)) || c.rows[c.rows.length - 1];
+    const lead = leadOf(wonRow.r);
+    const firstDate = fmtKstDate(c.firstMs);
+    return {
+      year: firstDate.slice(0, 4),
+      id: wonRow.r.id,
+      ...(coreText(wonRow.r.title) !== coreText(last.title) ? { title: wonRow.r.title } : {}), // 이름이 달랐던 해
+      date: firstDate,
+      ...((n) => (n > 1 ? { years: n } : {}))(contractYears(c.rows)), // 여러 해 계약
+      amount: wonRow.r.contract?.amount || wonRow.r.winner?.amount || wonRow.r.amount || null,
+      winner: lead?.name || '',
+      bizno: lead?.bizno || '',
+      ...(!lead && wonRow.r.status === '유찰' ? { failed: 1 } : {}),
+      participants: wonRow.r.participants ?? null,
+      rate: winnerRateOf(wonRow.r),
+    };
+  }).reverse();
+  const parts = history.map((h) => h.participants).filter((v) => Number.isFinite(v) && v > 0);
+  const rates = history.map((h) => h.rate).filter((v) => Number.isFinite(v));
+  // 직전 낙찰사와 이어서 딴 횟수. 낙찰사를 모르는 회차가 끼면 거기서 끊는다.
+  const from = history.findIndex((h) => h.bizno);
+  let incumbent = null;
+  if (from >= 0) {
+    let to = from;
+    while (history[to]?.bizno === history[from].bizno) to++;
+    incumbent = { bizno: history[from].bizno, name: history[from].winner, streak: to - from };
+  }
+  return {
+    history, incumbent,
+    trend: ((a, b) => (a && b ? Math.round((a / b - 1) * 100) : null))(...[history[0], history[1]].map((h) => (h?.amount ? h.amount / (h.years || 1) : null))), // 한 해 치끼리 견준다
+    avgParticipants: parts.length ? round1(parts.reduce((s, v) => s + v, 0) / parts.length) : null,
+    avgRate: rates.length ? round2(rates.reduce((s, v) => s + v, 0) / rates.length) : null,
+  };
+}
+
 export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], takeoverOf = null) {
   const leads = postingLeads(bids);
   // 사전규격: 기관별로 묶어 두고, 아직 공고가 안 뜬 예측과 이름이 비슷하면 '곧 공고'로 표시한다.
@@ -931,7 +976,7 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     const linked = specOf.get(g);
     const postedBid = linked?.bidNos?.map((n) => openById.get(n)).find(Boolean) || activeSameOrg
       .map((b) => ({ b, sim: alike(b.title, latestSample.title) }))
-      .filter((x) => x.sim >= 0.65 && !g.rows.some((row) => row.r.id === x.b.id))
+      .filter((x) => x.sim >= 0.65 && sameWork(x.b.title, latestSample.title) && !g.rows.some((row) => row.r.id === x.b.id))
       .sort((a, c) => c.sim - a.sim)[0]?.b;
     // 규격에 공고 번호가 있는데 진행 중 목록에 없으면, 올해 공고는 이미 나왔다가 끝난 것이다. '나올 사업'이 아니다.
     if (!postedBid && linked?.bidNos?.length) { issued++; continue; }
@@ -942,41 +987,8 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
     const when = spec ? { at: Math.max(nowMs, from + lead0.p50 * DAY), a: Math.max(nowMs, from + lead0.p10 * DAY), b: Math.max(nowMs, from + lead0.p90 * DAY) }
       : { at: expectedMs, a: expectedMs - win * DAY, b: expectedMs + win * DAY };
 
-    // 사이클별 대표(낙찰 우선) 기록 정리
-    const history = cycles.map((c) => {
-      const wonRow = [...c.rows].reverse().find((x) => leadOf(x.r)) || c.rows[c.rows.length - 1];
-      const lead = leadOf(wonRow.r);
-      const firstDate = fmtKstDate(c.firstMs);
-      return {
-        year: firstDate.slice(0, 4),
-        id: wonRow.r.id,
-        ...(coreText(wonRow.r.title) !== coreText(latestSample.title) ? { title: wonRow.r.title } : {}), // 이름이 달랐던 해
-        date: firstDate,
-        ...((n) => (n > 1 ? { years: n } : {}))(contractYears(c.rows)), // 여러 해 계약
-        amount: wonRow.r.contract?.amount || wonRow.r.winner?.amount || wonRow.r.amount || null,
-        winner: lead?.name || '',
-        bizno: lead?.bizno || '',
-        participants: wonRow.r.participants ?? null,
-        rate: winnerRateOf(wonRow.r),
-      };
-    }).reverse();
-
+    const past = historyOf(cycles), { history, incumbent } = past;
     const amounts = history.map((h) => h.amount).filter((v) => Number.isFinite(v) && v > 0);
-    const parts = history.map((h) => h.participants).filter((v) => Number.isFinite(v) && v > 0);
-    const rates = history.map((h) => h.rate).filter((v) => Number.isFinite(v));
-
-    // 직전 낙찰사 및 연속 수주 횟수
-    const lastWon = history.find((h) => h.bizno);
-    let incumbent = null;
-    if (lastWon) {
-      let streak = 0;
-      for (const h of history) {
-        if (!h.bizno) continue;
-        if (h.bizno === lastWon.bizno) streak++;
-        else break;
-      }
-      incumbent = { bizno: lastWon.bizno, name: lastWon.winner, streak };
-    }
 
     // 근거 높음/보통은 '비슷한 이력의 사업을 시험해 보니 2주 안에 맞은 비율'로 정한다.
     // 경계 바로 옆 묶음이 자료가 조금 늘 때마다 오르내리지 않게, 2주·한 달 적중을 함께 본다(2026-12-22: 67/91, 57/93, 48/79, 37/56).
@@ -1020,9 +1032,9 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
       lastAmount: history[0]?.amount || null,
       size: spec?.budget >= 5e6 && bySpec ? { v: Math.round(spec.budget * bySpec.mid), lo: Math.round(spec.budget * bySpec.lo), hi: Math.round(spec.budget * bySpec.hi), spec: true } : sizeOf(sizes, cycles),
       ...(years > 1 ? { years } : {}),
-      trend: ((a, b) => (a && b ? Math.round((a / b - 1) * 100) : null))(...[history[0], history[1]].map((h) => (h?.amount ? h.amount / (h.years || 1) : null))), // 한 해 치끼리 견준다
-      avgParticipants: parts.length ? round1(parts.reduce((s, v) => s + v, 0) / parts.length) : null,
-      avgRate: rates.length ? round2(rates.reduce((s, v) => s + v, 0) / rates.length) : null,
+      trend: past.trend,
+      avgParticipants: past.avgParticipants,
+      avgRate: past.avgRate,
       region,
       ...(incumbent ? { incumbent } : {}),
       ...(takeover ? { takeover } : {}),
@@ -1047,12 +1059,42 @@ export function buildForecast(bids, results, nowMs = Date.now(), prespecs = [], 
   };
 }
 
+// 이 공고가 나오기 전의 회차들. 유찰 뒤 재공고처럼 이번 회차가 이미 결과 기록에 들어 있어도, 넉 달 안의 것은 떼고 지난 해들만 본다.
+const ROUND_DAYS = 120, ANNUAL_SIM = 0.75;
+export function cyclesBefore(bid, groups) {
+  const at = parseKstDate(String(bid.deadline || bid.posted || '').slice(0, 10));
+  let best = null;
+  for (const g of at ? groups : []) {
+    const cycles = g.cycles.filter((c) => c.firstMs < at - ROUND_DAYS * DAY);
+    if (!cycles.length) continue;
+    const title = cycles.at(-1).rows.at(-1).r.title;
+    if (!sameWork(bid.title, title)) continue;
+    const near = alike(bid.title, title), sim = g.rows.some((x) => x.r.id === bid.id) ? 2 : near;
+    if (sim >= ANNUAL_SIM && (!best || sim > best.sim || (sim === best.sim && cycles.at(-1).firstMs > best.g.cycles.at(-1).firstMs))) best = { sim, near, g: { ...g, cycles } };
+  }
+  return best && { ...best.g, sim: best.near };
+}
+
 // 진행 중 공고가 '해마다 나오는 사업'이면 지난 해들의 낙찰 기록을 공고 분석에 붙인다(발주 예측과 같은 묶음).
-export function attachAnnual(strategy, forecast) {
+// 예측이 맞힌 공고에는 예상일까지, 나머지는 이력만 붙인다. takeoverOf(g, bid): 수행사 교체 가능성.
+export function attachAnnual(strategy, forecast, bids = [], groups = [], growOf = null, takeoverOf = null) {
+  const byOrg = new Map();
+  for (const g of groups) (byOrg.get(g.org) || byOrg.set(g.org, []).get(g.org)).push(g);
+  for (const b of bids) {
+    const g = cyclesBefore(b, byOrg.get(b.org) || []);
+    if (!g) continue;
+    const st = (strategy.byBid[b.id] ??= {}), { history, incumbent, ...past } = historyOf(g.cycles);
+    if (g.sim < 0.9 && incumbent && st.incumbent?.bizno && st.incumbent.bizno !== incumbent.bizno) continue; // 이름이 조금 다른데 수행사까지 어긋나면 다른 사업이다
+    const takeover = incumbent && (!st.incumbent || st.incumbent.bizno === incumbent.bizno) ? takeoverOf?.(g, b) : null; // 화면의 직전 수행사와 같은 업체일 때만
+    const grow = growOf?.(g.cycles.at(-1), b); // 이번 규모 ÷ 지난번 규모
+    st.annual = { cycles: g.cycles.length, ...past, ...(grow ? { grow: round2(grow) } : {}), incumbent, ...(takeover ? { takeover: { tier: takeover.tier, real: takeover.real } } : {}), history: history.slice(0, 4).map(({ title, years, ...h }) => h) };
+  }
   for (const f of forecast.items || []) {
     if (!f.posted) continue;
     const st = (strategy.byBid[f.posted.id] ??= {});
     st.annual = {
+      ...(st.annual?.takeover ? { takeover: st.annual.takeover } : {}),
+      ...(st.annual?.grow ? { grow: st.annual.grow } : {}),
       cycles: f.cycles,
       expectedDate: f.expectedDate,
       postedAt: f.posted.postedAt,
@@ -1060,8 +1102,7 @@ export function attachAnnual(strategy, forecast) {
       avgRate: f.avgRate,
       trend: f.trend,
       incumbent: f.incumbent || null,
-      ...(f.takeover ? { takeover: f.takeover } : {}),
-      history: (f.history || []).map((h) => ({ year: h.year, ...(h.date ? { date: h.date } : {}), id: h.id, amount: h.amount, winner: h.winner, bizno: h.bizno, participants: h.participants, rate: h.rate })),
+      history: (f.history || []).map((h) => ({ year: h.year, ...(h.date ? { date: h.date } : {}), id: h.id, amount: h.amount, winner: h.winner, bizno: h.bizno, ...(h.failed ? { failed: 1 } : {}), participants: h.participants, rate: h.rate })),
     };
   }
   return strategy;
@@ -1158,7 +1199,7 @@ async function main() {
   const prespec = await read('prespec.json').catch(() => ({ items: [] }));
   const specDocs = (await read('spec-docs.json').catch(() => null))?.items || {}; // 지난 수집에서 읽은 것
   // 수행사 교체 가능성: 과거 회차로 배우고, 시험에서 단계가 뚜렷이 갈릴 때만 싣는다(takeover.mjs).
-  const { buildTakeoverModel, takeoverFor } = await import('./takeover.mjs');
+  const { buildTakeoverModel, takeoverFor, growOf } = await import('./takeover.mjs');
   const swap = buildTakeoverModel(annualGroups(results.items || []));
   const forecast = buildForecast(bids.items || [], results.items || [], Date.now(), prespec.items || [], (g) => takeoverFor(swap, g));
   forecast.specs = newSpecs(prespec.items || [], forecast, bids.items || []);
@@ -1179,7 +1220,9 @@ async function main() {
     console.log(`수행사 교체 모델: ${swap.n}건으로 학습 · ${swap.check.n}건 시험 AUC ${swap.check.auc} · 실제 교체율 ${JSON.stringify(swap.check.tiers)}${swap.ok ? '' : ' → 기준 미달, 싣지 않음'}`);
   }
   const companyIndex = buildCompanyIndex(companies.items || [], industryCodeMap(bids.items || []), new Set([...(bids.items || []), ...forecast.items].map((b) => b.org)));
-  attachAnnual(strategy, forecast);
+  // 교체 가능성은 첫 공고에만 붙인다. 재공고는 단계가 갈리지 않고(24·37·31%), 수의시담은 '그대로 맡을 확률'이 따로 있다(2026-12-24).
+  attachAnnual(strategy, forecast, bids.items || [], annualGroups(results.items || []), growOf, (g, b) => (isRenotice(b) || contestType(b) === 'sole' ? null : takeoverFor(swap, g, Date.now(), true)));
+  { const an = Object.values(strategy.byBid).map((x) => x.annual).filter(Boolean); console.log(`해마다 나오는 사업: 진행 중 ${an.length}건에 지난 이력(두 번 이상 ${an.filter((x) => x.history.length > 1).length}건) · 교체 가능성 ${an.filter((x) => x.takeover).length}건`); }
 
   // 함께할 업체: 공동수급이 되는 공고마다 비슷한 지난 사업의 업체들(mates.mjs)
   const { matesOf, mateCheck } = await import('./mates.mjs');
