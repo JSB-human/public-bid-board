@@ -606,7 +606,7 @@ function renderGlance(bid) {
   ].filter(Boolean);
   const inc = st.incumbent && st.incumbent.type !== 'regular' ? st.incumbent : null;
   const mine = inc && inc.bizno === me;
-  const who = inc ? `<p class="gl-inc"><span>직전 수행사</span>${store.coByBiz && !store.coByBiz.has(inc.bizno) ? `<b>${escH(shortCo(inc.name))}</b>` : `<a class="co" href="#company/${escH(inc.bizno)}">${escH(shortCo(inc.name))}</a>`}<em>${mine ? '우리 회사' : [st.annual?.incumbent?.bizno === inc.bizno && st.annual.incumbent.streak >= 2 ? `${st.annual.incumbent.streak}번 연속 수주` : '', !sole && st.annual?.takeover ? `수행사가 바뀔 확률 ${st.annual.takeover.real}%` : '', inc.prevParticipants ? `지난번 ${inc.prevParticipants}곳 참여` : ''].filter(Boolean).join(' · ')}</em></p>`
+  const who = inc ? `<p class="gl-inc"><span>직전 수행사</span>${store.coByBiz && !store.coByBiz.has(inc.bizno) ? `<b>${escH(shortCo(inc.name))}</b>` : `<a class="co" href="#company/${escH(inc.bizno)}">${escH(shortCo(inc.name))}</a>`}<em>${mine ? '우리 회사' : [st.annual?.incumbent?.bizno === inc.bizno && st.annual.history[0].bizno && st.annual.incumbent.streak >= 2 ? `${st.annual.incumbent.streak}번 연속 수주` : '', !sole && st.annual?.takeover ? `수행사가 바뀔 확률 ${st.annual.takeover.real}%` : '', inc.prevParticipants ? `지난번 ${inc.prevParticipants}곳 참여` : ''].filter(Boolean).join(' · ')}</em></p>`
     : !sole && st.ch && !st.ch.inc ? '<p class="gl-inc"><span>직전 수행사</span><em>기록에서 찾지 못했어요</em></p>' : '';
   const keep = sole ? st.keep : null;
   const main = keep ? `<div class="gl-main sole ${keep.b === me ? 'good' : ''}"><button type="button" class="gl-ring" data-jump="evidence" aria-label="${keep.b === me ? '우리 회사' : '직전 수행사'}가 그대로 맡을 확률 ${keep.p}% · 근거 보기">${ringSvg(keep.p)}<b>${keep.p}<i>%</i></b></button>
@@ -797,7 +797,7 @@ function renderStrategySection(bid) {
     blocks.push(`<div class="annual">
       <div class="annual-h"><b>되풀이되는 사업 · 이번이 ${an.cycles + 1}번째</b>${story ? `<span>${story}</span>` : ''}</div>
       <div class="annual-years">${an.history.slice(0, 4).reverse().map((h) => `<a href="#results" data-goto="${escH(h.id)}" class="annual-y">
-        <small>${escH(h.date ? h.date.slice(0, 7).replace('-', '.') : h.year)}</small><b>${eokF(h.amount)}</b><span>${escH(shortCo(h.winner) || (h.failed ? '유찰' : '낙찰자 미확인'))}</span><em>${[h.participants ? `${h.participants}곳 참여` : '', h.rate != null ? pct2(h.rate) : ''].filter(Boolean).join(' · ')}</em>
+        <small>${escH(h.date ? h.date.slice(0, 7).replace('-', '.') : h.year)}</small><b>${eokF(h.amount)}</b><span>${escH(shortCo(h.winner) || (h.failed ? '유찰' : '낙찰자 미확인'))}</span><em>${h.sole ? '유찰 뒤 수의계약' : [h.participants ? `${h.participants}곳 참여` : '', h.rate != null ? pct2(h.rate) : ''].filter(Boolean).join(' · ')}</em>
       </a>`).join('')}</div>
       <div class="annual-meta">${[an.takeover?.real != null ? `수행사 교체 가능성 ${SWAP_LABEL[an.takeover.tier]}(비슷한 공고 100건 중 ${an.takeover.real}건에서 바뀜)` : '', an.grow ? (an.grow >= 2 ? `이번 규모는 지난번의 ${an.grow >= 10 ? Math.round(an.grow) : Math.round(an.grow * 10) / 10}배` : Math.abs(an.grow - 1) < 0.03 ? '규모는 지난번과 비슷' : `지난번보다 규모 ${an.grow > 1 ? '+' : '−'}${Math.round(Math.abs(an.grow - 1) * 100)}%`) : '', an.avgParticipants != null ? `평균 ${an.avgParticipants}곳 참여` : '', gap != null && Math.abs(gap) <= 30 ? `발주 예측보다 ${gap === 0 ? '딱 맞게' : `${Math.abs(gap)}일 ${gap < 0 ? '일찍' : '늦게'}`} 공고` : ''].filter(Boolean).join(' · ')}</div>
     </div>`);

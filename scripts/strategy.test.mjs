@@ -260,6 +260,15 @@ assert.deepEqual(idx.items[0].p, ['2222222222']);
   assert.equal(st.incumbent.streak, 2);
   assert.equal(st.grow, 1.5);
   assert.deepEqual(st.takeover, { tier: 'low', real: 19 });
+  // 유찰로 끝난 해는 그 뒤 수의계약을 맺은 업체로 채우고, 유찰되고 넉 달 만에 다시 연 것은 한 번으로 센다
+  const g2 = annualGroups([row('C1', '2025년 산정보시스템 유지관리', '2024-12-10', '1'), row('C2', '2026년 산정보시스템 유지관리', '2025-12-10', null), row('C3', '2027년 산정보시스템 유지관리', '2026-12-09', null),
+    row('D1', '2025년 들정보시스템 유지관리', '2025-02-01', null), row('D2', '2025년 들정보시스템 유지관리', '2025-05-01', '3'), row('D3', '2026년 들정보시스템 유지관리', '2026-05-01', '3')]);
+  const after = (org, title) => (/산정보/.test(title) ? { b: '1', w: '일', d: '2025-12-29', a: 9e7 } : null);
+  const run = (id, title) => attachAnnual({ byBid: {} }, { items: [] }, [{ ...bid, id, title }], g2, null, null, after).byBid[id].annual;
+  const c = run('C4', '2027년 산정보시스템 유지관리'), d = run('D4', '2027년 들정보시스템 유지관리');
+  assert.deepEqual([c.incumbent.streak, c.history[0].sole, c.history[0].amount, c.history[0].failed], [2, '2025-12-29', 9e7, undefined]);
+  assert.deepEqual([d.cycles, d.incumbent.streak], [2, 2]);
+  assert.equal(attachAnnual({ byBid: {} }, { items: [] }, [{ ...bid, id: 'C4', title: '2027년 산정보시스템 유지관리' }], g2).byBid.C4.annual.history[0].failed, 1);
   // 직전 수행사로 고른 업체가 다르면 교체 가능성은 붙이지 않는다
   assert.equal(attachAnnual({ byBid: { A4: { incumbent: { bizno: '9' } } } }, { items: [] }, [bid], groups, null, () => ({ tier: 'low', real: 19 })).byBid.A4.annual.takeover, undefined);
 }

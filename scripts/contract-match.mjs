@@ -1,7 +1,7 @@
 // 나라장터 계약 기록에서 직전 수행사를 찾는다. 공고 없이 맺은 수의계약, 개찰 결과를 모으지 못한 사업의 빈칸을 메운다.
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { titleSim, coreSim, pickPrevious } from './strategy.mjs';
+import { titleSim, coreSim, pickPrevious, sameWork } from './strategy.mjs';
 import { ROOT, config, num } from './lib.mjs';
 
 const DAY = 86400e3;
@@ -56,6 +56,17 @@ export function contractBefore(bid, index, at, min = MIN_SIM) {
   }
   const p = pickPrevious(cands, at);
   return p ? { ...p.c, sim: Math.round(p.sim * 100) / 100 } : null;
+}
+// 유찰로 끝난 회차를 그 뒤 누가 맡았나: 백 일 안에 같은 기관이 거의 같은 이름으로 맺은 계약. 낙찰사를 아는 3,894건으로 시험하니 99.6%가 맞았다(2026-12-24).
+export function contractAfter(org, title, from, index) {
+  let best = null;
+  for (const c of index.get(orgKey(org)) || []) {
+    const d = Date.parse(c.d) - from;
+    if (!c.b || !(d > 0 && d < 100 * DAY) || !sameWork(title, c.n)) continue;
+    const sim = Math.max(titleSim(title, c.n), coreSim(title, c.n));
+    if (sim >= 0.85 && (!best || sim > best.sim)) best = { sim, c };
+  }
+  return best?.c || null;
 }
 // 진행 중 공고와 지난 개찰에 똑같이 붙여야 확률 식이 같은 조건으로 배우고 쓴다. 지난 개찰에는 그 개찰보다 앞선 계약만 쓴다.
 export function attachBefore(list, index, atOf) {

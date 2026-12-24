@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { leadOf, normContract, contractIndex, contractBefore } from './contract-match.mjs';
+import { leadOf, normContract, contractIndex, contractBefore, contractAfter } from './contract-match.mjs';
 
 const raw = (o = {}) => ({ untyCntrctNo: 'U1', dcsnCntrctNo: 'R25TA0117980200', cntrctNm: '2026년 도시정보시스템 유지관리 용역', cntrctCnclsDate: '2025-12-24', cntrctCnclsMthdNm: '수의계약', totCntrctAmt: '0', thtmCntrctAmt: '200000000',
   dminsttList: '[1^3780000^경기도 성남시^지방자치단체^^^]', corpList: '[1^도급업체^공동^(주)가^갑^대한민국^60^(주)가^^1111111111],[2^주계약업체^공동^나^을^대한민국^40^나^^2222222222]',
@@ -25,4 +25,11 @@ test('성격이 다르거나 금액이 너무 작은 계약은 쓰지 않는다'
   assert.equal(find({ cntrctNm: '2026년 도시정보시스템 유지관리 용역 감리' }), null);
   assert.equal(find({ thtmCntrctAmt: '30000000' }), null);
   assert.equal(find({ cntrctNm: '2026년 버스정보시스템 구축' }), null);
+});
+
+test('유찰 뒤 백 일 안에 같은 이름으로 맺은 계약만 그 회차의 수행사로 본다', () => {
+  const k = (no, d, n, b) => ({ no, d, n, o: ['가기관'], b, w: b, m: '수의계약', a: 5e7 }), from = Date.parse('2025-12-02');
+  const ix = contractIndex([k('1', '2025-11-20', '2026년 물정보시스템 유지관리', 'A'), k('2', '2025-12-29', '2026년 물정보시스템 유지관리 용역', 'B'), k('3', '2025-12-20', '2026년 물정보시스템 고도화', 'C'), k('4', '2026-05-01', '2026년 물정보시스템 유지관리', 'D')]);
+  assert.equal(contractAfter('가기관', '2026년 물정보시스템 유지관리 용역(긴급)', from, ix).b, 'B');
+  assert.equal(contractAfter('나기관', '2026년 물정보시스템 유지관리', from, ix), null);
 });
