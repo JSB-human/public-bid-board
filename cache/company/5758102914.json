@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "래티스 주식회사",
+  "ceo": "강상원",
+  "opened": "2023-04-17",
+  "region": "서울특별시 강남구 역삼동",
+  "address": "서울특별시 강남구 역삼로 172 (역삼동) 9층",
+  "employees": 10,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-24T02:21:21.247Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-24T02:21:21.466Z",
+ "nps": {
+  "months": {
+   "202611": 9
+  },
+  "found": true,
+  "fetchedAt": "2026-12-24T02:21:21.927Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-24T02:21:21.927Z"
+ }
+}

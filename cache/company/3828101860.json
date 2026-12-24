@@ -1,0 +1,50 @@
+{
+ "basic": {
+  "name": "주식회사 내스타일",
+  "ceo": "이용균",
+  "opened": "2019-12-02",
+  "region": "경기도 부천시 원미구 춘의동",
+  "address": "경기도 부천시 원미구 부천로198번길 18 (춘의동) 춘의테크노파크2차 202동 1111호",
+  "employees": 15,
+  "homepage": "www.nestyle.ai",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-24T02:21:24.349Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-24T02:21:24.565Z",
+ "nps": {
+  "months": {
+   "202611": 14
+  },
+  "found": true,
+  "fetchedAt": "2026-12-24T02:21:25.024Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-24T02:21:25.024Z"
+ }
+}

@@ -1,151 +1,7 @@
 {
- "updatedAt": "2026-12-23T21:22:45.596Z",
+ "updatedAt": "2026-12-24T02:04:24.977Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
-  {
-   "id": "R26BK01890422",
-   "ord": "000",
-   "title": "2027-2028년 환경공간정보시스템 통합유지관리사업",
-   "org": "기후에너지환경부",
-   "amount": 1207272727,
-   "deadline": "2026-12-10 11:00:00",
-   "posted": "2026-12-09 09:43:16",
-   "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01890422&bidPbancOrd=000",
-   "keywords": [
-    "공간정보",
-    "정보시스템",
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청",
-    "award": "수의시담-일반경쟁->수의",
-    "bidMethod": "전자시담",
-    "joint": "(전자)공동이행",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 1337484400,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-10 10:00:00",
-    "opening": "2026-12-10 12:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "(제안요청서)_기후에너지환경부_27-28년 환경공간정보시스템통합유지관리_수정.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064803&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서",
-      "from": "R26BK01836161"
-     },
-     {
-      "name": "(재공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_20억미만_공동이행_하도급사전승인_차등3점_자체.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01836161&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
-      "from": "R26BK01836161"
-     },
-     {
-      "name": "(재공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_20억미만_공동이행_하도급사전승인_차등3점_자체.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01836161&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
-      "from": "R26BK01836161"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "prior": {
-    "id": "R26BK01836161",
-    "posted": "2026-11-17 16:19:35",
-    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01836161&bidPbancOrd=000",
-    "files": [
-     {
-      "name": "(제안요청서)_기후에너지환경부_27-28년 환경공간정보시스템통합유지관리_수정.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064803&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서",
-      "from": "R26BK01836161"
-     },
-     {
-      "name": "(재공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_20억미만_공동이행_하도급사전승인_차등3점_자체.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01836161&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
-      "from": "R26BK01836161"
-     },
-     {
-      "name": "(재공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_20억미만_공동이행_하도급사전승인_차등3점_자체.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01836161&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
-      "from": "R26BK01836161"
-     }
-    ]
-   },
-   "doc": {
-    "scope": [
-     "3. 사업대상",
-     "❍ 환경공간정보시스템 운영 및 유지관리 업무(공통)",
-     "- 대상시스템(5개) : 환경공간정보 서비스, 환경정보 융합공유포털, 지능형 자동분류시스템, 환경정책지원 서비스, 우리동네 기후환경정보",
-     "- 각 시스템별 데이터, 콘텐츠 관리 및 정합성 분석",
-     "- 유관시스템 및 상용SW 관리",
-     "- 시스템 메모리·트래픽 모니터링 및 정보시스템 장애 대응",
-     "- 요청 자료 제공 및 사용자 문의 사항 응대, 활용 통계 관리",
-     "- 국가정보자원관리원과 시스템 운영에 관한 협의 지원 (통합 아키텍처(기존 환경공간정보 공유포털 자원 포함)에 기반한 H/W, S/W 운영 지원)",
-     "- 웹 취약점, 보안 취약점 등 보안 조치 및 각종 정보시스템 평가 지원",
-     "- 지속적 성능개선(지능형 자동분류 AI 학습/예측, 환경공간정보 로딩 속도, SQL 튜닝 등)",
-     "- 운영산출물 현행화(시스템별 관리자/사용자 매뉴얼, 데이터 구조 산출물 등)",
-     "❍ 환경공간정보 서비스 콘텐츠 관리 및 유관 SW 유지관리",
-     "- 시스템 구조 개선 방안 도출 및 기반 SW(GIS엔진)관리",
-     "- 국토지리정보원 공간정보(수치지형도, 항공정사영상 등) 자료 제공 업무 지원"
-    ],
-    "background": [
-     "❍ 정책 수립 시 활용되는 환경기초지도인 토지피복지도와 매체별 공간정보를 생산에서부터 활용에 이르는 업무체계 구성",
-     "❍ 공간정보의 수집·가공·생산·관리·활용에 최신성과 품질확보를 위해 유관 시스템간 정합성 확보와 유기적 관리의 필요성",
-     "❍ 공간정보의 생산성과 활용성을 강화하기 위해 환경공간정보서비스, 지능형 토지피복 자동분류체계를 비롯한 환경정보 융합공유포털, 환경정책지원 서비스, 우리동네 기후환경정보 등 다양한 업무지원과 대국민 서비스의 안정성 확보 필요",
-     "❍ 환경공간정보의 지도 기반 서비스, 데이터 기반 서비스의 일원화를 위한 환경공간정보 시스템간 데이터의 유기적 관리, 최신성 유지, 중단없는 행정업무 지원과 대국민 서비스를 위해 전문성이 확보된 업체와 운영·유지관리 사업 계약 추진"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027.01.01.∼2028.12.31.",
-    "prep": {
-     "onsiteN": 4,
-     "pmYears": 2
-    },
-    "eval": {
-     "qual": 50,
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "tech": [
-     "Java/Spring",
-     "Python"
-    ],
-    "files": [
-     "(재공고서) 용역_협상_SWO_국가_제한_국내_유지관리_1468_20억미만_공동이행_하도급사전승인_차등3점_자체.pdf",
-     "(제안요청서)_기후에너지환경부_27-28년 환경공간정보시스템통합유지관리_수정.hwpx"
-    ],
-    "skipped": []
-   }
-  },
   {
    "id": "R26BK01913641",
    "ord": "000",
@@ -5664,226 +5520,6 @@
     "files": [
      "용역 2026-053호 - 2027년 정보시스템 하드웨어 및 솔루션 통합 유지보수 - 입찰공고문(협상)_재공고.pdf",
      "용역 2026-053호 - 2027년 정보시스템 하드웨어 및 솔루션 통합 유지보수 - 제안요청서.hwp"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01842463",
-   "ord": "000",
-   "title": "27년 국토교통부 민원정보시스템 유지보수",
-   "org": "국토교통부",
-   "amount": 164545455,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-19 15:38:23",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01842463&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "조달청 대전지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 182854160,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서('27년 민원정보시스템 유지보수).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00063945&rfpOrd=000&rfpUntyAtchFileNo=6",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "공고_유지관리_공동_조평.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01842463&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "공고_유지관리_공동_조평.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01842463&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "ㅇ 비상주인력 1인 지원 및 유지관리",
-     "- 비상주인력에 의한 시스템 모니터링 및 장애처리",
-     "ㅇ 민원시스템 H/W 및 상용S/W 등 유지관리 1식",
-     "- H/W 및 상용S/W 정기점검 및 장애 시 긴급복구 실시 등",
-     "ㅇ 민원정보시스템 운영 및 유지보수",
-     "- 응용S/W 기능 수정‧보완 및 추가 기능 개발 등",
-     "- 야간 및 휴일 시스템 관련 작업에 대한 지원"
-    ],
-    "background": [
-     "ㅇ 국토교통부(감사담당관실)에서 운영 중인 민원시스템(민원정보시스템)의 안정적인 운영 도모 및 내·외부 사용자에게 중단 없는 서비스 제공",
-     "ㅇ 민원시스템 콘텐츠 관리 및 디자인 개선에 대한 상시 지원 필요",
-     "ㅇ 업무환경 변경 등에 따른 신속한 대응 필요",
-     "ㅇ 사이버 침해 예방을 위한 관리적·기술적 보호조치 필요"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ∼ 2027. 12. 31. (1년, 181,000,000원)",
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "Oracle"
-    ],
-    "lic": "all",
-    "files": [
-     "공고_유지관리_공동_조평.pdf",
-     "제안요청서('27년 민원정보시스템 유지보수).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01840062",
-   "ord": "000",
-   "title": "2027~2028년 주민등록번호변경위원회 정보시스템 유지관리 및 기능개선",
-   "org": "행정안전부",
-   "amount": 212727273,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-19 16:27:20",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01840062&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "조달청 대전지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 236297240,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서(27~28 주민번호변경위 정보시스템 유지관리)_수정.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00062424&rfpOrd=000&rfpUntyAtchFileNo=14",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "공고(2027~2028년 주민등록번호변경위원회 정보시스템 유지관리 및 기능개선).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01840062&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "공고(2027~2028년 주민등록번호변경위원회 정보시스템 유지관리 및 기능개선).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01840062&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "가. 공통사항",
-     "○ 정보시스템 365일 24시간 안정적인 운영·관리",
-     "○ 시스템 오류 조치, 보안(웹 취약점 등) 조치, 개인정보 보호",
-     "○ 연계 시스템(정부24, 주민등록통합행정시스템 등)과 연계 관리",
-     "○ 사용자 교육 및 이용자 매뉴얼 현행화",
-     "나. 주민등록번호변경위원회 대표홈페이지",
-     "○ ‘27년 제6기 위원회 출범 관련 변경사항 적용",
-     "○ 컨텐츠 업데이트 및 이용 편의성 개선",
-     "○ 국가정보자원관리원 클라우드 존 이동(B존→S2존)시 지원",
-     "○ 관리자 페이지 편의성 및 기능개선",
-     "다. 주민등록번호변경위원회 업무관리시스템",
-     "○ 주민등록번호 변경 통계 기능 개선",
-     "○ 주민등록번호 변경 데이터베이스 최적화",
-     "○ 업무관리시스템 관리자 페이지 편의성 및 기능개선"
-    ],
-    "background": [
-     "○ 주민등록번호 변경 심사․의결 전반에 대한 전자적 업무관리를 통해 효율적인 위원회 운영․관리 도모",
-     "○ 위원회 정보시스템의 중단 없는 운영과 대국민 서비스 만족도 제고를 위한 안정적인 유지관리 필요",
-     "- 위원회 홈페이지 이용 편의성 개선으로 국민의 정보 접근 기회 향상 및 업무관리시스템의 효율적 운영을 통해 신속·정확한 심사처리 지원",
-     "◈ 주민등록번호 변경에 관한 사항을 심사․결정하기 위해 설치된 합의제 의결기관으로서, 주민등록번호 유출로 인한 생명․신체 위해(우려)‧재산 피해(우려)가 있는 국민의 2차 피해 예방과 권리구제 지원을 위해 번호 변경 결정"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027.1.1. ~ 2027.12.31. (2년 장기계속계약 중 1년차)",
-    "prep": {
-     "pages": 200
-    },
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "files": [
-     "공고(2027~2028년 주민등록번호변경위원회 정보시스템 유지관리 및 기능개선).pdf",
-     "제안요청서(27~28 주민번호변경위 정보시스템 유지관리)_수정.hwpx"
     ],
     "skipped": []
    }
@@ -14032,149 +13668,6 @@
      "2. 제안요청서(2027년 녹색교통지역 자동차통행관리시스템 운영 및 유지관리 계획).hwpx"
     ],
     "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01839932",
-   "ord": "000",
-   "title": "2027~2028년 모두의 한국어 시스템 운영 및 유지관리",
-   "org": "한국교육학술정보원",
-   "amount": 2845454545,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-20 11:14:56",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01839932&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "조달청 대구지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 3149947400,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "2-2. 산출내역서 상세자료.xlsx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064141&rfpOrd=000&rfpUntyAtchFileNo=17",
-      "kind": "기타문서"
-     },
-     {
-      "name": "(붙임2) (제안요청서) 2027-2028년 모두의 한국어 시스템 운영 및 유지관리(수정).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064141&rfpOrd=000&rfpUntyAtchFileNo=14",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "공고서(국가SW,  장기, 유지관리, 수요기관자체평가).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01839932&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "공고서(국가SW,  장기, 유지관리, 수요기관자체평가).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01839932&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [],
-    "background": [
-     "❍ 증가하는 초·중등 이주배경학생의 학교생활 적응과 교과 학습을 효과적으로 지원하기 위한 공교육 기반 온라인 한국어 학습 지원체계 강화 필요",
-     "❍ 모두의 한국어 시스템의 점진적 고도화·확장에 따른 기존 기능과 신규 기능 간의 유기적 연계·통합을 통한 안정적이고 지속가능한 시스템 운영 기반 확보 필요",
-     "❍ 사용자 이용 환경 변화와 서비스 다양화 등에 대응한 학습자원 체계적 정비 및 현장의 요구사항을 시스템에 지속적으로 반영 필요",
-     "[추진근거] ⚪ 국정과제 101-1(국가책임 공교육으로 사교육비 부담 완화)"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2028. 12. 31. (24개월)",
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true,
-     "absent": "paper"
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "reqs": {
-     "total": 62,
-     "groups": [
-      [
-       "SER",
-       14
-      ],
-      [
-       "OMR",
-       10
-      ],
-      [
-       "PMR",
-       9
-      ],
-      [
-       "COR",
-       8
-      ],
-      [
-       "MHR",
-       7
-      ],
-      [
-       "QUR",
-       6
-      ],
-      [
-       "USR",
-       4
-      ],
-      [
-       "PSR",
-       4
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "PostgreSQL",
-     "MySQL/MariaDB"
-    ],
-    "files": [
-     "공고서(국가SW,  장기, 유지관리, 수요기관자체평가).pdf",
-     "(붙임2) (제안요청서) 2027-2028년 모두의 한국어 시스템 운영 및 유지관리(수정).hwpx"
-    ],
-    "skipped": [
-     "2-2. 산출내역서 상세자료.xlsx"
-    ]
    }
   },
   {
@@ -24538,15 +24031,15 @@
    }
   },
   {
-   "id": "R26BK01847265",
+   "id": "R26BK01923457",
    "ord": "000",
    "title": "2027년 클라우드 기반 부동산종합공부시스템 유지관리 및 운영지원",
    "org": "국토교통부",
    "amount": 1816363636,
-   "deadline": "2026-12-24 10:00:00",
-   "posted": "2026-11-23 11:15:15",
+   "deadline": "2027-01-05 10:00:00",
+   "posted": "2026-12-24 10:42:19",
    "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847265&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923457&bidPbancOrd=000",
    "keywords": [
     "시스템",
     "유지관리"
@@ -24556,8 +24049,8 @@
      "운영 및 유지관리",
      "정보시스템유지관리서비스"
     ],
-    "kind": "등록공고",
-    "reNotice": false,
+    "kind": "재공고",
+    "reNotice": true,
     "noticeOrg": "조달청",
     "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
     "bidMethod": "전자입찰",
@@ -24565,19 +24058,19 @@
     "techRate": 90,
     "priceRate": 10,
     "budget": 2010700400,
-    "regDeadline": "2026-12-23 18:00",
-    "bidBegin": "2026-12-22 10:00:00",
-    "opening": "2026-12-24 11:00:00",
+    "regDeadline": "2027-01-04 18:00",
+    "bidBegin": "2026-12-31 10:00:00",
+    "opening": "2027-01-05 11:00:00",
     "refNo": "",
     "files": [
      {
       "name": "2. 과업 및 제안요청서(2027년 클라우드 기반 부동산종합공부시스템 유지관리 및 운영지원)_261119.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064080&rfpOrd=000&rfpUntyAtchFileNo=5",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00068216&rfpOrd=000&rfpUntyAtchFileNo=2",
       "kind": "제안요청서"
      },
      {
-      "name": "(공고서) 2027년 클라우드 기반 부동산종합공부시스템 유지관리 및 운영지원.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01847265&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "name": "(재공고서) 2027년 클라우드 기반 부동산종합공부시스템 유지관리 및 운영지원.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01923457&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
      }
     ]
    },
@@ -24674,7 +24167,7 @@
      "드론/LiDAR"
     ],
     "files": [
-     "(공고서) 2027년 클라우드 기반 부동산종합공부시스템 유지관리 및 운영지원.pdf",
+     "(재공고서) 2027년 클라우드 기반 부동산종합공부시스템 유지관리 및 운영지원.pdf",
      "2. 과업 및 제안요청서(2027년 클라우드 기반 부동산종합공부시스템 유지관리 및 운영지원)_261119.hwpx"
     ],
     "skipped": []
@@ -26250,109 +25743,6 @@
     "skipped": [
      "산출내역서-공고게시용.xlsx"
     ]
-   }
-  },
-  {
-   "id": "R26BK01847602",
-   "ord": "000",
-   "title": "2027년 지자체 합동평가시스템 유지관리",
-   "org": "한국지역정보개발원",
-   "amount": 548917273,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-23 14:58:08",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847602&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 609197840,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "붙임2_제안요청서(2027년 지자체 합동평가시스템 유지관리)_수정.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064061&rfpOrd=000&rfpUntyAtchFileNo=8",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "입찰공고서(국가_협상_수평_1468_직생(유지관리)_20억미만_차등(3)_공동_기술지원).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01847602&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "입찰공고서(국가_협상_수평_1468_직생(유지관리)_20억미만_차등(3)_공동_기술지원).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01847602&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "○ 지자체 합동평가시스템(VPS) 운영 및 유지관리(광역서비스 포함)",
-     "○ 내고장알리미 누리집 운영 및 유지관리(laiis.go.kr)",
-     "○ 응용 및 상용SW(8종 24식) 유지관리",
-     "○ 시스템(VPS, 내고장알리미) 이용 활성화 관련 정책지원",
-     "○ 신속하고 정확한 장애 대응",
-     "○ 사용자를 위한 콜센터 운영(챗봇 운영 병행)"
-    ],
-    "background": [
-     "○ 지자체 합동평가시스템의 안정적이고 체계적인 관리 및 기능개선",
-     "- 2026년 실적평가 및 공개, 2027년 실적 입력관리, 2028년 지표개발 등의 합동평가 관련 업무 수행을 위한 시스템 운영지원",
-     "- 시스템 개선 요구사항에 대한 신속한 대응으로 중앙행정기관, 지방자치단체 공무원의 행정업무 처리의 편의성과 효율성 향상",
-     "○ 내고장알리미 누리집을 통해 지방자치 정보 및 합동 평가 결과 공개, 주요 관심 정책정보 안내 등을 통해 대국민 맞춤 서비스 제공"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027. 1. 1. ~ 12. 31.(12개월)",
-    "prep": {
-     "pages": 200
-    },
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "warranty": "1년",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "files": [
-     "입찰공고서(국가_협상_수평_1468_직생(유지관리)_20억미만_차등(3)_공동_기술지원).pdf",
-     "붙임2_제안요청서(2027년 지자체 합동평가시스템 유지관리)_수정.hwpx"
-    ],
-    "skipped": []
    }
   },
   {
@@ -31206,141 +30596,6 @@
    }
   },
   {
-   "id": "R26BK01848012",
-   "ord": "000",
-   "title": "사업장 대기 정보 통합플랫폼 구축 ISP 수립",
-   "org": "환경부 국가미세먼지정보센터",
-   "amount": 179090909,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-24 09:49:05",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01848012&bidPbancOrd=000",
-   "keywords": [
-    "플랫폼"
-   ],
-   "detail": {
-    "category": [
-     "ICT사업 컨설팅",
-     "정보화전략계획서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "조달청 충북지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 198807200,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서(사업장 대기 정보 통합플랫폼 구축 ISP 사업)_구매업무협의 반영.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00062997&rfpOrd=000&rfpUntyAtchFileNo=4",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "공고서_R26BK01848012(국가,sw,중기간,수요_환경부 국가미세먼지정보센터).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01848012&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "공고서_R26BK01848012(국가,sw,중기간,수요_환경부 국가미세먼지정보센터).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01848012&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "2. 추진 배경 및 필요성",
-     "□ (배경) 사업장 자료 중복 수집으로 인한 사업장 담당자 피로도 증가, 부실 입력 빈발 및 시스템 간 자료 연계·분석 곤란으로 정부·지자체 정책 활용에 한계 존재 【 現 시스템 운영에 따른 주요 문제점 】 ▸ 수집 자료가 표준화되어 있지 않아 시스템 간 자료의 상호 연계가 곤란하고 시스템별 자료 검증 여부가 상이함 ▸ 사업장 인허가부터 오염물질을 배출하는 다양한 경로(굴뚝‧비산배출 등)를 종합 분석할 수 있는 기능 부실로 관리 사각지대 발생",
-     "□ (필요성) 시스템 통‧폐합 및 연계를 통하여 사업장 인허가 관리, 운영 기록 자료 입력‧제출, 자료 검증‧활용 등의 전(全) 과정을 하나의 시스템에서 처리할 수 있는 체계 필요 【 사업장 대기 정보 통합플랫폼 구축 관련 법정계획 】",
-     "‣ (제3차 대기환경개선 종합계획) 대기배출원관리시스템(SEMS) 중심으로 관련 시스템을 종합 연계하여 사업장 정보 관리 일원화",
-     "‣ (제2차 미세먼지 관리 종합계획) 대기배출원 통합 플랫폼 구축·운영 고도화(’25~), SEMS 중심으로 시스템을 연계하여 사업장 정보 관리 일원화 및 사용자 편의성 확보"
-    ],
-    "background": [
-     "□ (배경) 사업장 자료 중복 수집으로 인한 사업장 담당자 피로도 증가, 부실 입력 빈발 및 시스템 간 자료 연계·분석 곤란으로 정부·지자체 정책 활용에 한계 존재",
-     "【 現 시스템 운영에 따른 주요 문제점 】",
-     "▸ 수집 자료가 표준화되어 있지 않아 시스템 간 자료의 상호 연계가 곤란하고 시스템별 자료 검증 여부가 상이함",
-     "▸ 사업장 인허가부터 오염물질을 배출하는 다양한 경로(굴뚝‧비산배출 등)를 종합 분석할 수 있는 기능 부실로 관리 사각지대 발생"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "",
-    "prep": {
-     "pages": 300
-    },
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "reqs": {
-     "total": 51,
-     "groups": [
-      [
-       "PMR",
-       22
-      ],
-      [
-       "DAR",
-       8
-      ],
-      [
-       "CNR",
-       7
-      ],
-      [
-       "COR",
-       6
-      ],
-      [
-       "SER",
-       5
-      ],
-      [
-       "PSR",
-       2
-      ],
-      [
-       "QUR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크"
-    ],
-    "files": [
-     "공고서_R26BK01848012(국가,sw,중기간,수요_환경부 국가미세먼지정보센터).pdf",
-     "제안요청서(사업장 대기 정보 통합플랫폼 구축 ISP 사업)_구매업무협의 반영.hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01891593",
    "ord": "000",
    "title": "2027년 온라인 소통 플랫폼 충남서로이음 운영 용역",
@@ -33983,151 +33238,6 @@
     "files": [
      "1.입찰공고문(게시)_헬프데스크.pdf",
      "3.제안요청서_헬프데스크.hwp"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01854945",
-   "ord": "000",
-   "title": "2027년 원주시 정보시스템 통합 유지관리 용역",
-   "org": "강원특별자치도 원주시",
-   "amount": 285790909,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-25 13:07:49",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854945&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 317339130,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서(2027년 원주시 정보시스템 통합 유지관리 용역)_최종.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065647&rfpOrd=000&rfpUntyAtchFileNo=2",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "(재공고서) 2027년 원주시 정보시스템 통합 유지관리 용역.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01854945&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "가. 유지관리 및 점검",
-     "1) H/W, 상용S/W 등 유지관리 대상 시스템 유지관리 및 운영 지원",
-     "2) 서버 가상화(클라우드) 시스템 내 게스트 서버 점검 및 운영 지원",
-     "3) 정보시스템 정기점검, 정밀점검, 일상점검, 특별점검 등 예방활동",
-     "4) 운영 환경 변화 등에 따른 재설치(데이터 이관 포함), 각종 패치, 갱신",
-     "5) 24시간 정보시스템의 안정적 운영 지원",
-     "6) 유지관리 대상 및 운영 중인 서비스의 상시 모니터링",
-     "7) 유지관리용역 수행 중 생산된 각종 산출물 관리",
-     "8) 대상 전산장비에 포함된 부대시설(케이블 등) 운영 지원",
-     "나. 장애 대응",
-     "1) 실시간 모니터링을 통한 장애 즉각 대응 및 복구 조치",
-     "2) 정보시스템 백업 관리 및 재해복구 모의훈련 실시",
-     "3) 전문 기술인력 상주(1인 이상) 지원을 통한 상시 대응 지원체계 확보",
-     "4) 응급복구, 장애조치 시 필요한 예비 장비 상시 비축"
-    ],
-    "background": [
-     "가. 정보시스템의 지속적 증가로 관리 요소가 복잡해지고, 복합적 장애의 발생 빈도가 높아짐에 따라 이를 통합적으로 관리할 수 있는 유지관리 체계 필요",
-     "나. 장애 예방 및 성능 향상을 위한 정기점검, 정밀진단, 재해복구 훈련 등을 통해 장애를 사전에 예방하고, 장애 발생 시 신속한 대응으로 안정적인 행정서비스 제공"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31. (연간)",
-    "prep": {
-     "onsiteN": 1,
-     "pages": 200
-    },
-    "eval": {
-     "quant": 20,
-     "qual": 70,
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 5%"
-    },
-    "reqs": {
-     "total": 37,
-     "groups": [
-      [
-       "MPR",
-       16
-      ],
-      [
-       "SER",
-       8
-      ],
-      [
-       "PMR",
-       6
-      ],
-      [
-       "PSR",
-       4
-      ],
-      [
-       "QUR",
-       2
-      ],
-      [
-       "COR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "Oracle"
-    ],
-    "lic": "all",
-    "files": [
-     "(재공고서) 2027년 원주시 정보시스템 통합 유지관리 용역.pdf",
-     "제안요청서(2027년 원주시 정보시스템 통합 유지관리 용역)_최종.hwpx"
     ],
     "skipped": []
    }
@@ -37288,118 +36398,6 @@
    }
   },
   {
-   "id": "R26BK01851934",
-   "ord": "000",
-   "title": "2027년 국립대한민국임시정부기념관 대표 누리집 유지관리",
-   "org": "국가보훈부 국립대한민국임시정부기념관",
-   "amount": 123636364,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-25 13:26:13",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851934&bidPbancOrd=000",
-   "keywords": [
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 137343600,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "2027년 국립대한민국임시정부기념관 제안요청서(구매업무 협의서 반영).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064593&rfpOrd=000&rfpUntyAtchFileNo=3",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "입찰공고서(국가_협상_고시미만_1468_직생(유지관리)_공동_협약_수평).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01851934&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "입찰공고서(국가_협상_고시미만_1468_직생(유지관리)_공동_협약_수평).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01851934&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "m 대표 누리집 기능 및 솔루션 운영, 유지보수에 필요한 기술지원 m 대표 누리집 분석 및 개발 사양서 최신화 m 웹 사이트 품질관리 지침 준수 및 웹 접근성 품질마크 갱신 m 개인정보 필터링 및 접속기록 연계 점검 및 개인정보 보호 점검 관리 m 웹사이트 보안 취약점 점검 및 보완 조치",
-     " UX·UI 관리를 통한 누리집의 일관성 있는 디자인 제공 m 대표 누리집 통합예약시스템 운영 지원 m 대표 누리집 민간 클라우드 서버 이전 지원"
-    ],
-    "background": [
-     " 대표 누리집의 안정적인 서비스 제공을 통한 이용 편의성 도모",
-     " 대표 누리집의 최신 상태 유지 및 품질 향상 제고",
-     " 대표 누리집 장애 및 보완사항 발생에 대한 신속한 복구 체계 확립",
-     " 급변하는 환경 변화 및 정책적 요구사항의 신속 대응"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "",
-    "prep": {
-     "presentMin": 15
-    },
-    "eval": {
-     "quant": 5,
-     "qual": 85,
-     "cutoff": 85,
-     "priceFloor80": true,
-     "absent": "paper"
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "reqs": {
-     "total": 5,
-     "groups": [
-      [
-       "DAR",
-       5
-      ]
-     ]
-    },
-    "tech": [
-     "Java/Spring"
-    ],
-    "files": [
-     "입찰공고서(국가_협상_고시미만_1468_직생(유지관리)_공동_협약_수평).pdf",
-     "2027년 국립대한민국임시정부기념관 제안요청서(구매업무 협의서 반영).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01896255",
    "ord": "000",
    "title": "2027년 전국 공소청 사무용 PC등 유지관리 용역 사업",
@@ -37827,163 +36825,6 @@
     ],
     "files": [
      "공고문.pdf",
-     "제안요청서.hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01856281",
-   "ord": "000",
-   "title": "도로조명 관리시스템 고도화 용역",
-   "org": "충청북도 청주시",
-   "amount": 166000000,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-25 17:48:56",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856281&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "고도화"
-   ],
-   "detail": {
-    "category": [
-     "SW 및 시스템 개발",
-     "정보시스템개발서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청 충북지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 184467530,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065723&rfpOrd=000&rfpUntyAtchFileNo=4",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "재공고서_R26BK01856281(지방,sw,중기간,대행_충청북도 청주시).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01856281&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "재공고서_R26BK01856281(지방,sw,중기간,대행_충청북도 청주시).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01856281&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "가. 가로등·보안등 통합 관제·원격제어 SW 고도화",
-     "- 상태관제·원격제어·이력관리·요금연계·장비·권한기능고도화",
-     "- 수집·제어 서버 SW 및 외부연동 API 개발",
-     "- 등 단위 개별 제어와 분전함(회로) 단위 제어의 병행 구현",
-     "나. 스마트 점멸기 H/W·펌웨어 개발 및 서버 장비 도입",
-     "- 등 단위 스마트 점멸기 H/W 개발(시제품 3식) 및 제어·통신 펌웨어 개발",
-     "- 수집·제어 서버 H/W 2대 도입·설치(자체 전산실, 이중화 구성) 및 점멸기 현장 실장(시범 설치) 및 통신 연계",
-     "다. 기존 시스템·전기요금 정보 연계 및 통합시험",
-     "- 기존 도로조명 관리시스템(시설대장·지도) 및 빌링 정보 연계",
-     "- 전 구간 통합시험·현장시험 및 검수 지원",
-     "라. 기존 점멸기 업체 관제시스템 이관·병행 운영",
-     "- 관제시스템 2종의 신규 도입 서버 이관·설치 및 업체 점멸기 접속 대상 변경 지원",
-     "- 이관 대상·범위·방식은 발주기관과 협의하여 확정"
-    ],
-    "background": [
-     "가. 보안등 양방향 관제 사각지대 및 시민 신고 의존의 고장 인지",
-     "- 현행 양방향 상태현황은 가로등(분전함) 일부를 대상으로 하고, 보안등은 업체 점멸기 설치분에 한해 업체별 관제시스템에서 개별 관제 중이나 서버·화면이 분산되어 있으며, 그 외 보안등은 상태 확인이 불가하여 고장 인지를 시민 신고에 의존함",
-     "나. 관리·제어·요금 업무의 분산 및 수동 조회 방식의 한계",
-     "- 시설 관리·원격 제어·전기요금 확인 업무가 각각 별도 시스템으로"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템개발서비스",
-      "code": "8111159901"
-     }
-    ],
-    "period": "계약일로부터 90일",
-    "prep": {
-     "pages": 140
-    },
-    "eval": {
-     "quant": 20,
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "불가",
-     "warranty": "1년",
-     "jointLimit": "5개사 이내 · 최소 5%"
-    },
-    "reqs": {
-     "total": 56,
-     "groups": [
-      [
-       "PMR",
-       8
-      ],
-      [
-       "SFR",
-       6
-      ],
-      [
-       "DAR",
-       6
-      ],
-      [
-       "COR",
-       6
-      ],
-      [
-       "ECR",
-       5
-      ],
-      [
-       "TER",
-       5
-      ],
-      [
-       "QUR",
-       5
-      ],
-      [
-       "INR",
-       4
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "PostgreSQL"
-    ],
-    "lic": "all",
-    "files": [
-     "재공고서_R26BK01856281(지방,sw,중기간,대행_충청북도 청주시).pdf",
      "제안요청서.hwpx"
     ],
     "skipped": []
@@ -39047,130 +37888,6 @@
     "files": [
      "2. 입찰공고서(이집트 디지털 헤리티지 센터 자료관리 시스템 성능 개선).pdf",
      "4. 제안요청서(이집트 디지털 헤리티지 센터 자료관리 시스템 성능 개선).hwp"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01857402",
-   "ord": "000",
-   "title": "2027년 노원구립도서관 정보시스템 통합유지관리",
-   "org": "노원문화재단 도서관기획실",
-   "amount": 199138182,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-26 13:17:49",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857402&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 221224270,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "2027년_제안요청서_노원구립도서관정보시스템통합유지관리_최종.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064694&rfpOrd=000&rfpUntyAtchFileNo=11",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "물품공급및기술지원협약서.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064694&rfpOrd=000&rfpUntyAtchFileNo=13",
-      "kind": "기타문서"
-     },
-     {
-      "name": "입찰공고서(지방_협상_1468+0036_공동_온서).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01857402&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "입찰공고서(지방_협상_1468+0036_공동_온서).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01857402&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "○ 전산시스템 및 부대장비 관리",
-     "- 각종 서버 : Windows, Linux계열 등의 각종 서버",
-     "- 주변 장비 : 스토리지, 백업, KVM 등의 각종 시스템 지원 장치",
-     "- 부대 장비 : 항온항습기, UPS등",
-     "- 보안 장비 : 방화벽, IPS, 웹방화벽, DB보안, 서버접근제어 등",
-     "- 네트워크 장비 : 백본스위치, 워크그룹스위치 등",
-     "- 시스템 S/W : Nutanix AHV, DBMS, 백업S/W 등 시스템 운영 S/W",
-     "- 도서정보관리 S/W 및 RFID 관련 장비",
-     "- 이용자관리 S/W",
-     "- 홈페이지 서비스 및 모바일시스템",
-     "○ 정기점검 및 장애 예방, 장애 조치",
-     "- 매월 정기 점검 실시 및 수시 점검",
-     "- 장애 예방 활동 및 장애 시 복구",
-     "○ 각종 기술 지원"
-    ],
-    "background": [
-     "○ 노원구립도서관의 주요 정보시스템에 대한 유지관리 사업을 통합하여 전문 업체에 일괄용역 함으로써 체계적 유지관리 기반 마련",
-     "○ 전산장비의 장애예방 강화 및 장애 발생 시 신속한 조치로 전산, 정보 시스템의 서비스 품질 제고",
-     "○ 전산시스템의 유지관리 체계를 통합ㆍ단일화하여 시스템 연계 및 통합 등에 신속하고 총괄적인 지원서비스를 마련하여 수준 높은 행정전산시스템 제공"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "prep": {
-     "pages": 200
-    },
-    "eval": {
-     "quant": 20,
-     "qual": 70,
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "jointLimit": "5개사 이내 · 최소 5%"
-    },
-    "tech": [
-     "Oracle"
-    ],
-    "lic": "all",
-    "files": [
-     "입찰공고서(지방_협상_1468+0036_공동_온서).pdf",
-     "2027년_제안요청서_노원구립도서관정보시스템통합유지관리_최종.hwpx"
     ],
     "skipped": []
    }
@@ -40647,133 +39364,6 @@
    }
   },
   {
-   "id": "R26BK01857463",
-   "ord": "000",
-   "title": "예결위 재정자료 관리시스템 유지보수 및 위탁운영사업 계약 요청",
-   "org": "국회 국회사무처",
-   "amount": 181909091,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-26 16:15:42",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857463&bidPbancOrd=000",
-   "keywords": [
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 202113830,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서_국회사무처_예결위 재정자료관리시스템(수정).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065756&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "재공고서(긴급)(국가_협상_1468_직생(유지관리)_공동_조평(온서).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01857463&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "재공고서(긴급)(국가_협상_1468_직생(유지관리)_공동_조평(온서).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01857463&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "가. 예결위 재정자료 관리시스템 위탁운영",
-     "〇 자료관리자, 기능개선담당자로 이루어진 위탁운영팀이 국회에 투입하여 시스템의 운영 및 서비스를 위한 관리 및 점검을 실시",
-     "〇 연도별로 진행되는 수시, 정기적인 예․결산 자료에 대한 시스템 등록을 실시",
-     "〇 권한정책 수정이나 분석환경 변화에 따른 주제분류 수정 등의 작업을 위하여 운영되는 단위시스템에 대한 운영 작업을 실시(사업이력조회시스템, 총괄분석시스템, 자료관리시스템 등)",
-     "〇 상시적인 업무협의를 통하여 각종 재정통계 자료생성 및 원활한 서비스 제공을 위한 협의를 실시하고, 조치를 수행",
-     "나. 시스템 기능개선",
-     "〇 예결위 재정자료 관리시스템의 사용자 편의 기능 개선을 위한 보완작업 실시 (이를 위한 시스템 유지보수 사업자와의 협조체제를 유지)",
-     "4. 예산규모",
-     "〇 총 예산규모 : 20,010만원",
-     "5. 계약기간 및 방법",
-     "〇 계약기간 : 2027. 1. 1. 〜 2027. 12. 31.",
-     "〇 본 사업은 「국가를 당사자로 하는 계약에 관한 법률」 제7조에 따라 조달청 경쟁 입찰을 실시함.",
-     "〇 계약기간 종료 후 차기계약이 지연되는 경우 지연되는 기간에 대해 동일한 조건으로 계약기간 연장",
-     "〇 계약대가는 수탁사업자의 청구에 의해 선금/잔금 및 월 단위로 지급"
-    ],
-    "background": [
-     "〇 2012년 7월부터 실 운영 하고 있는 예결위 재정자료 관리시스템에 대한 원활한 운영을 통하여 예결위 고유의 예․결산 심사업무의 신속․정확성을 확보",
-     "〇 정보시스템의 운영에 필요한 특성인 적시성과 전문성을 감안하여 신속한 업무지원을 받기 위한 시스템 운영환경을 구축"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027. 1. 1. 〜 2027. 12. 31. 〇 본",
-    "eval": {
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "reqs": {
-     "total": 13,
-     "groups": [
-      [
-       "MAR",
-       6
-      ],
-      [
-       "PMR",
-       3
-      ],
-      [
-       "PSR",
-       2
-      ],
-      [
-       "QUR",
-       1
-      ],
-      [
-       "SER",
-       1
-      ]
-     ]
-    },
-    "files": [
-     "재공고서(긴급)(국가_협상_1468_직생(유지관리)_공동_조평(온서).pdf",
-     "제안요청서_국회사무처_예결위 재정자료관리시스템(수정).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01859101",
    "ord": "000",
    "title": "2027년 인천글로벌캠퍼스 정보통신시스템 통합 유지보수 사업",
@@ -41458,155 +40048,6 @@
     "files": [
      "공고문(2027년 정보통신시스템 유지관리 용역)(새로운공고).pdf",
      "제안요청서_2027년 정보통신시스템 통합 유지관리.hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01860101",
-   "ord": "000",
-   "title": "2027년 경영정보 및 시험관리(고객서비스) 시스템 유지보수",
-   "org": "한국정보통신기술협회",
-   "amount": 259090909,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-26 17:27:25",
-   "method": "일반경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860101&bidPbancOrd=000",
-   "keywords": [
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "한국정보통신기술협회",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정",
-    "bidMethod": "전자입찰",
-    "joint": "(수기)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 285000000,
-    "regDeadline": "2026-12-07 15:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-15 10:00:00",
-    "refNo": "2026112602",
-    "files": [
-     {
-      "name": "붙임2. 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065871&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "입찰참가_신청증.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860101&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "청렴계약이행각서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860101&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "입찰참가신청서(용역, 공사).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860101&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임3. 재공고 입찰공고서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860101&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임4. 입찰유의서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860101&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임5. 평가위원 구성 및 평가항목.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860101&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=03"
-     },
-     {
-      "name": "붙임3. 재공고 입찰공고서.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01860101&bidPbancOrd=000&fileType=&fileSeq=7&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "3. 사업범위",
-     "❍ 본 제안요청서의 “Ⅱ. 제안요청 내용”에 기술된 사항 수행",
-     "❍ 유지보수 대상이 365일 무중단 운용되도록 관리 및 지원하는 일체의 활동 수행",
-     "❍ 내·외부 운영환경 변화와 업무 개선에 따른 유지보수 대상의 안정적 운영을 위해 서비스 부문별 필수 개선사항 수행"
-    ],
-    "background": [
-     "❍ 경영정보 및 시험관리(고객서비스) 시스템의 24시간 안정적인 운영·관리와 서비스 제공을 위하여 전문적이고 일원화된 유지보수가 필요",
-     "❍ 업무절차 개선 및 내·외부 연계 강화로 경영환경 변화에 능동적으로 대처하는 정보서비스 제공 필요"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027년 1월 1일 ~ 12월 31일(12개월)",
-    "prep": {
-     "presentMin": 20
-    },
-    "eval": {
-     "cutoff": 85
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "subcontract": "불가"
-    },
-    "reqs": {
-     "total": 25,
-     "groups": [
-      [
-       "MAR",
-       6
-      ],
-      [
-       "SER",
-       6
-      ],
-      [
-       "PMR",
-       4
-      ],
-      [
-       "PSR",
-       4
-      ],
-      [
-       "QUR",
-       2
-      ],
-      [
-       "COR",
-       2
-      ],
-      [
-       "MHR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Oracle"
-    ],
-    "files": [
-     "붙임3. 재공고 입찰공고서.pdf",
-     "붙임2. 제안요청서.hwp"
     ],
     "skipped": []
    }
@@ -43917,294 +42358,6 @@
    }
   },
   {
-   "id": "R26BK01861124",
-   "ord": "000",
-   "title": "2027년 정책포털시스템 유지관리",
-   "org": "문화체육관광부",
-   "amount": 1309090909,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-27 11:22:33",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861124&bidPbancOrd=000",
-   "keywords": [
-    "시스템",
-    "포털",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 1451024200,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-03 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "(제안요청서)2027년 정책포털시스템 유지관리_261105.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065909&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "(재공고서)2027년 정책포털시스템 유지관리_261127.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861124&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "(재공고서)2027년 정책포털시스템 유지관리_261127.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861124&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [],
-    "background": [
-     "○ 정책포털 ‘대한민국 정책브리핑’(www.korea.kr)의 안정적인 운영 및 효과적인 개선을 통해 범정부 정책 콘텐츠를 체계적‧종합적으로 관리 및 대국민 정책정보 서비스 제공",
-     "○ 범정부 주요 정책현안과 관련 콘텐츠를 적시에 제공하기 위하여 정부기관과 실시간 연계로 신속한 연계 체계를 구축하고, 정책 콘텐츠 확산을 위한 공공‧민간플랫폼 연계체계 강화",
-     "○ 모바일 사용자 증가 등 사용환경이 변화함에 따라 사용자 이용환경(UI/UX)을 분석하여 사용자 편의성 제고",
-     "○ 정책포털시스템 사용자 이용환경(UI/UX) 개선 및 콘텐츠 확충 지원"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "prep": {
-     "pages": 200,
-     "presentMin": 15
-    },
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "reqs": {
-     "total": 49,
-     "groups": [
-      [
-       "MAR",
-       24
-      ],
-      [
-       "PMR",
-       8
-      ],
-      [
-       "SER",
-       7
-      ],
-      [
-       "QUR",
-       3
-      ],
-      [
-       "PSR",
-       3
-      ],
-      [
-       "MHR",
-       2
-      ],
-      [
-       "COR",
-       2
-      ]
-     ]
-    },
-    "tech": [
-     "Python",
-     "클라우드"
-    ],
-    "files": [
-     "(재공고서)2027년 정책포털시스템 유지관리_261127.pdf",
-     "(제안요청서)2027년 정책포털시스템 유지관리_261105.hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01861223",
-   "ord": "000",
-   "title": "2027년 소방정보통신시스템 등 통합 유지보수",
-   "org": "전북특별자치도 소방본부",
-   "amount": 1167067273,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-27 11:23:04",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861223&bidPbancOrd=000",
-   "keywords": [
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 1293973320,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-03 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "(제안요청서)2027년 소방정보통신시스템 등 통합 유지보수_261105.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065913&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "1. 2027년 소방정보통신시스템 등 통합 유지보수 계획.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065913&rfpOrd=000&rfpUntyAtchFileNo=11",
-      "kind": "기타문서"
-     },
-     {
-      "name": "(재공고서)2027년 소방정보통신시스템 등 통합 유지보수_261127.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861223&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "(재공고서)2027년 소방정보통신시스템 등 통합 유지보수_261127.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861223&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "○ H/W 및 S/W 등 시스템 유지보수",
-     "- 유지보수 요원 지정ㆍ변경 시 보안서약서 제출 및 비상연락망 유지",
-     "- 장애 예방을 위한 월 1회 이상 방문 정기점검 및 보고서 제출",
-     "- H/W 예비부품 확보 및 용량관리 등 추가 발생사항 지원",
-     "- S/W 업그레이드 및 패치 무상 제공, 손상 시 복구 지원",
-     "- GIS시스템 DB(소방주제도 등) 업데이트 및 소방본부 요청사항 지원",
-     "- 소방업무용 모바일시스템 운영관리, OS패치 등 소방본부 요청사항 지원",
-     "- 소방홈페이지, 소방성과관리시스템 유지관리 및 기능개선 요청사항 지원",
-     "- 소방무선국의 장애처리 등 운영관리 및 주파수 변파 작업",
-     "- 보안기준 이행 및 주요정보통신기반시설 취약점 보완조치",
-     "- 매뉴얼 및 지침서 작성 및 현행화, 사용자․운영자 교육 실시",
-     "○ 장애 발생 시 신속한 복구를 위한 긴급대응체계 구축",
-     "- 유지보수 전문 인력 상주 365일* 24시간 근무, 장애발생 시 1차 대응",
-     "* 평일[주간 3명, 야간 1명], 휴일[주․야간 각 1명]"
-    ],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ∼ 2027. 12. 31. (1년)",
-    "prep": {
-     "pmGrade": "고급",
-     "presentMin": 15
-    },
-    "eval": {
-     "quant": 20,
-     "qual": 70,
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 5%"
-    },
-    "reqs": {
-     "total": 27,
-     "groups": [
-      [
-       "SER",
-       6
-      ],
-      [
-       "MAR",
-       5
-      ],
-      [
-       "QUR",
-       4
-      ],
-      [
-       "COR",
-       4
-      ],
-      [
-       "PMR",
-       3
-      ],
-      [
-       "PSR",
-       3
-      ],
-      [
-       "MHR",
-       2
-      ]
-     ]
-    },
-    "tech": [
-     "Oracle",
-     "3D/디지털트윈"
-    ],
-    "lic": "all",
-    "files": [
-     "(재공고서)2027년 소방정보통신시스템 등 통합 유지보수_261127.pdf",
-     "(제안요청서)2027년 소방정보통신시스템 등 통합 유지보수_261105.hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01860770",
    "ord": "000",
    "title": "모두의창업 플랫폼 고도화 용역",
@@ -44553,163 +42706,6 @@
     "files": [
      "1.공고서.pdf",
      "2.2026년_빅데이터_활용체계_고도화_사업의_개인정보_영향평가_용역_제안요청서.hwp"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01862437",
-   "ord": "000",
-   "title": "2027년 기상융합정보시스템 운영 및 유지관리",
-   "org": "기상청",
-   "amount": 344545455,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-27 15:44:15",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862437&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템",
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 382509440,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서(2027년 기상융합정보시스템 운영 및 유지관리)_구매업무협의결과.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065976&rfpOrd=000&rfpUntyAtchFileNo=2",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "(재공고서) 2027년 기상융합정보시스템 운영 및 유지관리.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862437&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "1) 기상융합정보시스템의 안정적 운영 및 유지관리 1-1) 기상융합정보시스템 및 디지털트윈 플랫폼을 통해 서비스되는 융합특화기상정보 생산을 위한 산출 알고리즘 관리",
-     "- 내부데이터의 생산, 내·외부 데이터의 수집·연계·처리·분배 및 전송관리",
-     "- 관련 콘텐츠 수정 및 개선 관리",
-     "- 시스템 인프라, 데이터, 산출물 등 서비스 체계 분석 1-2) 유지관리대상 시스템(HW/SW) 모니터링 및 이력관리 1-3) RDB, 파일 DB의 데이터 백업 등 DB 운영 및 관리 1-4) 데이터 분석자원과 데이터저장소 등 분석환경 운영 및 사용자 지원·관리 1-5) 기상청 API허브 및 공공데이터 포털 API 서비스 운영",
-     "- API 서비스 운영상태 점검 및 장애 시 긴급 복구",
-     "- DB 변경 등에 따른 API 서비스 요구사항 반영",
-     "- S/W 업그레이드 시 프로그램 수정·변경 및 구성관리 1-6) 시스템 운영상태 상시점검 및 장애 시 긴급 복구(H/W, S/W 장애 시 24시간 365일 대처 및 시스템 환경변화 시 서비스 지원)",
-     "- 시스템 및 서비스에 대한 상시 모니터링(일 1회 이상), 정기·수시 점검 운영 분석·대응",
-     "- 장애 조치를 위한 긴급 점검과 중요 데이터 백업 및 복원",
-     "- 발생한 장애의 제거를 위한 긴급보수 작업 수행 및 장애 요인 분석 후 향후 시스템의 원활한 운영을 위한 시스템 개선/정비",
-     "- 시스템의 이벤트 및 로그 분석에 대한 보고서 작성",
-     "2) 기상융합정보시스템 최적 운영환경 유지·개선 및 업무지원 2-1) 서비스 개선 및 변경(UI 변경, 자료 처리 등)을 포함한 정책 변경 요구사항 반영 2-2) 대상 시스템 모니터링 체계 운영·개선 2-3) 대상 시스템 관련 업그레이드 및 소프트웨어 패치 등의 기술지원",
-     "- 융합특화정보 생산을 위한 입력자료(기상수치모델자료, 동네예보 등) 변경에 따른 프로그램 수정·변경 및 구성관리",
-     "- 날씨마루, 날씨누리에서 제공되는 콘텐츠 수정 및 개선 등 관리 2-4) 정보보안감사 및 취약점 점검 대응·예방, 개선활동 수행 및 보안 교육"
-    ],
-    "background": [
-     "1) (배경) 융합특화기상정보의 활용 확산을 위해 기상융합서비스과에서 운영 중이던 3가지 정보화시스템을 기상융합정보시스템*으로 통합·구축·운영(‘26년)",
-     "* 맞춤형 기상기후 빅데이터 서비스(날씨마루+CCTV날씨판별)+ 생활기상",
-     "2) (필요성) 융합특화기상정보* 및 빅데이터 분석환경 등 안정적인 서비스 제공을 위한 기상융합정보시스템과 디지털트윈 플랫폼의 운영 및 유지관리 필요",
-     "* 농림·에너지 등 다양한 분야의 기상융합서비스, 생활기상정보 및 기상기후 디지털트윈"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
-    "prep": {
-     "pages": 200
-    },
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "불가",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "reqs": {
-     "total": 55,
-     "groups": [
-      [
-       "SER",
-       16
-      ],
-      [
-       "MPR",
-       12
-      ],
-      [
-       "PMR",
-       7
-      ],
-      [
-       "SOR",
-       6
-      ],
-      [
-       "PSR",
-       6
-      ],
-      [
-       "MHR",
-       3
-      ],
-      [
-       "QUR",
-       3
-      ],
-      [
-       "COR",
-       2
-      ]
-     ]
-    },
-    "tech": [
-     "Java/Spring",
-     "Python",
-     "Oracle",
-     "MySQL/MariaDB",
-     "Docker/K8s",
-     "3D/디지털트윈"
-    ],
-    "lic": "all",
-    "files": [
-     "(재공고서) 2027년 기상융합정보시스템 운영 및 유지관리.pdf",
-     "제안요청서(2027년 기상융합정보시스템 운영 및 유지관리)_구매업무협의결과.hwpx"
     ],
     "skipped": []
    }
@@ -46470,155 +44466,6 @@
     "files": [
      "입찰공고문.pdf",
      "제안요청서(수정).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01862466",
-   "ord": "000",
-   "title": "2027년 토지이음 운영 및 유지관리",
-   "org": "한국국토정보공사",
-   "amount": 677272727,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-11-27 15:53:05",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862466&bidPbancOrd=000",
-   "keywords": [
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
-    "budget": 751569200,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 10:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "제안요청서_2027년 토지이음 운영 및 유지관리_수정.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065977&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
-     },
-     {
-      "name": "(재공고서) 2027년 토지이음 운영 및 유지관리.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01862466&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "□ DB 갱신 및 관리",
-     "ㅇ (법령 DB) 「토지이용규제 기본법」, 「국토의 계획 및 이용에 관한 법률」에서 규정하는 지역‧지구 관련 법령 제‧개정 및 행위제한 DB 갱신",
-     "ㅇ (조례 DB) 도시·군계획 조례, 자연환경보전조례, 문화재보호조례 등 지자체별 토지이용규제 관련 조례 제‧개정 및 행위제한 DB 갱신",
-     "ㅇ (쉬운 규제안내서) 각종 규제사항을 안내하는 쉬운 규제안내서의 관련 법령 제‧개정사항의 모니터링과 변경 내용에 대한 DB 갱신",
-     "ㅇ (토지이용 용어사전) 법률 제‧개정에 따른 용어사전 DB 갱신과 토지이용 용어 변경 현황을 모니터링하고 사용자 친화적인 신규용어 발굴",
-     "ㅇ (GIS DB) `토지이음지도` 및 `도시계획도`의 최신성 유지를 위하여 지역･지구･구역 등 GIS 데이터를 수급하고 지도 DB 갱신",
-     "□ 시스템 운영관리",
-     "ㅇ 토지이음 대민홈페이지･모바일앱･관리시스템의 안정적 서비스 제공을 위한 모니터링･운영관리･업무지원과 개선을 통한 고품질 서비스 제공",
-     "ㅇ 지역‧지구별 법령 및 행위제한, 고시, 도시계획, 용어사전, 공공데이터 등 운영관리",
-     "□ 관리시스템 기능개선",
-     "ㅇ (이음지도 개선 기능) 이원화 되어 있는 이음지도와 도시계획도를 함께 제공하기 위해 도시계획도 데이터를 이음지도 디자인으로 변환, 이음지도에서 통합적으로 서비스로 제공하기 위한 기능 마련",
-     "ㅇ (데이터개방 관리기능 고도화) 데이터 개방 사용자 증가에 따라 기존 데이터 개방 신청서 작성, 제출 방법 대신 데이터 제공 요청 자동화 관리 기능 도입으로 서비스 제공 효율성 극대화함",
-     "□ 헬프데스크(HELP DESK) 운영",
-     "ㅇ 시스템 이용에 관한 문의사항, 서비스되는 토지이용 정보 등 유선및 온라인(시스템)으로 접수되는 다양한 문의를 지연 없이 안내"
-    ],
-    "background": [
-     "□ 배경",
-     "ㅇ 지역‧지구 지정 및 행위제한, 도시계획 등 토지이용과 관련한 다양한 정보를 종합적으로 투명하게 제공하여 국민 재산권 보호 및 국가 신뢰도 확보를 목표로 토지이음 시스템을 구축",
-     "ㅇ 現 일평균 이용자 수가 6만 5천명에 달하는 국토교통부 대표 대민서비스인 `토지이음`의 365일 안정적･무중단 운영을 위한 유지관리 및 효율적이고 체계적인 운영관리 필요",
-     "□ 추진근거"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ∼ 2027. 12. 31.",
-    "prep": {
-     "pages": 200,
-     "presentMin": 15
-    },
-    "eval": {
-     "quant": 5,
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "불가",
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "reqs": {
-     "total": 84,
-     "groups": [
-      [
-       "PMR",
-       11
-      ],
-      [
-       "MPR",
-       10
-      ],
-      [
-       "DAR",
-       10
-      ],
-      [
-       "SIR",
-       9
-      ],
-      [
-       "SER",
-       8
-      ],
-      [
-       "TER",
-       7
-      ],
-      [
-       "QUR",
-       7
-      ],
-      [
-       "PSR",
-       6
-      ]
-     ]
-    },
-    "tech": [
-     "전자정부프레임워크",
-     "Java/Spring",
-     "Oracle",
-     "GIS/QGIS"
-    ],
-    "files": [
-     "(재공고서) 2027년 토지이음 운영 및 유지관리.pdf",
-     "제안요청서_2027년 토지이음 운영 및 유지관리_수정.hwpx"
     ],
     "skipped": []
    }
@@ -55165,15 +53012,15 @@
    }
   },
   {
-   "id": "R26BK01869748",
+   "id": "R26BK01920683",
    "ord": "000",
    "title": "해양 고정밀 서비스 유지관리 및 기능개선 용역",
    "org": "해양수산부 국립해양측위정보원",
    "amount": 545454545,
-   "deadline": "2026-12-15 10:00:00",
-   "posted": "2026-12-01 19:20:33",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869748&bidPbancOrd=000",
+   "deadline": "2026-12-28 11:00:00",
+   "posted": "2026-12-24 09:35:38",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920683&bidPbancOrd=000",
    "keywords": [
     "유지관리"
    ],
@@ -55185,25 +53032,27 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
-    "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
     "budget": 605357000,
-    "regDeadline": "2026-12-14 18:00",
-    "bidBegin": "2026-12-10 10:00:00",
-    "opening": "2026-12-15 11:00:00",
+    "regDeadline": "2026-12-24 18:00",
+    "bidBegin": "2026-12-28 10:00:00",
+    "opening": "2026-12-28 12:00:00",
     "refNo": "",
     "files": [
      {
       "name": "제안요청서(수정).hwpx",
       "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066264&rfpOrd=000&rfpUntyAtchFileNo=2",
-      "kind": "제안요청서"
+      "kind": "제안요청서",
+      "from": "R26BK01869748"
      },
      {
       "name": "재공고서_R26BK01869748.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869748&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869748&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01869748"
      }
     ]
    },
@@ -55214,6 +53063,24 @@
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
    ],
+   "prior": {
+    "id": "R26BK01869748",
+    "posted": "2026-12-01 19:20:33",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869748&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066264&rfpOrd=000&rfpUntyAtchFileNo=2",
+      "kind": "제안요청서",
+      "from": "R26BK01869748"
+     },
+     {
+      "name": "재공고서_R26BK01869748.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01869748&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01869748"
+     }
+    ]
+   },
    "doc": {
     "scope": [
      "1) 해양 고정밀 위치정보 시스템(HW,SW)의 전반적인 유지관리 및 기능개선",
@@ -57530,103 +55397,6 @@
      "2. 제안요청서.hwpx"
     ],
     "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01872333",
-   "ord": "000",
-   "title": "따릉이 무인대여시스템 알림톡 발송 용역",
-   "org": "서울시설공단",
-   "amount": 50020000,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-12-02 10:52:04",
-   "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01872333&bidPbancOrd=000",
-   "keywords": [
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "기타",
-     "기타사업지원서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "서울시설공단",
-    "award": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 55022000,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-02 20:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "용역 2027-31",
-    "files": [
-     {
-      "name": "1) 공고문_따릉이 무인대여시스템 알림톡 발송 용역.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872333&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "2) 과업내용서_따릉이 무인대여시스템 알림톡 발송 용역.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872333&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "3) 단가산출서_따릉이 무인대여시스템 알림톡 발송 용역.xlsx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872333&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "4) 근로자권리보호이행서약서등.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872333&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     },
-     {
-      "name": "5) 공공기관 사칭 범죄 주의 안내문.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872333&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    },
-    {
-     "group": "2",
-     "name": "특수유형 부가통신사업/6531"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "○ 따릉이 무인대여시스템 알림톡 서비스 제공",
-     "- 자전거 대여·반납 정보 실시간 알림톡 발송",
-     "○ 알림톡 발송 서비스 안정적 운영 및 장애 대응",
-     "○ 알림톡 발송 건수 관리 및 월별 이용요금 정산 지원 Ⅱ. 세부사업내용"
-    ],
-    "background": [
-     "○ 따릉이 대여·반납 정보를 알림톡으로 신속하고 안정적으로 제공하여 이용자 편의성 제고",
-     "○ 알림톡 서비스 운영에 필요한 계약 절차를 이행하여 예산 집행의 적정성 및 투명성 확보"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "floor": 88,
-    "checks": {
-     "smeOnly": "소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "불가"
-    },
-    "files": [
-     "1) 공고문_따릉이 무인대여시스템 알림톡 발송 용역.pdf",
-     "2) 과업내용서_따릉이 무인대여시스템 알림톡 발송 용역.hwp"
-    ],
-    "skipped": [
-     "3) 단가산출서_따릉이 무인대여시스템 알림톡 발송 용역.xlsx"
-    ]
    }
   },
   {
@@ -67552,15 +65322,15 @@
    }
   },
   {
-   "id": "R26BK01879533",
+   "id": "R26BK01923534",
    "ord": "000",
    "title": "2027년 국토이용정보 통합플랫폼(KLIP) 운영 및 유지관리",
    "org": "한국국토정보공사",
    "amount": 1220000000,
-   "deadline": "2026-12-16 10:00:00",
-   "posted": "2026-12-04 11:11:58",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01879533&bidPbancOrd=000",
+   "deadline": "2026-12-28 11:00:00",
+   "posted": "2026-12-24 10:42:57",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923534&bidPbancOrd=000",
    "keywords": [
     "플랫폼",
     "유지관리"
@@ -67573,25 +65343,27 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 1352506760,
-    "regDeadline": "2026-12-15 18:00",
-    "bidBegin": "2026-12-14 10:00:00",
-    "opening": "2026-12-16 11:00:00",
+    "regDeadline": "2026-12-24 18:00",
+    "bidBegin": "2026-12-28 10:00:00",
+    "opening": "2026-12-28 12:00:00",
     "refNo": "",
     "files": [
      {
       "name": "붙임4 제안요청서(구매업무협의 반영)_국토이용정보 통합플랫폼(KLIP) 운영 및 유지관리.hwp",
       "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066580&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
+      "kind": "제안요청서",
+      "from": "R26BK01879533"
      },
      {
       "name": "(재공고서) 2027년 국토이용정보 통합플랫폼(KLIP) 운영 및 유지관리.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01879533&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01879533&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01879533"
      }
     ]
    },
@@ -67602,6 +65374,24 @@
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
    ],
+   "prior": {
+    "id": "R26BK01879533",
+    "posted": "2026-12-04 11:11:58",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01879533&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "붙임4 제안요청서(구매업무협의 반영)_국토이용정보 통합플랫폼(KLIP) 운영 및 유지관리.hwp",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066580&rfpOrd=000&rfpUntyAtchFileNo=1",
+      "kind": "제안요청서",
+      "from": "R26BK01879533"
+     },
+     {
+      "name": "(재공고서) 2027년 국토이용정보 통합플랫폼(KLIP) 운영 및 유지관리.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01879533&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01879533"
+     }
+    ]
+   },
    "doc": {
     "scope": [
      "□ 통합플랫폼 AP 유지관리",
@@ -69595,171 +67385,6 @@
    }
   },
   {
-   "id": "R26BK01881011",
-   "ord": "000",
-   "title": "2027년 한국어능력시험(TOPIK) 답안지 판독 및 이미지채점시스템 운영 용역",
-   "org": "교육부 국립국제교육원",
-   "amount": 171189091,
-   "deadline": "2026-12-10 11:00:00",
-   "posted": "2026-12-04 21:02:38",
-   "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881011&bidPbancOrd=000",
-   "keywords": [
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "재공고",
-    "reNotice": true,
-    "noticeOrg": "조달청 서울지방조달청",
-    "award": "수의시담-일반경쟁->수의",
-    "bidMethod": "전자시담",
-    "joint": "(없음)공동수급불허",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 190049140,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-10 10:00:00",
-    "opening": "2026-12-10 12:00:00",
-    "refNo": "",
-    "files": [
-     {
-      "name": "2. 2027년 한국어능력시험 답안지 판독 및 이미지채점시스템 운영 용역_제안요청서(안).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064196&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서",
-      "from": "R26BK01823524"
-     },
-     {
-      "name": "재공고서(국가_협상_수평_1468(유지관리)_20억미만_공동).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01823524&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
-      "from": "R26BK01823524"
-     },
-     {
-      "name": "재공고서(국가_협상_수평_1468(유지관리)_20억미만_공동).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01823524&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
-      "from": "R26BK01823524"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "prior": {
-    "id": "R26BK01823524",
-    "posted": "2026-11-11 16:08:07",
-    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01823524&bidPbancOrd=000",
-    "files": [
-     {
-      "name": "2. 2027년 한국어능력시험 답안지 판독 및 이미지채점시스템 운영 용역_제안요청서(안).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064196&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서",
-      "from": "R26BK01823524"
-     },
-     {
-      "name": "재공고서(국가_협상_수평_1468(유지관리)_20억미만_공동).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01823524&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
-      "from": "R26BK01823524"
-     },
-     {
-      "name": "재공고서(국가_협상_수평_1468(유지관리)_20억미만_공동).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01823524&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
-      "from": "R26BK01823524"
-     }
-    ]
-   },
-   "doc": {
-    "scope": [
-     "업 무 주요 기능 고속이미지 1) 고속이미지스캐너 유지보수(연간) 스캐너 유지보수",
-     "2) 매달 1회 정상가동 유·무를 점검",
-     "3) 스캐너의 고장 시 12시간 이내에 이에 대한 조치",
-     "4) 한국어능력시험(TOPIK) 채점 본부 운영 기간 동안 채점이 원활하게 진행될 수 있도록 점검 및 고속이미지스캐너 사용과 관련된 채점 업무 협조 답안지 1) 답안지 판독 업무 지원 판독",
-     "* 용역 기간 시작 및 종료 날짜는 변경될 수 있음 업무 / 구분 / 용역 기간 / 용역 인원(명) / 비 고 시작일 / 종료일 / 용역일수 채점 / 제1차 채점본부 / ’27.1.12.(화) / ’27.1.13.(수) / 2 / 1(IT시스템 운영자) / 비 합숙 2 / 10(일용직) 제2차 채점본부 / ’27.4.13.(화) / ’27.4.30.(금) / 8 / 1(IT시스템 운영자) 10(일용직) 제3차 채점본부 / ’27.5.20.(목) / ’27.6.1.(화) / 6 / 1(IT시스템 운영자) 5 / 10(일용직) 제4차 채점본부 / ’27.7.6.(화) / ’27.7.21.(화) / 6 / 1(IT시스템 운영자) 5 / 10(일용직) 제5차 채점본부 / ’27.10.19.(화) / ’27.11.8.(월) / 8 / 1(IT시스템 운영자) 10(일용직) 제6차 채점본부 / ’27.11.16.(화) / ’27.11.30.(화) / 6 / 1(IT시스템 운영자) 6 / 10(일용직) 총 계",
-     "- 판독시스템 기초데이터 등록 및 세팅",
-     "- 무응답 농도 확인 및 세팅",
-     "- 응시정보 오류(수험번호, 시험장, 시험실 등) 확인 및 정정",
-     "- 답안지 스캔 및 판독",
-     "- 판독 오류 확인 및 처리",
-     "- 결시 확인 및 처리",
-     "- B/D 확인 및 처리",
-     "- 회송용 답안지 박스 정리 및 처리",
-     "- 한국어능력시험(TOPIK) 국내 시행(제110회) 최소 1회, 국내·외 시행(제111회, 제112회, 제113회, 제114회, 제115회) 5회 방문 판독"
-    ],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "직접생산확인 필요(품목은 원문 확인)",
-      "code": ""
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "prep": {
-     "presentMin": 20
-    },
-    "eval": {
-     "cutoff": 85,
-     "priceFloor80": true
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "불가",
-     "jointLimit": "불가"
-    },
-    "reqs": {
-     "total": 16,
-     "groups": [
-      [
-       "SFR",
-       4
-      ],
-      [
-       "OMR",
-       3
-      ],
-      [
-       "PMR",
-       3
-      ],
-      [
-       "SER",
-       2
-      ],
-      [
-       "PSR",
-       2
-      ],
-      [
-       "MHR",
-       1
-      ],
-      [
-       "QUR",
-       1
-      ]
-     ]
-    },
-    "tech": [
-     "Oracle"
-    ],
-    "files": [
-     "재공고서(국가_협상_수평_1468(유지관리)_20억미만_공동).pdf",
-     "2. 2027년 한국어능력시험 답안지 판독 및 이미지채점시스템 운영 용역_제안요청서(안).hwpx"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01881450",
    "ord": "000",
    "title": "2027년 온라인 디지털배움터 플랫폼 운영·유지보수",
@@ -69913,116 +67538,6 @@
      "제안요청서_2027년 온라인 디지털배움터 플랫폼 운영·유지보수 사업_F.hwpx"
     ],
     "skipped": []
-   }
-  },
-  {
-   "id": "R26BK01881342",
-   "ord": "000",
-   "title": "(긴급)2027년 스마트 경로당 유지관리 용역",
-   "org": "경기도 용인시",
-   "amount": 125850909,
-   "deadline": "2026-12-10 11:00:00",
-   "posted": "2026-12-04 17:37:07",
-   "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881342&bidPbancOrd=000",
-   "keywords": [
-    "유지관리"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "경기도 용인시",
-    "award": "적격심사제-관리규정외 수기심사(총점입력)",
-    "bidMethod": "전자입찰",
-    "joint": "(없음)공동수급불허",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 138436000,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-05 10:00:00",
-    "opening": "2026-12-10 12:00:00",
-    "refNo": "용인시 공고 제2026-3412호",
-    "files": [
-     {
-      "name": "★입찰공고문_(긴급)2027년 스마트 경로당 유지관리 용역.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881342&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
-      "name": "과업내용서(2027년 스마트 경로당 유지관리 용역).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881342&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-     },
-     {
-      "name": "물품공급 기술지원협약서(2027년 스마트 경로당 유지관리 용역).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881342&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
-     },
-     {
-      "name": "산출내역서(2027년 스마트 경로당 유지관리 용역).xlsx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881342&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
-     },
-     {
-      "name": "상생결제제도 안내자료(공고문첨부).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881342&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
-     },
-     {
-      "name": "★입찰공고문_(긴급)2027년 스마트 경로당 유지관리 용역.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881342&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=03"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "doc": {
-    "scope": [
-     "1. 유지관리 대상 용인시(이하 ‘발주기관’이라 함)의 과업대상은 스마트경로당 시스템으로 아래와 같다. 분 류 품 목 단위 수량 비 고 플랫폼 스마트경로당 플랫폼 식 1 데이터 연계 및 연동 표출 (시정홍보, 교통, 기상정보 등) 화상회의 셋탑박스 및 카메라/마이크 식 72 시스템 화상회의 Client SW 식 72 화상회의 중계 플랫폼 식 1 스마트 헬스케어 키오스크 식 66 DID 모니터, 테이블/의자 헬스케어 시스템 안면인식 솔루션(Server) 식 1 안면인식 솔루션(Client) 및 개소 66 1년 단위 갱신 라이선스(1년) 스마트 모니터링 시스템 및 운영 프로그램 식 1 안전 시스템 IoT 화재센서, 가스센서, 응급호출기, Zigbee 중계기 식 60 게이트웨이 식 60 클라우드 IPS, 방화벽, 서버 등 인프라 식 1 12개월 운영 시스템 DB암호화 등 소프트웨어 매니지드 서비스",
-     "○ 클라우드 시스템 서버 현황",
-     "2. 유지관리 과업 기간 : 2027. 1. 1. ~ 2027. 12. 31.",
-     "3. 유지관리비 청구 및 지급",
-     "가. 유지관리비는 시스템의 유지관리에 투입된 부품비, 수리비(기술료)와 장애처리에 따른 인건비 등으로 용역 수행에 따른 계약상대자의 일체 경비(부가가치세 포함)를 말한다.",
-     "나. 유지관리비 산정기간은 매월 초일에서 말일까지로 하며, 계약상대자는 유지관리비 청구에 필요한 서류(장애처리일지 등)를 갖추어 분기별로 제출하고, 발주기관은 청구한 날로부터 7일 이내 지급한다.",
-     "4. 유지관리 인력",
-     "가. 계약상대자는 계약 체결 후 유지관리 인력의 명단을 발주처에 제출하여야 한다.",
-     "나. 계약상대자는 안정적인 유지관리 용역 수행을 위하여 제안사에 소속된 숙련된 유지관리 직원을 지정하여야 하고, 신속한 유지관리를 위하여 24시간 상시연락 가능한 비상연락 체계를 유지하여야 한다.",
-     "다. 각 시스템별 유지관리 요원은 지원인력의 자격, 이력, 경력 사항 등에 대해서는“발주기관”과 협의하여야 한다",
-     "라. 계약상대자는 유지관리 인력에 대하여 임의로 교체할 수 없으며 교체 시에는 발주기관의 승인을 받아야 하고, 교체 투입 14일 전 동등 자격 이상의 기술 인력에 대한 서류를 추가 제출해야 한다. 또한, 근무상태가 불량하거나 유지관리 능력 부족 등의 사유로 발주기관에서 교체를 요구할 경우 14일 이내 동등자격 기술 인력에 대한 서류를 제출하고 교체하여야 한다.",
-     "- 재직증명서, 4대보험납입증명서, 건강보험자격득실확인서, 보안서약서 각 1부",
-     "5. 유지관리 방법",
-     "가. 계약상대자는 과업대상을 최상의 가동 상태로 유지시키는데 필요한 모든 기술 지원과 의무를 신의와 성실의 원칙에 따라 이행해야 한다."
-    ],
-    "background": [],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.",
-    "checks": {
-     "smeOnly": "중소기업·소상공인"
-    },
-    "lic": "all",
-    "files": [
-     "상생결제제도 안내자료(공고문첨부).pdf",
-     "과업내용서(2027년 스마트 경로당 유지관리 용역).hwpx"
-    ],
-    "skipped": [
-     "산출내역서(2027년 스마트 경로당 유지관리 용역).xlsx"
-    ]
    }
   },
   {
@@ -77645,162 +75160,6 @@
    }
   },
   {
-   "id": "R26BK01888273",
-   "ord": "000",
-   "title": "2027년 한국기상산업기술원 정보시스템 통합 유지보수(수의시담)",
-   "org": "한국기상산업기술원",
-   "amount": 453412727,
-   "deadline": "2026-12-10 10:00:00",
-   "posted": "2026-12-08 17:35:02",
-   "method": "수의계약",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888273&bidPbancOrd=000",
-   "keywords": [
-    "정보시스템",
-    "시스템"
-   ],
-   "detail": {
-    "category": [
-     "운영 및 유지관리",
-     "정보시스템유지관리서비스"
-    ],
-    "kind": "등록공고",
-    "reNotice": false,
-    "noticeOrg": "한국기상산업기술원",
-    "award": "수의시담-수의시담",
-    "bidMethod": "전자시담",
-    "joint": "(전자)공동이행",
-    "techRate": null,
-    "priceRate": null,
-    "budget": 498754000,
-    "regDeadline": "2026-12-09 18:00",
-    "bidBegin": "2026-12-08 18:00:00",
-    "opening": "2026-12-10 11:00:00",
-    "refNo": "경영지원실-6410",
-    "files": [
-     {
-      "name": "붙임3. 2027년 한국기상산업기술원 정보시스템 통합 유지보수 사업 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064644&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서",
-      "from": "R26BK01833650"
-     },
-     {
-      "name": "2027년 한국기상산업기술원 정보시스템 통합 유지보수 공고서(재공고).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01833650&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
-      "from": "R26BK01833650"
-     },
-     {
-      "name": "2027년 한국기상산업기술원 정보시스템 통합 유지보수 공고서(재공고).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01833650&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
-      "from": "R26BK01833650"
-     },
-     {
-      "name": "2027년 한국기상산업기술원 정보시스템 통합 유지보수 사업 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01833650&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03",
-      "from": "R26BK01833650"
-     }
-    ]
-   },
-   "regions": [],
-   "licenses": [
-    {
-     "group": "1",
-     "name": "정보통신공사업/0036"
-    },
-    {
-     "group": "1",
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
-    }
-   ],
-   "prior": {
-    "id": "R26BK01833650",
-    "posted": "2026-11-16 16:59:11",
-    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01833650&bidPbancOrd=000",
-    "files": [
-     {
-      "name": "붙임3. 2027년 한국기상산업기술원 정보시스템 통합 유지보수 사업 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00064644&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서",
-      "from": "R26BK01833650"
-     },
-     {
-      "name": "2027년 한국기상산업기술원 정보시스템 통합 유지보수 공고서(재공고).hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01833650&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
-      "from": "R26BK01833650"
-     },
-     {
-      "name": "2027년 한국기상산업기술원 정보시스템 통합 유지보수 공고서(재공고).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01833650&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
-      "from": "R26BK01833650"
-     },
-     {
-      "name": "2027년 한국기상산업기술원 정보시스템 통합 유지보수 사업 제안요청서.hwp",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01833650&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03",
-      "from": "R26BK01833650"
-     }
-    ]
-   },
-   "doc": {
-    "scope": [
-     "○ 본원·신규 본원·서울 분원·기상지진장비인증센터·기상정보제공 IDC 정보시스템 운영 및 유지보수",
-     "- 서버·네트워크 장비, 보안 장비 등 사업 장소에 설치된 정보시스템 유지보수·기술지원",
-     "- 경영정보시스템(GW 및 ERP) 등 업무지원 시스템 유지보수",
-     "- PC·서버 개인정보 검출 솔루션 및 자산관리 솔루션 유지보수",
-     "○ 정보시스템 설치장소 이전 및 신규 구축 시 운영시스템 재구축 및 기술지원",
-     "- 본원 및 서울 분원의 정보시스템은 ’27년 3월 말 신규 본원(대전 중구)로 이전 후 통합",
-     "- 기상정보제공 IDC는 기존 서울 마포구에서 ’27년 11월 경기 성남으로 이전",
-     "- 신규 본원 이전 및 구축 시 시스템 재배치 및 안정화 작업 지원",
-     "- 그 외에 추가적인 정보시스템 설치장소 이전 시 기술지원",
-     "○ 홈페이지 운영 및 유지보수",
-     "- 홈페이지 전반에 관한 안정적인 운영 및 개선 업무 수행",
-     "- 콘텐츠 개선 및 웹 접근성 품질인증 심사 지원",
-     "- 시스템 운영에 필요한 안정적인 기술지원 확보",
-     "- 기타 홈페이지 개선·운영에 필요한 제반 활동"
-    ],
-    "background": [
-     "○ 정보시스템 설치장소별(본원·신규 본원·서울 분원·기상지진장비인증센터, 기상정보제공 IDC) 안전한 운영을 위한 통합 유지보수 추진",
-     "○ 지속적인 서비스 안정화 및 품질관리 등을 통한 기술원 내 사용자 업무환경 지원",
-     "○ 장애 및 성능문제 발생 시 신속한 조치를 통한 대내·외 안정적 서비스 제공",
-     "○ 설치 장소별 네트워크 연계관리 및 통합 유지보수를 통한 원활한 기술지원 체계 확립"
-    ],
-    "regionReq": [],
-    "regionEvidence": "",
-    "regionDuty": false,
-    "direct": [
-     {
-      "name": "정보시스템유지관리서비스",
-      "code": "8111189901"
-     }
-    ],
-    "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
-    "prep": {
-     "pages": 200
-    },
-    "eval": {
-     "quant": 5,
-     "qual": 85,
-     "cutoff": 85
-    },
-    "checks": {
-     "smeOnly": "중소기업·소상공인",
-     "noLarge": true,
-     "noMid": true,
-     "subcontract": "사전승인",
-     "onsite": true,
-     "jointLimit": "5개사 이내 · 최소 10%"
-    },
-    "tech": [
-     "Java/Spring",
-     "MySQL/MariaDB"
-    ],
-    "lic": "all",
-    "files": [
-     "2027년 한국기상산업기술원 정보시스템 통합 유지보수 공고서(재공고).pdf",
-     "붙임3. 2027년 한국기상산업기술원 정보시스템 통합 유지보수 사업 제안요청서.hwp"
-    ],
-    "skipped": []
-   }
-  },
-  {
    "id": "R26BK01887527",
    "ord": "000",
    "title": "[정보,025] 2027년 국민건강영양조사지원시스템 유지관리 사업",
@@ -79641,15 +77000,15 @@
    }
   },
   {
-   "id": "R26BK01885181",
+   "id": "R26BK01922394",
    "ord": "000",
    "title": "27년 방산메일시스템 유지보수 사업",
    "org": "방위사업청",
    "amount": 369974491,
-   "deadline": "2026-12-23 10:00:00",
-   "posted": "2026-12-08 17:56:09",
+   "deadline": "2027-01-05 10:00:00",
+   "posted": "2026-12-24 09:21:57",
    "method": "제한경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01885181&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922394&bidPbancOrd=000",
    "keywords": [
     "시스템"
    ],
@@ -79658,8 +77017,8 @@
      "운영 및 유지관리",
      "정보시스템유지관리서비스"
     ],
-    "kind": "등록공고",
-    "reNotice": false,
+    "kind": "재공고",
+    "reNotice": true,
     "noticeOrg": "조달청 서울지방조달청",
     "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
     "bidMethod": "전자입찰",
@@ -79667,34 +77026,33 @@
     "techRate": 90,
     "priceRate": 10,
     "budget": 410715220,
-    "regDeadline": "2026-12-22 18:00",
-    "bidBegin": "2026-12-21 10:00:00",
-    "opening": "2026-12-23 11:00:00",
+    "regDeadline": "2027-01-04 18:00",
+    "bidBegin": "2026-12-31 10:00:00",
+    "opening": "2027-01-05 11:00:00",
     "refNo": "",
     "files": [
      {
-      "name": "최종_1. 제안요청서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01885181&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-     },
-     {
       "name": "2. 용역계약일반조건.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01885181&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066087&rfpOrd=000&rfpUntyAtchFileNo=12",
+      "kind": "기타문서"
      },
      {
       "name": "3. 용역계약특수조건.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01885181&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066087&rfpOrd=000&rfpUntyAtchFileNo=13",
+      "kind": "기타문서"
      },
      {
-      "name": "4. 긴급공고 사유서.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01885181&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
+      "name": "최종_1. 제안요청서.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066087&rfpOrd=000&rfpUntyAtchFileNo=11",
+      "kind": "제안요청서"
      },
      {
-      "name": "입찰공고서(긴급)(국가+1468+직생(유지관리)+온서+공가+하도급적정성).hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01885181&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=03"
+      "name": "입찰공고서(재)(국가+1468+직생(유지관리)+온서+공가+하도급적정성).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01922394&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
      },
      {
-      "name": "입찰공고서(긴급)(국가+1468+직생(유지관리)+온서+공가+하도급적정성).pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01885181&bidPbancOrd=000&fileType=&fileSeq=7&prcmBsneSeCd=03"
+      "name": "입찰공고서(재)(국가+1468+직생(유지관리)+온서+공가+하도급적정성).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01922394&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
      }
     ]
    },
@@ -79782,7 +77140,7 @@
      "MySQL/MariaDB"
     ],
     "files": [
-     "입찰공고서(긴급)(국가+1468+직생(유지관리)+온서+공가+하도급적정성).pdf",
+     "입찰공고서(재)(국가+1468+직생(유지관리)+온서+공가+하도급적정성).pdf",
      "최종_1. 제안요청서.hwpx"
     ],
     "skipped": []
@@ -119408,7 +116766,7 @@
    "title": "2027년 KISTI 정보시스템 운영 및 통합 유지보수",
    "org": "한국과학기술정보연구원",
    "amount": 992727273,
-   "deadline": "2026-12-24 14:30:00",
+   "deadline": "2026-12-24 15:00:00",
    "posted": "2026-12-23 17:52:16",
    "method": "수의계약",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922123&bidPbancOrd=000",
@@ -119431,8 +116789,8 @@
     "priceRate": null,
     "budget": 1100351600,
     "regDeadline": "2026-12-23 18:00",
-    "bidBegin": "2026-12-24 13:30:00",
-    "opening": "2026-12-24 15:30:00",
+    "bidBegin": "2026-12-24 14:00:00",
+    "opening": "2026-12-24 16:00:00",
     "refNo": "",
     "files": [
      {
@@ -119557,7 +116915,7 @@
    "title": "2027년 국제거래통합분석시스템 운영 및 유지관리",
    "org": "국세청",
    "amount": 390000000,
-   "deadline": "2026-12-24 11:15:00",
+   "deadline": "2026-12-24 16:00:00",
    "posted": "2026-12-23 17:51:44",
    "method": "수의계약",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922322&bidPbancOrd=000",
@@ -119580,8 +116938,8 @@
     "priceRate": null,
     "budget": 432927440,
     "regDeadline": "2026-12-23 18:00",
-    "bidBegin": "2026-12-24 10:15:00",
-    "opening": "2026-12-24 12:15:00",
+    "bidBegin": "2026-12-24 15:00:00",
+    "opening": "2026-12-24 17:00:00",
     "refNo": "",
     "files": [
      {
@@ -119721,7 +117079,7 @@
    "title": "2026년 노후 정보화 인프라 개선",
    "org": "한국소비자원",
    "amount": 450454545,
-   "deadline": "2026-12-24 12:00:00",
+   "deadline": "2026-12-24 15:00:00",
    "posted": "2026-12-23 17:52:38",
    "method": "수의계약",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922076&bidPbancOrd=000",
@@ -119743,8 +117101,8 @@
     "priceRate": null,
     "budget": 499575800,
     "regDeadline": "2026-12-23 18:00",
-    "bidBegin": "2026-12-24 11:00:00",
-    "opening": "2026-12-24 13:00:00",
+    "bidBegin": "2026-12-24 14:00:00",
+    "opening": "2026-12-24 16:00:00",
     "refNo": "",
     "files": [
      {
@@ -120035,6 +117393,708 @@
     "skipped": [
      "2027년~2028년 서산시 도시안전통합센터 정보시스템 통합유지보수 산출내역서.xlsx"
     ]
+   }
+  },
+  {
+   "id": "R26BK01920427",
+   "ord": "000",
+   "title": "국회AI의정지원플랫폼 구축 2단계 사업(통합발주)",
+   "org": "국회 국회사무처",
+   "amount": 1412618182,
+   "deadline": "2027-02-03 10:00:00",
+   "posted": "2026-12-24 09:12:55",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920427&bidPbancOrd=000",
+   "keywords": [
+    "AI",
+    "플랫폼"
+   ],
+   "detail": {
+    "category": [
+     "SW 및 시스템 개발",
+     "정보시스템개발서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "조달청 서울지방조달청",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(전자)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 1565505480,
+    "regDeadline": "2027-02-02 18:00",
+    "bidBegin": "2027-02-01 10:00:00",
+    "opening": "2027-02-03 11:00:00",
+    "refNo": "",
+    "files": [
+     {
+      "name": "2. 제안요청서_국회AI의정지원플랫폼구축2단계사업.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066792&rfpOrd=000&rfpUntyAtchFileNo=6",
+      "kind": "제안요청서"
+     },
+     {
+      "name": "입찰공고서(국가_협상_1468_직생(개발)_공동_조평(온발,정량)_차등).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920427&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "입찰공고서(국가_협상_1468_직생(개발)_공동_조평(온발,정량)_차등).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920427&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     " 국회AI의정지원플랫폼 언어모델 업그레이드 및 국회빅데이터 고도화",
+     "- 데이터 기반으로 추론 기능을 보유한 언어모델로 업그레이드하여 답변 품질･정확성 향상 도모",
+     "- 국회빅데이터에 별도 유형으로 분산 저장된 데이터를 예･결산, 국정감사 등 주제별로 접근 가능한 복합분류 체계로 구성하여 답변 품질 제고 및 입체적 분석기반 마련",
+     " 국회 AI 바이브 코딩 개발 환경 구축",
+     "- 국회 직원들이 바이브 코딩 등을 활용하여 직접 AI 업무도구 등을 개발하고, 개발된 결과물을 국회AI의정지원플랫폼에 공유 가능하도록 환경 구축",
+     " GPU 서버 및 바이브 코딩 환경 인프라 도입",
+     "- 언어모델 업그레이드를 위한 인프라(GPU) 추가 도입",
+     "- 바이브 코딩 환경 구성을 위한 인프라(서버 2식) 도입",
+     "- 서버 증설에 따른 필수 소프트웨어 도입"
+    ],
+    "background": [],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템개발서비스",
+      "code": "8111159901"
+     }
+    ],
+    "period": "계약 후 150일 ",
+    "prep": {
+     "pages": 200,
+     "presentMin": 15
+    },
+    "eval": {
+     "quant": 5,
+     "qual": 85,
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "불가",
+     "warranty": "12개월",
+     "onsite": true,
+     "jointLimit": "5개사 이내 · 최소 10%"
+    },
+    "tech": [
+     "전자정부프레임워크",
+     "Oracle",
+     "Docker/K8s",
+     "LLM/생성형AI"
+    ],
+    "files": [
+     "입찰공고서(국가_협상_1468_직생(개발)_공동_조평(온발,정량)_차등).pdf",
+     "2. 제안요청서_국회AI의정지원플랫폼구축2단계사업.hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01923178",
+   "ord": "000",
+   "title": "[정보,030] 2027년 만성질환관리 정보시스템 유지관리",
+   "org": "질병관리청",
+   "amount": 576363636,
+   "deadline": "2026-12-28 17:00:00",
+   "posted": "2026-12-24 09:36:51",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923178&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "조달청",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 639128400,
+    "regDeadline": "2026-12-24 18:00",
+    "bidBegin": "2026-12-28 16:00:00",
+    "opening": "2026-12-28 18:00:00",
+    "refNo": "",
+    "files": [
+     {
+      "name": "제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065515&rfpOrd=000&rfpUntyAtchFileNo=2",
+      "kind": "제안요청서",
+      "from": "R26BK01852129"
+     },
+     {
+      "name": "재공고서_R26BK01852129.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01852129&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01852129"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "prior": {
+    "id": "R26BK01852129",
+    "posted": "2026-11-24 15:58:01",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852129&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065515&rfpOrd=000&rfpUntyAtchFileNo=2",
+      "kind": "제안요청서",
+      "from": "R26BK01852129"
+     },
+     {
+      "name": "재공고서_R26BK01852129.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01852129&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01852129"
+     }
+    ]
+   },
+   "doc": {
+    "scope": [
+     "❍ 지역사회건강조사시스템",
+     "- (업무지원시스템) 기초데이터 입력 및 데이터 검증, 조사사업 운영지원",
+     "- (CAPI시스템) 권역별 설문지 개발 및 테스트, 조사지표·문항변경에 따른 정합성 체크 로직 수정 및 테스트 등",
+     "- (CAWI시스템) 설문지 개발 및 테스트, 문항 정합성 체크 로직 수정 및 테스트, 비대면 조사 사전 준비 진행 등",
+     "- (지표관리시스템) 지표 및 문항, 답변 이력관리",
+     "- (지표산출시스템) 지표 및 지표산출식 관리, 원시자료의 데이터 셋 정보 관리, 조사데이터 검증기준 관리 등",
+     "❍ 만성질환관리시스템",
+     "- 만성질환 제반 데이터 품질 관리 및 표준화 준수율 정기 점검",
+     "- 축적된 데이터의 검증 자동화 및 통계 등 만성질환 데이터 시각화 서비스 강화",
+     "- 데이터 수집 및 연계 배치기능에 대한 장애처리",
+     "❍ 만성질환 감시·분석시스템",
+     "- 감시·분석데이터 관리 및 대시보드 유지관리 등",
+     "❍ 사업별 누리집",
+     "- 지역사회건강조사 홍보누리집, 국가건강조사포털 웹 접근성·호환성 준수 여부 상시 점검 및 웹 접근성 품질인증 마크 획득(갱신)"
+    ],
+    "background": [
+     "❍ 만성질환관련 정보시스템*의 장애 예방 및 신속한 대응 등 원활한 운영을 위해 상시 유지관리 체계 확립 필요",
+     "* 지역사회건강조사시스템, 만성질환관리시스템, 만성질환 감시·분석시스템, 지역사회건강조사 홍보누리집, 국가건강조사포털",
+     "❍ 조사사업*을 통해 도출된 사용상의 문제점 및 사용자 요구사항을 반영하여 안정적인 서비스 제공 필요",
+     "* 지역사회건강조사"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027.1.1. ~ 2027.12.31.",
+    "eval": {
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "사전승인",
+     "jointLimit": "5개사 이내 · 최소 10%"
+    },
+    "tech": [
+     "전자정부프레임워크",
+     "Java/Spring",
+     "Oracle"
+    ],
+    "lic": "all",
+    "files": [
+     "재공고서_R26BK01852129.pdf",
+     "제안요청서(수정).hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01923404",
+   "ord": "000",
+   "title": "석연탄정보시스템 유지보수용역",
+   "org": "한국광해광업공단",
+   "amount": 209000000,
+   "deadline": "2027-01-05 10:00:00",
+   "posted": "2026-12-24 10:01:52",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923404&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "한국광해광업공단",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(없음)공동수급불허",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 229900000,
+    "regDeadline": "2027-01-04 18:00",
+    "bidBegin": "2026-12-31 10:00:00",
+    "opening": "2027-01-05 11:00:00",
+    "refNo": "한국광해광업공단 제2026-12-354호",
+    "files": [
+     {
+      "name": "계약서류(입찰 공고).hwp",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01923404&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "입찰공고문(석연탄정보시스템).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01923404&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "제안요청서 등(석연탄정보시스템).zip",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01923404&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     },
+     {
+      "name": "입찰공고문(석연탄정보시스템).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01923404&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [],
+    "background": [
+     "(1) 공단 석·연탄지원사업과 연계하여 운용 중인 석연탄정보시스템의",
+     "원활한 운영과 안정적인 유지보수 관리 필요",
+     "(2) 시스템에서 발생하는 각종 장애·사고 등에 대한 전문인력의 선제적",
+     "예방조치 및 장애 발생에 따른 신속 정확한 대응"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템개발서비스",
+      "code": "8111159901"
+     },
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "계약체결일로부터 365일",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
+    "eval": {
+     "quant": 10,
+     "qual": 80,
+     "cutoff": 85
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "불가",
+     "jointLimit": "불가"
+    },
+    "reqs": {
+     "total": 4,
+     "groups": [
+      [
+       "DAR",
+       4
+      ]
+     ]
+    },
+    "files": [
+     "입찰공고문(석연탄정보시스템).pdf",
+     "제안요청서 등(석연탄정보시스템).zip › 제안요청서.hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01923158",
+   "ord": "000",
+   "title": "국가 슈퍼컴퓨터 보조 시스템 유지보수",
+   "org": "한국과학기술정보연구원",
+   "amount": 636363636,
+   "deadline": "2026-12-28 15:00:00",
+   "posted": "2026-12-24 09:36:08",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923158&bidPbancOrd=000",
+   "keywords": [
+    "시스템"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "조달청",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 705630000,
+    "regDeadline": "2026-12-24 18:00",
+    "bidBegin": "2026-12-28 14:00:00",
+    "opening": "2026-12-28 16:00:00",
+    "refNo": "",
+    "files": [
+     {
+      "name": "제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065685&rfpOrd=000&rfpUntyAtchFileNo=2",
+      "kind": "제안요청서",
+      "from": "R26BK01855547"
+     },
+     {
+      "name": "재공고서_R26BK01855547.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01855547&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01855547"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "prior": {
+    "id": "R26BK01855547",
+    "posted": "2026-11-25 17:57:43",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855547&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065685&rfpOrd=000&rfpUntyAtchFileNo=2",
+      "kind": "제안요청서",
+      "from": "R26BK01855547"
+     },
+     {
+      "name": "재공고서_R26BK01855547.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01855547&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01855547"
+     }
+    ]
+   },
+   "doc": {
+    "scope": [
+     "1.3.1. 한국과학기술정보연구원 슈퍼컴퓨팅인프라센터에서 운영중인 국가 슈퍼컴퓨터 보조 시스템에 대한 유지보수, 운영지원 및 사용자 기술지원",
+     "1.3.2. 유지보수 및 운영지원 대상 범위",
+     "1.3.2.1. 서버 141대(무상 23대, 유상 77대, SW관리 41대), 병렬파일시스템 4대(무상 1대, 유상 3대), 인터커넥트(Infiniband) 스위치 22대(무상 2대, 유상 15대, SW관리 4대), 네트워크 스위치 11대(유상 7대, SW관리 4대) 등",
+     "1.3.3. 사용자 기술지원 범위",
+     "1.3.3.1. 시스템 사용 중에 발생하는 기술 문의에 대한 창구 역할",
+     "1.3.3.2. 사용자 사용 환경, 프로그램 및 라이브러리의 설치, 응용 S/W, 작업 스케줄러를 이용한 배치 작업 등 관련 문의에 대한 지원",
+     "1.3.3.3. 시스템 응용 소프트웨어 설치 지원",
+     "1) 컴파일러, MPI 및 수치 라이브러리 설치 및 안정성 테스트",
+     "2) 슈퍼컴퓨팅 사용자가 필요로 하는 소프트웨어 설치 지원",
+     "1.3.4. 슈퍼컴퓨터 보조 시스템 유지보수 내역",
+     "1.3.4.1. 상태 모니터링 및 장애진단, 복구",
+     "1.3.4.2. 시스템 설치 및 하드웨어 구성 변경 지원",
+     "1) 프로비저닝 도구(xCAT)를 이용한 서버 설치 지원 및 시스템 폐기 및 장소 이전 지원 포함",
+     "2) 서버 이전 설치, 유지보수, 폐기 작업에 필요한 도구(고하중 서버 리프트 및 공구 등)는 계약사가 준비"
+    ],
+    "background": [
+     "1.2.1. 추진 배경",
+     "1.2.1.1. (가용성 증대) 슈퍼컴퓨터 보조 시스템의 무중단 운영",
+     "1) 시스템에 대한 예방 정비 및 신속한 복구체계 구축을 통해 안정적인 운영과 슈퍼컴퓨팅 서비스 제공",
+     "2) 정기적인 예방점검을 통해 장애발생 가능성을 사전에 차단하고, 장애 발생 시 장비 및 부품을 즉시 대체할 수 있는 체계 구축"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027년 1월 1일 ~ 2027년 12월 31일(12개월)",
+    "prep": {
+     "onsiteN": 2,
+     "pages": 100
+    },
+    "eval": {
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "사전승인",
+     "onsite": true,
+     "jointLimit": "5개사 이내 · 최소 10%"
+    },
+    "reqs": {
+     "total": 35,
+     "groups": [
+      [
+       "PMR",
+       12
+      ],
+      [
+       "MPR",
+       7
+      ],
+      [
+       "OPR",
+       5
+      ],
+      [
+       "MHR",
+       4
+      ],
+      [
+       "SER",
+       4
+      ],
+      [
+       "SMR",
+       2
+      ],
+      [
+       "COR",
+       1
+      ]
+     ]
+    },
+    "tech": [
+     "Java/Spring",
+     "Python",
+     "Oracle"
+    ],
+    "lic": "all",
+    "files": [
+     "재공고서_R26BK01855547.pdf",
+     "제안요청서(수정).hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01923168",
+   "ord": "000",
+   "title": "2027년 선진예보시스템 운영 및 유지관리 용역",
+   "org": "기상청",
+   "amount": 1830909091,
+   "deadline": "2026-12-28 16:00:00",
+   "posted": "2026-12-24 09:36:26",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923168&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "조달청",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 2026777200,
+    "regDeadline": "2026-12-24 18:00",
+    "bidBegin": "2026-12-28 15:00:00",
+    "opening": "2026-12-28 17:00:00",
+    "refNo": "",
+    "files": [
+     {
+      "name": "제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065500&rfpOrd=000&rfpUntyAtchFileNo=1",
+      "kind": "제안요청서",
+      "from": "R26BK01851860"
+     },
+     {
+      "name": "재공고서_R26BK01851860.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01851860&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01851860"
+     },
+     {
+      "name": "Summary Note.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01851860&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01851860"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "prior": {
+    "id": "R26BK01851860",
+    "posted": "2026-11-24 15:57:41",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851860&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "제안요청서(수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00065500&rfpOrd=000&rfpUntyAtchFileNo=1",
+      "kind": "제안요청서",
+      "from": "R26BK01851860"
+     },
+     {
+      "name": "재공고서_R26BK01851860.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01851860&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01851860"
+     },
+     {
+      "name": "Summary Note.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01851860&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01851860"
+     }
+    ]
+   },
+   "doc": {
+    "scope": [
+     "○ 선진예보시스템(방재기상플랫폼 포함)에 대한 무중단 안정적인 운영과 유지관리 업무수행",
+     "- 운영관리 대상 HW 및 응용개발 SW에 대한 정기·수시 점검, 정보보안 대응 및 장애 발생 시 초동조치·복구지원 수행",
+     "- 운영요원(OP) 교대 인력 운영 및 장애대응 팀 무중단 가동",
+     "- 상주 인력을 통한 운영지원 및 시스템 개선‧변경",
+     "- 기상청 종합기상정보시스템과 연계한 안정성 확보 등",
+     "- 운영 및 사용자 대상 시스템 사용 방법 등 교육 지원",
+     "○ 날씨누리 및 날씨알리미 애플리케이션 운영 업무 수행",
+     "- 서비스 상시 모니터링, 콘텐츠 미표출·오표출 및 애플리케이션 장애 원인분석·조치",
+     "- 기상정책 및 관련 기준 변경사항 반영, 기능 개선·오류 수정·배포 및 형상관리",
+     "- 날씨알리미 앱, 푸시 알림, 앱마켓 등록정보 및 모바일 운영체제별 정책 대응",
+     "- 인프라 장애 발생 시 소관 부서 및 관련 사업자와의 원인분석·복구 협조 및 서비스 정상화 확인"
+    ],
+    "background": [
+     "□ 추진 배경",
+     "○ 선진예보시스템은 기상청의 예보생산‧통보를 위해 24시간 365일 무중단 운영 중이며, 예보정책 현업화를 위한 응용개발 소프트웨어를 포함하고 있어 동 시스템의 자료처리 및 메뉴 등 일부 개선 및 변경이 요구됨",
+     "○ 전산장비 운영은 하드웨어(서버, 스토리지, 스위치 등), 응용소프트웨어(SW), 보안, 백업 등 다양한 기술이 상호 유기적으로 연계되어 작동하므로 구성요소의 장애 발생 시 신속한 조치를 위해 각 분야별 특화된 운영 전문기술이 필수적으로 요구됨",
+     "○ 선진예보시스템의 정상가동 상태를 유지하기 위한 응용소프트웨어 및 웹 등의 개선, HW 및 SW의 정기(수시) 점검, SW 패치 및 업그레이드 등 원활한 유지관리 활동을 위한 유지관리 사업추진이 필요"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "직접생산확인 필요(품목은 원문 확인)",
+      "code": ""
+     }
+    ],
+    "period": "2027.1.1.(금) ∼ 2027.12.31.(금)",
+    "prep": {
+     "onsiteN": 14,
+     "presentMin": 15
+    },
+    "eval": {
+     "cutoff": 85,
+     "priceFloor80": true,
+     "briefingMandatory": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "subcontract": "사전승인",
+     "onsite": true,
+     "jointLimit": "5개사 이내 · 최소 10%"
+    },
+    "reqs": {
+     "total": 43,
+     "groups": [
+      [
+       "MPR",
+       13
+      ],
+      [
+       "PMR",
+       9
+      ],
+      [
+       "SER",
+       7
+      ],
+      [
+       "MHR",
+       5
+      ],
+      [
+       "SMR",
+       5
+      ],
+      [
+       "QUR",
+       3
+      ],
+      [
+       "PSR",
+       1
+      ]
+     ]
+    },
+    "tech": [
+     "Java/Spring",
+     "Python",
+     "PostgreSQL",
+     "Docker/K8s"
+    ],
+    "lic": "all",
+    "files": [
+     "재공고서_R26BK01851860.pdf",
+     "제안요청서(수정).hwpx"
+    ],
+    "skipped": []
    }
   }
  ]
