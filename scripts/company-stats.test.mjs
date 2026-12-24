@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { companyHistoryStats } from '../site/company-stats.js';
+import { awardTotal, companyHistoryStats } from '../site/company-stats.js';
 
 test('계약 지분액과 지분 미확인 건의 1순위 투찰액은 중복 합산하지 않는다', () => {
   const stats = companyHistoryStats([
@@ -29,4 +29,9 @@ test('금액이 없거나 유효하지 않아도 참여와 수주 건수를 보�
   assert.equal(stats.wonAmount, 0);
   assert.equal(stats.firstBidAmount, 0);
   assert.equal(companyHistoryStats([]).bids, 0);
+});
+
+test('수주액은 계약 확인분에 계약 정보가 없는 수주의 낙찰금액을 더한다', () => {
+  assert.equal(awardTotal(companyHistoryStats([{ won: true, contractAmount: 40, bidAmount: 100, rank: 1 }, { won: true, contractAmount: null, bidAmount: 80, rank: 1 }, { won: false, bidAmount: 9, rank: 1 }])), 120);
+  assert.equal(awardTotal(undefined), 0);
 });

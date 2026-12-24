@@ -102,7 +102,7 @@
   letter-spacing: -.045em;
   white-space: nowrap;
 }
-#companyWonAmount { color: var(--profile-accent); }
+#companyTotalAmount { color: var(--profile-accent); }
 #companyBidAmount { color: var(--company-bid); }
 #companyPerformance .company-amount-basis { font-size: max(12px, var(--fs-s)); }
 #companyMetrics {

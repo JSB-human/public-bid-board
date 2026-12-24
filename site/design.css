@@ -391,6 +391,13 @@
   .lg-ok, .lg-no { display: block; width: fit-content; margin: 3px 0 0 auto; }
 }
 
+/* ---------- 업체: 연도별 수주액 (계약 확인 + 낙찰금액) ---------- */
+.company-award-fill { overflow: visible; }
+.company-award-fill > i { position: absolute; inset: 0 0 auto; border-radius: inherit; background: color-mix(in srgb, var(--card) 62%, transparent); }
+.award-key { display: inline-flex; align-items: center; gap: 4px; }
+.award-key i { width: 9px; height: 9px; border-radius: 3px; background: var(--blue); }
+.award-key i.bid { margin-left: 7px; background: color-mix(in srgb, var(--blue) 38%, var(--card)); }
+
 /* ---------- 관심 공고 ---------- */
 .saved-entry :is(select, input) { border: 0 !important; border-radius: 12px !important; background-color: var(--field) !important; }
 @media (max-width: 779px) {

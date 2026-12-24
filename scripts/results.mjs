@@ -7,6 +7,7 @@
 // 한 번에 부르는 API 수를 config.maxCallsPerRun 으로 제한하고, 못 끝낸 공고는 다음 실행에서 잇는다.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { fillAll } from './contract-amount.mjs';
 import path from 'node:path';
 import { ROOT, config, API, apiKey, kstStamp, parseKst, num, stats, callApi, wanted, regionOk, regionsOf, normalizeNotice, isDailyQuota, industryCodes } from './lib.mjs';
 import { findGaps } from './gaps.mjs';
@@ -377,6 +378,7 @@ await Promise.all(Array.from({ length: CONC }, async () => {
 for (const [id, r] of results) if (!wanted(r) || !regionOk(r)) results.delete(id);
 
 const items = [...results.values()].sort((a, b) => String(b.openedAt || b.deadline || '').localeCompare(String(a.openedAt || a.deadline || '')));
+console.log(`빈 총계약금액 채움: ${JSON.stringify(fillAll(items))}`);
 await mkdir(path.dirname(OUT), { recursive: true });
 await mkdir(path.dirname(STATE), { recursive: true });
 // 갱신 시각은 실제로 결과를 확인했을 때만 바꾼다(포털이 막혀 하나도 못 본 실행은 예전 시각 유지).

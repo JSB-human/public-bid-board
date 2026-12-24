@@ -6,6 +6,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { awardTotal } from '../site/company-stats.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'site', 'data');
@@ -1115,7 +1116,7 @@ export function buildCompanyIndex(companies, nameToCode = new Map(), openOrgs = 
       r: shortRegion(c.basic?.region),
       w: c.stats?.wins || 0,
       t: c.stats?.bids || 0,
-      a: c.stats?.wonAmount || 0,
+      a: awardTotal(c.stats),
       j: jointWins,
       ...(emp != null ? { e: emp } : {}),
       // 설립 연도와 대표 업종(공고 상세의 경쟁사 카드에 쓴다)

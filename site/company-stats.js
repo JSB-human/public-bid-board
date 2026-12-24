@@ -5,6 +5,9 @@ export function companyWinSource(entry) {
   return 'unknown';
 }
 
+// 수주액: 계약서로 확인된 몫 + 계약 정보가 없는 수주의 낙찰금액. 계약 정보는 2024년까지 드물어(10~34%) 확인된 것만 더하면 연도끼리 비교할 수 없다.
+export const awardTotal = (s) => (s?.wonAmount || 0) + (s?.firstBidAmount || 0);
+
 export function companyHistoryStats(history) {
   const stats = {
     bids: history.length,

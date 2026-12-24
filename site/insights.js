@@ -2,7 +2,7 @@
 // (esc, won, svg, ICONS, kindOf, parseDeadline, dueLabel …)를 같이 쓴다.
 
 import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
-import { companyHistoryStats, companyWinSource } from './company-stats.js?v=20261218-amount';
+import { awardTotal, companyHistoryStats, companyWinSource } from './company-stats.js?v=20261224-amount';
 import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-keep';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
@@ -228,7 +228,7 @@ function resultGroup(r) {
   return 'wait';
 }
 
-// 총계약금액이 비어 있는 경우 금차계약금액이나 투찰금액으로 대체하지 않는다.
+// 빈 총계약금액은 수집할 때 금차계약금액이 낙찰금액과 같은 것만 채워 온다(scripts/contract-amount.mjs). 여기서는 대체하지 않는다.
 function memberAmount(contract, member) {
   if (!(contract.amount > 0 && member.share > 0 && member.share <= 100)) return null;
   return Math.round(contract.amount * member.share / 100);
@@ -612,6 +612,7 @@ function resultOutcome(r) {
     ${sums.map(([label, date, amount]) => `<div class="result-sum">
       <span>${label}</span><time>${esc(date || '일자 미확인')}</time><strong>${amount > 0 ? `${countText(amount)}원` : '금액 미확인'}</strong></div>`).join('')}
     ${w ? `<div class="result-note">낙찰 업체 ${coLink(w.bizno, w.name)}${w.rate != null ? ` · 낙찰률 ${pct(w.rate)}` : ''}</div>` : ''}
+    ${k?.filled ? '<div class="note">나라장터에 총계약금액이 비어 있어, 낙찰금액과 같은 금차계약금액으로 채웠어요.</div>' : ''}
     ${k ? contractMembers(k) : '<div class="note">계약 내역은 아직 확인되지 않았어요.</div>'}
   </section>`;
 }
@@ -817,8 +818,8 @@ function drawCompanyList() {
       <div class="search">${SEARCH}<input type="search" id="cq" placeholder="업체명·대표자·지역 검색" title="업체명, 대표자, 사업자번호, 지역으로 검색" aria-label="업체 검색"><kbd aria-hidden="true">/</kbd></div>
       <select class="year-pick" id="companyListYear" aria-label="업체 목록 실적 연도"><option value="">전체 연도</option></select>
       <div class="chips" id="cChips" role="group" aria-label="업체 정렬">
-        <button class="chip" data-s="wins">수주 많은 순</button><button class="chip" data-s="amount">계약 지분액 순</button>
-        <button class="chip" data-s="firstBid">1순위 투찰액 순</button><button class="chip" data-s="bids">참여 많은 순</button>
+        <button class="chip" data-s="wins">수주 많은 순</button><button class="chip" data-s="amount">수주액 순</button>
+        <button class="chip" data-s="bids">참여 많은 순</button>
         <button class="chip" data-s="rate">수주율 순</button><button class="chip" data-s="recent">최근 활동 순</button>
       </div>
     </div>
@@ -877,8 +878,7 @@ function drawCompanyRows() {
   const rate = (c) => c.stats.bids ? c.stats.wins / c.stats.bids : 0;
   const key = {
     wins: (c) => c.stats.wins,
-    amount: (c) => c.stats.wonAmount,
-    firstBid: (c) => c.stats.firstBidAmount,
+    amount: (c) => awardTotal(c.stats),
     bids: (c) => c.stats.bids,
     rate,
     recent: (c) => parseDeadline(c.stats.lastAt) || 0,
@@ -888,10 +888,10 @@ function drawCompanyRows() {
     if (!terms.length) return true;
     const value = searchKey([c.name, c.ceo, c.bizno, c.basic?.region].join(' ')).replace(/-/g, '');
     return terms.every((term) => value.includes(term));
-  }).sort((a, b) => key(b) - key(a) || b.stats.bids - a.stats.bids || b.stats.wonAmount - a.stats.wonAmount);
+  }).sort((a, b) => key(b) - key(a) || b.stats.bids - a.stats.bids || awardTotal(b.stats) - awardTotal(a.stats));
   const winCount = rows.filter((c) => c.stats.wins > 0).length;
   $('cCount').innerHTML = `<span>업체 <b>${countText(rows.length)}곳</b> · 수주 업체 <b>${countText(winCount)}곳</b></span>
-    <details class="lead-help"><summary>금액 이름 뜻</summary><b>계약 지분액</b> 계약서로 확인된, 이 업체 몫의 금액 · <b>1순위 투찰액</b> 계약 금액을 못 찾은 수주는 낙찰 때 써낸 금액 · <b>금액 미확인</b> 수주했지만 두 금액을 다 못 찾은 건수</details>`;
+    <details class="lead-help"><summary>금액 이름 뜻</summary><b>수주액</b> 계약서로 확인한 이 업체 몫에, 계약 정보가 없는 수주의 낙찰금액을 더한 값 · <b>계약 확인</b> 그중 계약서로 확인한 몫 · <b>금액 미확인</b> 수주했지만 금액을 못 찾은 건수. 2024년까지는 계약 정보가 드물어 대부분 낙찰금액이고, 공동수급이면 실제 몫은 더 적어요.</details>`;
   if (!rows.length) {
     $('cRows').innerHTML = emptyState('조건에 맞는 업체가 없어요', '검색어나 실적 연도를 바꿔 보세요.');
     return;
@@ -902,9 +902,9 @@ function drawCompanyRows() {
     : '–';
   $('cRows').innerHTML = `<div class="board" tabindex="0" role="region" aria-label="업체 목록"><table class="lead">
     <thead><tr><th class="num rk">#</th><th>업체명</th><th class="num">참여</th><th class="num">수주</th><th>수주율</th>
-    <th class="num" title="계약서로 확인된, 이 업체 몫(컨소시엄이면 지분만큼)의 계약 금액 합계">계약 지분액</th>
-    <th class="num" title="계약 금액을 찾지 못한 수주 건은 낙찰 때 써낸 금액(1순위 투찰액)으로 따로 합쳐요">1순위 투찰액</th>
-    <th class="num" title="수주했지만 계약 금액도 투찰 금액도 찾지 못한 건수">금액 미확인</th>
+    <th class="num" title="계약서로 확인한 이 업체 몫에, 계약 정보가 없는 수주의 낙찰금액을 더한 값">수주액</th>
+    <th class="num" title="그중 계약서로 확인한 이 업체 몫(컨소시엄이면 지분만큼)">계약 확인</th>
+    <th class="num" title="수주했지만 계약 금액도 낙찰 금액도 찾지 못한 건수">금액 미확인</th>
     <th class="num hide-s" title="컨소시엄으로 함께 입찰한 적 있는 회사 수">함께한 회사</th>
     <th class="num hide-s" title="국민연금 가입자 기준 최근 직원 수">직원 수</th></tr></thead><tbody>
     ${rows.slice(0, cs.limit).map((c, i) => {
@@ -916,8 +916,8 @@ function drawCompanyRows() {
         <td class="company-list-name"><a class="co" href="#company/${esc(c.bizno)}${yearSuffix}">${esc(c.name)}</a>${['02', '03'].includes(c.status?.cd) ? ` <span class="co-closed">${c.status.cd === '03' ? '폐업' : '휴업'}</span>` : ''}<small>${esc([c.basic?.region?.split(' ').slice(0, 2).join(' '), c.ceo].filter(Boolean).join(' · '))}</small></td>
         <td class="num" data-label="참여">${countText(bids)}</td><td class="num" data-label="수주"><b>${countText(wins)}</b></td>
         <td data-label="수주율"><span class="rate"><i style="width:${pct}%"></i></span><span class="rate-t">${pct}%</span></td>
-        <td class="num" data-label="계약 지분액">${amountCell(wonAmount, contractCount)}</td>
-        <td class="num" data-label="1순위 투찰액">${amountCell(firstBidAmount, firstBidCount)}</td>
+        <td class="num" data-label="수주액">${amountCell(wonAmount + firstBidAmount, contractCount + firstBidCount)}</td>
+        <td class="num" data-label="계약 확인">${amountCell(wonAmount, contractCount)}</td>
         <td class="num" data-label="금액 미확인">${countText(unpricedCount)}건</td>
         <td class="num hide-s">${c.stats.partners ?? c.partners.length}</td><td class="num hide-s">${emp ?? '–'}</td>
       </tr>`;
@@ -969,24 +969,21 @@ function drawCompany(bizno) {
     <section class="company-hero" aria-label="조달 실적 요약">
       <div id="companyPerformance" aria-live="polite">
         <div class="company-primary-stat">
-          <p class="company-amount-label">계약 지분액</p>
-          <p class="company-amount" id="companyWonAmount"></p>
-          <p class="company-amount-basis" id="companyContractCount"></p>
+          <p class="company-amount-label">수주액</p>
+          <p class="company-amount" id="companyTotalAmount"></p>
+          <p class="company-amount-basis" id="companyTotalCount"></p>
         </div>
         <div class="company-primary-stat">
-          <p class="company-amount-label">1순위 투찰액</p>
-          <p class="company-amount" id="companyBidAmount"></p>
-          <p class="company-amount-basis" id="companyBidCount"></p>
+          <p class="company-amount-label">그중 계약 확인</p>
+          <p class="company-amount" id="companyWonAmount"></p>
+          <p class="company-amount-basis" id="companyContractCount"></p>
         </div>
         <dl class="company-metrics" id="companyMetrics" aria-label="업체 실적"></dl>
       </div>
       <figure class="company-awards">
         <figcaption>
-          <select id="companyTrendMode" aria-label="연도별 금액 기준">
-            <option value="wonAmount">연도별 계약 지분액</option>
-            <option value="firstBidAmount">연도별 1순위 투찰액</option>
-          </select>
-          <span>억 원</span>
+          연도별 수주액
+          <span class="award-key"><i></i>계약 확인<i class="bid"></i>낙찰금액 · 억 원</span>
         </figcaption>
         <div id="companyTrend"></div>
       </figure>
@@ -1025,12 +1022,10 @@ function drawCompany(bizno) {
     </div>
     <section class="company-basics"><h2>기본 정보</h2><dl class="company-facts">${info.map(([k, v]) => `<div${k === '주소' || k === '등록 업종' ? ' class="wide-fact"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;
   const yearPick = $('companyYear');
-  const trendMode = $('companyTrendMode');
   const historyQuery = $('companyHistoryQuery');
   setOptions(yearPick, years.slice().reverse().map((year) => [year, `${year}년`]));
   const requestedYear = new URLSearchParams(location.hash.split('?')[1]).get('year');
   if (historyByYear.has(requestedYear)) yearPick.value = requestedYear;
-  if (!c.stats.contractCount && c.stats.firstBidCount) trendMode.value = 'firstBidAmount';
 
   function drawHistory() {
     const rows = historyByYear.get(yearPick.value) ?? c.history;
@@ -1044,7 +1039,7 @@ function drawCompany(bizno) {
   }
 
   function drawTrend() {
-    $('companyTrend').innerHTML = companyAwardTrend(yearlyStats, trendMode.value, yearPick.value);
+    $('companyTrend').innerHTML = companyAwardTrend(yearlyStats, yearPick.value);
   }
 
   function highlightFinanceYear() {
@@ -1075,9 +1070,9 @@ function drawCompany(bizno) {
       ['수주율', rate == null ? '–' : `${rate}<small>%</small>`],
     ];
     $('companyWonAmount').innerHTML = companyMoney(wonAmount);
-    $('companyContractCount').textContent = `총계약액 기준 ${countText(contractCount)}건`;
-    $('companyBidAmount').innerHTML = companyMoney(firstBidAmount);
-    $('companyBidCount').textContent = `지분액 미확인 ${countText(firstBidCount)}건`;
+    $('companyContractCount').textContent = `계약서의 이 업체 몫 ${countText(contractCount)}건`;
+    $('companyTotalAmount').innerHTML = companyMoney(wonAmount + firstBidAmount);
+    $('companyTotalCount').textContent = `금액을 아는 수주 ${countText(contractCount + firstBidCount)}건`;
     $('companyMetrics').innerHTML = tiles.map(([label, value]) => `<div class="company-metric"><dt>${label}</dt><dd>${value}</dd></div>`).join('');
     highlightFinanceYear();
     drawHistory();
@@ -1088,7 +1083,6 @@ function drawCompany(bizno) {
     history.replaceState(null, '', `#company/${bizno}${suffix}`);
     drawPerformance();
   });
-  trendMode.addEventListener('change', drawTrend);
   historyQuery.addEventListener('input', drawHistory);
   drawPerformance();
   window.scrollTo(0, 0);
@@ -1190,19 +1184,15 @@ function companyMoney(amount) {
   return `<span title="${countText(amount)}원">${value.slice(0, -1)}<small>${unit}</small></span>`;
 }
 
-function companyAwardTrend(yearlyStats, metric, selectedYear) {
-  const values = [...yearlyStats].map(([year, stats]) => [year, stats[metric]]);
+function companyAwardTrend(yearlyStats, selectedYear) {
+  const values = [...yearlyStats].map(([year, stats]) => [year, awardTotal(stats), stats.firstBidAmount]);
   const maximum = Math.max(0, ...values.map(([, amount]) => amount));
-  const basis = metric === 'wonAmount' ? '계약 지분액' : '1순위 투찰액';
-  if (!maximum) return `<p class="note">확인된 ${basis}이 없어요.</p>`;
-  const labels = values.map(([year, amount]) => `${year}년 ${amount ? countText(amount) + '원' : '자료 없음'}`).join(', ');
-  return `<div class="company-award-bars" role="img" aria-label="연도별 ${basis}. ${esc(labels)}" style="--award-count:${values.length}">
-    ${values.map(([year, amount]) => {
-      const exact = amount ? `${countText(amount)}원` : '자료 없음';
-      return `<div class="company-award-bar${year === selectedYear ? ' is-current' : ''}" data-year="${esc(year)}" title="${year}년 ${basis} ${exact}">
-        <div class="company-award-track"><div class="company-award-fill" style="--award-height:${amount / maximum * 64}%"><b>${amount ? companyEokNumber(amount) : '–'}</b></div></div>
-        <span>${esc(year)}</span></div>`;
-    }).join('')}
+  if (!maximum) return '<p class="note">금액을 아는 수주가 없어요.</p>';
+  const say = (amount, bid) => (amount ? `${countText(amount)}원${bid ? ` (계약 정보가 없어 낙찰금액으로 센 것 ${countText(bid)}원)` : ''}` : '자료 없음');
+  return `<div class="company-award-bars" role="img" aria-label="연도별 수주액. ${esc(values.map(([year, amount, bid]) => `${year}년 ${say(amount, bid)}`).join(', '))}" style="--award-count:${values.length}">
+    ${values.map(([year, amount, bid]) => `<div class="company-award-bar${year === selectedYear ? ' is-current' : ''}" data-year="${esc(year)}" title="${year}년 수주액 ${say(amount, bid)}">
+        <div class="company-award-track"><div class="company-award-fill" style="--award-height:${amount / maximum * 64}%">${bid ? `<i style="height:${bid / amount * 100}%"></i>` : ''}<b>${amount ? companyEokNumber(amount) : '–'}</b></div></div>
+        <span>${esc(year)}</span></div>`).join('')}
   </div>`;
 }
 
@@ -1236,7 +1226,7 @@ function historyTable(rows) {
       const role = h.rank != null ? `${h.rank}위` : esc(h.role || '');
       const source = h.won ? companyWinSource(h) : 'bid';
       const amount = source === 'contract' ? h.contractAmount : h.bidAmount;
-      const basis = source === 'contract' ? '계약 지분액' : source === 'firstBid' ? '1순위 투찰액' : '투찰액';
+      const basis = source === 'contract' ? '계약 지분액' : source === 'firstBid' ? '낙찰금액' : '투찰액';
       const status = h.won ? '수주' : ['유찰', '재입찰'].includes(h.status) ? h.status : '참여';
       const date = shortDay(resultDate(h));
       const meta = [date && `개찰 ${date}`, esc(h.org || ''), role];

@@ -13,6 +13,7 @@ import path from 'node:path';
 import { ROOT, config, API, apiKey, num, stats, callApi, corpKey, budgetLeft as apiBudget, usageOf, saveUsage } from './lib.mjs';
 import { unzip } from '../site/hwp.js';
 import { companyHistoryStats } from '../site/company-stats.js';
+import { fillAll } from './contract-amount.mjs';
 
 const RESULTS = path.join(ROOT, 'site', 'data', 'results.json');
 const OUT = path.join(ROOT, 'site', 'data', 'companies.json');
@@ -27,6 +28,7 @@ const readJson = async (f, d) => { try { return JSON.parse(await readFile(f, 'ut
 
 // ---------- 1. 이력과 관계 ----------
 const results = (await readJson(RESULTS, { items: [] })).items;
+fillAll(results); // 결과 수집이 실패한 실행에서도 같은 기준으로 합친다
 const companies = new Map();
 const company = (bizno, name, ceo) => {
   if (!bizno) return null;
