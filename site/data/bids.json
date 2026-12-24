@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T05:27:58.876Z",
+ "updatedAt": "2026-12-24T05:46:30.070Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -118915,6 +118915,304 @@
     "files": [
      "공고서R26BK01923634_유지관리(국가,제한,공동,장기,수요기관평가).pdf",
      "제안요청서.hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01920607",
+   "ord": "000",
+   "title": "[재공고]2027년 서귀포시 통합주차정보시스템 유지관리 용역(협상에의한계약)",
+   "org": "제주특별자치도 서귀포시",
+   "amount": 260757273,
+   "deadline": "2027-01-05 16:00:00",
+   "posted": "2026-12-24 14:36:37",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920607&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "소프트웨어유지및지원서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "제주특별자치도 서귀포시",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(전자)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 286833000,
+    "regDeadline": "2027-01-04 18:00",
+    "bidBegin": "2026-12-24 16:00:00",
+    "opening": "2027-01-05 17:00:00",
+    "refNo": "서귀포시공고2026-3198",
+    "files": [
+     {
+      "name": "제안요청서[2027년 서귀포시 통합주차정보시스템 유지관리 용역].hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00068250&rfpOrd=000&rfpUntyAtchFileNo=3",
+      "kind": "제안요청서"
+     },
+     {
+      "name": "(과업지시서) 2027년 서귀포시 통합주차정보시스템 유지관리 용역.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920607&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "(기술지원협약서) 2027년 서귀포시 통합주차정보시스템 유지관리 용역.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920607&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "(제안요청서) 2027년 서귀포시 통합주차정보시스템 유지관리 용역.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920607&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     },
+     {
+      "name": "[공고문]2027년 서귀포시 통합주차정보시스템 유지관리 용역.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920607&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+     },
+     {
+      "name": "[공고문]2027년 서귀포시 통합주차정보시스템 유지관리 용역.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920607&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "정보통신공사업/0036"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [],
+    "background": [
+     "가. 서귀포시 통합주차정보시스템의 안정적 운영 및 관리",
+     "나. 주차서비스 장애 발생 시 신속한 대응 및 복구 활동, 효과적인 예방정비",
+     "다. 서귀포시 통합주차정보시스템 기능 개선으로 편의성 및 효율성 확보",
+     "라. 서귀포시 주차정보 접근성 향상을 통한 대시민 서비스 제고"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027. 1. 1. ~ 2027. 12. 31.(12개월)",
+    "prep": {
+     "onsiteN": 1,
+     "pages": 200
+    },
+    "eval": {
+     "quant": 20,
+     "qual": 70,
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "사전승인",
+     "onsite": true,
+     "jointLimit": "최소 5%"
+    },
+    "reqs": {
+     "total": 36,
+     "groups": [
+      [
+       "MAR",
+       12
+      ],
+      [
+       "SER",
+       7
+      ],
+      [
+       "PMR",
+       6
+      ],
+      [
+       "COR",
+       5
+      ],
+      [
+       "QUR",
+       3
+      ],
+      [
+       "PSR",
+       3
+      ]
+     ]
+    },
+    "tech": [
+     "Java/Spring",
+     "Oracle"
+    ],
+    "files": [
+     "[공고문]2027년 서귀포시 통합주차정보시스템 유지관리 용역.pdf",
+     "제안요청서[2027년 서귀포시 통합주차정보시스템 유지관리 용역].hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01924093",
+   "ord": "000",
+   "title": "2027 재단 정보시스템 통합 유지관리 용역",
+   "org": "시청자미디어재단",
+   "amount": 72727273,
+   "deadline": "2026-12-29 10:00:00",
+   "posted": "2026-12-24 14:43:33",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924093&bidPbancOrd=000",
+   "keywords": [
+    "정보시스템",
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "소프트웨어유지및지원서비스"
+    ],
+    "kind": "재공고",
+    "reNotice": true,
+    "noticeOrg": "시청자미디어재단",
+    "award": "수의시담-수의시담",
+    "bidMethod": "전자시담",
+    "joint": "(없음)공동수급불허",
+    "techRate": null,
+    "priceRate": null,
+    "budget": 80000000,
+    "regDeadline": "2026-12-28 18:00",
+    "bidBegin": "2026-12-28 09:00:00",
+    "opening": "2026-12-29 11:00:00",
+    "refNo": "안전정보화부-2963 ",
+    "files": [
+     {
+      "name": "(재공고 제출용) 입찰공고서_2026 재단 정보시스템 통합 유지관리 용역(직생, SW, 고시미만, 협상).hwp",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924093&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "[붙임2]제안요청서_2027년 재단 정보시스템 통합 유지관리.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924093&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "2",
+     "name": "학술.연구용역/1169"
+    },
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "❍ 정보시스템 연속성 확보를 위한 정보 인프라의 장애 예방 및 신속한 장애 조치를 통해 대국민 서비스 만족도 향상",
+     "- 시청자미디어재단 인프라 (서버, 주변장치 등)의 안정적인 운영 및 유지보수",
+     "- H/W, S/W 장애 대응 및 시스템 성능 향상 등 관련 기술 지원",
+     "- 범정부 정보시스템 예방점검체계 기준에 따라 3개 분야(일상점검, 특별점검, 구조진단) 예방점검 수행방안 수립 및 시행, 결과 보고",
+     "- 정보시스템 취약점 점검·조치 및 웹사이트 취약점 점검 시행",
+     "❍ 시청자미디어재단 서비스의 안정적인 운영과 신뢰성 확보를 위한 중요 데이터백업 환경 구축 및 서버 이중화 구성",
+     "- 시청자미디어재단 홈페이지 운영 및 유지관리",
+     "- 웹 표준 및 웹 호환성을 준수하기 위한 지속적인 보완 (웹 접근성 품질 유지관리)",
+     "- 정기적인 웹 취약점 점검 시행 및 보안 환경 개선",
+     "- 홈페이지 데이터백업 및 이중화 시스템 구축",
+     "❍ 시청자미디어재단 정보인프라의 운영을 위한 컨설팅 및 업무 지원",
+     "- 재단 운영 중인 정보시스템에 대한 현황 분석 및 컨설팅",
+     "- 재단 보유 중인 개인정보 데이터 및 업무 데이터 연계 방안 분석",
+     "- 재단의 네트워크, 그룹웨어, IDC 운영을 위한 업무 지원"
+    ],
+    "background": [
+     "❍ 정보시스템 연속성 확보를 위한 정보 인프라의 장애 예방 및 신속한 장애 조치를 통해 대국민 서비스 만족도 향상",
+     "❍ 시청자미디어재단 서비스의 안정적인 운영과 신뢰성 확보를 위한 중요 데이터백업 환경 구축 및 서버 이중화 구성",
+     "❍ 시청자미디어재단 정보시스템의 효율적인 운영을 위한 컨설팅 및 업무 지원"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "직접생산확인 필요(품목은 원문 확인)",
+      "code": ""
+     }
+    ],
+    "period": "2027. 01. 01 ~ 2027. 12. 31.",
+    "prep": {
+     "pmYears": 15,
+     "pages": 200,
+     "presentMin": 20
+    },
+    "eval": {
+     "cutoff": 85
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "불가",
+     "onsite": true,
+     "jointLimit": "불가"
+    },
+    "reqs": {
+     "total": 47,
+     "groups": [
+      [
+       "OMR",
+       8
+      ],
+      [
+       "PMR",
+       8
+      ],
+      [
+       "QUR",
+       7
+      ],
+      [
+       "CNR",
+       6
+      ],
+      [
+       "SER",
+       6
+      ],
+      [
+       "MAR",
+       3
+      ],
+      [
+       "MHR",
+       3
+      ],
+      [
+       "COR",
+       3
+      ]
+     ]
+    },
+    "tech": [
+     "MySQL/MariaDB"
+    ],
+    "files": [
+     "(재공고 제출용) 입찰공고서_2026 재단 정보시스템 통합 유지관리 용역(직생, SW, 고시미만, 협상).hwp",
+     "[붙임2]제안요청서_2027년 재단 정보시스템 통합 유지관리.hwpx"
     ],
     "skipped": []
    }

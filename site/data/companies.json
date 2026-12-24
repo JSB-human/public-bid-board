@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-24T05:28:55.435Z",
+ "updatedAt": "2026-12-24T05:49:00.126Z",
  "items": [
   {
    "bizno": "1478602432",
    "name": "(주)나라원시스템",
    "ceo": "심재춘",
    "stats": {
-    "bids": 349,
+    "bids": 350,
     "wins": 114,
     "wonAmount": 28938760700,
     "contractCount": 76,
@@ -173,6 +173,21 @@
      "title": "2027년 임산부 관리시스템(에코이몰) 유지관리 및 기능개선 용역",
      "org": "공공급식통합플랫폼",
      "amount": 272727273,
+     "openedAt": "2026-12-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01888106",
+     "title": "2027년 한국장애인개발원 정보시스템 통합 운영 유지관리",
+     "org": "한국장애인개발원",
+     "amount": 505454545,
      "openedAt": "2026-12-21 11:00:00",
      "status": "개찰완료",
      "rank": 2,
@@ -640176,6 +640191,370 @@
    ]
   },
   {
+   "bizno": "3148177839",
+   "name": "주식회사 온더시스",
+   "ceo": "오진덕",
+   "stats": {
+    "bids": 8,
+    "wins": 2,
+    "wonAmount": 525620000,
+    "contractCount": 1,
+    "firstBidAmount": 146000000,
+    "firstBidCount": 1,
+    "unpricedCount": 0,
+    "partners": 1,
+    "lastAt": "2026-12-24 13:00:00"
+   },
+   "basic": {
+    "opened": "2005-10-20",
+    "region": "대전광역시 유성구",
+    "address": "대전광역시 유성구 테크노2로 187 418(용산동, 미건테크노월드)",
+    "employees": 29,
+    "homepage": "www.onthesys.com",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": true
+    },
+    {
+     "name": "전기공사업",
+     "code": "0037",
+     "main": false
+    },
+    {
+     "name": "학술.연구용역",
+     "code": "1169",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보통신)",
+     "code": "3572",
+     "main": false
+    },
+    {
+     "name": "엔지니어링사업(정보관리)",
+     "code": "3573",
+     "main": false
+    },
+    {
+     "name": "해외건설업(정보통신공사업)",
+     "code": "4921",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 37
+    },
+    {
+     "ym": "202511",
+     "cnt": 36
+    },
+    {
+     "ym": "202512",
+     "cnt": 37
+    },
+    {
+     "ym": "202601",
+     "cnt": 38
+    },
+    {
+     "ym": "202602",
+     "cnt": 36
+    },
+    {
+     "ym": "202603",
+     "cnt": 36
+    },
+    {
+     "ym": "202604",
+     "cnt": 38
+    },
+    {
+     "ym": "202605",
+     "cnt": 37
+    },
+    {
+     "ym": "202606",
+     "cnt": 35
+    },
+    {
+     "ym": "202607",
+     "cnt": 35
+    },
+    {
+     "ym": "202608",
+     "cnt": 35
+    },
+    {
+     "ym": "202609",
+     "cnt": 36
+    },
+    {
+     "ym": "202610",
+     "cnt": 35
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01922783",
+     "title": "[일반용역](전자시담)2027년 국립의과학지식센터 시설 운영지원 및 유지 관리",
+     "org": "질병관리청 국립보건연구원",
+     "amount": 74545455,
+     "openedAt": "2026-12-24 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 80360000,
+     "rate": 98,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01562025",
+     "title": "뇌클러스터 통합시스템 유지보수 용역",
+     "org": "한국뇌연구원",
+     "amount": 45228470,
+     "openedAt": "2026-06-16 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 49170000,
+     "rate": 99.873,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01365291",
+     "title": "충남 천안 복합형 스타트업파크 데이터분석서버 및 인공지능 개발지원 운영",
+     "org": "재단법인충남콘텐츠진흥원",
+     "amount": 209090909,
+     "openedAt": "2026-03-11 17:00:00",
+     "status": "개찰완료",
+     "rank": 10,
+     "bidAmount": 204078240,
+     "rate": 89.383,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01276451",
+     "title": "2026년 DNA 감정문서 전산화 사업(12차)",
+     "org": "경찰청",
+     "amount": 145719855,
+     "openedAt": "2026-01-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 14,
+     "bidAmount": 138468720,
+     "rate": 88.367,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00823485",
+     "title": "기흥국민체육센터 통합운영관리시스템 구축 용역",
+     "org": "용인도시공사",
+     "amount": 89430191,
+     "openedAt": "2025-05-13 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 85482364,
+     "rate": 86.643,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00731871",
+     "title": "5~8호선 열차정보관리시스템 운영유지보수 용역",
+     "org": "서울교통공사",
+     "amount": 1365631200,
+     "openedAt": "2025-03-26 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 1309067290,
+     "rate": 86.594,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241002754",
+     "title": "[일반용역/중앙] 빅데이터 정보관리실 전산장비 재배치 및 관리용역",
+     "org": "질병관리청 국립보건연구원",
+     "amount": 139090909,
+     "openedAt": "2024-10-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 146000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240348598",
+     "title": "국가 통합물관리정보플랫폼 구축",
+     "org": "기후에너지환경부 국립환경과학원",
+     "amount": 2913636364,
+     "openedAt": "2024-05-09 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 20,
+     "contractAmount": 525620000
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1198603912",
+     "name": "주식회사 씨이기술",
+     "count": 1,
+     "share": 80
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1058800318",
+     "name": "주식회사 호연소프트",
+     "count": 2
+    },
+    {
+     "bizno": "1088154468",
+     "name": "(주)이젠정보통신",
+     "count": 2
+    },
+    {
+     "bizno": "3918601817",
+     "name": "다알시스 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "4038183209",
+     "name": "탑아이티 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "3018616490",
+     "name": "주식회사 코아아이티",
+     "count": 1
+    },
+    {
+     "bizno": "2018164227",
+     "name": "(주)다큐멘테크",
+     "count": 1
+    },
+    {
+     "bizno": "5658702812",
+     "name": "주식회사 다인정보기술",
+     "count": 1
+    },
+    {
+     "bizno": "1308617015",
+     "name": "(주)상록아이엔씨",
+     "count": 1
+    },
+    {
+     "bizno": "6308701136",
+     "name": "주식회사 펜타게이트",
+     "count": 1
+    },
+    {
+     "bizno": "2978100409",
+     "name": "주식회사 클라우드시스템",
+     "count": 1
+    },
+    {
+     "bizno": "4178131694",
+     "name": "주식회사 빛을 꿈꾸는 사람들",
+     "count": 1
+    },
+    {
+     "bizno": "3398600241",
+     "name": "주식회사 리컴퍼니",
+     "count": 1
+    },
+    {
+     "bizno": "3138119855",
+     "name": "주식회사 에너지코리아",
+     "count": 1
+    },
+    {
+     "bizno": "8578600074",
+     "name": "주식회사 이노씨앤에스",
+     "count": 1
+    },
+    {
+     "bizno": "4828102117",
+     "name": "주식회사 테크앤솔루션",
+     "count": 1
+    },
+    {
+     "bizno": "1248618741",
+     "name": "주식회사 다인시스",
+     "count": 1
+    },
+    {
+     "bizno": "1288715670",
+     "name": "주식회사 유니온티에스",
+     "count": 1
+    },
+    {
+     "bizno": "8278602014",
+     "name": "주식회사 혼정보통신",
+     "count": 1
+    },
+    {
+     "bizno": "7058802019",
+     "name": "주식회사 에스제이소프트",
+     "count": 1
+    },
+    {
+     "bizno": "1798102185",
+     "name": "주식회사 디오르마",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "8644100746",
    "name": "신비텍",
    "ceo": "장말례",
@@ -642708,6 +643087,278 @@
     {
      "bizno": "1178163087",
      "name": "주식회사 오상테크놀로지",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "5178602422",
+   "name": "부팅 주식회사",
+   "ceo": "홍용기",
+   "stats": {
+    "bids": 8,
+    "wins": 5,
+    "wonAmount": 910024000,
+    "contractCount": 3,
+    "firstBidAmount": 555893000,
+    "firstBidCount": 2,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-21 11:00:00"
+   },
+   "basic": {
+    "opened": "2022-06-07",
+    "region": "서울특별시 중구",
+    "address": "서울특별시 중구 창경궁로 67 (주교동) 세진빌딩 701호",
+    "employees": 32,
+    "homepage": "",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    },
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 29
+    },
+    {
+     "ym": "202511",
+     "cnt": 29
+    },
+    {
+     "ym": "202512",
+     "cnt": 29
+    },
+    {
+     "ym": "202601",
+     "cnt": 28
+    },
+    {
+     "ym": "202602",
+     "cnt": 28
+    },
+    {
+     "ym": "202603",
+     "cnt": 27
+    },
+    {
+     "ym": "202604",
+     "cnt": 29
+    },
+    {
+     "ym": "202605",
+     "cnt": 29
+    },
+    {
+     "ym": "202606",
+     "cnt": 29
+    },
+    {
+     "ym": "202607",
+     "cnt": 28
+    },
+    {
+     "ym": "202608",
+     "cnt": 28
+    },
+    {
+     "ym": "202609",
+     "cnt": 29
+    },
+    {
+     "ym": "202610",
+     "cnt": 31
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01888106",
+     "title": "2027년 한국장애인개발원 정보시스템 통합 운영 유지관리",
+     "org": "한국장애인개발원",
+     "amount": 505454545,
+     "openedAt": "2026-12-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01742136",
+     "title": "AI 적용 첨단소재 시험표준인증 플랫폼 고도화",
+     "org": "한국탄소산업진흥원",
+     "amount": 81818182,
+     "openedAt": "2026-10-08 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 90000000,
+     "rate": 99.872,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01659443",
+     "title": "정보시스템 통합 유지보수 용역",
+     "org": "(재)우체국시설관리단",
+     "amount": 818153864,
+     "openedAt": "2026-08-14 13:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 836971402,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01574428",
+     "title": "2026년 공공데이터 제공 및 데이터기반행정 평가 컨설팅",
+     "org": "한국국제보건의료재단",
+     "amount": 63636364,
+     "openedAt": "2026-06-24 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 69300000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 69300000
+    },
+    {
+     "id": "R25BK01251329",
+     "title": "2026년 한국장애인개발원 정보시스템 통합 운영 유지관리",
+     "org": "한국장애인개발원",
+     "amount": 505454545,
+     "openedAt": "2025-12-30 15:30:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 546500000,
+     "rate": 99.762,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 546500000
+    },
+    {
+     "id": "R25BK01068666",
+     "title": "비상임위원 지원포털 고도화 사업",
+     "org": "한국의료분쟁조정중재원",
+     "amount": 270909091,
+     "openedAt": "2025-10-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 294224000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 294224000
+    },
+    {
+     "id": "20240424142",
+     "title": "장애인일자리 전산시스템 기능개선",
+     "org": "한국장애인개발원",
+     "amount": 45909091,
+     "openedAt": "2024-04-29 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 50399000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240342236",
+     "title": "2024년 한국장애인개발원 정보시스템 통합 운영 유지관리",
+     "org": "한국장애인개발원",
+     "amount": 460000000,
+     "openedAt": "2024-04-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 505494000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "1478602432",
+     "name": "(주)나라원시스템",
+     "count": 1
+    },
+    {
+     "bizno": "1248750447",
+     "name": "(주)미디어코어시스템즈",
+     "count": 1
+    },
+    {
+     "bizno": "6098190161",
+     "name": "주식회사 이즈파크",
+     "count": 1
+    },
+    {
+     "bizno": "1098152385",
+     "name": "주식회사 비트플래닛",
+     "count": 1
+    },
+    {
+     "bizno": "3148141684",
+     "name": "케이엘정보통신 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6728100240",
+     "name": "주식회사다나테크원",
+     "count": 1
+    },
+    {
+     "bizno": "1058705373",
+     "name": "(주)유앤피플",
+     "count": 1
+    },
+    {
+     "bizno": "1242280578",
+     "name": "가피아",
+     "count": 1
+    },
+    {
+     "bizno": "7488600751",
+     "name": "주식회사 루와콘텐츠그룹",
+     "count": 1
+    },
+    {
+     "bizno": "1068166274",
+     "name": "데이텍(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1288667467",
+     "name": "에스앤씨 주식회사",
      "count": 1
     }
    ]
@@ -713422,258 +714073,6 @@
    ]
   },
   {
-   "bizno": "5178602422",
-   "name": "부팅 주식회사",
-   "ceo": "홍용기",
-   "stats": {
-    "bids": 7,
-    "wins": 5,
-    "wonAmount": 910024000,
-    "contractCount": 3,
-    "firstBidAmount": 555893000,
-    "firstBidCount": 2,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-10-08 11:00:00"
-   },
-   "basic": {
-    "opened": "2022-06-07",
-    "region": "서울특별시 중구",
-    "address": "서울특별시 중구 창경궁로 67 (주교동) 세진빌딩 701호",
-    "employees": 32,
-    "homepage": "",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": true
-    },
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 29
-    },
-    {
-     "ym": "202511",
-     "cnt": 29
-    },
-    {
-     "ym": "202512",
-     "cnt": 29
-    },
-    {
-     "ym": "202601",
-     "cnt": 28
-    },
-    {
-     "ym": "202602",
-     "cnt": 28
-    },
-    {
-     "ym": "202603",
-     "cnt": 27
-    },
-    {
-     "ym": "202604",
-     "cnt": 29
-    },
-    {
-     "ym": "202605",
-     "cnt": 29
-    },
-    {
-     "ym": "202606",
-     "cnt": 29
-    },
-    {
-     "ym": "202607",
-     "cnt": 28
-    },
-    {
-     "ym": "202608",
-     "cnt": 28
-    },
-    {
-     "ym": "202609",
-     "cnt": 29
-    },
-    {
-     "ym": "202610",
-     "cnt": 31
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01742136",
-     "title": "AI 적용 첨단소재 시험표준인증 플랫폼 고도화",
-     "org": "한국탄소산업진흥원",
-     "amount": 81818182,
-     "openedAt": "2026-10-08 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 90000000,
-     "rate": 99.872,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01659443",
-     "title": "정보시스템 통합 유지보수 용역",
-     "org": "(재)우체국시설관리단",
-     "amount": 818153864,
-     "openedAt": "2026-08-14 13:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 836971402,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01574428",
-     "title": "2026년 공공데이터 제공 및 데이터기반행정 평가 컨설팅",
-     "org": "한국국제보건의료재단",
-     "amount": 63636364,
-     "openedAt": "2026-06-24 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 69300000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 69300000
-    },
-    {
-     "id": "R25BK01251329",
-     "title": "2026년 한국장애인개발원 정보시스템 통합 운영 유지관리",
-     "org": "한국장애인개발원",
-     "amount": 505454545,
-     "openedAt": "2025-12-30 15:30:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 546500000,
-     "rate": 99.762,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 546500000
-    },
-    {
-     "id": "R25BK01068666",
-     "title": "비상임위원 지원포털 고도화 사업",
-     "org": "한국의료분쟁조정중재원",
-     "amount": 270909091,
-     "openedAt": "2025-10-21 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 294224000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 294224000
-    },
-    {
-     "id": "20240424142",
-     "title": "장애인일자리 전산시스템 기능개선",
-     "org": "한국장애인개발원",
-     "amount": 45909091,
-     "openedAt": "2024-04-29 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 50399000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240342236",
-     "title": "2024년 한국장애인개발원 정보시스템 통합 운영 유지관리",
-     "org": "한국장애인개발원",
-     "amount": 460000000,
-     "openedAt": "2024-04-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 505494000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "1248750447",
-     "name": "(주)미디어코어시스템즈",
-     "count": 1
-    },
-    {
-     "bizno": "6098190161",
-     "name": "주식회사 이즈파크",
-     "count": 1
-    },
-    {
-     "bizno": "1098152385",
-     "name": "주식회사 비트플래닛",
-     "count": 1
-    },
-    {
-     "bizno": "3148141684",
-     "name": "케이엘정보통신 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6728100240",
-     "name": "주식회사다나테크원",
-     "count": 1
-    },
-    {
-     "bizno": "1058705373",
-     "name": "(주)유앤피플",
-     "count": 1
-    },
-    {
-     "bizno": "1242280578",
-     "name": "가피아",
-     "count": 1
-    },
-    {
-     "bizno": "7488600751",
-     "name": "주식회사 루와콘텐츠그룹",
-     "count": 1
-    },
-    {
-     "bizno": "1068166274",
-     "name": "데이텍(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1288667467",
-     "name": "에스앤씨 주식회사",
-     "count": 1
-    }
-   ]
-  },
-  {
    "bizno": "5022419336",
    "name": "코즈모",
    "ceo": "김소훈",
@@ -720535,355 +720934,6 @@
     {
      "bizno": "1168149554",
      "name": "(주)미르테크",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "3148177839",
-   "name": "주식회사 온더시스",
-   "ceo": "오진덕",
-   "stats": {
-    "bids": 7,
-    "wins": 2,
-    "wonAmount": 525620000,
-    "contractCount": 1,
-    "firstBidAmount": 146000000,
-    "firstBidCount": 1,
-    "unpricedCount": 0,
-    "partners": 1,
-    "lastAt": "2026-06-16 11:00:00"
-   },
-   "basic": {
-    "opened": "2005-10-20",
-    "region": "대전광역시 유성구",
-    "address": "대전광역시 유성구 테크노2로 187 418(용산동, 미건테크노월드)",
-    "employees": 29,
-    "homepage": "www.onthesys.com",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": true
-    },
-    {
-     "name": "전기공사업",
-     "code": "0037",
-     "main": false
-    },
-    {
-     "name": "학술.연구용역",
-     "code": "1169",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(정보통신)",
-     "code": "3572",
-     "main": false
-    },
-    {
-     "name": "엔지니어링사업(정보관리)",
-     "code": "3573",
-     "main": false
-    },
-    {
-     "name": "해외건설업(정보통신공사업)",
-     "code": "4921",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 37
-    },
-    {
-     "ym": "202511",
-     "cnt": 36
-    },
-    {
-     "ym": "202512",
-     "cnt": 37
-    },
-    {
-     "ym": "202601",
-     "cnt": 38
-    },
-    {
-     "ym": "202602",
-     "cnt": 36
-    },
-    {
-     "ym": "202603",
-     "cnt": 36
-    },
-    {
-     "ym": "202604",
-     "cnt": 38
-    },
-    {
-     "ym": "202605",
-     "cnt": 37
-    },
-    {
-     "ym": "202606",
-     "cnt": 35
-    },
-    {
-     "ym": "202607",
-     "cnt": 35
-    },
-    {
-     "ym": "202608",
-     "cnt": 35
-    },
-    {
-     "ym": "202609",
-     "cnt": 36
-    },
-    {
-     "ym": "202610",
-     "cnt": 35
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01562025",
-     "title": "뇌클러스터 통합시스템 유지보수 용역",
-     "org": "한국뇌연구원",
-     "amount": 45228470,
-     "openedAt": "2026-06-16 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 49170000,
-     "rate": 99.873,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01365291",
-     "title": "충남 천안 복합형 스타트업파크 데이터분석서버 및 인공지능 개발지원 운영",
-     "org": "재단법인충남콘텐츠진흥원",
-     "amount": 209090909,
-     "openedAt": "2026-03-11 17:00:00",
-     "status": "개찰완료",
-     "rank": 10,
-     "bidAmount": 204078240,
-     "rate": 89.383,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01276451",
-     "title": "2026년 DNA 감정문서 전산화 사업(12차)",
-     "org": "경찰청",
-     "amount": 145719855,
-     "openedAt": "2026-01-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 14,
-     "bidAmount": 138468720,
-     "rate": 88.367,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00823485",
-     "title": "기흥국민체육센터 통합운영관리시스템 구축 용역",
-     "org": "용인도시공사",
-     "amount": 89430191,
-     "openedAt": "2025-05-13 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 85482364,
-     "rate": 86.643,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00731871",
-     "title": "5~8호선 열차정보관리시스템 운영유지보수 용역",
-     "org": "서울교통공사",
-     "amount": 1365631200,
-     "openedAt": "2025-03-26 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 1309067290,
-     "rate": 86.594,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241002754",
-     "title": "[일반용역/중앙] 빅데이터 정보관리실 전산장비 재배치 및 관리용역",
-     "org": "질병관리청 국립보건연구원",
-     "amount": 139090909,
-     "openedAt": "2024-10-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 146000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240348598",
-     "title": "국가 통합물관리정보플랫폼 구축",
-     "org": "기후에너지환경부 국립환경과학원",
-     "amount": 2913636364,
-     "openedAt": "2024-05-09 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 20,
-     "contractAmount": 525620000
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1198603912",
-     "name": "주식회사 씨이기술",
-     "count": 1,
-     "share": 80
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1058800318",
-     "name": "주식회사 호연소프트",
-     "count": 2
-    },
-    {
-     "bizno": "1088154468",
-     "name": "(주)이젠정보통신",
-     "count": 2
-    },
-    {
-     "bizno": "3918601817",
-     "name": "다알시스 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "4038183209",
-     "name": "탑아이티 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "3018616490",
-     "name": "주식회사 코아아이티",
-     "count": 1
-    },
-    {
-     "bizno": "2018164227",
-     "name": "(주)다큐멘테크",
-     "count": 1
-    },
-    {
-     "bizno": "5658702812",
-     "name": "주식회사 다인정보기술",
-     "count": 1
-    },
-    {
-     "bizno": "1308617015",
-     "name": "(주)상록아이엔씨",
-     "count": 1
-    },
-    {
-     "bizno": "6308701136",
-     "name": "주식회사 펜타게이트",
-     "count": 1
-    },
-    {
-     "bizno": "2978100409",
-     "name": "주식회사 클라우드시스템",
-     "count": 1
-    },
-    {
-     "bizno": "4178131694",
-     "name": "주식회사 빛을 꿈꾸는 사람들",
-     "count": 1
-    },
-    {
-     "bizno": "3398600241",
-     "name": "주식회사 리컴퍼니",
-     "count": 1
-    },
-    {
-     "bizno": "3138119855",
-     "name": "주식회사 에너지코리아",
-     "count": 1
-    },
-    {
-     "bizno": "8578600074",
-     "name": "주식회사 이노씨앤에스",
-     "count": 1
-    },
-    {
-     "bizno": "4828102117",
-     "name": "주식회사 테크앤솔루션",
-     "count": 1
-    },
-    {
-     "bizno": "1248618741",
-     "name": "주식회사 다인시스",
-     "count": 1
-    },
-    {
-     "bizno": "1288715670",
-     "name": "주식회사 유니온티에스",
-     "count": 1
-    },
-    {
-     "bizno": "8278602014",
-     "name": "주식회사 혼정보통신",
-     "count": 1
-    },
-    {
-     "bizno": "7058802019",
-     "name": "주식회사 에스제이소프트",
-     "count": 1
-    },
-    {
-     "bizno": "1798102185",
-     "name": "주식회사 디오르마",
      "count": 1
     }
    ]
