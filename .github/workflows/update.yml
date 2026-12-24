@@ -155,7 +155,7 @@ jobs:
       - name: 입찰 전략 · 연례 공고 예측 · 경량 업체 색인 생성
         continue-on-error: true
         run: |
-          node --test scripts/strategy.test.mjs scripts/chance.test.mjs scripts/outlook.test.mjs scripts/rival.test.mjs scripts/sheet.test.mjs scripts/mates.test.mjs scripts/reach.test.mjs scripts/after-fail.test.mjs scripts/price-habit.test.mjs scripts/tech-fail.test.mjs scripts/sole-keep.test.mjs scripts/contract-amount.test.mjs scripts/fate.test.mjs scripts/fail-bias.test.mjs scripts/failed.test.mjs scripts/company-stats.test.mjs scripts/ledger.test.mjs scripts/ledger-view.test.mjs scripts/contract-match.test.mjs scripts/sole-work.test.mjs scripts/renew.test.mjs scripts/rfp-rules.test.mjs scripts/unwrap.test.mjs
+          node --test scripts/strategy.test.mjs scripts/chance.test.mjs scripts/outlook.test.mjs scripts/rival.test.mjs scripts/sheet.test.mjs scripts/mates.test.mjs scripts/reach.test.mjs scripts/after-fail.test.mjs scripts/price-habit.test.mjs scripts/tech-fail.test.mjs scripts/sole-keep.test.mjs scripts/contract-amount.test.mjs scripts/fate.test.mjs scripts/fail-bias.test.mjs scripts/rival-odds.test.mjs scripts/failed.test.mjs scripts/company-stats.test.mjs scripts/ledger.test.mjs scripts/ledger-view.test.mjs scripts/contract-match.test.mjs scripts/sole-work.test.mjs scripts/renew.test.mjs scripts/rfp-rules.test.mjs scripts/unwrap.test.mjs
           node scripts/strategy.mjs
 
       - name: 규격서 읽기 (공고 전 사업의 참가 자격·기간·평가)

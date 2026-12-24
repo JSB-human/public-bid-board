@@ -588,6 +588,8 @@ function renderRowBadges(bid) {
   return out.join('');
 }
 
+// 여러 번 왔던 업체가 바로 앞 비슷한 사업에도 왔는지
+const lastText = (r) => (r.last == null ? '' : r.last === 2 ? ' · 지난번엔 공동으로 참여' : r.last ? ' · 지난번에도 참여' : ' · 지난번엔 안 옴');
 // 목록 오른쪽, 금액 아래: 회사를 골랐으면 낙찰 확률, 아니면 예상 참여 업체 수
 function rowOdds(bid) {
   const w = winChance(bid);
@@ -892,7 +894,7 @@ function renderStrategySection(bid) {
   if (rivals.length) {
     const rivalRows = rivals.map((r) => {
       const detail = [
-        r.p != null ? `비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}` : r.orgBids ? `이 기관 참여 ${r.orgBids}건 · 수주 ${r.orgWins}건` : '',
+        r.p != null ? `비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}${lastText(r)}` : r.orgBids ? `이 기관 참여 ${r.orgBids}건 · 수주 ${r.orgWins}건` : '',
         r.winRate != null ? `전체 수주율 ${r.winRate}%` : '',
         st.ch?.type === 'nego' ? failedText(r.bizno) : '',
         st.ch?.type === 'nego' ? habitText(r.bizno) : '',
@@ -900,10 +902,10 @@ function renderStrategySection(bid) {
       ].filter(Boolean).join(' · ');
       return `<a class="strat-co" href="#company/${escH(r.bizno)}">
         <span class="strat-co-n"><b>${escH(r.name)}</b><small>${escH(detail)}</small>${coFactsHtml(r.bizno)}</span>
-        ${r.p != null ? `<span class="rv-p${r.p >= 40 ? ' hi' : ''}" title="과거에 같은 조건이던 업체가 실제로 다시 참여한 비율"><small>참여 확률</small><b>${r.p}%</b></span>` : '<span class="strat-co-go">상세 →</span>'}
+        ${r.p != null ? `<span class="rv-p${r.p >= 40 ? ' hi' : ''}" title="수주 경험, 지난번 참여, 최근 입찰 활동을 넣어 계산한 다시 참여할 확률"><small>참여 확률</small><b>${r.p}%</b></span>` : '<span class="strat-co-go">상세 →</span>'}
       </a>`;
     }).join('');
-    blocks.push(`<div class="strat-sub">경쟁사 후보 <small>비슷한 사업에 참여했던 업체 · 확률은 최근 1년에 실제로 다시 참여한 비율</small></div><div class="strat-cos">${rivalRows}</div>`);
+    blocks.push(`<div class="strat-sub">경쟁사 후보 <small>비슷한 사업에 참여했던 업체 · 확률은 최근 1년의 실제 재참여로 계산</small></div><div class="strat-cos">${rivalRows}</div>`);
   }
 
   const partners = recommendPartners(bid);
@@ -1912,7 +1914,7 @@ function targetBriefHtml(x) {
   return `<p class="tg-lead">${lead}</p>${spec}${x.come != null ? `<p class="tg-spec">${comeText(x)}</p>` : ''}${x.specNo ? specDocHtml(x.specNo) : ''}
     <div class="tg-sides"><div><h3>유리한 점 <small>수주 가능성에 주는 영향</small></h3><ul>${side(by.filter((f) => f.pts > 0).slice(0, 3), 'up', '+')}</ul></div>
       <div><h3>불리한 점</h3><ul>${side(by.filter((f) => f.pts < 0).slice(0, 3), 'down', '−')}</ul></div></div>
-    ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}`, record(r.bizno), (src?.ch?.type || x.type) === 'nego' ? failedText(r.bizno) : '', (src?.ch?.type || x.type) === 'nego' ? habitText(r.bizno) : ''].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
+    ${rivals.length ? `<h3>다시 만날 만한 업체 <small>오른쪽은 다시 참여할 확률</small></h3><ul class="tg-rivals">${rivals.map((r) => `<li><span>${co(r.bizno, r.name)}<small>${[`비슷한 사업 ${r.times}번 참여${r.won ? ` · ${r.won}번 수주` : ''}${lastText(r)}`, record(r.bizno), (src?.ch?.type || x.type) === 'nego' ? failedText(r.bizno) : '', (src?.ch?.type || x.type) === 'nego' ? habitText(r.bizno) : ''].filter(Boolean).join(' · ')}</small></span><b>${r.p}%</b></li>`).join('')}</ul>` : ''}
     ${past ? `<h3>이 기관의 지난 사업</h3><ul class="tg-past">${past}</ul>` : ''}
     ${price.length ? `<h3>가격과 유찰</h3><p>${price.map(escH).join('<br>')}</p>` : ''}
     ${after ? `<h3>${after.head}</h3><ul class="after-list">${after.lines.map((l) => `<li>${escH(l)}</li>`).join('')}</ul>` : ''}

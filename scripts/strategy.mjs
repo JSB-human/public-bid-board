@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { awardTotal } from '../site/company-stats.js';
+import { buildRivalOdds, rivalOdds } from './rival-odds.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'site', 'data');
@@ -431,8 +432,19 @@ export function rivalRates(results, nowMs = Date.now()) {
 }
 const rivalRate = (cells, e) => {
   const k = rivalCell(e), c = cells[k];
-  return Math.round((c?.[0] >= 50 ? c[1] / c[0] : RIVAL_DEFAULT[k]) * 100);
+  return c?.[0] >= 50 ? c[1] / c[0] : RIVAL_DEFAULT[k];
 };
+// 같은 결과 묶음으로 두 번(진행 중 공고, 공고 전 예측) 불리므로 배운 식은 한 번만 만든다.
+const oddsMemo = new WeakMap();
+function rivalModel(results) {
+  if (!oddsMemo.has(results)) {
+    const cells = rivalRates(results), old = (e) => rivalRate(cells, e);
+    const odds = buildRivalOdds(results, old);
+    if (odds.check.n > 0) console.log(`다시 참여할 확률: ${odds.ok ? '배운 식' : '예전 방식'} ${JSON.stringify(odds.check)}`);
+    oddsMemo.set(results, { old, odds });
+  }
+  return oddsMemo.get(results);
+}
 
 // ---------- 2. 진행 중 공고별 전략 (전작 매칭 · 안방 경보 · 예상 경쟁사 · 파트너 후보) ----------
 export function buildStrategy(bids, results, companies) {
@@ -481,7 +493,7 @@ export function buildStrategy(bids, results, companies) {
   }
 
   const buckets = buildPricingBuckets(results);
-  const rates = rivalRates(results);
+  const { old, odds } = rivalModel(results);
   const fails = failModel(results), floors = floorStats(results);
   const byBid = {};
 
@@ -566,11 +578,10 @@ export function buildStrategy(bids, results, companies) {
 
     // 2-3. 예상 경쟁사: 비슷한 사업에 참여했던 업체만, 과거에 실제로 다시 참여한 비율(p)과 함께.
     // 예전에는 기관·분야 상위 업체로 다섯 자리를 채웠는데 실제 참여율이 12%뿐이었다(2026-12-22 확인).
-    const rivals = [...rivalEvidence(bid.title, orgHist, bid.id).values()]
-      .map((e) => ({ e, p: rivalRate(rates, e) }))
+    const rivals = rivalOdds(bid, orgHist, odds, old)
       .sort((a, b) => b.p - a.p || b.e.sim - a.e.sim || b.e.times - a.e.times)
       .slice(0, 5)
-      .map(({ e, p }) => {
+      .map(({ e, p, last, joint }) => {
         const co = coByBiz.get(e.bizno);
         const oe = om.get(e.bizno);
         return {
@@ -578,6 +589,7 @@ export function buildStrategy(bids, results, companies) {
           name: co?.name || e.name,
           region: shortRegion(co?.basic?.region),
           p, times: e.times, won: e.won,
+          ...(e.times > 1 ? { last: joint ? 2 : +last } : {}), // 바로 앞 비슷한 사업에도 왔는지(2 는 공동수급으로)
           orgWins: oe?.wins || 0,
           orgBids: oe?.bids || 0,
           winRate: co?.stats?.bids ? Math.round((co.stats.wins / co.stats.bids) * 100) : null,

@@ -34,7 +34,7 @@ const specsAsBids = (specs) => specs.map((x) => ({ id: PRE + x.no, title: x.titl
 export function buildTargetBrief(byBid, forecast, results, companies, shapes, fix) {
   const slim = (s) => ({
     ...(s.similar ? { similar: s.similar } : {}),
-    ...(s.rivals ? { rivals: s.rivals.map(({ bizno, name, p, times, won }) => ({ bizno, name, p, times, won })) } : {}),
+    ...(s.rivals ? { rivals: s.rivals.map(({ bizno, name, p, times, won, last }) => ({ bizno, name, p, times, won, ...(last != null ? { last } : {}) })) } : {}),
     ...(s.pricing ? { pricing: s.pricing } : {}),
     ...(s.fail ? { fail: s.fail } : {}),
   });
