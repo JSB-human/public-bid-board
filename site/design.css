@@ -398,6 +398,28 @@
 .award-key i { width: 9px; height: 9px; border-radius: 3px; background: var(--blue); }
 .award-key i.bid { margin-left: 7px; background: color-mix(in srgb, var(--blue) 38%, var(--card)); }
 
+/* ---------- 마감·결과: 유찰 뒤 ---------- */
+.rwho.fate { font-weight: 650; }
+.rwho.fate i { font-style: normal; font-weight: 500; color: var(--sub); }
+.fate-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fate-chips button { min-height: 34px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--card); color: var(--sub); font: inherit; font-size: max(13px, var(--fs-s)); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.fate-chips button b { color: var(--text); font-weight: 700; }
+.fate-chips button[aria-pressed="true"] { background: var(--text); color: var(--card); }
+.fate-chips button[aria-pressed="true"] b { color: inherit; }
+.fate-chips .no-matches { opacity: .55; }
+.chain .psec small { margin-left: 6px; color: var(--sub); font-size: max(13px, var(--fs-s)); font-weight: 500; }
+.chain ol { list-style: none; margin: 0; padding: 0; }
+.chain li { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 11px 0 11px 18px; font-size: max(14px, var(--fs-b)); }
+.chain li::before { content: ""; position: absolute; left: 1px; top: 1.25em; width: 7px; height: 7px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 2px var(--muted); }
+.chain li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: calc(1.25em + 13px); bottom: calc(-1.25em + 4px); width: 1px; background: var(--line); }
+.chain li.done::before { background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.chain time { color: var(--sub); font-variant-numeric: tabular-nums; }
+.chain li b { font-weight: 650; }
+.chain li small { margin-left: 8px; color: var(--sub); font-size: max(13px, var(--fs-s)); }
+.chain li em, .chain li > a { font-style: normal; font-size: max(13px, var(--fs-s)); font-weight: 600; }
+.chain li em { color: var(--muted); }
+.chain li > a { color: var(--blue-text); text-decoration: none; }
+
 /* ---------- 관심 공고 ---------- */
 .saved-entry :is(select, input) { border: 0 !important; border-radius: 12px !important; background-color: var(--field) !important; }
 @media (max-width: 779px) {

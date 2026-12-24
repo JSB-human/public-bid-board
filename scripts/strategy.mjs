@@ -1191,6 +1191,10 @@ async function main() {
   console.log(`계약 기록 ${contracts.length}건: 앞선 계약을 찾은 진행 중 공고 ${found[0]}건 · 지난 개찰 ${found[1]}건`);
 
   const strategy = buildStrategy(bids.items || [], results.items || [], companies.items || []);
+  // 유찰 가능성의 치우침을 지난 여섯 달 기록으로 고치고, 앞서 유찰될 때 몇 곳이 왔는지 붙인다(fail-bias.mjs)
+  const { buildFailBias, applyFailBias } = await import('./fail-bias.mjs');
+  const bias = buildFailBias(results.items || []);
+  console.log(`유찰 가능성 보정: ${JSON.stringify(bias.check)}${bias.ok ? '' : ' → 나아지지 않아 고치지 않음'} · ${JSON.stringify(applyFailBias(strategy, bids.items || [], bias))}`);
   const prespec = await read('prespec.json').catch(() => ({ items: [] }));
   const specDocs = (await read('spec-docs.json').catch(() => null))?.items || {}; // 지난 수집에서 읽은 것
   // 수행사 교체 가능성: 과거 회차로 배우고, 시험에서 단계가 뚜렷이 갈릴 때만 싣는다(takeover.mjs).
@@ -1300,6 +1304,11 @@ async function main() {
     for (const [b, t] of Object.entries(tech.cos)) if (t[0] >= 10 && insight.items[b]) insight.items[b].tech = [t[0], t[1], t[3]];
   }
   console.log(`기술평가 탈락: ${JSON.stringify(tech && { base: tech.base, w: tech.w, ...tech.check })}${techOk(tech) ? '' : ' → 기준 미달, 싣지 않음'}`);
+  // 유찰된 공고마다 그 뒤 누가 맡았나(aftermath.mjs → after.json)
+  const { buildAftermath, takenAfterFail } = await import('./aftermath.mjs');
+  const aftermath = buildAftermath(results.items || [], (org, title, ms) => cm.contractAfter(org, title, ms, cIndex));
+  console.log(`유찰 뒤: ${JSON.stringify(aftermath.count)}`);
+  for (const [b, af] of Object.entries(takenAfterFail(results.items || [], aftermath.items))) (insight.items[b] ??= {}).af = af;
   const { buildAfterFail } = await import('./after-fail.mjs');
   const after = buildAfterFail(results.items || []);
   if (after.orgs || after.rounds) strategy.after = after;
@@ -1333,6 +1342,7 @@ async function main() {
   console.log(`참가 전략: 예측 ${Object.keys(brief.soon).length}건 · 맞대결 있는 회사 ${Object.keys(brief.vs).length}곳`);
 
   await Promise.all([
+    writeFile(path.join(DATA, 'after.json'), JSON.stringify({ updatedAt: new Date().toISOString(), items: aftermath.items }) + '\n'),
     writeFile(path.join(DATA, 'target-brief.json'), JSON.stringify(brief) + '\n'),
     writeFile(path.join(DATA, 'company-shape.json'), JSON.stringify(shapes) + '\n'),
     writeFile(path.join(DATA, 'agencies.json'), JSON.stringify(agencies) + '\n'),

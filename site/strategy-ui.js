@@ -95,10 +95,18 @@ function techHtml(bid, st) {
   return `<div class="strat-sub">기술평가에서 떨어질 가능성 <small>${r.p == null ? `요즘 평균 ${r.base}% · ` : ''}점수가 기준에 못 미쳐 협상에서 빠지는 경우</small></div><ul class="after-list">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
 }
 const floorText = (f) => `이보다 낮게 쓰면 탈락해요. 같은 방식의 지난 입찰에서 업체 100곳 중 <b>${f.miss}곳</b>이 하한 미달로 떨어졌고, 여러 곳이 겨룬 ${f.n}건의 낙찰은 대개 하한 바로 위 <b>${pct2(f.p25)}~${pct2(f.p75)}</b>에서 나왔어요. 예정가격은 개찰할 때 정해져 미리 알 수 없어요.`;
+// 앞서 유찰될 때 몇 곳이 왔나(scripts/fail-bias.mjs)
+function wasText({ was: w, re }) {
+  if (!w) return re ? '한 번 유찰돼 다시 나온 공고예요.' : '';
+  const day = `${Number(w.d.slice(5, 7))}월 ${Number(w.d.slice(8, 10))}일에`;
+  return w.n == null ? `${day} 유찰된 뒤 다시 나온 공고예요.` : w.n > 1 ? `${day} ${w.n}곳이 들어왔지만 유찰된 뒤 다시 나온 공고예요.`
+    : `${day} ${w.n ? '한 곳만 응찰해' : '응찰한 업체가 없어'} 유찰된 뒤 다시 나온 공고예요.`;
+}
+const wasShort = (f) => (f.was?.n != null ? `앞서 ${f.was.n > 1 ? `${f.was.n}곳 참여` : f.was.n ? '한 곳만 응찰' : '응찰 없음'}` : f.was || f.re ? '한 번 유찰된 공고' : '');
 // 유찰 가능성과 그 까닭
 const failText = (f) => [
   f.past ? (f.past[0] === 1 ? (f.past[1] ? '이 기관의 비슷한 지난 공고도 유찰됐어요.' : '이 기관의 비슷한 지난 공고는 유찰되지 않았어요.') : f.past[0] === f.past[1] ? `이 기관의 비슷한 지난 공고 ${f.past[0]}건이 모두 유찰됐어요.` : f.past[1] ? `이 기관의 비슷한 지난 공고 ${f.past[0]}건 중 ${f.past[1]}건이 유찰됐어요.` : `이 기관의 비슷한 지난 공고 ${f.past[0]}건은 유찰된 적이 없어요.`) : '',
-  f.re ? '한 번 유찰돼 다시 나온 공고예요.' : '',
+  wasText(f),
   !f.past && f.org ? `이 기관은 같은 방식의 공고 ${f.org[0]}건 중 ${f.org[1]}건이 유찰됐어요.` : '',
 ].filter(Boolean).join(' ');
 // 유찰되면 어떻게 되나(scripts/after-fail.mjs). 유찰 가능성이 낮거나 값만 써내는 입찰이면 적지 않는다
@@ -600,7 +608,7 @@ function renderGlance(bid) {
   const cell = (k, v, sub = '') => `<button type="button" data-jump="evidence"><small>${k}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</button>`;
   const cells = sole ? [] : [
     pr.parts && cell('예상 참여', `${pr.parts.mid}곳`, pr.parts.hi > pr.parts.lo ? `대개 ${pr.parts.lo}~${pr.parts.hi}곳` : ''),
-    st.fail && cell('유찰 가능성', `${st.fail.p}%`, st.fail.re ? '한 번 유찰된 공고' : ''),
+    st.fail && cell('유찰 가능성', `${st.fail.p}%`, wasShort(st.fail)),
     pr.floor ? cell('낙찰하한율', pctF(pr.floor.rate), '예정가격 대비')
       : ((r) => (r ? (r.p != null ? cell('기술평가 탈락', `${r.p}%`, `평균 ${r.base}%`) : cell('기술평가 탈락', `${r.base}%`, '요즘 평균')) : pr.n > 0 && pr.median != null ? cell('과거 낙찰률', pct2(pr.median), `${pr.n}건의 가운데값`) : ''))(st.ch?.type === 'nego' ? riskOf(bid.org, !!me && st.ch.inc === me) : null),
   ].filter(Boolean);

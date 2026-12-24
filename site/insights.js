@@ -4,6 +4,7 @@
 import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
 import { awardTotal, companyHistoryStats, companyWinSource } from './company-stats.js?v=20261224-amount';
 import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-swap';
+import { fateOf, fateGroup, fateText, turnout, chainIndex, chainOf } from './fate.js?v=20261224-fate';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
 const $ = (id) => document.getElementById(id);
@@ -122,7 +123,7 @@ async function renderResults() {
           <div class="search">${SEARCH}<input type="search" id="rq" placeholder="사업명·발주기관·업체명·공고번호 검색" aria-label="결과 검색"><kbd aria-hidden="true">/</kbd></div>
           <div class="filter-fields board-primary-filters">
             <label>개찰 연도 <select id="rYear"><option value="">전체 연도</option></select></label>
-            <label>결과 <select id="rStatus"><option value="">전체 결과</option><option value="won">낙찰·계약</option><option value="joint">공동계약</option><option value="failed">유찰</option><option value="wait">결과 대기</option><option value="rebid">재입찰</option></select></label>
+            <label>결과 <select id="rStatus"><option value="">전체 결과</option><option value="won">낙찰·계약</option><option value="joint">공동계약</option><option value="failed">유찰</option><option value="failed-sole">유찰 뒤 수의계약</option><option value="failed-re">유찰 뒤 다시 입찰해 낙찰</option><option value="failed-none">유찰 뒤 아직 미정</option><option value="wait">결과 대기</option><option value="rebid">재입찰</option></select></label>
           </div>
           </div>
           <div class="filter-foot board-options">
@@ -135,6 +136,7 @@ async function renderResults() {
         </div>
 <div class="list-card">
             <div class="board-list-head"><h2 id="resultListTitle" class="sr-only">결과 목록</h2><div class="list-overview" id="rSummary"></div><button type="button" class="mini-act" id="resultLibrary">검색 저장</button></div>
+            <div id="rFate"></div>
             <div class="count" id="rCount" hidden></div>
             <div id="rList" class="rows" tabindex="0" role="region" aria-label="마감 공고 목록"></div>
           </div></section>
@@ -152,10 +154,11 @@ async function renderResults() {
         drawResults();
       },
     });
-    $('rSummary').addEventListener('click', e => {
+    for (const id of ['rSummary', 'rFate']) $(id).addEventListener('click', e => {
       const key = e.target.closest('[data-status]')?.dataset.status;
       if (!key) return;
-      $('rStatus').value = $('rStatus').value === key ? '' : key;
+      const now = $('rStatus').value;
+      $('rStatus').value = now === key ? (key.startsWith('failed-') ? 'failed' : '') : key === 'failed' && now.startsWith('failed') ? '' : key;
       drawResults();
     });
     resultSelects().forEach((el) => el.addEventListener('change', drawResults));
@@ -176,7 +179,7 @@ async function renderResults() {
     window.addEventListener('layoutchange', () => { if (!root.hidden) drawResults(); });
   }
   try {
-    const [d] = await Promise.all([load('results'), load('ledger').catch(() => null)]); // 예측 기록은 없어도 결과는 보여 준다
+    const [d] = await Promise.all([load('results'), load('ledger').catch(() => null), load('after').catch(() => null)]); // 예측 기록과 유찰 뒷이야기는 없어도 결과는 보여 준다
     if (root.hidden) return;
     if ($('rYear').options.length === 1) {
       setOptions($('rYear'), yearsOf(d.items, resultDate).map((year) => [year, `${year}년`]));
@@ -221,6 +224,11 @@ function resetResultFilters() {
   for (const select of resultSelects()) select.selectedIndex = 0;
 }
 
+// 유찰된 공고의 뒷이야기. 이어진 결과를 번호로 찾는 표는 자료를 받은 뒤 한 번만 만든다.
+const byResult = () => (data.resultById ??= new Map(data.results.items.map((r) => [r.id, r])));
+const fate = (r) => fateOf(r, data.after, byResult());
+const contractUrl = (k) => { const [no, ord, div] = String(k || '').split('/'); return div ? `https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=${encodeURIComponent(no)}&ctrtChgOrd=${encodeURIComponent(ord)}&prcmBsneSeCd=${encodeURIComponent('조' + div)}&srchName=ctrtCrst&openUrl=Y` : ''; };
+
 function resultGroup(r) {
   if (r.winner || r.contract) return 'won';
   if (r.status === '유찰') return 'failed';
@@ -243,7 +251,8 @@ function resultTotals(items) {
       totals.contractAmount += r.contract.amount;
       totals.priced++;
     }
-    if (Number.isFinite(r.participants)) { totals.participants += r.participants; totals.counted++; }
+    const n = turnout(r).n;
+    if (n != null) { totals.participants += n; totals.counted++; }
   }
   return totals;
 }
@@ -322,13 +331,14 @@ function drawResults() {
     if (terms.length) {
       if (!resultSearch.has(r)) resultSearch.set(r, searchKey([
         r.title, r.org, r.id, `${r.id}-${r.ord}`, categoryOf(r), r.winner?.name,
-        ...(r.bidders || []).map((b) => b.name), ...(r.contract?.members || []).map((m) => m.name),
+        ...(r.bidders || []).map((b) => b.name), ...(r.contract?.members || []).map((m) => m.name), fate(r)?.name,
       ].join(' ')));
       if (!terms.every((term) => resultSearch.get(r).includes(term))) return false;
     }
     return true;
   });
-  const rows = status && status !== 'joint' ? matches.filter(r => resultGroup(r) === status) : matches;
+  const failed = status.startsWith('failed'), sub = failed && data.after;
+  const rows = !status || status === 'joint' ? matches : status.startsWith('failed-') ? matches.filter((r) => fateGroup(fate(r)) === status) : matches.filter(r => resultGroup(r) === status);
   const W = wide();
   const moreCount = [month, category, method].filter(Boolean).length;
   const criteria = JSON.stringify([terms, year, month, category, method, status, rs.org]);
@@ -342,8 +352,9 @@ function drawResults() {
   $('resultListCount').textContent = `${countText(rows.length)}건`;
   $('rSummary').innerHTML = '<div class="list-metrics">' +
     [['won', '낙찰·계약'], ['failed', '유찰'], ['rebid', '재입찰'], ['wait', '결과 대기']].map(([key, name]) =>
-      `<button type="button" data-status="${key}" class="${totals[key] ? '' : 'no-matches'}" aria-pressed="${status === key}"><span>${name}</span><strong>${countText(totals[key])}</strong></button>`
+      `<button type="button" data-status="${key}" class="${totals[key] ? '' : 'no-matches'}" aria-pressed="${status === key || (key === 'failed' && !!sub)}"><span>${name}</span><strong>${countText(totals[key])}</strong></button>`
     ).join('') + '</div>';
+  $('rFate').innerHTML = sub ? fateChips(matches, status) : '';
   const active = !!(terms.length || year || status || moreCount || rs.org);
   $('rCount').hidden = !active;
   const conditions = resultSelects().filter(s => s.selectedIndex > 0).map(s => s.selectedOptions[0].text).join(' · ');
@@ -375,6 +386,14 @@ function drawResults() {
     $('rList').querySelector(`button.row[data-id="${CSS.escape(gotoResult)}"]`)?.scrollIntoView({ block: 'center' });
     gotoResult = null;
   }
+}
+
+// '유찰'을 고르면 그 뒤 어떻게 됐는지로 한 번 더 나눈다.
+function fateChips(matches, status) {
+  const n = {};
+  for (const r of matches) { const g = fateGroup(fate(r)); if (g) n[g] = (n[g] || 0) + 1; }
+  return `<div class="fate-chips" role="group" aria-label="유찰 뒤">${[['failed-sole', '수의계약'], ['failed-re', '다시 입찰'], ['failed-none', '미정']].map(([key, name]) =>
+    `<button type="button" data-status="${key}" aria-pressed="${status === key}" class="${n[key] ? '' : 'no-matches'}">${name} <b>${countText(n[key] || 0)}</b></button>`).join('')}</div>`;
 }
 
 // 개찰일별로 묶는다. 묶음 머리의 건수는 아직 안 그린 줄까지 센 그날 전체다.
@@ -499,14 +518,20 @@ function resultRow(r, W) {
       <span class="when st-${cls || 'none'}"><b>${esc(shortSt)}</b>${day ? `<small>${day}</small>` : ''}</span>
       <span class="rbody">
         <span class="rtitle">${esc(r.title)}</span>
-        <span class="rline">${who ? `<span class="rwho">${esc(who)}${r.contract?.joint ? '<span class="flag rg">공동</span>' : ''}</span>` : ''}
-        <span class="rmeta"><span>${esc(r.org)}</span>${r.participants != null ? `<span class="rkind">${countText(r.participants)}곳 참여</span>` : ''}</span>
+        <span class="rline">${who ? `<span class="rwho">${esc(who)}${r.contract?.joint ? '<span class="flag rg">공동</span>' : ''}</span>` : fateLine(r)}
+        <span class="rmeta"><span>${esc(r.org)}</span>${turnout(r).text ? `<span class="rkind">${turnout(r).text}</span>` : ''}</span>
         ${roster ? `<span class="roster-warning">${roster}</span>` : ''}</span>
       </span>
       <span class="rside"><b>${eok(amount)}</b><small>${amountLabel}</small></span>
     </button>
     ${!W && on ? resultDetail(r) : ''}
   </article>`;
+}
+
+// 유찰 줄에 붙는 한마디: '→ 수의계약 그렉터'
+function fateLine(r) {
+  const f = fate(r);
+  return fateText(f) ? `<span class="rwho fate"><i>${fateText(f)}</i>${f.name ? esc(short(f.name)) : ''}</span>` : '';
 }
 
 // 오른쪽 상세의 머리: 결과를 한 줄로
@@ -545,7 +570,8 @@ function bidderTable(r) {
   const roster = rosterStatus(r);
   if (!bidders.length) {
     let message = '참여 업체 수와 명단이 아직 확인되지 않았어요.';
-    if (r.participants === 0) message = '나라장터 개찰 결과에 참여 업체가 0곳으로 집계됐어요.';
+    if (turnout(r).n === 1) message = '한 곳만 응찰해 유찰됐어요. 나라장터는 유찰된 공고의 업체 이름을 공개하지 않아요.';
+    else if (turnout(r).n === 0) message = '들어온 업체가 없었어요.';
     if (r.participants > 0) message = `개찰 결과에 ${countText(r.participants)}곳이 참여한 것으로 집계됐지만 수집된 명단이 없어요.`;
     return `<section class="bidder-list"><h3 class="psec">참여 업체</h3>
       <p class="${roster ? 'roster-alert' : 'note'}">${message}</p></section>`;
@@ -598,9 +624,9 @@ function resultOutcome(r) {
   const w = r.winner;
   if (!k && !w) {
     if (r.status === '유찰' || r.status === '재입찰') {
-      return `<h3 class="psec">${esc(r.status)} 사유</h3><p class="result-reason">${esc(r.note || '구체적인 사유가 등록되지 않았어요.')}</p>`;
+      return `${chainHtml(r)}<h3 class="psec">${esc(r.status)} 사유</h3><p class="result-reason">${esc(r.note || '구체적인 사유가 등록되지 않았어요.')}</p>`;
     }
-    return r.status === '개찰완료' ? '<div class="note">개찰은 완료됐으며 낙찰·계약 정보는 미확인 상태예요.</div>' : '';
+    return (r.status === '개찰완료' ? '<div class="note">개찰은 완료됐으며 낙찰·계약 정보는 미확인 상태예요.</div>' : '') + chainHtml(r);
   }
   const sums = [
     w && ['낙찰', w.date, w.amount],
@@ -614,7 +640,23 @@ function resultOutcome(r) {
     ${w ? `<div class="result-note">낙찰 업체 ${coLink(w.bizno, w.name)}${w.rate != null ? ` · 낙찰률 ${pct(w.rate)}` : ''}</div>` : ''}
     ${k?.filled ? '<div class="note">나라장터에 총계약금액이 비어 있어, 낙찰금액과 같은 금차계약금액으로 채웠어요.</div>' : ''}
     ${k ? contractMembers(k) : '<div class="note">계약 내역은 아직 확인되지 않았어요.</div>'}
-  </section>`;
+  </section>${chainHtml(r)}`;
+}
+
+// 같은 사업이 유찰을 거쳐 누구에게 갔는지, 회차를 차례로
+function chainHtml(r) {
+  if (!data.after) return '';
+  const f = fate(r), rows = chainOf(r, data.after, data.afterIndex ??= chainIndex(data.after), byResult());
+  const head = !f ? '유찰을 거친 과정' : '유찰 뒤';
+  if (rows.length < 2) {
+    return f?.kind === 'none' && f.recent ? `<h3 class="psec">${head}</h3><p class="note">아직 재공고나 계약이 보이지 않아요. 수집할 때마다 다시 확인해요.</p>` : '';
+  }
+  const say = { sole: '수의계약으로 넘어갔어요', re: '다시 입찰해 낙찰됐어요', bid: '다시 입찰해 계약했어요', open: `${f?.talk ? '수의시담이' : '재공고가'} 진행 중이에요`, wait: `${f?.talk ? '수의시담' : '재공고'} 결과를 기다리고 있어요`, fail: f?.recent ? '재공고도 유찰됐고, 다음 소식은 아직 없어요' : '재공고도 유찰됐어요' }[f?.kind] || '';
+  return `<section class="chain"><h3 class="psec">${head}${say ? ` <small>${say}</small>` : ''}</h3><ol>${rows.map((x) => {
+    const done = !!x.name, url = contractUrl(x.k), href = x.id ? (x.id === f?.id && f.kind === 'open' ? `#?bid=${encodeURIComponent(x.id)}` : `#results?bid=${encodeURIComponent(x.id)}`) : '';
+    const more = x.amount ? eok(x.amount) : x.more || '';
+    return `<li class="${done ? 'done' : ''}${x.here ? ' here' : ''}"><time>${esc(dots(x.date))}</time><div><b>${esc(x.status)}</b>${done ? ` ${coLink(x.biz, short(x.name))}` : ''}${more ? `<small>${more}</small>` : ''}</div>${x.here ? '<em>이 공고</em>' : href ? `<a href="${href}">보기</a>` : url ? `<a href="${esc(url)}" target="_blank" rel="noopener">계약 보기</a>` : ''}</li>`;
+  }).join('')}</ol>${rows.some((x) => x.k !== undefined) ? '<p class="note">나라장터 계약 기록에서 같은 기관이 백 일 안에 같은 이름으로 맺은 계약을 찾았어요.</p>' : ''}</section>`;
 }
 
 const soloNote = (e) => ((s) => (e.k === 'sole' && s?.n >= LEDGER_MIN ? `<p class="note">한 곳을 정해 협의하는 수의시담이에요. 지금까지 지켜본 ${s.n}건 중 ${s.same}건을 직전 수행사가 그대로 맡았어요.</p>` : ''))(data.ledger?.sum.sole);
@@ -660,7 +702,7 @@ function resultDetail(r) {
   const keyrow = `<div class="keyrow">
       <div class="kf kf-amt"><small>${amountLabel === '추정' ? '추정가격' : `${amountLabel}금액`}</small><b>${amount ? won(amount) : '미확인'}</b>${amountLabel !== '추정' && r.amount ? `<span>추정 ${eok(r.amount)}</span>` : ''}</div>
       <div class="kf ${cls === 'bad' ? 'soon' : ''}"><small>${lead ? whoLabel : '결과'}</small><b class="kf-who">${lead ? coLink(lead.bizno, short(lead.name)) : esc(st)}</b>${companies > 1 ? `<span>구성사 ${companies}곳</span>` : ''}</div>
-      <div class="kf"><small>개찰 참여</small><b>${r.participants != null ? countText(r.participants) + '곳' : '미확인'}</b>
+      <div class="kf"><small>개찰 참여</small><b>${turnout(r).n != null ? countText(turnout(r).n) + '곳' : '미확인'}</b>
         ${roster ? `<span class="roster-warning">${roster}</span>` : ''}</div>
     </div>
     <div class="pane-actions">${links.join('')}${shareButton(r.id, true)}</div>`;
@@ -1154,6 +1196,7 @@ function companyInsightHtml(x, keepBase) {
     x.top && (x.top.pct >= 40 ? [`${x.top.pct}%`, '수주 금액이 한 기관에서 나옴', esc(x.top.org)] : [`${x.top.orgs}개 기관`, '수주가 나뉜 곳', `가장 큰 곳 ${esc(x.top.org)} ${x.top.pct}%`]),
     x.price && [`${x.price[0]}%`, '협상 계약에 보통 써내는 값', `배정예산 대비 · 최근 ${x.price[3]}번${x.price[2] > x.price[1] ? ` 중 대개 ${x.price[1]}~${x.price[2]}%` : ''}`],
     x.tech && techFact(x.tech, '낸 제안'),
+    x.af && [`${countText(x.af[0] + x.af[1])}건`, '유찰된 공고를 이어받은 사업', `맡은 사업 ${countText(x.af[2])}건 중 · 수의계약 ${countText(x.af[0])}건${x.af[1] ? ` · 다시 입찰 ${countText(x.af[1])}건` : ''}`],
     x.nextN && [`${x.nextN}건`, '여섯 달 안에 다시 나올 사업', `지금 맡고 있는 일${x.nextAmount ? ` · ${eok(x.nextAmount)}` : ''}`],
   ]);
   const cards = [

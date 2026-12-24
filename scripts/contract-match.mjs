@@ -57,12 +57,17 @@ export function contractBefore(bid, index, at, min = MIN_SIM) {
   const p = pickPrevious(cands, at);
   return p ? { ...p.c, sim: Math.round(p.sim * 100) / 100 } : null;
 }
-// 유찰로 끝난 회차를 그 뒤 누가 맡았나: 백 일 안에 같은 기관이 거의 같은 이름으로 맺은 계약. 낙찰사를 아는 3,894건으로 시험하니 99.6%가 맞았다(2026-12-24).
+// 유찰로 끝난 회차를 그 뒤 누가 맡았나: 백 일 안에 같은 기관이 거의 같은 이름으로 맺은 계약. 낙찰사를 아는 4,961건으로 시험하니 99.6%가 맞았다(2026-12-24).
+// 몇 달 전 계약을 바꾼 기록(변경 차수 01~)은 날짜가 바꾼 날이라, 이름에 적힌 해가 다른 계약은 지난해 것이라 뺀다.
+const changed = (c) => Number(String(c.k || '').split('/')[1] || 0) > 0;
+const yearIn = (t) => { const m = String(t).match(/(?:20(\d\d)|(?<!\d)(2\d))\s*(?:[-~∼～]|년)/); return m ? m[1] || m[2] : ''; };
 export function contractAfter(org, title, from, index) {
   let best = null;
+  const lo = new Date(from).toISOString().slice(0, 10), hi = new Date(from + 100 * DAY).toISOString().slice(0, 10);
   for (const c of index.get(orgKey(org)) || []) {
-    const d = Date.parse(c.d) - from;
-    if (!c.b || !(d > 0 && d < 100 * DAY) || !sameWork(title, c.n)) continue;
+    if (!(c.d > lo && c.d < hi) || !c.b || changed(c) || !sameWork(title, c.n)) continue;
+    const y = yearIn(title), z = yearIn(c.n);
+    if (y && z && y !== z) continue;
     const sim = Math.max(titleSim(title, c.n), coreSim(title, c.n));
     if (sim >= 0.85 && (!best || sim > best.sim)) best = { sim, c };
   }
