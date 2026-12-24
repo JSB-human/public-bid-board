@@ -1,0 +1,70 @@
+{
+ "basic": {
+  "name": "주식회사 유스튜디오",
+  "ceo": "양승철",
+  "opened": "2016-08-23",
+  "region": "서울특별시 서초구",
+  "address": "서울특별시 서초구 강남대로 563-0 (잠원동) 지하 2층",
+  "employees": 10,
+  "homepage": "www.ustudio.co.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-24T06:27:28.880Z"
+ },
+ "industries": [
+  {
+   "name": "비디오물제작업",
+   "code": "3244",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "초경량비행장치사용사업",
+   "code": "6039",
+   "main": false
+  },
+  {
+   "name": "이러닝콘텐츠업",
+   "code": "6527",
+   "main": false
+  },
+  {
+   "name": "이러닝서비스업",
+   "code": "6529",
+   "main": false
+  },
+  {
+   "name": "기타자유업(행사대행업)",
+   "code": "9901",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-24T06:27:29.888Z",
+ "nps": {
+  "months": {
+   "202611": 11
+  },
+  "found": true,
+  "fetchedAt": "2026-12-24T06:27:30.361Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-24T06:27:30.461Z"
+ }
+}
