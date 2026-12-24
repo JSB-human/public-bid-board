@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T04:41:58.649Z",
+ "updatedAt": "2026-12-24T04:54:32.866Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -116577,7 +116577,7 @@
    "title": "2027년 KISTI 정보시스템 운영 및 통합 유지보수",
    "org": "한국과학기술정보연구원",
    "amount": 992727273,
-   "deadline": "2026-12-24 15:00:00",
+   "deadline": "2026-12-24 15:30:00",
    "posted": "2026-12-23 17:52:16",
    "method": "수의계약",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922123&bidPbancOrd=000",
@@ -116600,8 +116600,8 @@
     "priceRate": null,
     "budget": 1100351600,
     "regDeadline": "2026-12-23 18:00",
-    "bidBegin": "2026-12-24 14:00:00",
-    "opening": "2026-12-24 16:00:00",
+    "bidBegin": "2026-12-24 14:30:00",
+    "opening": "2026-12-24 16:30:00",
     "refNo": "",
     "files": [
      {
@@ -118751,6 +118751,169 @@
     "files": [
      "R26BK01923459-00 재공고서_지방+1468+0036+유지관리+조평(발표)+공동+확약+설명회+장기.pdf",
      "261111 제안요청서(2027~2028년 공공자가망·와이파이 통합유지관리 용역)(구매협의 수정).hwpx"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01923634",
+   "ord": "000",
+   "title": "2027년 직업훈련 AI 심사평가시스템 통합 운영관리 용역사업",
+   "org": "한국산업인력공단",
+   "amount": 818181818,
+   "deadline": "2027-01-19 10:00:00",
+   "posted": "2026-12-24 13:41:01",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923634&bidPbancOrd=000",
+   "keywords": [
+    "AI",
+    "시스템"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "정보시스템유지관리서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "조달청 부산지방조달청",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(전자)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 907150000,
+    "regDeadline": "2027-01-18 18:00",
+    "bidBegin": "2027-01-15 10:00:00",
+    "opening": "2027-01-19 11:00:00",
+    "refNo": "",
+    "files": [
+     {
+      "name": "제안요청서.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00067801&rfpOrd=000&rfpUntyAtchFileNo=5",
+      "kind": "제안요청서"
+     },
+     {
+      "name": "계약특수조건.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00067801&rfpOrd=000&rfpUntyAtchFileNo=7",
+      "kind": "기타문서"
+     },
+     {
+      "name": "과업지시서.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00067801&rfpOrd=000&rfpUntyAtchFileNo=8",
+      "kind": "기타문서"
+     },
+     {
+      "name": "긴급입찰 사유서.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00067801&rfpOrd=000&rfpUntyAtchFileNo=9",
+      "kind": "기타문서"
+     },
+     {
+      "name": "공고서R26BK01923634_유지관리(국가,제한,공동,장기,수요기관평가).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01923634&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "공고서R26BK01923634_유지관리(국가,제한,공동,장기,수요기관평가).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01923634&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "○ (응용소프트웨어 운영 및 관리) 직업훈련 AI심사평가시스템 각종 서비스의 안정적인 운영 및 장애대응 체계 마련",
+     "- 안정적인 서비스 운영단계로의 전환 지원(서비스 오픈)",
+     "- 사용자 피드백을 통해 이용 편의성을 제공할 수 있도록 UI개선",
+     "- 규제 관련 법령 제·개정, 업무환경 변화 등에 따른 기능 요구사항이 적기에 반영될 수 있도록 시스템 기능 개선·수정 보완 등",
+     "○ (AI플랫폼 운영 및 관리) 기 도입된 AI 플랫폼의 안정적 서비스 제공을 위한 운영 및 관리",
+     "- AI모델 관리, 모니터링, 데이터 연계, 서비스 현황, 학습, 배포 등 통합운영 및 관리",
+     "- 안전한 AI 운영(가드레일) 및 사용자 피드백 기반 AI 정확도 향상 체계 운영",
+     "○ (AI학습 및 데이터 전처리 지원) 신규 데이터 및 사용자 피드백에 따른 AI 추가학습을 통한 AI답변 최신성·정확도 확보",
+     "- 각종 신규 데이터(내부데이터, 연계데이터) 수집 체계 운영·관리",
+     "- 비정형 문서 텍스트 추출 및 개인정보 비식별화 전처리, RAG 인덱싱 등을 통한 성능 고도화",
+     "○ (대구PPP 클라우드 인프라 임차 및 운영) 민관협력형 클라우드를 활용한 인프라 운영 및 통합 관제",
+     "- 응용시스템의 안정적서비스 제공을 위한 클라우드 인프라 요구자원의 생성 및 운영(클라우드 인프라 자원 임차료는 사업예산에 포함됨)",
+     "- 사용자 접속량 및 사용량에 따른 클라우드 자원의 유연한 확장과 안정적 운영체계 확보"
+    ],
+    "background": [
+     "○ 공단은 2026년 국가정보자원관리원 대구센터 민관협력형 클라우드(PPP) 기반으로 직업훈련(사업주 훈련) AI심사평가시스템 구축사업을 추진하고 있음",
+     "○ ‘26.12.31. 직업훈련 AI심사평가 시스템(사업주 훈련) 구축사업과 클라우드 인프라 임차사업이 종료됨에 따라 이용자들이 안정적으로 서비스를 활용할 수 있도록 통합운영 및 장애대응 체계 구축이 필요하며 클라우드 인프라 구축자원의 단절없는 이용기반 마련이 요구됨"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "2027년 1월 1일 ~ 2027년 12월 31일 (12개월)",
+    "prep": {
+     "pages": 200
+    },
+    "eval": {
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "불가",
+     "onsite": true,
+     "jointLimit": "5개사 이내 · 최소 10%"
+    },
+    "reqs": {
+     "total": 47,
+     "groups": [
+      [
+       "PMR",
+       11
+      ],
+      [
+       "CSR",
+       10
+      ],
+      [
+       "MPR",
+       9
+      ],
+      [
+       "SER",
+       7
+      ],
+      [
+       "DAR",
+       3
+      ],
+      [
+       "QUR",
+       3
+      ],
+      [
+       "PSR",
+       2
+      ],
+      [
+       "PER",
+       2
+      ]
+     ]
+    },
+    "tech": [
+     "LLM/생성형AI",
+     "RAG"
+    ],
+    "files": [
+     "공고서R26BK01923634_유지관리(국가,제한,공동,장기,수요기관평가).pdf",
+     "제안요청서.hwpx"
     ],
     "skipped": []
    }
