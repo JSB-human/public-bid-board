@@ -13,7 +13,7 @@ export function ledgerRows(r, e) {
   if (e.n) rows.push({ k: '참여 업체 수', said: span(e.n[0], e.n[2], '곳'), got: opened && r.participants > 0 ? `${r.participants}곳` : '', ok: opened && r.participants > 0 ? r.participants >= e.n[0] && r.participants <= e.n[2] : null });
   if (e.b) rows.push({ k: '낙찰률', said: `${rate(e.b[0]).slice(0, -1)}~${rate(e.b[1])}`, got: r.winner?.rate > 0 ? rate(r.winner.rate) : '', ok: r.winner?.rate > 0 ? r.winner.rate >= e.b[0] && r.winner.rate <= e.b[1] : null });
   const mine = e.i && (e.r || []).find(([b]) => b === e.i[0]);
-  if (e.i) rows.push({ k: '직전 수행사', name: e.i[1], biz: e.i[0], said: mine ? `참여 ${mine[2]}%` : '', got: fate(e.i[0]), ok: null });
+  if (e.i) rows.push({ k: '직전 수행사', name: e.i[1], biz: e.i[0], said: e.s != null ? `그대로 ${e.s}%` : mine ? `참여 ${mine[2]}%` : '', got: fate(e.i[0]), ok: null });
   for (const [b, name, p] of e.r || []) if (b !== e.i?.[0]) rows.push({ k: '올 만한 업체', name, biz: b, said: `참여 ${p}%`, got: came ? (came.has(b) ? '참여' : '참여 안 함') : '', ok: null });
   if (e.w) rows.push({ k: '낙찰한 업체의 확률', said: `${e.w[0]}%`, got: e.w[2] > 1 ? `${e.w[2]}곳 중 ${e.w[1]}번째로 높게 봄` : '혼자 참여', ok: null });
   return rows;

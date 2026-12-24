@@ -60,6 +60,7 @@ const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const $ = (id) => document.getElementById(id);
 const escH = (s) => (window.esc ? window.esc(s) : String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
 const shortCo = (name) => String(name || '').replace(/주식회사|\(주\)|㈜/g, '').trim();
+const iga = (s) => { const c = s.charCodeAt(s.length - 1) - 0xac00; return `${s}${c >= 0 && c < 11172 && c % 28 ? '이' : '가'}`; };
 const pct1 = (v) => (v == null ? '-' : `${Number(v).toFixed(1).replace(/\.0$/, '')}%`);
 const pct2 = (v) => (v == null ? '-' : `${Number(v).toFixed(2).replace(/\.?0+$/, '')}%`);
 // 낙찰하한율: 87.745%처럼 셋째 자리까지 쓴다
@@ -583,6 +584,8 @@ function renderRowBadges(bid) {
 function rowOdds(bid) {
   const w = winChance(bid);
   if (w?.mine && w.score != null) return `<small class="rodds ${w.blocked ? '' : w.tone}" title="우리 회사가 참여하면 낙찰될 확률">${w.blocked ? '참가 어려움' : `낙찰 확률 ${w.score}%`}</small>`;
+  const keep = w?.sole && store.strategy?.byBid?.[bid.id]?.keep;
+  if (keep) return `<small class="rodds" title="수의시담: 직전 수행사가 그대로 맡을 확률">${keep.b === store.profile.bizno ? '우리가 유지' : '기존 업체'} ${keep.p}%</small>`;
   const parts = w?.sole ? null : store.strategy?.byBid?.[bid.id]?.pricing?.parts;
   return parts ? `<small class="rodds" title="유찰되지 않으면 참여할 업체 수(예상)">${parts.mid}곳 예상</small>` : '';
 }
@@ -605,7 +608,10 @@ function renderGlance(bid) {
   const mine = inc && inc.bizno === me;
   const who = inc ? `<p class="gl-inc"><span>직전 수행사</span>${store.coByBiz && !store.coByBiz.has(inc.bizno) ? `<b>${escH(shortCo(inc.name))}</b>` : `<a class="co" href="#company/${escH(inc.bizno)}">${escH(shortCo(inc.name))}</a>`}<em>${mine ? '우리 회사' : [st.annual?.incumbent?.bizno === inc.bizno && st.annual.incumbent.streak >= 2 ? `${st.annual.incumbent.streak}년 연속 수주` : '', inc.prevParticipants ? `지난번 ${inc.prevParticipants}곳 참여` : ''].filter(Boolean).join(' · ')}</em></p>`
     : !sole && st.ch && !st.ch.inc ? '<p class="gl-inc"><span>직전 수행사</span><em>기록에서 찾지 못했어요</em></p>' : '';
-  const main = sole ? '<div class="gl-main sole"><div><b>수의시담</b><small>한 곳을 정해 협의하는 공고예요</small></div></div>'
+  const keep = sole ? st.keep : null;
+  const main = keep ? `<div class="gl-main sole ${keep.b === me ? 'good' : ''}"><button type="button" class="gl-ring" data-jump="evidence" aria-label="${keep.b === me ? '우리 회사' : '직전 수행사'}가 그대로 맡을 확률 ${keep.p}% · 근거 보기">${ringSvg(keep.p)}<b>${keep.p}<i>%</i></b></button>
+      <div><b>수의시담</b><small>한 곳을 정해 협의하는 공고예요. ${keep.b === me ? '우리 회사' : '직전 수행사'}가 그대로 맡을 확률이에요.</small></div></div>`
+    : sole ? '<div class="gl-main sole"><div><b>수의시담</b><small>한 곳을 정해 협의하는 공고예요</small></div></div>'
     : w?.score != null ? `<div class="gl-main ${w.tone}"><button type="button" class="gl-ring" data-jump="evidence" aria-label="낙찰 확률 ${w.score}% · 근거 보기">${ringSvg(w.score)}<b>${w.score}<i>%</i></b></button>
       <div><b>${escH(w.label)}</b><small>${w.mine ? '우리 회사가 참여하면' : '보통 업체가 참여하면'} 낙찰될 확률</small>${w.mine ? '' : '<button type="button" class="linkish" data-open-profile>우리 회사로 계산</button>'}</div></div>` : '';
   if (!main && !cells.length && !who) return '';
@@ -672,9 +678,19 @@ function winChance(bid, ch = store.strategy?.byBid?.[bid.id]?.ch) {
   return { score, sort: blocked ? 0 : pr * 100, tone, label, factors: f, mine: !!me, blocked };
 }
 
+// 수의시담: 떼어 둔 최근 1년에서 조건이 비슷한 수의시담이 실제로 직전 수행사와 계약한 비율(scripts/sole-keep.mjs)
+function keepHtml(bid, st) {
+  const k = st.keep, base = store.strategy.keep?.base;
+  const why = [k.sim >= 0.9 ? '지난 사업과 이름이 거의 같아요' : k.sim >= 0.7 ? '지난 사업과 이름이 비슷해요' : '지난 사업과 이름이 조금 달라요',
+    k.won ? `이 업체가 ${k.won >= 3 ? '세 번 넘게' : '두 번'} 맡았어요` : '', k.other ? '다른 업체가 맡은 적도 있어요' : ''].filter(Boolean).join(' · ');
+  return `<div class="winc none"><div class="winc-h"><div><strong>${k.b === store.profile.bizno ? '우리 회사가' : escH(iga(shortCo(st.incumbent.name)))} 그대로 맡을 확률 ${k.p}%</strong><span>한 곳을 정해 협의하는 수의시담이라 낙찰 확률 대신 보여 줘요. ${why}.</span></div></div>
+    <p class="note">최근 1년의 비슷한 수의시담 ${k.n}건 가운데 실제로 직전 수행사와 계약한 비율이에요.${base ? ` 수의시담 전체로는 ${base}%예요.` : ''}</p></div>`;
+}
+
 function winChanceHtml(bid) {
   const w = winChance(bid);
   if (!w) return '';
+  if (w.sole && store.strategy.byBid[bid.id].keep) return keepHtml(bid, store.strategy.byBid[bid.id]);
   if (w.sole) return `<div class="winc none"><div class="winc-h"><div><strong>수의시담 공고</strong><span>한 곳을 정해 협의하는 절차라 낙찰 확률을 내지 않아요.</span></div></div></div>`;
   const c = store.strategy.chance.check;
   const bin = c.bins.find((b) => w.score >= b.from && w.score < b.to) || c.bins.at(-1);
@@ -1997,7 +2013,8 @@ function sheetData(bid, ins, brief) {
     title: bid.title, org: bid.org, id: bid.id, url: bid.url, company: p.name || '', memo: getSaved(bid.id)?.memo || '',
     made: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.'), verdict, good, bad,
     tiles: [
-      ['수주 가능성', sole ? '내지 않음' : w?.score != null ? `${w.score}%` : '', sole ? '한 곳과 협의하는 수의시담' : w?.mine ? '우리 회사가 참여하면' : '보통 업체가 참여하면'],
+      sole && st.keep ? ['직전 수행사 유지', `${st.keep.p}%`, '수의시담을 그대로 맡을 확률']
+        : ['수주 가능성', sole ? '내지 않음' : w?.score != null ? `${w.score}%` : '', sole ? '한 곳과 협의하는 수의시담' : w?.mine ? '우리 회사가 참여하면' : '보통 업체가 참여하면'],
       ['추정가격', bid.amount != null ? eokF(bid.amount) : '', d.budget != null ? `배정예산 ${eokF(d.budget)}` : ''],
       ['유찰 가능성', !sole && st.fail ? `${st.fail.p}%` : '', st.fail?.re ? (store.strategy?.after?.rounds && ['nego', 'ref'].includes(st.ch?.type) ? '재공고 · 마지막 경쟁일 수 있음' : '한 번 유찰된 공고') : ''],
       ['예상 참여', !sole && pr.parts ? `${pr.parts.mid}곳` : '', pr.parts && pr.parts.hi > pr.parts.lo ? `대개 ${pr.parts.lo}~${pr.parts.hi}곳` : ''],

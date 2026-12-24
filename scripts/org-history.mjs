@@ -1,5 +1,6 @@
 // 진행 중 공고 상세에 필요한 기관별 통계와 최근 공고 5건을 만든다.
 import { readFile, writeFile } from 'node:fs/promises';
+import { leadMember } from './strategy.mjs';
 
 const dir = new URL('../site/data/', import.meta.url);
 const read = async (name) => JSON.parse(await readFile(new URL(name, dir), 'utf8'));
@@ -17,7 +18,7 @@ for (const r of results.items) {
   const year = date.match(/^([0-9]{4})-/)?.[1];
   if (year && !years.has(year)) years.set(year, summary());
   const members = r.contract?.members;
-  const lead = members?.[0] || r.winner;
+  const lead = leadMember(members) || r.winner;
   const item = {
     id: r.id, title: r.title, date: date.slice(0, 10), failed: r.status === '유찰', participants: r.participants,
     amount: r.contract?.amount || r.winner?.amount || r.amount,

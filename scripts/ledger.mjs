@@ -12,6 +12,7 @@ export function recordOf(bid, st, nowMs) {
   const k = contestType(bid), pr = st?.pricing || {}, e = {};
   const inc = st?.incumbent?.bizno && st.incumbent.type !== 'regular' ? st.incumbent : null;
   if (inc) e.i = [inc.bizno, short(inc.name)];
+  if (k === 'sole' && st?.keep) e.s = st.keep.p;
   if (k !== 'sole') {
     if (st?.fail) e.f = st.fail.p;
     if (pr.parts) e.n = [pr.parts.lo, pr.parts.mid, pr.parts.hi];

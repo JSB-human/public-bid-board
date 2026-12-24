@@ -1,7 +1,7 @@
 // 함께할 업체: 비슷한 지난 사업에서 후보를 모으고, 근거별로 '실제로 함께한 비율'을 과거 공동계약으로 잰다.
 //
 // 전에는 지역 35점·이 기관 26점처럼 어림한 점수로 줄 세웠다. 재 보니(2026-12-23) 이 기관에 참여한 적만 있는 곳은 2%만 실제 상대였다.
-import { titleSim } from './strategy.mjs';
+import { titleSim, leadMember } from './strategy.mjs';
 import { mateTier } from '../site/mates.js';
 
 const DAY = 86400e3, SIM = 0.6, GAP = 60, LAG = 30, IDLE = 730;
@@ -14,7 +14,7 @@ export function matesOf(x, hist, before = Infinity) {
   const m = new Set(), w = new Set(), j = new Set();
   for (const r of hist) {
     if (r.id === x.id || !(msOf(r) < before) || titleSim(r.title, x.title) < SIM) continue;
-    const ms = membersOf(r), lead = r.winner?.bizno || ms[0];
+    const ms = membersOf(r), lead = r.winner?.bizno || leadMember(r.contract?.members)?.bizno || ms[0];
     if (lead) w.add(lead);
     for (const b of ms) if (b !== lead) m.add(b);
     for (const b of bidders(r)) if (b !== lead) j.add(b);

@@ -221,9 +221,11 @@ export function circularDoySpread(doys) {
   return maxDist;
 }
 
+// 계약서의 업체 순서는 뜻이 없다: 공동계약 1,421건 중 698건은 맨 앞이 주계약 업체가 아니었다(2026-12-24). 꼭 역할을 보고 고른다.
+export const leadMember = (members) => members?.find((m) => /주계약|대표/.test(m.role || '')) || members?.[0] || null;
 export function leadOf(r) {
-  const members = r.contract?.members;
-  if (members?.length) return { bizno: members[0].bizno || '', name: members[0].name || '', others: Math.max(0, members.length - 1) };
+  const members = r.contract?.members, lead = leadMember(members);
+  if (lead) return { bizno: lead.bizno || '', name: lead.name || '', others: Math.max(0, members.length - 1) };
   if (r.winner?.name) return { bizno: r.winner.bizno || '', name: r.winner.name, others: 0 };
   return null;
 }
@@ -1204,6 +1206,14 @@ async function main() {
     for (const r of results.items || []) (hist.get(r.org) || hist.set(r.org, []).get(r.org)).push(r);
     for (const h of hist.values()) h.sort((a, b) => String(a.openedAt || a.deadline || '').localeCompare(String(b.openedAt || b.deadline || '')));
     for (const b of bids.items || []) (strategy.byBid[b.id] ??= {}).ch = chanceFor(b, hist.get(b.org) || []);
+    // 수의시담은 낙찰 확률 대신 '직전 수행사가 그대로 맡을 확률'(sole-keep.mjs)
+    const { buildSoleKeep, keepFor } = await import('./sole-keep.mjs');
+    const keep = buildSoleKeep(results.items || []);
+    if (keep?.ok) {
+      strategy.keep = keep.check;
+      for (const b of bids.items || []) { const st = strategy.byBid[b.id], k = keepFor(b, hist.get(b.org) || [], keep); if (k && st.incumbent?.bizno === k.b) st.keep = k; }
+    }
+    console.log(`수의시담 그대로: ${JSON.stringify(keep?.check)}${keep?.ok ? ` · 진행 중 ${(bids.items || []).filter((b) => strategy.byBid[b.id]?.keep).length}건에 표시` : ' → 기준 미달, 싣지 않음'}`);
     // 아직 공고 전인 예측에도 같은 식을 쓴다. 지난번이 수의시담이어도 다시 나올 때는 보통 경쟁부터 하므로 방식을 비워 둔다.
     const lastAward = new Map((results.items || []).map((r) => [r.id, r]));
     for (const f of forecast.items) {
