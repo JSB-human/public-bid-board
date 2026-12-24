@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "주식회사 아이웹",
+  "ceo": "김상현",
+  "opened": "2011-04-26",
+  "region": "서울특별시 마포구",
+  "address": "서울특별시 마포구 매봉산로 37 (상암동) DMC산학협력연구센터 605호",
+  "employees": 12,
+  "homepage": "www.i-web.kr",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-24T04:43:23.704Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-24T04:43:24.472Z",
+ "nps": {
+  "months": {
+   "202611": 11
+  },
+  "found": true,
+  "fetchedAt": "2026-12-24T04:43:24.928Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-24T04:43:25.010Z"
+ }
+}
