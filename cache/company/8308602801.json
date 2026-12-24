@@ -1,0 +1,35 @@
+{
+ "basic": {
+  "name": "주식회사 피치마인드",
+  "ceo": "안광수",
+  "opened": "2023-07-17",
+  "region": "서울특별시 송파구 송파동",
+  "address": "서울특별시 송파구 송파대로 366-9, 4층 401호,402호 (송파동) ",
+  "employees": 25,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-24T16:37:09.241Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  }
+ ],
+ "industriesOk": "2026-12-24T16:37:09.461Z",
+ "nps": {
+  "months": {
+   "202611": 30
+  },
+  "found": true,
+  "fetchedAt": "2026-12-24T16:37:09.929Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-24T16:37:10.032Z"
+ }
+}
