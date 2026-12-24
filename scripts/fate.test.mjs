@@ -19,7 +19,7 @@ test('유찰된 공고를 재공고 낙찰·수의계약·다시 나온 공고�
   assert.deepEqual(items.B1, { n: '을', b: '을', d: '2025-12-29', a: 7, s: 1, k: 'X/00/1' });
   assert.deepEqual(items.B2, items.B1);
   assert.deepEqual([items.C1, items.D1], [undefined, { r: 'D2' }]);
-  assert.deepEqual(count, { failed: 5, re: 1, sole: 2, bid: 0, again: 1, none: 1 });
+  assert.deepEqual(count, { failed: 5, re: 1, sole: 2, bid: 0, open: 0, again: 1, none: 1 });
 });
 test('화면에 쓸 결말과 갈래', () => {
   const f = (id) => fateOf(byId.get(id), pack, byId, now);

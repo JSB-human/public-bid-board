@@ -1306,9 +1306,12 @@ async function main() {
   console.log(`기술평가 탈락: ${JSON.stringify(tech && { base: tech.base, w: tech.w, ...tech.check })}${techOk(tech) ? '' : ' → 기준 미달, 싣지 않음'}`);
   // 유찰된 공고마다 그 뒤 누가 맡았나(aftermath.mjs → after.json)
   const { buildAftermath, takenAfterFail } = await import('./aftermath.mjs');
-  const aftermath = buildAftermath(results.items || [], (org, title, ms) => cm.contractAfter(org, title, ms, cIndex));
+  const aftermath = buildAftermath(results.items || [], (org, title, ms) => cm.contractAfter(org, title, ms, cIndex), bids.items || []);
   console.log(`유찰 뒤: ${JSON.stringify(aftermath.count)}`);
   for (const [b, af] of Object.entries(takenAfterFail(results.items || [], aftermath.items))) (insight.items[b] ??= {}).af = af;
+  const { buildFailed } = await import('./failed.mjs');
+  const failed = buildFailed(results.items || [], bids.items || [], aftermath, { failOf: (id) => strategy.byBid[id]?.fail?.p ?? null, cos: new Set(companyIndex.items.map((c) => c.b)) });
+  console.log(`유찰된 사업: ${JSON.stringify({ ...failed, odds: undefined, rows: failed.rows.reduce((n, x) => ({ ...n, [x.g]: (n[x.g] || 0) + 1 }), {}) })}`);
   const { buildAfterFail } = await import('./after-fail.mjs');
   const after = buildAfterFail(results.items || []);
   if (after.orgs || after.rounds) strategy.after = after;
@@ -1342,6 +1345,7 @@ async function main() {
   console.log(`참가 전략: 예측 ${Object.keys(brief.soon).length}건 · 맞대결 있는 회사 ${Object.keys(brief.vs).length}곳`);
 
   await Promise.all([
+    writeFile(path.join(DATA, 'failed.json'), JSON.stringify({ updatedAt: new Date().toISOString(), ...failed }) + '\n'),
     writeFile(path.join(DATA, 'after.json'), JSON.stringify({ updatedAt: new Date().toISOString(), items: aftermath.items }) + '\n'),
     writeFile(path.join(DATA, 'target-brief.json'), JSON.stringify(brief) + '\n'),
     writeFile(path.join(DATA, 'company-shape.json'), JSON.stringify(shapes) + '\n'),

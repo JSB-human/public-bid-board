@@ -622,7 +622,7 @@ main.wrap :is(.board-page-head, .saved-heading, .tg-head) h1 { font-size: 26px !
 .company-directory-tools { row-gap: 10px; }
 
 /* 수의계약 모아 보기 */
-#view-renew { max-width: 980px; padding-top: 22px; padding-bottom: 48px; }
+#view-renew, #view-failed { max-width: 980px; padding-top: 22px; padding-bottom: 48px; }
 .sub-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 .rn-bands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
 .rn-bands button { display: grid; gap: 1px; padding: 14px 18px; border: 0; border-radius: 18px; background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -700,7 +700,7 @@ main.wrap :is(.board-page-head, .saved-heading, .tg-head) h1 { font-size: 26px !
   .board-workspace .bid-tools .save-bar svg { display: none; }
   .board-workspace .bid-tools .save-bar > :is(button, select) { padding: 0 6px; font-size: max(13.5px, var(--fs-s)); }
 
-  #view-renew { padding-top: 14px; }
+  #view-renew, #view-failed { padding-top: 14px; }
   .page-lead { font-size: max(14px, var(--fs-b)); margin-bottom: 12px; }
   .rn-bands { gap: 6px; }
   .rn-bands button { padding: 11px 12px; border-radius: 15px; align-content: start; }
@@ -845,14 +845,14 @@ main.wrap :is(.board-page-head, .saved-heading, .tg-head) { margin: 0 0 8px !imp
 main.wrap :is(.board-page-head, .saved-heading, .tg-head) h1 { padding-block: calc((44px - 1.3em) / 2); }
 main.wrap :is(.tg-head, .saved-heading) p, main.wrap .company-meta { margin-top: -3px !important; }
 main.wrap .page-lead { margin: -3px 6px 14px; }
-:is(#cList, #aList, #cDetail, #aDetail), #view-targets, #view-renew { padding-top: 22px; }
+:is(#cList, #aList, #cDetail, #aDetail), #view-targets, #view-renew, #view-failed { padding-top: 22px; }
 #view-saved .saved-heading { padding-top: 22px !important; }
 main.wrap :is(.tg-head, .saved-heading, .company-header) { align-items: flex-start; margin-bottom: 14px !important; }
 :is(.tg-head, .saved-heading) > button { margin-top: 4px; }
 .board-split .board-page-head { flex-wrap: nowrap; }
 main.wrap .board-page-head:has(.dir-tabs) { display: flex; align-items: center; justify-content: flex-start; gap: 12px; }
 .board-split .col-list .overview > summary { top: 4px !important; right: 0 !important; min-height: 36px; }
-#view-renew { max-width: 1480px; } /* 입찰 탭과 같은 자리에서 시작해, 탭을 바꿔도 움직이지 않는다 */
+#view-renew, #view-failed { max-width: 1480px; } /* 입찰 탭과 같은 자리에서 시작해, 탭을 바꿔도 움직이지 않는다 */
 
 /* 목록 카드: 검색 칸과 양 끝을 맞추고 스크롤바는 칸 사이로 */
 @media (min-width: 1101px) {
@@ -910,7 +910,7 @@ main.wrap .board-page-head:has(.dir-tabs) { display: flex; align-items: center; 
 #view-saved .saved-heading button { border: 0; border-radius: 999px; background: var(--card); padding: 0 16px; height: 40px; }
 
 @media (max-width: 779px) {
-  :is(#cList, #aList, #cDetail, #aDetail), #view-targets, #view-renew { padding-top: 14px; }
+  :is(#cList, #aList, #cDetail, #aDetail), #view-targets, #view-renew, #view-failed { padding-top: 14px; }
   #view-saved .saved-heading { padding-top: 14px !important; }
   .board-split .col-list .rows, #list.rows { padding-inline: 0 !important; }
   main.wrap .company-header { gap: 2px !important; }

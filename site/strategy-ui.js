@@ -1252,7 +1252,7 @@ async function renderForecastView() {
         <div class="split board-split" id="fcSplit">
           <section class="col-list" aria-labelledby="fcListTitle">
             <div class="board-page-head">
-              <h1>발주 예측</h1><nav class="dir-tabs" aria-label="입찰·수의계약 전환"><a href="#forecast" aria-current="page">입찰</a><a href="#renew">수의계약</a></nav>
+              <h1>발주 예측</h1><nav class="dir-tabs" aria-label="입찰·유찰·수의계약 전환"><a href="#forecast" aria-current="page">입찰</a><a href="#failed">유찰</a><a href="#renew">수의계약</a></nav>
               <p>과거 개찰 시기를 기준으로 다음 발주 시점을 추정해요.</p>
             </div>
             <details class="overview board-overview" id="fcOverview">

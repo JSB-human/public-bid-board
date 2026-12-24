@@ -4,7 +4,7 @@
 import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
 import { awardTotal, companyHistoryStats, companyWinSource } from './company-stats.js?v=20261224-amount';
 import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-swap';
-import { fateOf, fateGroup, fateText, turnout, chainIndex, chainOf } from './fate.js?v=20261224-fate';
+import { fateOf, fateGroup, fateText, turnout, chainIndex, chainOf } from './fate.js?v=20261224-failed';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
 const $ = (id) => document.getElementById(id);
@@ -393,7 +393,7 @@ function fateChips(matches, status) {
   const n = {};
   for (const r of matches) { const g = fateGroup(fate(r)); if (g) n[g] = (n[g] || 0) + 1; }
   return `<div class="fate-chips" role="group" aria-label="유찰 뒤">${[['failed-sole', '수의계약'], ['failed-re', '다시 입찰'], ['failed-none', '미정']].map(([key, name]) =>
-    `<button type="button" data-status="${key}" aria-pressed="${status === key}" class="${n[key] ? '' : 'no-matches'}">${name} <b>${countText(n[key] || 0)}</b></button>`).join('')}</div>`;
+    `<button type="button" data-status="${key}" aria-pressed="${status === key}" class="${n[key] ? '' : 'no-matches'}">${name} <b>${countText(n[key] || 0)}</b></button>`).join('')}${status === 'failed-none' ? '<a href="#failed">최근 유찰만 모아 보기</a>' : ''}</div>`;
 }
 
 // 개찰일별로 묶는다. 묶음 머리의 건수는 아직 안 그린 줄까지 센 그날 전체다.
@@ -653,7 +653,7 @@ function chainHtml(r) {
   }
   const say = { sole: '수의계약으로 넘어갔어요', re: '다시 입찰해 낙찰됐어요', bid: '다시 입찰해 계약했어요', open: `${f?.talk ? '수의시담이' : '재공고가'} 진행 중이에요`, wait: `${f?.talk ? '수의시담' : '재공고'} 결과를 기다리고 있어요`, fail: f?.recent ? '재공고도 유찰됐고, 다음 소식은 아직 없어요' : '재공고도 유찰됐어요' }[f?.kind] || '';
   return `<section class="chain"><h3 class="psec">${head}${say ? ` <small>${say}</small>` : ''}</h3><ol>${rows.map((x) => {
-    const done = !!x.name, url = contractUrl(x.k), href = x.id ? (x.id === f?.id && f.kind === 'open' ? `#?bid=${encodeURIComponent(x.id)}` : `#results?bid=${encodeURIComponent(x.id)}`) : '';
+    const done = !!x.name, url = contractUrl(x.k), href = x.bid === false ? '' : x.bid ? `#?bid=${encodeURIComponent(x.id)}` : x.id ? (x.id === f?.id && f.kind === 'open' ? `#?bid=${encodeURIComponent(x.id)}` : `#results?bid=${encodeURIComponent(x.id)}`) : '';
     const more = x.amount ? eok(x.amount) : x.more || '';
     return `<li class="${done ? 'done' : ''}${x.here ? ' here' : ''}"><time>${esc(dots(x.date))}</time><div><b>${esc(x.status)}</b>${done ? ` ${coLink(x.biz, short(x.name))}` : ''}${more ? `<small>${more}</small>` : ''}</div>${x.here ? '<em>이 공고</em>' : href ? `<a href="${href}">보기</a>` : url ? `<a href="${esc(url)}" target="_blank" rel="noopener">계약 보기</a>` : ''}</li>`;
   }).join('')}</ol>${rows.some((x) => x.k !== undefined) ? '<p class="note">나라장터 계약 기록에서 같은 기관이 백 일 안에 같은 이름으로 맺은 계약을 찾았어요.</p>' : ''}</section>`;
@@ -1357,22 +1357,23 @@ new MutationObserver(syncSpace).observe(document.documentElement, { attributes: 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncSpace);
 
 // 브라우저 탭과 방문 기록에서 어느 화면인지 알아볼 수 있게 이름을 붙인다.
-const TITLES = { saved: '관심 공고', targets: '노릴 사업', forecast: '발주 예측', renew: '다시 계약할 수의계약', results: '마감·결과', companies: '업체 분석', galaxy: '업체 관계도' };
+const TITLES = { saved: '관심 공고', targets: '노릴 사업', forecast: '발주 예측', failed: '유찰된 사업', renew: '다시 계약할 수의계약', results: '마감·결과', companies: '업체 분석', galaxy: '업체 관계도' };
 function nameTab(name) { document.title = name ? `${name} · 입찰노트` : '입찰노트 · 공공사업 공고'; }
 
 function route() {
   const h = location.hash;
-  const tab = /^#saved/.test(h) ? 'saved' : /^#renew/.test(h) ? 'renew' : /^#forecast/.test(h) ? 'forecast' : /^#targets/.test(h) ? 'targets' : /^#results/.test(h) ? 'results' : /^#(?:compan|agenc)/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
-  for (const t of ['open', 'saved', 'targets', 'forecast', 'renew', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
+  const tab = /^#saved/.test(h) ? 'saved' : /^#renew/.test(h) ? 'renew' : /^#failed/.test(h) ? 'failed' : /^#forecast/.test(h) ? 'forecast' : /^#targets/.test(h) ? 'targets' : /^#results/.test(h) ? 'results' : /^#(?:compan|agenc)/.test(h) ? 'companies' : /^#galaxy/.test(h) ? 'galaxy' : 'open';
+  for (const t of ['open', 'saved', 'targets', 'forecast', 'failed', 'renew', 'results', 'companies', 'galaxy']) $('view-' + t).hidden = t !== tab;
   document.body.classList.toggle('gx-page', tab === 'galaxy');
   nameTab(/^#agencies/.test(h) ? '기관 분석' : TITLES[tab]);
   syncSpace();
   if (tab === 'galaxy') renderGalaxy(); else galaxy?.then((g) => g.pause()).catch(() => {});
-  const menu = { renew: 'forecast', galaxy: 'companies' }[tab] || tab; // 하위 화면은 윗메뉴를 켠다
+  const menu = { renew: 'forecast', failed: 'forecast', galaxy: 'companies' }[tab] || tab; // 하위 화면은 윗메뉴를 켠다
   document.querySelectorAll('.tabs [data-tab]').forEach((a) => (a.dataset.tab === menu ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (tab === 'saved') renderSaved();
   if (tab === 'forecast') window.BidStrategy?.renderForecastView?.();
-  if (tab === 'renew') import('./renew.js?v=20261224-detail').then((m) => m.renderRenew());
+  if (tab === 'renew') import('./renew.js?v=20261224-failed').then((m) => m.renderRenew());
+  if (tab === 'failed') import('./failed.js?v=20261224-failed').then((m) => m.renderFailed());
   if (tab === 'targets') window.BidStrategy?.renderTargetsView?.();
   if (tab === 'results') renderResults();
   if (tab === 'companies') renderCompanies();

@@ -403,6 +403,7 @@
 .rwho.fate i { font-style: normal; font-weight: 500; color: var(--sub); }
 .fate-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .fate-chips button { min-height: 34px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--card); color: var(--sub); font: inherit; font-size: max(13px, var(--fs-s)); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.fate-chips > a { align-self: center; margin-left: 6px; color: var(--blue-text); font-size: max(13px, var(--fs-s)); font-weight: 600; text-decoration: none; }
 .fate-chips button b { color: var(--text); font-weight: 700; }
 .fate-chips button[aria-pressed="true"] { background: var(--text); color: var(--card); }
 .fate-chips button[aria-pressed="true"] b { color: inherit; }

@@ -17,6 +17,7 @@ export const RECENT = 60; // 이보다 오래된 유찰에 소식이 없으면 '
 export function fateOf(r, after, byId, nowMs = Date.now()) {
   if (!after || r.winner || r.contract || (r.status !== '유찰' && r.status !== '재입찰')) return null;
   const a = after.items?.[r.id];
+  if (a?.o) return { kind: Date.parse(String(a.t || '').replace(' ', 'T') + '+09:00') > nowMs ? 'open' : 'wait', id: a.o, date: String(a.t || '').slice(0, 10), talk: !!a.c };
   if (a && !a.r) return { kind: a.s ? 'sole' : 'bid', name: a.n, biz: a.b, date: a.d, amount: a.a || null, k: a.k || '' };
   const to = a && byId.get(a.r);
   if (!to) return { kind: 'none', recent: nowMs - Date.parse(dayOf(r)) < RECENT * 864e5 };
@@ -32,7 +33,7 @@ export const fateText = (f) => (f ? (f.talk ? TEXT[f.kind].replace('재공고', 
 export const fateGroup = (f) => (!f ? '' : f.kind === 'sole' ? 'failed-sole' : f.kind === 're' || f.kind === 'bid' ? 'failed-re' : 'failed-none');
 
 // 같은 사업의 회차들: 앞선 유찰 → … → 낙찰이나 수의계약. 유찰·낙찰 어느 쪽을 열어도 같은 줄이 나온다.
-const keyOf = (id, a) => (a.r ? `r${a.r}` : `c${a.b}|${a.d}|${a.k || a.n}`);
+const keyOf = (id, a) => (a.o ? `o${a.o}` : a.r ? `r${a.r}` : `c${a.b}|${a.d}|${a.k || a.n}`);
 export function chainIndex(after) {
   const m = new Map();
   for (const [id, a] of Object.entries(after?.items || {})) { const k = keyOf(id, a); (m.get(k) || m.set(k, []).get(k)).push(id); }
@@ -46,7 +47,8 @@ export function chainOf(r, after, index, byId, nowMs = Date.now()) {
   ids.add(r.id);
   if (a?.r) ids.add(a.r);
   const rows = [...ids].map((id) => byId.get(id)).filter(Boolean).sort((x, y) => dayOf(x).localeCompare(dayOf(y)) || x.id.localeCompare(y.id))
-    .map((x) => { const w = lead(x); return { id: x.id, date: dayOf(x), here: x.id === r.id, status: stepOf(x, w, nowMs), name: w?.name || '', biz: w?.bizno || '', amount: w ? amountOf(x) : null, more: w ? '' : turnout(x).text }; });
-  if (a && !a.r) rows.push({ date: a.d, status: a.s ? '수의계약' : '재입찰 계약', name: a.n, biz: a.b, amount: a.a || null, k: a.k || '' });
+    .map((x) => { const w = lead(x); return { id: x.id, date: dayOf(x), here: x.id === r.id, status: stepOf(x, w, nowMs), name: w?.name || '', biz: w?.bizno || '', amount: w ? amountOf(x) : null, more: w ? '' : turnout(x).text || (/진행 중$/.test(stepOf(x, w, nowMs)) ? '마감 예정' : '') }; });
+  if (a?.o) { const go = Date.parse(String(a.t || '').replace(' ', 'T') + '+09:00') > nowMs; rows.push({ id: a.o, date: String(a.t || '').slice(0, 10), status: `${a.c ? '수의시담' : '재공고'} ${go ? '진행 중' : '결과 대기'}`, name: '', biz: '', amount: null, more: go ? '마감 예정' : '', bid: go }); }
+  else if (a && !a.r) rows.push({ date: a.d, status: a.s ? '수의계약' : '재입찰 계약', name: a.n, biz: a.b, amount: a.a || null, k: a.k || '' });
   return rows;
 }

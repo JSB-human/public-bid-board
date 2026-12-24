@@ -43,10 +43,10 @@ export function contractUrl(key) {
   return no ? `https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=${encodeURIComponent(no)}&ctrtChgOrd=${ord}&prcmBsneSeCd=${encodeURIComponent('조')}${div}&srchName=ctrtCrst&openUrl=Y` : '';
 }
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const num = (n) => n.toLocaleString('ko-KR');
-const money = (a) => (!a ? '금액 없음' : a >= 1e8 ? `${(a / 1e8).toFixed(a >= 1e10 ? 0 : 1).replace('.0', '')}억` : `${num(Math.round(a / 1e4))}만`);
-const co = (s) => String(s || '').replace(/주식회사|유한회사|\(주\)|㈜|\(유\)/g, '').trim() || s;
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const num = (n) => n.toLocaleString('ko-KR');
+export const money = (a) => (!a ? '금액 없음' : a >= 1e8 ? `${(a / 1e8).toFixed(a >= 1e10 ? 0 : 1).replace('.0', '')}억` : `${num(Math.round(a / 1e4))}만`);
+export const co = (s) => String(s || '').replace(/주식회사|유한회사|\(주\)|㈜|\(유\)/g, '').trim() || s;
 const mon = (ym) => `${Number(ym.slice(5, 7))}월`;
 const third = (d) => (Number(d.slice(8)) <= 10 ? '초' : Number(d.slice(8)) <= 20 ? '중순' : '말');
 
@@ -55,7 +55,7 @@ let f = blank(), all = [], data = null, limit = PAGE, shown = [], today = '', lo
 const $ = (id) => document.getElementById(id);
 const me = () => window.BidStrategy?.getProfile?.() || {};
 
-export const forecastTabs = (on) => `<nav class="dir-tabs" aria-label="입찰·수의계약 전환"><a href="#forecast"${on === 'bid' ? ' aria-current="page"' : ''}>입찰</a><a href="#renew"${on === 'sole' ? ' aria-current="page"' : ''}>수의계약</a></nav>`;
+export const forecastTabs = (on) => `<nav class="dir-tabs" aria-label="입찰·유찰·수의계약 전환">${[['bid', 'forecast', '입찰'], ['failed', 'failed', '유찰'], ['sole', 'renew', '수의계약']].map(([k, h, t]) => `<a href="#${h}"${on === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 
 function frame(root) {
   root.innerHTML = `
