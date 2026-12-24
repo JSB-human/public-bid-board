@@ -49,6 +49,14 @@ test('수의시담은 직전 수행사가 그대로 맡았는지만 센다', () 
   const s = scoreLedger({ w: {}, items: { a: b('a'), b: b('b') } }, [res('a', { status: '개찰완료', winner: { bizno: 'A' }, bidders: [{ bizno: 'A' }] }), res('b', { status: '개찰완료', winner: { bizno: 'Z' }, bidders: [{ bizno: 'Z' }] })], null);
   assert.deepEqual([s.sum.sole, s.sum.inc.n], [{ n: 2, same: 1 }, 0]);
 });
+test('수행사가 바뀔 확률은 공동으로 남은 것을 그대로로 본다', () => {
+  const s0 = st({ annual: { takeover: { tier: 'low', real: 19 } } }), e = recordOf(bid('a', '2026-12-24 15:00:00'), s0, now);
+  assert.equal(e.x, 19);
+  assert.equal(recordOf(bid('a', '2026-12-24 15:00:00', '수의시담'), s0, now).x, undefined);
+  const win = (id, b, members) => res(id, { status: '개찰완료', winner: { bizno: b }, ...(members ? { contract: { members } } : {}) });
+  const s = scoreLedger({ w: {}, items: { a: e, b: e, c: e } }, [win('a', 'A'), win('b', 'Z'), win('c', 'Z', [{ bizno: 'Z' }, { bizno: 'A' }])], null);
+  assert.deepEqual(s.sum.swap, { n: 3, bins: [{ from: 0, to: 25, n: 3, said: 19, real: 33 }] });
+});
 test('저장한 글을 다시 읽으면 같다', () => {
   const l = keepLedger(null, [bid('open', '2026-12-24 15:00:00')], { open: st() }, [1, 2], now);
   assert.deepEqual(JSON.parse(ledgerText(l)), l);

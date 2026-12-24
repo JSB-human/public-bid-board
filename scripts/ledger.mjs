@@ -14,6 +14,7 @@ export function recordOf(bid, st, nowMs) {
   if (inc) e.i = [inc.bizno, short(inc.name)];
   if (k === 'sole' && st?.keep) e.s = st.keep.p;
   if (k !== 'sole') {
+    if (inc && st.annual?.takeover) e.x = st.annual.takeover.real; // 수행사가 바뀔 확률
     if (st?.fail) e.f = st.fail.p;
     if (pr.parts) e.n = [pr.parts.lo, pr.parts.mid, pr.parts.hi];
     if (pr.floor) e.b = [pr.floor.p25, pr.floor.p75];
@@ -50,7 +51,7 @@ export function binsOf(list, cuts) {
 
 // 결과가 나온 공고의 채점. chance 는 낙찰 확률 식(chance.mjs): 예측한 날의 가중치로 참여 업체마다 다시 낸다.
 export function scoreLedger(ledger, results, chance) {
-  const fail = [], come = [], win = [], wins = {}, parts = { n: 0, in: 0, near: 0 }, rate = { n: 0, in: 0 }, inc = { n: 0, came: 0, won: 0 }, sole = { n: 0, same: 0 }, top = { n: 0, hit: 0 };
+  const fail = [], swap = [], come = [], win = [], wins = {}, parts = { n: 0, in: 0, near: 0 }, rate = { n: 0, in: 0 }, inc = { n: 0, came: 0, won: 0 }, sole = { n: 0, same: 0 }, top = { n: 0, hit: 0 };
   const scored = [];
   for (const r of results) {
     const e = ledger.items[r.id], end = endOf(r);
@@ -62,6 +63,7 @@ export function scoreLedger(ledger, results, chance) {
     if (!opened) continue;
     if (e.n && r.participants > 0) { parts.n++; parts.in += r.participants >= e.n[0] && r.participants <= e.n[2]; parts.near += Math.abs(r.participants - e.n[1]) <= 1; }
     if (e.b && r.winner?.rate > 0) { rate.n++; rate.in += r.winner.rate >= e.b[0] && r.winner.rate <= e.b[1]; }
+    if (e.x != null && r.winner?.bizno) swap.push({ said: e.x, y: r.winner.bizno !== e.i[0] && !(r.contract?.members || []).some((m) => m.bizno === e.i[0]) }); // 공동으로라도 남으면 바뀐 것이 아니다
     if (e.k === 'sole' && e.i && r.winner?.bizno) { sole.n++; sole.same += r.winner.bizno === e.i[0]; }
     if (r.bidders?.length) {
       const who = new Set(r.bidders.map((b) => b.bizno));
@@ -87,6 +89,7 @@ export function scoreLedger(ledger, results, chance) {
     n: scored.length, wins,
     sum: {
       fail: { n: fail.length, bins: binsOf(fail, [0, 20, 40, 60, 101]) },
+      swap: { n: swap.length, bins: binsOf(swap, [0, 25, 35, 60, 101]) },
       come: { n: come.length, bins: binsOf(come, [0, 30, 60, 101]) },
       win: { n: win.length, bins: binsOf(win, [0, 15, 35, 60, 101]), top },
       parts, rate, inc, sole,

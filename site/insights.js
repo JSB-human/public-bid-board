@@ -3,7 +3,7 @@
 
 import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
 import { awardTotal, companyHistoryStats, companyWinSource } from './company-stats.js?v=20261224-amount';
-import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-keep';
+import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-swap';
 import { calendarMarkup, deadlineCalendar } from './deadline-calendar.js?v=20261218-calendar';
 
 const $ = (id) => document.getElementById(id);

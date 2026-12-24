@@ -14,6 +14,7 @@ export function ledgerRows(r, e) {
   if (e.b) rows.push({ k: '낙찰률', said: `${rate(e.b[0]).slice(0, -1)}~${rate(e.b[1])}`, got: r.winner?.rate > 0 ? rate(r.winner.rate) : '', ok: r.winner?.rate > 0 ? r.winner.rate >= e.b[0] && r.winner.rate <= e.b[1] : null });
   const mine = e.i && (e.r || []).find(([b]) => b === e.i[0]);
   if (e.i) rows.push({ k: '직전 수행사', name: e.i[1], biz: e.i[0], said: e.s != null ? `그대로 ${e.s}%` : mine ? `참여 ${mine[2]}%` : '', got: fate(e.i[0]), ok: null });
+  if (e.x != null) rows.push({ k: '수행사가 바뀔 확률', said: `${e.x}%`, got: !won ? '' : won === e.i?.[0] ? '그대로' : (r.contract?.members || []).some((m) => m.bizno === e.i?.[0]) ? '공동으로 남음' : '바뀜', ok: null });
   for (const [b, name, p] of e.r || []) if (b !== e.i?.[0]) rows.push({ k: '올 만한 업체', name, biz: b, said: `참여 ${p}%`, got: came ? (came.has(b) ? '참여' : '참여 안 함') : '', ok: null });
   if (e.w) rows.push({ k: '낙찰한 업체의 확률', said: `${e.w[0]}%`, got: e.w[2] > 1 ? `${e.w[2]}곳 중 ${e.w[1]}번째로 높게 봄` : '혼자 참여', ok: null });
   return rows;
@@ -26,6 +27,7 @@ export function scoreRows(sum) {
   const bins = (label, s, unit) => () => s.bins.filter((b) => b.n >= BIN_MIN).map((b) => [`${label} ${b.from}~${b.to}%`, `${b.said}%`, `${b.real}%`, `${b.n}${unit}`]);
   put('수의시담', sum.sole.n, '건', () => [['수의시담을 직전 수행사가 그대로 맡음', '', pct(sum.sole.same, sum.sole.n), `${sum.sole.n}건`]]);
   put('유찰 가능성', sum.fail.n, '건', bins('유찰 가능성', sum.fail, '건'));
+  if (sum.swap) put('수행사가 바뀔 확률', sum.swap.n, '건', bins('수행사가 바뀔 확률', sum.swap, '건'));
   put('올 만한 업체', sum.come.n, '곳', bins('올 만한 업체의 참여 확률', sum.come, '곳'));
   put('낙찰 확률', sum.win.n, '곳', bins('참여 업체의 낙찰 확률', sum.win, '곳'));
   put('가장 유력한 업체', sum.win.top.n, '건', () => [['가장 유력하게 본 업체가 낙찰', '', pct(sum.win.top.hit, sum.win.top.n), `${sum.win.top.n}건`]]);
