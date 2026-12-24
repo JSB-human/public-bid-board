@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T03:57:00.642Z",
+ "updatedAt": "2026-12-24T04:16:47.152Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -160680,6 +160680,1080 @@
    ]
   },
   {
+   "bizno": "2148121976",
+   "name": "(주)위세아이텍",
+   "ceo": "이제동",
+   "stats": {
+    "bids": 52,
+    "wins": 27,
+    "wonAmount": 597300000,
+    "contractCount": 1,
+    "firstBidAmount": 20312795000,
+    "firstBidCount": 21,
+    "unpricedCount": 5,
+    "partners": 8,
+    "lastAt": "2026-12-24 13:00:00"
+   },
+   "basic": {
+    "opened": "1990-10-12",
+    "region": "경기도 과천시",
+    "address": "경기도 과천시 과천대로12길 117, 과천펜타원 지동 11-13층(갈현동)",
+    "employees": 200,
+    "homepage": "www.wise.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    },
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "학술.연구용역",
+     "code": "1169",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "기타자유업종",
+     "code": "9999",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 206
+    },
+    {
+     "ym": "202511",
+     "cnt": 200
+    },
+    {
+     "ym": "202512",
+     "cnt": 205
+    },
+    {
+     "ym": "202601",
+     "cnt": 198
+    },
+    {
+     "ym": "202602",
+     "cnt": 194
+    },
+    {
+     "ym": "202603",
+     "cnt": 194
+    },
+    {
+     "ym": "202604",
+     "cnt": 228
+    },
+    {
+     "ym": "202605",
+     "cnt": 231
+    },
+    {
+     "ym": "202606",
+     "cnt": 242
+    },
+    {
+     "ym": "202607",
+     "cnt": 239
+    },
+    {
+     "ym": "202608",
+     "cnt": 239
+    },
+    {
+     "ym": "202609",
+     "cnt": 240
+    },
+    {
+     "ym": "202610",
+     "cnt": 238
+    }
+   ],
+   "dart": [
+    {
+     "year": 2025,
+     "매출액": 36503253831,
+     "영업이익": 486423815,
+     "당기순이익": 1693668317,
+     "자산총계": 66110956155,
+     "부채총계": 35358042891,
+     "자본총계": 30752913264
+    },
+    {
+     "year": 2024,
+     "매출액": 32766032203,
+     "영업이익": 476537648,
+     "당기순이익": -999727068,
+     "자산총계": 71448707232,
+     "부채총계": 40926524039,
+     "자본총계": 30522183193
+    },
+    {
+     "year": 2023,
+     "매출액": 26604384221,
+     "영업이익": -2862443524,
+     "당기순이익": -3053949718,
+     "자산총계": 50650140944,
+     "부채총계": 17779419138,
+     "자본총계": 32870721806
+    }
+   ],
+   "history": [
+    {
+     "id": "R26BK01920203",
+     "title": "범정부 메타 및 품질·표준관리 통합시스템 운영·유지관리 사업",
+     "org": "한국지능정보사회진흥원",
+     "amount": 781776514,
+     "openedAt": "2026-12-24 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 847000000,
+     "rate": 100,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01875733",
+     "title": "2027년 불법온라인도박 감시시스템 유지관리",
+     "org": "문화체육관광부 사행산업통합감독위원회",
+     "amount": 305454545,
+     "openedAt": "2026-12-14 10:10:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 330880000,
+     "rate": 99.993,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01832615",
+     "title": "석유정보 통합 데이터 플랫폼 구축 용역",
+     "org": "한국석유공사",
+     "amount": 554480300,
+     "openedAt": "2026-12-01 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 597300000
+    },
+    {
+     "id": "R26BK01791898",
+     "title": "2027년 통합정보시스템 유지관리 사업",
+     "org": "관세청",
+     "amount": 1110909091,
+     "openedAt": "2026-11-26 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01793363",
+     "title": "2027년 위험관리시스템 유지관리",
+     "org": "관세청",
+     "amount": 806132727,
+     "openedAt": "2026-11-24 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01650135",
+     "title": "재난 예·경보 통합관리 및 데이터 품질관리체계 구축",
+     "org": "한국지역정보개발원",
+     "amount": 1855492727,
+     "openedAt": "2026-08-27 11:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 2040000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01623093",
+     "title": "자활지원사업 통합정보전산망 2차 구축 및 운영 유지보수",
+     "org": "재단법인 한국자활복지개발원",
+     "amount": 659090909,
+     "openedAt": "2026-07-13 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 714000000,
+     "rate": 99.982,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01591428",
+     "title": "차세대 올바로(Allbaro) 시스템 구축(3차)",
+     "org": "한국환경공단",
+     "amount": 1060000000,
+     "openedAt": "2026-06-23 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1148000000,
+     "rate": 99.955,
+     "won": true,
+     "role": "주계약업체",
+     "share": 50,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01541210",
+     "title": "데이터안심구역 통합관리포털 구축 및 안정화 지원",
+     "org": "한국지능정보사회진흥원",
+     "amount": 615987136,
+     "openedAt": "2026-06-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 677050000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01419162",
+     "title": "경기 생성형 AI 플랫폼 운영 및 유지보수 용역",
+     "org": "경기도",
+     "amount": 872727273,
+     "openedAt": "2026-04-14 18:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01433751",
+     "title": "2026년 지역문화통합정보시스템 운영 및 기능개선 사업",
+     "org": "한국문화정보원",
+     "amount": 747272727,
+     "openedAt": "2026-04-03 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 48.3,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01362415",
+     "title": "범죄피해자 통합지원시스템 구축(1차)",
+     "org": "법무부",
+     "amount": 1579090909,
+     "openedAt": "2026-03-24 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 45,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01275445",
+     "title": "아이돌봄사 국가자격 관리시스템 구축 사업",
+     "org": "성평등가족부",
+     "amount": 2830909091,
+     "openedAt": "2026-02-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 3113000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01243528",
+     "title": "2026년 정보분석시스템 유지관리",
+     "org": "관세청",
+     "amount": 1994545455,
+     "openedAt": "2026-02-03 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1757000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01206874",
+     "title": "2026년 산림경영이음 운영 및 유지관리 사업",
+     "org": "산림청",
+     "amount": 927272727,
+     "openedAt": "2026-01-06 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1019700000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01170196",
+     "title": "2026년 데이터관리기반 운영 및 유지관리 사업",
+     "org": "한국지능정보사회진흥원",
+     "amount": 2444031012,
+     "openedAt": "2025-12-17 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 2688400000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 50,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01218951",
+     "title": "2026년 데이터 분석관리 시스템 운영 유지관리 사업",
+     "org": "국가보훈부",
+     "amount": 136363636,
+     "openedAt": "2025-12-11 12:30:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 30,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01186338",
+     "title": "2026년 서울형 헬스케어 플랫폼 운영·유지관리 및 고도화 용역",
+     "org": "서울특별시",
+     "amount": 1844726364,
+     "openedAt": "2025-12-10 17:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1623359200,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01147277",
+     "title": "26~27년 규제자유특구 정보시스템 유지관리 용역",
+     "org": "중소벤처기업부",
+     "amount": 709090909,
+     "openedAt": "2025-12-09 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 726000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01135363",
+     "title": "2026년 불법온라인도박 감시시스템 유지관리",
+     "org": "문화체육관광부 사행산업통합감독위원회",
+     "amount": 342727273,
+     "openedAt": "2025-11-19 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 371000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01012822",
+     "title": "차세대 올바로(Allbaro)시스템 구축(2차)",
+     "org": "한국환경공단",
+     "amount": 1140909091,
+     "openedAt": "2025-10-16 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1200000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 50,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01022003",
+     "title": "부동산테크 홈페이지 고도화",
+     "org": "한국부동산원",
+     "amount": 590909091,
+     "openedAt": "2025-09-17 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 648050000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK01011029",
+     "title": "국가 데이터 인프라 공통기반 고도화",
+     "org": "한국지능정보사회진흥원",
+     "amount": 1426884921,
+     "openedAt": "2025-09-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1491000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00843927",
+     "title": "자활지원사업 통합정보전산망 구축",
+     "org": "재단법인 한국자활복지개발원",
+     "amount": 1518181818,
+     "openedAt": "2025-06-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1619900000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00756748",
+     "title": "공영홈쇼핑 분석계 시스템(DW) 재구축",
+     "org": "(주)공영홈쇼핑",
+     "amount": 1931727273,
+     "openedAt": "2025-05-13 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 1806165000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00774336",
+     "title": "공급망 조기경보 모니터링 시스템 구축",
+     "org": "재정경제부",
+     "amount": 927272727,
+     "openedAt": "2025-05-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 1000000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00799229",
+     "title": "2025년 지역문화통합정보시스템 운영 및 기능개선 용역",
+     "org": "한국문화정보원",
+     "amount": 1102181818,
+     "openedAt": "2025-04-25 14:10:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": 46.1,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00712432",
+     "title": "2025년 탄자니아(잔지바르) 통계DB서비스시스템 구축사업",
+     "org": "국가데이터처",
+     "amount": 1107000000,
+     "openedAt": "2025-04-17 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 907740000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 70,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00747819",
+     "title": "2025년 빅데이터 활용 분석모델 개발 사업",
+     "org": "국가보훈부",
+     "amount": 90909091,
+     "openedAt": "2025-04-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 99000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00749538",
+     "title": "데이터 기반 산림행정업무시스템(e-푸른샘) 구축 2차",
+     "org": "산림청",
+     "amount": 1186363636,
+     "openedAt": "2025-03-31 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1285000000,
+     "rate": 99.968,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": null
+    },
+    {
+     "id": "20241133080",
+     "title": "2025년 공공데이터 개방 및 품질관리 사업",
+     "org": "경기도",
+     "amount": 450000000,
+     "openedAt": "2024-12-13 18:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 492525000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241122642",
+     "title": "‘25~‘26년도 공공데이터포털 및 서비스 위탁운영",
+     "org": "한국지능정보사회진흥원",
+     "amount": 2762646955,
+     "openedAt": "2024-12-12 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 3038000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241121147",
+     "title": "2025년 데이터관리기반 운영 및 유지관리 사업",
+     "org": "한국지능정보사회진흥원",
+     "amount": 2111784122,
+     "openedAt": "2024-12-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 2321000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241030349",
+     "title": "2025년 재외한국문화원 행정지원시스템 운영 및 유지보수 사업",
+     "org": "문화체육관광부",
+     "amount": 1545454545,
+     "openedAt": "2024-11-28 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1600000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241130700",
+     "title": "2025년 불법온라인도박 감시시스템 유지관리",
+     "org": "문화체육관광부 사행산업통합감독위원회",
+     "amount": 340909091,
+     "openedAt": "2024-11-27 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 369200000,
+     "rate": 99.945,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241102230",
+     "title": "사회서비스원 통합지원시스템 연계체계 구축 사업",
+     "org": "중앙사회서비스원",
+     "amount": 150734545,
+     "openedAt": "2024-11-21 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 135962560,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241007439",
+     "title": "2024년 디지털서비스 개방 API 개발 지원사업(1차)",
+     "org": "한국지능정보사회진흥원",
+     "amount": 1089742927,
+     "openedAt": "2024-11-05 11:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 1077000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240702454",
+     "title": "화학정보 플랫폼 구축 용역",
+     "org": "한국화학연구원",
+     "amount": 428181818,
+     "openedAt": "2024-08-06 16:00:00",
+     "status": "개찰완료",
+     "rank": 4,
+     "bidAmount": 470000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240706091",
+     "title": "2024년 강서구 빅데이터 분석 사업 용역",
+     "org": "서울특별시 강서구",
+     "amount": 81818180,
+     "openedAt": "2024-07-15 18:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 74900000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240541680",
+     "title": "축산유통 데이터랩 고도화 사업",
+     "org": "축산물품질평가원",
+     "amount": 359090909,
+     "openedAt": "2024-06-26 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 347600000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240520993",
+     "title": "2024년 불법온라인도박 감시시스템 기능고도화 구축",
+     "org": "문화체육관광부 사행산업통합감독위원회",
+     "amount": 336363636,
+     "openedAt": "2024-05-23 16:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 362600000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240512838",
+     "title": "2024년 인공지능 수입식품 위험예측 모델 고도화 및 모델 개발 자동화 체계 구축",
+     "org": "식품의약품안전처",
+     "amount": 172727273,
+     "openedAt": "2024-05-14 12:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 188100000,
+     "rate": 100,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240419347",
+     "title": "2024년 지역경제 빅데이터(유통) 플랫폼 운영 용역",
+     "org": "(재)경기도경제과학진흥원",
+     "amount": 281818182,
+     "openedAt": "2024-05-03 12:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 284000000,
+     "rate": 91.612,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240346608",
+     "title": "마약류 오남용 통합감시시스템(K-NASS) 구축",
+     "org": "한국의약품안전관리원",
+     "amount": 2119090909,
+     "openedAt": "2024-04-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 7,
+     "bidAmount": 2214000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240333629",
+     "title": "데이터 기반 산림행정업무시스템(e-푸른샘) 구축(1차)",
+     "org": "산림청",
+     "amount": 1370909091,
+     "openedAt": "2024-04-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1508000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240335189",
+     "title": "2024년 빅데이터 활용 분석모델 개발",
+     "org": "국가보훈부",
+     "amount": 90909091,
+     "openedAt": "2024-04-02 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 100000000,
+     "rate": null,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240219268",
+     "title": "친환경에너지 기상지원 플랫폼 정보화전략계획(ISP) 수립 사업",
+     "org": "기상청",
+     "amount": 200000000,
+     "openedAt": "2024-03-08 11:00:00",
+     "status": "개찰완료",
+     "rank": 7,
+     "bidAmount": 215600000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240130630",
+     "title": "2024년 중앙사회서비스원 전산시스템 통합유지관리",
+     "org": "중앙사회서비스원",
+     "amount": 609090909,
+     "openedAt": "2024-02-14 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 669570000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231244510",
+     "title": "2024년 광명나눔데이터 유지관리 용역",
+     "org": "경기도 광명시",
+     "amount": 39090909,
+     "openedAt": "2024-01-04 16:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 40850000,
+     "rate": 96.262,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231220568",
+     "title": "부동산통계정보시스템(R-ONE) 고도화 사업",
+     "org": "한국부동산원",
+     "amount": 345454545,
+     "openedAt": "2023-12-19 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 372400000,
+     "rate": 99.492,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231145989",
+     "title": "2024년 국가정책연구포털(NKIS) 운영·유지관리사업",
+     "org": "경제인문사회연구회",
+     "amount": 90000000,
+     "openedAt": "2023-12-11 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 99000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231145727",
+     "title": "2024년 불법온라인도박 감시시스템 유지관리(정보화)",
+     "org": "문화체육관광부 사행산업통합감독위원회",
+     "amount": 305454545,
+     "openedAt": "2023-12-06 15:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 329000000,
+     "rate": 99.914,
+     "won": true,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1138643065",
+     "name": "주식회사 에이다루트",
+     "count": 2,
+     "share": 10
+    },
+    {
+     "bizno": "1918800570",
+     "name": "주식회사 벨텍소프트",
+     "count": 2,
+     "share": 40
+    },
+    {
+     "bizno": "2158607972",
+     "name": "주식회사 피씨엔",
+     "count": 2,
+     "share": 53
+    },
+    {
+     "bizno": "2158711279",
+     "name": "주식회사 엠티데이타",
+     "count": 1,
+     "share": 55
+    },
+    {
+     "bizno": "1168135346",
+     "name": "펜타시스템테크놀러지(주)",
+     "count": 1,
+     "share": 25
+    },
+    {
+     "bizno": "2118669582",
+     "name": "(주)브이티더블유",
+     "count": 1,
+     "share": 25
+    },
+    {
+     "bizno": "3148645860",
+     "name": "주식회사 인아이티",
+     "count": 1,
+     "share": 70
+    },
+    {
+     "bizno": "3148657065",
+     "name": "주식회사 위드피플",
+     "count": 1,
+     "share": 30
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "3148187832",
+     "name": "주식회사 데이터월드",
+     "count": 3
+    },
+    {
+     "bizno": "2158607972",
+     "name": "주식회사 피씨엔",
+     "count": 3
+    },
+    {
+     "bizno": "1198682412",
+     "name": "주식회사 선도소프트",
+     "count": 3
+    },
+    {
+     "bizno": "1198196788",
+     "name": "주식회사 유플러스아이티",
+     "count": 2
+    },
+    {
+     "bizno": "2288105280",
+     "name": "주식회사 유큐브",
+     "count": 2
+    },
+    {
+     "bizno": "2208707781",
+     "name": "상상스토리 주식회사",
+     "count": 2
+    },
+    {
+     "bizno": "2148679736",
+     "name": "(주)지에이시스템",
+     "count": 2
+    },
+    {
+     "bizno": "2158711279",
+     "name": "주식회사 엠티데이타",
+     "count": 2
+    },
+    {
+     "bizno": "4208600611",
+     "name": "주식회사 클라모스",
+     "count": 2
+    },
+    {
+     "bizno": "3148659253",
+     "name": "주식회사 엠브이소프텍",
+     "count": 2
+    },
+    {
+     "bizno": "1998101308",
+     "name": "주식회사 데이터누리",
+     "count": 2
+    },
+    {
+     "bizno": "6098190161",
+     "name": "주식회사 이즈파크",
+     "count": 2
+    },
+    {
+     "bizno": "1168135346",
+     "name": "펜타시스템테크놀러지(주)",
+     "count": 2
+    },
+    {
+     "bizno": "2208181227",
+     "name": "주식회사 모비젠",
+     "count": 2
+    },
+    {
+     "bizno": "3058195207",
+     "name": "주식회사 오션정보기술",
+     "count": 2
+    },
+    {
+     "bizno": "1428135665",
+     "name": "주식회사 프람트테크놀로지",
+     "count": 2
+    },
+    {
+     "bizno": "2118669582",
+     "name": "(주)브이티더블유",
+     "count": 2
+    },
+    {
+     "bizno": "3148168932",
+     "name": "(주)아이리스닷넷",
+     "count": 2
+    },
+    {
+     "bizno": "2348800839",
+     "name": "(주)디아이솔루션",
+     "count": 1
+    },
+    {
+     "bizno": "5048125346",
+     "name": "(주)위니텍",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1138184945",
    "name": "에스엠티정보기술(주)",
    "ceo": "이묵희",
@@ -163813,1065 +164887,6 @@
      "bizno": "1078740041",
      "name": "주식회사 더기가",
      "count": 4
-    }
-   ]
-  },
-  {
-   "bizno": "2148121976",
-   "name": "(주)위세아이텍",
-   "ceo": "이제동",
-   "stats": {
-    "bids": 51,
-    "wins": 27,
-    "wonAmount": 597300000,
-    "contractCount": 1,
-    "firstBidAmount": 20312795000,
-    "firstBidCount": 21,
-    "unpricedCount": 5,
-    "partners": 8,
-    "lastAt": "2026-12-14 10:10:00"
-   },
-   "basic": {
-    "opened": "1990-10-12",
-    "region": "경기도 과천시",
-    "address": "경기도 과천시 과천대로12길 117, 과천펜타원 지동 11-13층(갈현동)",
-    "employees": 200,
-    "homepage": "www.wise.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": true
-    },
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "학술.연구용역",
-     "code": "1169",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "기타자유업종",
-     "code": "9999",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 206
-    },
-    {
-     "ym": "202511",
-     "cnt": 200
-    },
-    {
-     "ym": "202512",
-     "cnt": 205
-    },
-    {
-     "ym": "202601",
-     "cnt": 198
-    },
-    {
-     "ym": "202602",
-     "cnt": 194
-    },
-    {
-     "ym": "202603",
-     "cnt": 194
-    },
-    {
-     "ym": "202604",
-     "cnt": 228
-    },
-    {
-     "ym": "202605",
-     "cnt": 231
-    },
-    {
-     "ym": "202606",
-     "cnt": 242
-    },
-    {
-     "ym": "202607",
-     "cnt": 239
-    },
-    {
-     "ym": "202608",
-     "cnt": 239
-    },
-    {
-     "ym": "202609",
-     "cnt": 240
-    },
-    {
-     "ym": "202610",
-     "cnt": 238
-    }
-   ],
-   "dart": [
-    {
-     "year": 2025,
-     "매출액": 36503253831,
-     "영업이익": 486423815,
-     "당기순이익": 1693668317,
-     "자산총계": 66110956155,
-     "부채총계": 35358042891,
-     "자본총계": 30752913264
-    },
-    {
-     "year": 2024,
-     "매출액": 32766032203,
-     "영업이익": 476537648,
-     "당기순이익": -999727068,
-     "자산총계": 71448707232,
-     "부채총계": 40926524039,
-     "자본총계": 30522183193
-    },
-    {
-     "year": 2023,
-     "매출액": 26604384221,
-     "영업이익": -2862443524,
-     "당기순이익": -3053949718,
-     "자산총계": 50650140944,
-     "부채총계": 17779419138,
-     "자본총계": 32870721806
-    }
-   ],
-   "history": [
-    {
-     "id": "R26BK01875733",
-     "title": "2027년 불법온라인도박 감시시스템 유지관리",
-     "org": "문화체육관광부 사행산업통합감독위원회",
-     "amount": 305454545,
-     "openedAt": "2026-12-14 10:10:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 330880000,
-     "rate": 99.993,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01832615",
-     "title": "석유정보 통합 데이터 플랫폼 구축 용역",
-     "org": "한국석유공사",
-     "amount": 554480300,
-     "openedAt": "2026-12-01 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 597300000
-    },
-    {
-     "id": "R26BK01791898",
-     "title": "2027년 통합정보시스템 유지관리 사업",
-     "org": "관세청",
-     "amount": 1110909091,
-     "openedAt": "2026-11-26 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01793363",
-     "title": "2027년 위험관리시스템 유지관리",
-     "org": "관세청",
-     "amount": 806132727,
-     "openedAt": "2026-11-24 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01650135",
-     "title": "재난 예·경보 통합관리 및 데이터 품질관리체계 구축",
-     "org": "한국지역정보개발원",
-     "amount": 1855492727,
-     "openedAt": "2026-08-27 11:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 2040000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01623093",
-     "title": "자활지원사업 통합정보전산망 2차 구축 및 운영 유지보수",
-     "org": "재단법인 한국자활복지개발원",
-     "amount": 659090909,
-     "openedAt": "2026-07-13 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 714000000,
-     "rate": 99.982,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01591428",
-     "title": "차세대 올바로(Allbaro) 시스템 구축(3차)",
-     "org": "한국환경공단",
-     "amount": 1060000000,
-     "openedAt": "2026-06-23 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1148000000,
-     "rate": 99.955,
-     "won": true,
-     "role": "주계약업체",
-     "share": 50,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01541210",
-     "title": "데이터안심구역 통합관리포털 구축 및 안정화 지원",
-     "org": "한국지능정보사회진흥원",
-     "amount": 615987136,
-     "openedAt": "2026-06-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 677050000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01419162",
-     "title": "경기 생성형 AI 플랫폼 운영 및 유지보수 용역",
-     "org": "경기도",
-     "amount": 872727273,
-     "openedAt": "2026-04-14 18:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01433751",
-     "title": "2026년 지역문화통합정보시스템 운영 및 기능개선 사업",
-     "org": "한국문화정보원",
-     "amount": 747272727,
-     "openedAt": "2026-04-03 12:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 48.3,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01362415",
-     "title": "범죄피해자 통합지원시스템 구축(1차)",
-     "org": "법무부",
-     "amount": 1579090909,
-     "openedAt": "2026-03-24 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 45,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01275445",
-     "title": "아이돌봄사 국가자격 관리시스템 구축 사업",
-     "org": "성평등가족부",
-     "amount": 2830909091,
-     "openedAt": "2026-02-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 3113000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01243528",
-     "title": "2026년 정보분석시스템 유지관리",
-     "org": "관세청",
-     "amount": 1994545455,
-     "openedAt": "2026-02-03 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1757000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01206874",
-     "title": "2026년 산림경영이음 운영 및 유지관리 사업",
-     "org": "산림청",
-     "amount": 927272727,
-     "openedAt": "2026-01-06 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1019700000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01170196",
-     "title": "2026년 데이터관리기반 운영 및 유지관리 사업",
-     "org": "한국지능정보사회진흥원",
-     "amount": 2444031012,
-     "openedAt": "2025-12-17 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 2688400000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 50,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01218951",
-     "title": "2026년 데이터 분석관리 시스템 운영 유지관리 사업",
-     "org": "국가보훈부",
-     "amount": 136363636,
-     "openedAt": "2025-12-11 12:30:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 30,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01186338",
-     "title": "2026년 서울형 헬스케어 플랫폼 운영·유지관리 및 고도화 용역",
-     "org": "서울특별시",
-     "amount": 1844726364,
-     "openedAt": "2025-12-10 17:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1623359200,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01147277",
-     "title": "26~27년 규제자유특구 정보시스템 유지관리 용역",
-     "org": "중소벤처기업부",
-     "amount": 709090909,
-     "openedAt": "2025-12-09 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 726000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01135363",
-     "title": "2026년 불법온라인도박 감시시스템 유지관리",
-     "org": "문화체육관광부 사행산업통합감독위원회",
-     "amount": 342727273,
-     "openedAt": "2025-11-19 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 371000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01012822",
-     "title": "차세대 올바로(Allbaro)시스템 구축(2차)",
-     "org": "한국환경공단",
-     "amount": 1140909091,
-     "openedAt": "2025-10-16 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1200000000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 50,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01022003",
-     "title": "부동산테크 홈페이지 고도화",
-     "org": "한국부동산원",
-     "amount": 590909091,
-     "openedAt": "2025-09-17 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 648050000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK01011029",
-     "title": "국가 데이터 인프라 공통기반 고도화",
-     "org": "한국지능정보사회진흥원",
-     "amount": 1426884921,
-     "openedAt": "2025-09-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1491000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00843927",
-     "title": "자활지원사업 통합정보전산망 구축",
-     "org": "재단법인 한국자활복지개발원",
-     "amount": 1518181818,
-     "openedAt": "2025-06-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1619900000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00756748",
-     "title": "공영홈쇼핑 분석계 시스템(DW) 재구축",
-     "org": "(주)공영홈쇼핑",
-     "amount": 1931727273,
-     "openedAt": "2025-05-13 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 1806165000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00774336",
-     "title": "공급망 조기경보 모니터링 시스템 구축",
-     "org": "재정경제부",
-     "amount": 927272727,
-     "openedAt": "2025-05-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 1000000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00799229",
-     "title": "2025년 지역문화통합정보시스템 운영 및 기능개선 용역",
-     "org": "한국문화정보원",
-     "amount": 1102181818,
-     "openedAt": "2025-04-25 14:10:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": 46.1,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00712432",
-     "title": "2025년 탄자니아(잔지바르) 통계DB서비스시스템 구축사업",
-     "org": "국가데이터처",
-     "amount": 1107000000,
-     "openedAt": "2025-04-17 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 907740000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 70,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00747819",
-     "title": "2025년 빅데이터 활용 분석모델 개발 사업",
-     "org": "국가보훈부",
-     "amount": 90909091,
-     "openedAt": "2025-04-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 99000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00749538",
-     "title": "데이터 기반 산림행정업무시스템(e-푸른샘) 구축 2차",
-     "org": "산림청",
-     "amount": 1186363636,
-     "openedAt": "2025-03-31 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1285000000,
-     "rate": 99.968,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": null
-    },
-    {
-     "id": "20241133080",
-     "title": "2025년 공공데이터 개방 및 품질관리 사업",
-     "org": "경기도",
-     "amount": 450000000,
-     "openedAt": "2024-12-13 18:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 492525000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241122642",
-     "title": "‘25~‘26년도 공공데이터포털 및 서비스 위탁운영",
-     "org": "한국지능정보사회진흥원",
-     "amount": 2762646955,
-     "openedAt": "2024-12-12 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 3038000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241121147",
-     "title": "2025년 데이터관리기반 운영 및 유지관리 사업",
-     "org": "한국지능정보사회진흥원",
-     "amount": 2111784122,
-     "openedAt": "2024-12-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 2321000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241030349",
-     "title": "2025년 재외한국문화원 행정지원시스템 운영 및 유지보수 사업",
-     "org": "문화체육관광부",
-     "amount": 1545454545,
-     "openedAt": "2024-11-28 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1600000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241130700",
-     "title": "2025년 불법온라인도박 감시시스템 유지관리",
-     "org": "문화체육관광부 사행산업통합감독위원회",
-     "amount": 340909091,
-     "openedAt": "2024-11-27 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 369200000,
-     "rate": 99.945,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241102230",
-     "title": "사회서비스원 통합지원시스템 연계체계 구축 사업",
-     "org": "중앙사회서비스원",
-     "amount": 150734545,
-     "openedAt": "2024-11-21 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 135962560,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241007439",
-     "title": "2024년 디지털서비스 개방 API 개발 지원사업(1차)",
-     "org": "한국지능정보사회진흥원",
-     "amount": 1089742927,
-     "openedAt": "2024-11-05 11:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 1077000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240702454",
-     "title": "화학정보 플랫폼 구축 용역",
-     "org": "한국화학연구원",
-     "amount": 428181818,
-     "openedAt": "2024-08-06 16:00:00",
-     "status": "개찰완료",
-     "rank": 4,
-     "bidAmount": 470000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240706091",
-     "title": "2024년 강서구 빅데이터 분석 사업 용역",
-     "org": "서울특별시 강서구",
-     "amount": 81818180,
-     "openedAt": "2024-07-15 18:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 74900000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240541680",
-     "title": "축산유통 데이터랩 고도화 사업",
-     "org": "축산물품질평가원",
-     "amount": 359090909,
-     "openedAt": "2024-06-26 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 347600000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240520993",
-     "title": "2024년 불법온라인도박 감시시스템 기능고도화 구축",
-     "org": "문화체육관광부 사행산업통합감독위원회",
-     "amount": 336363636,
-     "openedAt": "2024-05-23 16:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 362600000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240512838",
-     "title": "2024년 인공지능 수입식품 위험예측 모델 고도화 및 모델 개발 자동화 체계 구축",
-     "org": "식품의약품안전처",
-     "amount": 172727273,
-     "openedAt": "2024-05-14 12:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 188100000,
-     "rate": 100,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240419347",
-     "title": "2024년 지역경제 빅데이터(유통) 플랫폼 운영 용역",
-     "org": "(재)경기도경제과학진흥원",
-     "amount": 281818182,
-     "openedAt": "2024-05-03 12:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 284000000,
-     "rate": 91.612,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240346608",
-     "title": "마약류 오남용 통합감시시스템(K-NASS) 구축",
-     "org": "한국의약품안전관리원",
-     "amount": 2119090909,
-     "openedAt": "2024-04-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 7,
-     "bidAmount": 2214000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240333629",
-     "title": "데이터 기반 산림행정업무시스템(e-푸른샘) 구축(1차)",
-     "org": "산림청",
-     "amount": 1370909091,
-     "openedAt": "2024-04-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1508000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240335189",
-     "title": "2024년 빅데이터 활용 분석모델 개발",
-     "org": "국가보훈부",
-     "amount": 90909091,
-     "openedAt": "2024-04-02 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 100000000,
-     "rate": null,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240219268",
-     "title": "친환경에너지 기상지원 플랫폼 정보화전략계획(ISP) 수립 사업",
-     "org": "기상청",
-     "amount": 200000000,
-     "openedAt": "2024-03-08 11:00:00",
-     "status": "개찰완료",
-     "rank": 7,
-     "bidAmount": 215600000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240130630",
-     "title": "2024년 중앙사회서비스원 전산시스템 통합유지관리",
-     "org": "중앙사회서비스원",
-     "amount": 609090909,
-     "openedAt": "2024-02-14 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 669570000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231244510",
-     "title": "2024년 광명나눔데이터 유지관리 용역",
-     "org": "경기도 광명시",
-     "amount": 39090909,
-     "openedAt": "2024-01-04 16:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 40850000,
-     "rate": 96.262,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231220568",
-     "title": "부동산통계정보시스템(R-ONE) 고도화 사업",
-     "org": "한국부동산원",
-     "amount": 345454545,
-     "openedAt": "2023-12-19 13:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 372400000,
-     "rate": 99.492,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231145989",
-     "title": "2024년 국가정책연구포털(NKIS) 운영·유지관리사업",
-     "org": "경제인문사회연구회",
-     "amount": 90000000,
-     "openedAt": "2023-12-11 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 99000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231145727",
-     "title": "2024년 불법온라인도박 감시시스템 유지관리(정보화)",
-     "org": "문화체육관광부 사행산업통합감독위원회",
-     "amount": 305454545,
-     "openedAt": "2023-12-06 15:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 329000000,
-     "rate": 99.914,
-     "won": true,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1138643065",
-     "name": "주식회사 에이다루트",
-     "count": 2,
-     "share": 10
-    },
-    {
-     "bizno": "1918800570",
-     "name": "주식회사 벨텍소프트",
-     "count": 2,
-     "share": 40
-    },
-    {
-     "bizno": "2158607972",
-     "name": "주식회사 피씨엔",
-     "count": 2,
-     "share": 53
-    },
-    {
-     "bizno": "2158711279",
-     "name": "주식회사 엠티데이타",
-     "count": 1,
-     "share": 55
-    },
-    {
-     "bizno": "1168135346",
-     "name": "펜타시스템테크놀러지(주)",
-     "count": 1,
-     "share": 25
-    },
-    {
-     "bizno": "2118669582",
-     "name": "(주)브이티더블유",
-     "count": 1,
-     "share": 25
-    },
-    {
-     "bizno": "3148645860",
-     "name": "주식회사 인아이티",
-     "count": 1,
-     "share": 70
-    },
-    {
-     "bizno": "3148657065",
-     "name": "주식회사 위드피플",
-     "count": 1,
-     "share": 30
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "3148187832",
-     "name": "주식회사 데이터월드",
-     "count": 3
-    },
-    {
-     "bizno": "2158607972",
-     "name": "주식회사 피씨엔",
-     "count": 3
-    },
-    {
-     "bizno": "1198682412",
-     "name": "주식회사 선도소프트",
-     "count": 3
-    },
-    {
-     "bizno": "1198196788",
-     "name": "주식회사 유플러스아이티",
-     "count": 2
-    },
-    {
-     "bizno": "2288105280",
-     "name": "주식회사 유큐브",
-     "count": 2
-    },
-    {
-     "bizno": "2208707781",
-     "name": "상상스토리 주식회사",
-     "count": 2
-    },
-    {
-     "bizno": "2148679736",
-     "name": "(주)지에이시스템",
-     "count": 2
-    },
-    {
-     "bizno": "2158711279",
-     "name": "주식회사 엠티데이타",
-     "count": 2
-    },
-    {
-     "bizno": "4208600611",
-     "name": "주식회사 클라모스",
-     "count": 2
-    },
-    {
-     "bizno": "3148659253",
-     "name": "주식회사 엠브이소프텍",
-     "count": 2
-    },
-    {
-     "bizno": "1998101308",
-     "name": "주식회사 데이터누리",
-     "count": 2
-    },
-    {
-     "bizno": "6098190161",
-     "name": "주식회사 이즈파크",
-     "count": 2
-    },
-    {
-     "bizno": "1168135346",
-     "name": "펜타시스템테크놀러지(주)",
-     "count": 2
-    },
-    {
-     "bizno": "2208181227",
-     "name": "주식회사 모비젠",
-     "count": 2
-    },
-    {
-     "bizno": "3058195207",
-     "name": "주식회사 오션정보기술",
-     "count": 2
-    },
-    {
-     "bizno": "1428135665",
-     "name": "주식회사 프람트테크놀로지",
-     "count": 2
-    },
-    {
-     "bizno": "2118669582",
-     "name": "(주)브이티더블유",
-     "count": 2
-    },
-    {
-     "bizno": "3148168932",
-     "name": "(주)아이리스닷넷",
-     "count": 2
-    },
-    {
-     "bizno": "2348800839",
-     "name": "(주)디아이솔루션",
-     "count": 1
-    },
-    {
-     "bizno": "5048125346",
-     "name": "(주)위니텍",
-     "count": 1
     }
    ]
   },
@@ -522377,6 +522392,414 @@
    ]
   },
   {
+   "bizno": "4098650598",
+   "name": "아이티컨버젼스주식회사",
+   "ceo": "이옥정",
+   "stats": {
+    "bids": 12,
+    "wins": 3,
+    "wonAmount": 1484544630,
+    "contractCount": 2,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 1,
+    "partners": 2,
+    "lastAt": "2026-12-17 13:00:00"
+   },
+   "basic": {
+    "opened": "2014-11-04",
+    "region": "서울특별시 송파구",
+    "address": "서울특별시 송파구 중대로 312-0 (오금동)",
+    "employees": 20,
+    "homepage": "http://www.itconv.co.kr",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    },
+    {
+     "name": "학술.연구용역",
+     "code": "1169",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "초경량비행장치사용사업",
+     "code": "6039",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 30
+    },
+    {
+     "ym": "202511",
+     "cnt": 32
+    },
+    {
+     "ym": "202512",
+     "cnt": 32
+    },
+    {
+     "ym": "202601",
+     "cnt": 31
+    },
+    {
+     "ym": "202602",
+     "cnt": 32
+    },
+    {
+     "ym": "202603",
+     "cnt": 32
+    },
+    {
+     "ym": "202604",
+     "cnt": 31
+    },
+    {
+     "ym": "202605",
+     "cnt": 32
+    },
+    {
+     "ym": "202606",
+     "cnt": 31
+    },
+    {
+     "ym": "202607",
+     "cnt": 34
+    },
+    {
+     "ym": "202608",
+     "cnt": 32
+    },
+    {
+     "ym": "202609",
+     "cnt": 32
+    },
+    {
+     "ym": "202610",
+     "cnt": 31
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01857217",
+     "title": "2027년인천환경공단 에리카 유지관리 용역",
+     "org": "인천환경공단",
+     "amount": 162720000,
+     "openedAt": "2026-12-17 13:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01666582",
+     "title": "차세대 ERP시스템 고도화 용역",
+     "org": "서울에너지공사",
+     "amount": 450032727,
+     "openedAt": "2026-08-19 17:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 430000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01386732",
+     "title": "2026년 전자의무기록인증시스템 유지관리",
+     "org": "재단법인한국보건의료정보원",
+     "amount": 105272727,
+     "openedAt": "2026-03-25 11:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 92927400,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00921849",
+     "title": "AIoT기술을 활용한 병해 사전 인지 및 알림 서비스 개발 용역",
+     "org": "(재)광주테크노파크",
+     "amount": 90054545,
+     "openedAt": "2025-07-04 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 95260000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 95260000
+    },
+    {
+     "id": "R25BK00854936",
+     "title": "차세대 ERP시스템 구축 용역",
+     "org": "인천환경공단",
+     "amount": 1426445073,
+     "openedAt": "2025-05-29 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 1325874000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 1389284630
+    },
+    {
+     "id": "R25BK00713642",
+     "title": "차세대경영정보시스템 구축 BPR/ISMP 수립",
+     "org": "한국부동산원",
+     "amount": 445454545,
+     "openedAt": "2025-04-24 11:00:00",
+     "status": "개찰완료",
+     "rank": 9,
+     "bidAmount": 485100000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00570038",
+     "title": "차세대 경영관리시스템 구축",
+     "org": "한국산업기술진흥원",
+     "amount": 2224090909,
+     "openedAt": "2025-02-26 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 2441600000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241025879",
+     "title": "TIPA 차세대 경영정보시스템 1차 구축",
+     "org": "중소기업기술정보진흥원",
+     "amount": 1045454545,
+     "openedAt": "2024-11-27 16:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 960250000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241018213",
+     "title": "「우즈베키스탄 타슈켄트 기후변화 대응 디지털 농업정보 플랫폼 구축」을 위한 계획 수립 용역",
+     "org": "한국농어촌공사",
+     "amount": 473000000,
+     "openedAt": "2024-11-18 11:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "도급업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240517649",
+     "title": "2024년 노지 스마트농업 학습데이터 구축",
+     "org": "농림수산식품교육문화정보원",
+     "amount": 368181818,
+     "openedAt": "2024-06-24 12:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 400543000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240315192",
+     "title": "자재관리시스템 재구축 사업",
+     "org": "서울특별시 서울아리수본부",
+     "amount": 419036364,
+     "openedAt": "2024-03-22 17:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 438790000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20231227464",
+     "title": "한국특허전략개발원 경영정보시스템(ERP) 재구축",
+     "org": "한국특허전략개발원",
+     "amount": 712527273,
+     "openedAt": "2024-01-10 11:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 773300000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "1058748713",
+     "name": "주식회사 티지",
+     "count": 1
+    },
+    {
+     "bizno": "7858102224",
+     "name": "주식회사 잇플러스",
+     "count": 1
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1558703007",
+     "name": "주식회사 케이와이엠로보틱스",
+     "count": 1
+    },
+    {
+     "bizno": "1078758615",
+     "name": "주식회사 지니어스",
+     "count": 1
+    },
+    {
+     "bizno": "2208123474",
+     "name": "(주)영림원소프트랩",
+     "count": 1
+    },
+    {
+     "bizno": "8708802671",
+     "name": "주식회사 오픈시스",
+     "count": 1
+    },
+    {
+     "bizno": "6078151293",
+     "name": "앤시정보기술주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "4058601678",
+     "name": "주식회사 카라멜라",
+     "count": 1
+    },
+    {
+     "bizno": "1248177371",
+     "name": "디비비전(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1298176829",
+     "name": "주식회사 넥스트아이앤아이",
+     "count": 1
+    },
+    {
+     "bizno": "2118697088",
+     "name": "(주)가온아이",
+     "count": 1
+    },
+    {
+     "bizno": "1248178220",
+     "name": "나눔아이씨티 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1288617711",
+     "name": "(주)웨어비즈",
+     "count": 1
+    },
+    {
+     "bizno": "2148621331",
+     "name": "(주)한국정보기술단",
+     "count": 1
+    },
+    {
+     "bizno": "1058748713",
+     "name": "주식회사 티지",
+     "count": 1
+    },
+    {
+     "bizno": "2038164688",
+     "name": "주식회사 한국아이티컨설팅",
+     "count": 1
+    },
+    {
+     "bizno": "2208777671",
+     "name": "(주)키투웨이(Key To Way Inc.)",
+     "count": 1
+    },
+    {
+     "bizno": "1208649219",
+     "name": "(주)애니파이브",
+     "count": 1
+    },
+    {
+     "bizno": "1058613712",
+     "name": "(주)민트기술",
+     "count": 1
+    },
+    {
+     "bizno": "2148704800",
+     "name": "(주)아이티메이트",
+     "count": 1
+    },
+    {
+     "bizno": "1208635675",
+     "name": "(주)미디어그룹사람과숲",
+     "count": 1
+    },
+    {
+     "bizno": "5028172988",
+     "name": "주식회사 더아이엠씨",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "2148703698",
    "name": "주식회사 엑스아이티",
    "ceo": "이미훈",
@@ -561152,399 +561575,6 @@
     {
      "bizno": "1268616846",
      "name": "서울시스템(주)",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "4098650598",
-   "name": "아이티컨버젼스주식회사",
-   "ceo": "이옥정",
-   "stats": {
-    "bids": 11,
-    "wins": 3,
-    "wonAmount": 1484544630,
-    "contractCount": 2,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 1,
-    "partners": 2,
-    "lastAt": "2026-08-19 17:00:00"
-   },
-   "basic": {
-    "opened": "2014-11-04",
-    "region": "서울특별시 송파구",
-    "address": "서울특별시 송파구 중대로 312-0 (오금동)",
-    "employees": 20,
-    "homepage": "http://www.itconv.co.kr",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": true
-    },
-    {
-     "name": "학술.연구용역",
-     "code": "1169",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "초경량비행장치사용사업",
-     "code": "6039",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 30
-    },
-    {
-     "ym": "202511",
-     "cnt": 32
-    },
-    {
-     "ym": "202512",
-     "cnt": 32
-    },
-    {
-     "ym": "202601",
-     "cnt": 31
-    },
-    {
-     "ym": "202602",
-     "cnt": 32
-    },
-    {
-     "ym": "202603",
-     "cnt": 32
-    },
-    {
-     "ym": "202604",
-     "cnt": 31
-    },
-    {
-     "ym": "202605",
-     "cnt": 32
-    },
-    {
-     "ym": "202606",
-     "cnt": 31
-    },
-    {
-     "ym": "202607",
-     "cnt": 34
-    },
-    {
-     "ym": "202608",
-     "cnt": 32
-    },
-    {
-     "ym": "202609",
-     "cnt": 32
-    },
-    {
-     "ym": "202610",
-     "cnt": 31
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01666582",
-     "title": "차세대 ERP시스템 고도화 용역",
-     "org": "서울에너지공사",
-     "amount": 450032727,
-     "openedAt": "2026-08-19 17:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 430000000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01386732",
-     "title": "2026년 전자의무기록인증시스템 유지관리",
-     "org": "재단법인한국보건의료정보원",
-     "amount": 105272727,
-     "openedAt": "2026-03-25 11:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 92927400,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00921849",
-     "title": "AIoT기술을 활용한 병해 사전 인지 및 알림 서비스 개발 용역",
-     "org": "(재)광주테크노파크",
-     "amount": 90054545,
-     "openedAt": "2025-07-04 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 95260000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 95260000
-    },
-    {
-     "id": "R25BK00854936",
-     "title": "차세대 ERP시스템 구축 용역",
-     "org": "인천환경공단",
-     "amount": 1426445073,
-     "openedAt": "2025-05-29 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 1325874000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 1389284630
-    },
-    {
-     "id": "R25BK00713642",
-     "title": "차세대경영정보시스템 구축 BPR/ISMP 수립",
-     "org": "한국부동산원",
-     "amount": 445454545,
-     "openedAt": "2025-04-24 11:00:00",
-     "status": "개찰완료",
-     "rank": 9,
-     "bidAmount": 485100000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00570038",
-     "title": "차세대 경영관리시스템 구축",
-     "org": "한국산업기술진흥원",
-     "amount": 2224090909,
-     "openedAt": "2025-02-26 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 2441600000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241025879",
-     "title": "TIPA 차세대 경영정보시스템 1차 구축",
-     "org": "중소기업기술정보진흥원",
-     "amount": 1045454545,
-     "openedAt": "2024-11-27 16:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 960250000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241018213",
-     "title": "「우즈베키스탄 타슈켄트 기후변화 대응 디지털 농업정보 플랫폼 구축」을 위한 계획 수립 용역",
-     "org": "한국농어촌공사",
-     "amount": 473000000,
-     "openedAt": "2024-11-18 11:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "도급업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240517649",
-     "title": "2024년 노지 스마트농업 학습데이터 구축",
-     "org": "농림수산식품교육문화정보원",
-     "amount": 368181818,
-     "openedAt": "2024-06-24 12:00:00",
-     "status": "개찰완료",
-     "rank": null,
-     "bidAmount": 400543000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240315192",
-     "title": "자재관리시스템 재구축 사업",
-     "org": "서울특별시 서울아리수본부",
-     "amount": 419036364,
-     "openedAt": "2024-03-22 17:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 438790000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20231227464",
-     "title": "한국특허전략개발원 경영정보시스템(ERP) 재구축",
-     "org": "한국특허전략개발원",
-     "amount": 712527273,
-     "openedAt": "2024-01-10 11:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": 773300000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "1058748713",
-     "name": "주식회사 티지",
-     "count": 1
-    },
-    {
-     "bizno": "7858102224",
-     "name": "주식회사 잇플러스",
-     "count": 1
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1078758615",
-     "name": "주식회사 지니어스",
-     "count": 1
-    },
-    {
-     "bizno": "2208123474",
-     "name": "(주)영림원소프트랩",
-     "count": 1
-    },
-    {
-     "bizno": "8708802671",
-     "name": "주식회사 오픈시스",
-     "count": 1
-    },
-    {
-     "bizno": "6078151293",
-     "name": "앤시정보기술주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "4058601678",
-     "name": "주식회사 카라멜라",
-     "count": 1
-    },
-    {
-     "bizno": "1248177371",
-     "name": "디비비전(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1298176829",
-     "name": "주식회사 넥스트아이앤아이",
-     "count": 1
-    },
-    {
-     "bizno": "2118697088",
-     "name": "(주)가온아이",
-     "count": 1
-    },
-    {
-     "bizno": "1248178220",
-     "name": "나눔아이씨티 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1288617711",
-     "name": "(주)웨어비즈",
-     "count": 1
-    },
-    {
-     "bizno": "2148621331",
-     "name": "(주)한국정보기술단",
-     "count": 1
-    },
-    {
-     "bizno": "1058748713",
-     "name": "주식회사 티지",
-     "count": 1
-    },
-    {
-     "bizno": "2038164688",
-     "name": "주식회사 한국아이티컨설팅",
-     "count": 1
-    },
-    {
-     "bizno": "2208777671",
-     "name": "(주)키투웨이(Key To Way Inc.)",
-     "count": 1
-    },
-    {
-     "bizno": "1208649219",
-     "name": "(주)애니파이브",
-     "count": 1
-    },
-    {
-     "bizno": "1058613712",
-     "name": "(주)민트기술",
-     "count": 1
-    },
-    {
-     "bizno": "2148704800",
-     "name": "(주)아이티메이트",
-     "count": 1
-    },
-    {
-     "bizno": "1208635675",
-     "name": "(주)미디어그룹사람과숲",
-     "count": 1
-    },
-    {
-     "bizno": "5028172988",
-     "name": "주식회사 더아이엠씨",
-     "count": 1
-    },
-    {
-     "bizno": "5038179475",
-     "name": "주식회사 유비엔",
      "count": 1
     }
    ]
@@ -1282885,6 +1282915,70 @@
     {
      "bizno": "3148624962",
      "name": "주식회사 링캠",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "bizno": "1558703007",
+   "name": "주식회사 케이와이엠로보틱스",
+   "ceo": "권성신",
+   "stats": {
+    "bids": 1,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-17 13:00:00"
+   },
+   "basic": {
+    "opened": "2023-12-01",
+    "region": "전북특별자치도 전주시 완산구 효자동2가",
+    "address": "전북특별자치도 전주시 완산구 천잠로 303,  405호(효자동2가, 전주대학교 벤처창업관)",
+    "employees": 70,
+    "homepage": "https://kymrobo.co.kr/",
+    "kinds": "일반용역,용역"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202611",
+     "cnt": 72
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01857217",
+     "title": "2027년인천환경공단 에리카 유지관리 용역",
+     "org": "인천환경공단",
+     "amount": 162720000,
+     "openedAt": "2026-12-17 13:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "4098650598",
+     "name": "아이티컨버젼스주식회사",
      "count": 1
     }
    ]

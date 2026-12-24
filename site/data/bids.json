@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T03:55:10.250Z",
+ "updatedAt": "2026-12-24T04:15:27.241Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -14369,15 +14369,15 @@
    }
   },
   {
-   "id": "R26BK01887977",
+   "id": "R26BK01923255",
    "ord": "000",
    "title": "2027년 통합정보자원관리시스템(지킴-e) 유지관리",
    "org": "한국지역정보개발원",
    "amount": 467497273,
-   "deadline": "2026-12-22 10:00:00",
-   "posted": "2026-12-08 18:40:39",
-   "method": "일반경쟁",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887977&bidPbancOrd=000",
+   "deadline": "2026-12-29 11:00:00",
+   "posted": "2026-12-24 13:12:06",
+   "method": "수의계약",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923255&bidPbancOrd=000",
    "keywords": [
     "시스템",
     "유지관리"
@@ -14390,29 +14390,32 @@
     "kind": "재공고",
     "reNotice": true,
     "noticeOrg": "조달청 서울지방조달청",
-    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
-    "bidMethod": "전자입찰",
+    "award": "수의시담-일반경쟁->수의",
+    "bidMethod": "전자시담",
     "joint": "(전자)공동이행",
-    "techRate": 90,
-    "priceRate": 10,
+    "techRate": null,
+    "priceRate": null,
     "budget": 518887100,
-    "regDeadline": "2026-12-21 18:00",
-    "bidBegin": "2026-12-18 10:00:00",
-    "opening": "2026-12-22 11:00:00",
+    "regDeadline": "2026-12-28 18:00",
+    "bidBegin": "2026-12-29 10:00:00",
+    "opening": "2026-12-29 12:00:00",
     "refNo": "",
     "files": [
      {
       "name": "붙임2. 제안요청서_반영.hwpx",
       "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066832&rfpOrd=000&rfpUntyAtchFileNo=1",
-      "kind": "제안요청서"
+      "kind": "제안요청서",
+      "from": "R26BK01887977"
      },
      {
       "name": "재공고서(SW_국가_20억미만_1468_공동_수평_직생_유지관리_차등) 하도지킴.hwpx",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01887977&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01887977&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01887977"
      },
      {
       "name": "재공고서(SW_국가_20억미만_1468_공동_수평_직생_유지관리_차등) 하도지킴.pdf",
-      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01887977&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01887977&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01887977"
      }
     ]
    },
@@ -14423,6 +14426,29 @@
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
    ],
+   "prior": {
+    "id": "R26BK01887977",
+    "posted": "2026-12-08 18:40:39",
+    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887977&bidPbancOrd=000",
+    "files": [
+     {
+      "name": "붙임2. 제안요청서_반영.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00066832&rfpOrd=000&rfpUntyAtchFileNo=1",
+      "kind": "제안요청서",
+      "from": "R26BK01887977"
+     },
+     {
+      "name": "재공고서(SW_국가_20억미만_1468_공동_수평_직생_유지관리_차등) 하도지킴.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01887977&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03",
+      "from": "R26BK01887977"
+     },
+     {
+      "name": "재공고서(SW_국가_20억미만_1468_공동_수평_직생_유지관리_차등) 하도지킴.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01887977&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+      "from": "R26BK01887977"
+     }
+    ]
+   },
    "doc": {
     "scope": [
      "○ 통합정보자원관리시스템(HW/SW) 장애 처리, 정기점검, 기술지원 등 유지관리",
