@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T09:07:49.389Z",
+ "updatedAt": "2026-12-25T16:39:44.743Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -261202,12 +261202,12 @@
    "ceo": "민상일",
    "stats": {
     "bids": 32,
-    "wins": 14,
+    "wins": 15,
     "wonAmount": 4647921380,
     "contractCount": 9,
     "firstBidAmount": 1381256000,
     "firstBidCount": 5,
-    "unpricedCount": 0,
+    "unpricedCount": 1,
     "partners": 5,
     "lastAt": "2026-12-10 11:00:00"
    },
@@ -261325,7 +261325,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -749475,12 +749475,12 @@
    "ceo": "현종훈",
    "stats": {
     "bids": 6,
-    "wins": 4,
+    "wins": 5,
     "wonAmount": 699279240,
     "contractCount": 4,
     "firstBidAmount": 0,
     "firstBidCount": 0,
-    "unpricedCount": 0,
+    "unpricedCount": 1,
     "partners": 3,
     "lastAt": "2026-12-10 16:00:00"
    },
@@ -749598,7 +749598,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -754114,12 +754114,12 @@
    "ceo": "이창우",
    "stats": {
     "bids": 6,
-    "wins": 3,
+    "wins": 4,
     "wonAmount": 487551680,
     "contractCount": 2,
     "firstBidAmount": 141460000,
     "firstBidCount": 1,
-    "unpricedCount": 0,
+    "unpricedCount": 1,
     "partners": 3,
     "lastAt": "2026-12-08 11:00:00"
    },
@@ -754256,7 +754256,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -898431,9 +898431,9 @@
    "ceo": "김남영",
    "stats": {
     "bids": 4,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
+    "wins": 1,
+    "wonAmount": 95040000,
+    "contractCount": 1,
     "firstBidAmount": 0,
     "firstBidCount": 0,
     "unpricedCount": 0,
@@ -898533,10 +898533,10 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 95040000
     },
     {
      "id": "R25BK01139182",
