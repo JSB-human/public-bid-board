@@ -6,6 +6,7 @@ import { outlook, reachTier } from './outlook.js?v=20261223-reach';
 import { recordOf, isBehind, rivalBoard, BEHIND } from './rival.js?v=20261223-rival';
 import { when, sheetHtml, sheetText } from './sheet.js?v=20261223-sheet';
 import { mateTier, MATE_LABEL, MATE_MIN } from './mates.js?v=20261223-mates';
+import { doorRows, doorWhy, doorFact, DOOR } from './door.js?v=20261227-door';
 import { techRisk } from './tech-fail.js?v=20261224-tech';
 const PROFILE_KEY = 'bidBoardProfile:v1';
 const SAVED_KEY = 'bidBoardSaved:v1';
@@ -684,7 +685,7 @@ function winChance(bid, ch = store.strategy?.byBid?.[bid.id]?.ch) {
   const score = Math.max(1, Math.min(99, Math.round(pr * 100)));
   if (blocked) f.unshift({ pts: 0, text: `참가 자격 문제: ${fit.issue?.text || ''}` });
   const tone = blocked ? 'low' : score >= 40 ? 'good' : score >= 15 ? 'mid' : 'low';
-  const label = blocked ? '참가 어려움' : tone === 'good' ? '해볼 만함' : tone === 'mid' ? '경쟁 보통' : '경쟁 치열';
+  const label = blocked ? '참가 어려움' : tone === 'good' ? '해볼 만함' : tone === 'mid' ? '가능성 보통' : ch.inc && !isInc && !((store.strategy?.byBid?.[bid.id]?.pricing?.come?.mid ?? 1) > 2) ? '기존 업체가 유리' : '가능성 낮음';
   return { score, sort: blocked ? 0 : pr * 100, tone, label, factors: f, mine: !!me, blocked };
 }
 
@@ -1076,7 +1077,7 @@ function openProfileModal() {
       <div class="pm-body">
         <p class="pm-desc">이 브라우저에 저장한 자격을 공고와 비교해요. 입력하지 않은 자격은 확인이 필요한 항목으로 표시해요.</p>
         <div class="pm-field">
-          <label for="pmCoSearch">우리 회사 찾기 <small>선택 사항 · 소재지와 협력 이력 반영</small></label>
+          <label for="pmCoSearch">우리 회사 찾기 <small>고르면 소재지와 업종을 채워요</small></label>
           <div class="pm-picked" id="pmPicked" ${p.bizno ? '' : 'hidden'}>
             <span><b id="pmPickedName">${escH(p.name)}</b> <small id="pmPickedBiz">${escH(p.bizno)}</small></span>
             <button type="button" id="pmClearCo">해제</button>
@@ -1140,7 +1141,8 @@ function openProfileModal() {
   profileModal.dataset.name = p.name || '';
   profileModal.classList.add('show');
   document.documentElement.style.overflow = 'hidden';
-  profileModal.querySelector('.pm-head button').focus({ preventScroll: true });
+  // 회사를 아직 안 골랐으면 바로 이름을 칠 수 있게 한다. 폰에서는 자판이 창을 가려 누를 때까지 둔다.
+  (!p.bizno && window.matchMedia?.('(pointer: fine)').matches ? $('pmCoSearch') : profileModal.querySelector('.pm-head button')).focus({ preventScroll: true });
 }
 
 function closeProfileModal() {
@@ -1153,22 +1155,26 @@ function closeProfileModal() {
 function renderCompanySuggest(q) {
   const box = $('pmSuggest');
   if (!box) return;
-  const compact = (s) => String(s || '').toLowerCase().replace(/[-\s]/g, '');
-  const term = compact(q);
-  if (term.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  const html = suggestHtml(q, '아래에서 조건만 직접 골라도 돼요.');
+  box.hidden = !html;
+  box.innerHTML = html;
+}
+
+// 회사 찾기 결과. 설정 창과 '노릴 사업'의 회사 찾기가 같이 쓴다. 두 글자부터 찾는다.
+const compactCo = (s) => String(s || '').toLowerCase().replace(/[-\s]/g, '');
+function suggestHtml(q, none) {
+  const term = compactCo(q);
+  if (term.length < 2) return '';
   const items = store.companyIndex?.items || [];
-  if (!items.length) {
-    box.hidden = false;
-    box.innerHTML = store.errors.has('companyIndex')
-      ? '<div class="pm-sug-empty">업체 목록을 불러오지 못했어요. <button type="button" class="chip" data-retry-analysis>다시 시도</button></div>'
-      : '<div class="pm-sug-empty">업체 목록을 불러오는 중이에요.</div>';
-    return;
-  }
-  const hits = items.filter((c) => compact(c.n).includes(term) || c.b.includes(term)).slice(0, 8);
-  box.hidden = false;
-  box.innerHTML = hits.length
+  if (!items.length) return store.errors.has('companyIndex')
+    ? '<div class="pm-sug-empty">업체 목록을 불러오지 못했어요. <button type="button" class="chip" data-retry-analysis>다시 시도</button></div>'
+    : '<div class="pm-sug-empty">업체 목록을 불러오는 중이에요.</div>';
+  // 이름이 그 말로 시작하는 곳부터, 그다음은 수주가 많은 곳부터
+  const first = (c) => +compactCo(shortCo(c.n)).startsWith(compactCo(shortCo(q)) || term);
+  const hits = items.filter((c) => compactCo(c.n).includes(term) || c.b.includes(term)).sort((a, b) => first(b) - first(a) || b.w - a.w).slice(0, 8);
+  return hits.length
     ? hits.map((c) => `<button type="button" class="pm-sug-row" data-pick-co="${escH(c.b)}"><b>${escH(c.n)}</b><small>${escH([c.r, `수주 ${c.w}건`, c.b].filter(Boolean).join(' · '))}</small></button>`).join('')
-    : '<div class="pm-sug-empty">일치하는 조달 업체가 없어요. 아래에서 조건만 직접 골라도 돼요.</div>';
+    : `<div class="pm-sug-empty">일치하는 조달 업체가 없어요. ${none}</div>`;
 }
 
 function pickCompanyInModal(bizno) {
@@ -1642,7 +1648,7 @@ function forecastDetailHtml(x) {
 // ---------- 내 회사가 노릴 사업 (#targets) ----------
 // 순서 = 회사가 실제로 들어갈 만한 정도(match.js, 과거 참여로 배움) × √수주 가능성(chance.mjs). 시험 성적은 shapes.model.check.
 const TG_TOP = 20;
-const tgState = { mode: 'all', rows: new Map() };
+const tgState = { mode: 'all', rows: new Map(), door: { tab: 'open', kind: '', more: false } };
 const openNow = (b) => { const t = b._dl ?? window.parseDeadline?.(b.deadline); return t != null && t > Date.now(); };
 
 // 입찰 마감일이 없는 공고는 개찰일로 적는다
@@ -1847,7 +1853,7 @@ function targetRowHtml(x) {
     x.re && store.strategy?.after?.rounds && ['nego', 'ref'].includes(x.type) ? '재공고 · 마지막 경쟁일 수 있음' : '',
     x.lost ? '비슷한 지난 사업에 참여했던 곳' : '',
     x.orgN ? `이 기관 ${x.orgN[0]}번 참여${x.orgN[1] ? ` · ${x.orgN[1]}번 수주` : ''}` : '',
-    x.words.length ? `자주 하는 일: ${x.words.slice(0, 3).join(', ')}` : '해 온 일과 다를 수 있음',
+    x.words.length ? `자주 하는 일: ${x.words.slice(0, 3).map((k) => (/^[a-z0-9]{1,4}$/.test(k) ? k.toUpperCase() : k)).join(', ')}` : '해 온 일과 다를 수 있음',
     x.inc ? `지난번 ${shortCo(x.inc)}` : '',
     x.tier ? `수행사 교체 ${SWAP_LABEL[x.tier]}` : '',
     x.spec ? `${fmtMd(x.spec)} 규격 공개` : '',
@@ -1929,6 +1935,69 @@ async function openTargetBrief(el) {
   else box.innerHTML = targetBriefHtml(x);
 }
 
+// ---------- 처음 들어가 볼 만한 사업 (door.js) ----------
+// 회사를 고르지 않았거나, 골랐지만 입찰 기록이 적어 추천을 낼 수 없을 때 보여 준다.
+const findHtml = `<section class="tg-card door-find"><label for="tgFind">우리 회사 찾기</label>
+  <div class="search pm-search">${SEARCH_SVG}<input type="search" id="tgFind" placeholder="회사 이름 또는 사업자번호" autocomplete="off" enterkeyhint="search"></div>
+  <div class="pm-suggest" id="tgHits" aria-live="polite" hidden></div>
+  <p class="note" id="tgFindNote">고른 회사는 이 브라우저에만 저장돼요. <button type="button" class="linkish" data-tg-profile>자격 조건만 입력하기</button></p></section>`;
+function drawFind() {
+  const box = $('tgHits'), q = $('tgFind');
+  if (!box || !q) return;
+  const html = suggestHtml(q.value, '아래에서 자격 조건만 입력해도 돼요.');
+  box.hidden = !html;
+  box.innerHTML = html;
+}
+// 회사를 고르면 바로 적용한다. 소재지는 회사 정보로 채우고, 업종은 비워 두면 조달청 등록 업종을 쓴다(ownedIndustries).
+function pickCompany(bizno) {
+  const co = store.coByBiz.get(bizno);
+  if (!co) return;
+  const profile = { ...store.profile, bizno: co.b, name: co.n, region: co.r || store.profile.region };
+  if (!saveStorage(PROFILE_KEY, profile)) { $('tgFindNote').textContent = '이 브라우저에 저장하지 못했어요. 저장 공간과 권한을 확인해 주세요.'; return; }
+  store.profile = profile;
+  window.scrollTo(0, 0);
+  notify('profile');
+}
+const loadDoor = () => Promise.all([fetchJson('strategy', 'data/strategy.json'), fetchJson('forecast', 'data/forecast.json'), fetchJson('companyIndex', 'data/company-index.json')]).then(drawFind);
+const doorList = () => doorRows({ bids: window.state?.items || [], forecast: store.forecast, strategy: store.strategy, chance: winChance, me: store.profile.bizno,
+  due: (b) => b._dl ?? window.parseDeadline?.(b.deadline || b.detail?.opening), reg: (b) => b._regDeadline ?? window.parseDeadline?.(b.detail?.regDeadline), kindOf: (b) => window.kindOf?.(b) });
+function doorRowHtml(x) {
+  const day = (t) => Math.floor((t + 9 * 3600e3) / 864e5); // 한국 날짜로 센 남은 날
+  const w = x.id ? [fmtMd(new Date(x.end + 9 * 3600e3).toISOString()), `D-${day(x.end) - day(Date.now())}`] : ((v) => [v.month, v.rel])(x.fc ? forecastWhen(x.fc) : { month: specMonth(x.sp.openedAt), rel: '사전규격 공개' });
+  return `<li><a class="tg-row door-row" href="${escH(x.href)}"${x.out ? ' target="_blank" rel="noopener"' : ''}>
+    <span class="tg-when"><b>${escH(w[0])}</b><small>${escH(w[1])}</small></span>
+    <span class="tg-body"><b>${escH(x.title)}</b><small>${x.amount ? `<strong>${eokF(x.amount)}</strong>` : ''}${escH(x.org)}</small><small class="tg-why">${doorWhy(x, shortCo).map((t) => `<span>${escH(t)}</span>`).join('')}</small></span>
+    <span class="tg-chance ${x.chance >= 40 ? 'good' : ''}"><b>${x.chance}%</b><small>수주 가능성</small><i aria-hidden="true"><s style="width:${x.chance}%"></s></i></span>
+    <svg class="tg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a></li>`;
+}
+function drawDoor() {
+  const box = $('doorBox'), d = tgState.door;
+  if (!box) return;
+  if (!store.strategy) { box.innerHTML = store.errors.has('strategy') ? '<div class="empty"><b>분석 자료를 불러오지 못했어요.</b><button type="button" class="chip" data-retry-analysis>다시 시도</button></div>' : ''; return; }
+  if (!window.state?.items?.length) return; // 공고가 오면 bids:ready 가 다시 부른다
+  const all = doorList(), kinds = window.KINDS || {}, has = new Set([...all.open, ...all.soon].map((x) => x.kind));
+  const pick = (l) => l.filter((x) => !d.kind || x.kind === d.kind), rows = pick(all[d.tab]), shown = d.more ? rows : rows.slice(0, DOOR.top);
+  const chip = (k, t) => `<button type="button" class="chip" data-door="${k}" aria-pressed="${d.tab === k}">${t} ${window.countText(pick(all[k]).length)}</button>`;
+  const fact = doorFact(store.strategy.chance?.door);
+  box.innerHTML = `<section class="tg-card door-card"><div class="tg-h"><h2>처음 들어가 볼 만한 사업</h2></div>
+    ${fact}
+    <div class="door-tools"><div class="chips" role="group" aria-label="공고 상태">${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div>
+      <select id="doorKind" aria-label="분야"><option value="">전체 분야</option>${Object.entries(kinds).filter(([k]) => has.has(k)).map(([k, t]) => `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${escH(t)}</option>`).join('')}</select></div>
+    ${shown.length ? `<ol class="tg-list">${shown.map(doorRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 조건에 맞는 사업이 없어요.</b>다른 분야나 공고 상태를 골라 보세요.</div>'}
+    ${rows.length > shown.length ? `<button type="button" class="door-more" data-door-more>${window.countText(rows.length - shown.length)}건 더 보기</button>` : ''}
+    <p class="note">협상 계약만 담았고, 마감이 ${DOOR.days}일 안쪽이거나 참가등록이 끝난 공고는 뺐어요. 수주 가능성은 ${store.profile.bizno ? '우리 회사가' : '보통 업체가'} 참여했을 때의 확률이에요.</p></section>`;
+}
+// 첫 화면: 회사를 고르지 않은 사람에게 이 목록으로 가는 길을 한 줄로 알린다
+function updateDoorEntry() {
+  const el = $('doorEntry');
+  if (!el) return;
+  el.hidden = !!store.profile.bizno;
+  if (el.hidden || !store.strategy || !window.state?.items?.length) return;
+  const n = doorList().open.length;
+  el.querySelector('b').textContent = n ? `처음 들어가 볼 만한 공고 ${window.countText(n)}건` : '우리 회사에 맞는 사업 찾기';
+}
+
 async function renderTargetsView() {
   const root = $('view-targets');
   if (!root) return;
@@ -1938,8 +2007,21 @@ async function renderTargetsView() {
       const b = e.target.closest('[data-tg]');
       if (b) { tgState.mode = b.dataset.tg; renderTargetsView(); }
       if (e.target.closest('[data-tg-profile]')) openProfileModal();
+      const more = e.target.closest('[data-tg-more]'); // 폰에서는 다섯 건만 먼저 보인다
+      if (more) { tgState.more = true; more.previousElementSibling.classList.remove('is-cut'); more.remove(); }
+      const co = e.target.closest('[data-pick-co]');
+      if (co) pickCompany(co.dataset.pickCo);
+      const d = e.target.closest('[data-door]');
+      if (d) { Object.assign(tgState.door, { tab: d.dataset.door, more: false }); drawDoor(); }
+      if (e.target.closest('[data-door-more]')) { tgState.door.more = true; drawDoor(); }
     });
-    root.addEventListener('change', (e) => { if (e.target.dataset.olk) toggleOutlook(e.target.dataset.olk, e.target.checked); });
+    root.addEventListener('input', (e) => { if (e.target.id === 'tgFind') drawFind(); });
+    root.addEventListener('keydown', (e) => {
+      if (e.target.id !== 'tgFind' || e.key !== 'Enter' || e.isComposing) return;
+      const first = root.querySelectorAll('#tgHits [data-pick-co]');
+      if (first.length === 1) pickCompany(first[0].dataset.pickCo); // 하나뿐일 때만. 여럿이면 직접 고르게 둔다
+    });
+    root.addEventListener('change', (e) => { if (e.target.id === 'doorKind') { Object.assign(tgState.door, { kind: e.target.value, more: false }); drawDoor(); } if (e.target.dataset.olk) toggleOutlook(e.target.dataset.olk, e.target.checked); });
     root.addEventListener('toggle', (e) => { if (e.target.matches('.olk-pick')) tgState.pick = e.target.open; if (e.target.open && e.target.matches('.tg-item')) openTargetBrief(e.target); }, true);
     const again = () => { if (!root.hidden) renderTargetsView(); };
     window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') again(); });
@@ -1947,9 +2029,12 @@ async function renderTargetsView() {
   }
   const p = store.profile;
   const ready = !!window.state?.items?.length;
-  const head = (sub) => `<div class="board-page-head tg-head"><div><h1>노릴 사업</h1><p>${sub}</p></div><button type="button" class="chip" data-tg-profile>${p.bizno ? '회사 바꾸기' : '내 회사 고르기'}</button></div>`;
+  const head = (sub) => `<div class="board-page-head tg-head"><div><h1>노릴 사업</h1><p>${sub}</p></div>${p.bizno ? '<button type="button" class="chip" data-tg-profile>회사 바꾸기</button>' : ''}</div>`;
   if (!p.bizno) {
-    root.innerHTML = head('우리 회사가 해 온 일과 수주 가능성을 함께 보고 골라 드려요.') + '<div class="empty"><b>먼저 내 회사를 골라 주세요.</b>회사를 고르면 진행 중 공고와 앞으로 나올 사업에서 맞는 것을 찾아요. 고른 회사는 이 브라우저에만 저장돼요.</div>';
+    // 이름을 치는 동안 다른 자료가 도착해도 입력 칸을 다시 그리지 않는다
+    if (!$('tgFind')) root.innerHTML = head('회사 이름만 넣으면 우리 회사에 맞는 사업을 골라 드려요.') + findHtml + '<div id="doorBox"><div class="empty"><div class="v-spin"></div></div></div>';
+    await loadDoor();
+    if (p === store.profile && $('doorBox')) drawDoor();
     return;
   }
   if (!ready || !store.shapes || !store.strategy || !store.companyIndex || !store.forecast) root.innerHTML = head(escH(p.name)) + '<div class="empty"><div class="v-spin"></div></div>';
@@ -1958,7 +2043,8 @@ async function renderTargetsView() {
   if (!shapes?.model || !strategy || !index) { root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천 자료를 불러오지 못했어요.</b>잠시 뒤 다시 열어 주세요.</div>'; return; }
   const shape = shapes.items[p.bizno];
   if (!shape) {
-    root.innerHTML = head(escH(p.name)) + '<div class="empty"><b>추천하기엔 최근 입찰 기록이 적어요.</b>최근 1년 안에 입찰했고 모은 기록이 5건 이상인 회사만 골라 드려요. <a href="#">진행 중 공고 보기</a></div>';
+    root.innerHTML = head(`${escH(p.name)} 기준`) + '<p class="door-lead">최근 1년 입찰 기록이 적어서 해 온 일로 고르기는 어려워요. 대신 처음 들어가 볼 만한 사업을 보여 드려요.</p><div id="doorBox"></div>';
+    drawDoor();
     return;
   }
   const { rows, out } = targetRows(shape, shapes.model);
@@ -1976,7 +2062,7 @@ async function renderTargetsView() {
     ${newRows.length ? `<section class="tg-card tg-new"><div class="tg-h"><h2>새로 뜬 추천 <em>${newRows.length}</em></h2><span>지난번에 본 뒤 올라온 ${[['공고', newRows.filter((x) => x.id).length], ['사전규격', newRows.filter((x) => !x.id).length]].filter(([, n]) => n).map(([k, n]) => `${k} ${n}건`).join(' · ')}</span></div><ol class="tg-list">${newRows.map(targetRowHtml).join('')}</ol></section>` : ''}
     <aside class="tg-side">${outlookHtml(rows)}<section class="tg-card" id="rivalBox" hidden></section></aside>
     <section class="tg-card tg-fresh"><div class="tg-h"><h2>새로 노릴 사업</h2><div class="chips" role="group" aria-label="공고 상태">${chip('all', '전체')}${chip('open', '지금 공고 중')}${chip('soon', '앞으로 나올 것')}</div></div>
-      ${fresh.length ? `<ol class="tg-list">${fresh.map(targetRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
+      ${fresh.length ? `<ol class="tg-list ${fresh.length > 5 && !tgState.more ? 'is-cut' : ''}">${fresh.map(targetRowHtml).join('')}</ol>${fresh.length > 5 && !tgState.more ? `<button type="button" class="tg-more" data-tg-more>${fresh.length - 5}건 더 보기</button>` : ''}` : '<div class="empty"><b>지금은 권할 만한 사업이 없어요.</b>다른 공고 상태를 골라 보세요.</div>'}
     </section>
     ${keep.length ? `<section class="tg-card tg-keep"><div class="tg-h"><h2>지켜야 할 사업</h2><span>지난번에 우리 회사가 맡은 사업</span></div><ol class="tg-list">${keep.slice(0, TG_TOP).map(targetRowHtml).join('')}</ol></section>` : ''}
     ${out.length ? `<details class="tg-card tg-out"><summary>참가할 수 없어 뺀 사업 ${out.length}건</summary>
@@ -2212,7 +2298,9 @@ updateHeaderProfileBtn();
 const countSoon = () => setTimeout(updateTargetCount, 1500);
 if (window.state?.loaded) countSoon();
 else window.addEventListener('bids:ready', countSoon, { once: true });
-window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') updateTargetCount(); });
+window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') updateTargetCount(); if (['profile', 'strategy'].includes(e.detail?.reason)) updateDoorEntry(); });
+window.addEventListener('bids:ready', updateDoorEntry);
+updateDoorEntry();
 window.addEventListener('storage', (e) => { if (e.key === TARGETS_KEY) updateTargetCount(); });
 // 첫 화면은 공고 목록(bids.json)이 먼저 다 받아지게 하고, 분석 자료는 그 뒤에 받는다(휴대폰에서 서로 대역을 나눠 쓰지 않게).
 if (!$('view-open')?.hidden) {

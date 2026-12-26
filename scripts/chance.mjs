@@ -6,6 +6,7 @@
 
 import { titleSim, pickPrevious, amountBand, kindOf, contestType, isRenotice } from './strategy.mjs';
 import { sizeGap } from '../site/match.js';
+import { DOOR, openness } from '../site/door.js';
 export { contestType };
 
 const DAY = 86400e3;
@@ -76,12 +77,12 @@ export function chanceRows(results, fromDay) {
       if (day < fromDay || !r.winner?.bizno || !r.bidders?.length) continue;
       const m = marketFeatures(r, byOrg.get(r.org) || []);
       if (m.type === 'sole') continue;
-      const kind = kindOf(r);
+      const kind = kindOf(r), mx = vector(m, null).slice(0, FEATURES.indexOf('meInc')), nego = m.type === 'nego';
       for (const b of r.bidders) {
         if (!b.bizno) continue;
         const c = byCo.get(b.bizno);
         const me = { bizno: b.bizno, wins: c?.wins || 0, bids: c?.bids || 0, wonOrg: c?.orgs.has(r.org), wonKind: c?.kinds.has(kind), ...usual(c) };
-        rows.push({ day, id: r.id, y: b.bizno === r.winner.bizno ? 1 : 0, x: vector(m, me) });
+        rows.push({ day, id: r.id, y: b.bizno === r.winner.bizno ? 1 : 0, x: vector(m, me), mx, nego, fresh: b.bizno !== m.incumbent && !me.wonOrg });
       }
     }
     for (const r of list.slice(i, j)) {
@@ -170,6 +171,23 @@ export function reRates(rows, fromDay) {
   return out;
 }
 
+// 직전 수행사가 아닌 참여 업체의 평균 조건
+const typicalOf = (rows) => FEATURES.map((f, i) => { if (!f.startsWith('me') || f.startsWith('meInc')) return 0; const q = rows.filter((r) => !r.x[FEATURES.indexOf('meInc')]); return Math.round((q.reduce((a, r) => a + r.x[i], 0) / q.length) * 1e4) / 1e4; });
+
+// '처음 들어가 볼 만한 사업'(site/door.js)의 성적: 배울 때 쓰지 않은 기간에서, 기준을 넘은 사업과 못 넘은 사업을 그 기관에서 수주한 적 없는 업체가 얼마나 땄나
+export function doorCheck(rows, model) {
+  const by = new Map();
+  for (const r of rows) {
+    if (!r.nego) continue;
+    if (!by.has(r.id)) by.set(r.id, { p: openness(r.mx, model), won: false });
+    if (r.y && r.fresh) by.get(r.id).won = true;
+  }
+  const all = [...by.values()], a = all.filter((x) => x.p >= DOOR.cut), b = all.filter((x) => x.p < DOOR.cut);
+  const pct = (l) => Math.round((l.filter((x) => x.won).length / l.length) * 100);
+  if (a.length < 100 || b.length < 100 || pct(a) < pct(b) + 20) return null; // 뚜렷하게 갈리지 않으면 화면에 내지 않는다
+  return { cut: DOOR.cut, n: a.length, won: pct(a), restN: b.length, rest: pct(b) };
+}
+
 const HOLDOUT_DAYS = 180;
 export function buildChanceModel(results, nowMs = Date.now()) {
   const days = results.map(dayOf).filter(Boolean).sort();
@@ -180,13 +198,14 @@ export function buildChanceModel(results, nowMs = Date.now()) {
   const cut = new Date(nowMs - HOLDOUT_DAYS * DAY).toISOString().slice(0, 10);
   const train = rows.filter((r) => r.day < cut), test = rows.filter((r) => r.day >= cut);
   if (train.length < 500 || test.length < 200) return null;
-  const check = evaluate(fitLogistic(train), test);
+  const early = fitLogistic(train), check = evaluate(early, test), door = doorCheck(test, { w: early, typical: typicalOf(train) });
   const w = fitLogistic(rows);
   return {
     features: FEATURES, w: w.map((v) => Math.round(v * 1e4) / 1e4), n: rows.length,
     base: Math.round((rows.reduce((a, r) => a + r.y, 0) / rows.length) * 1000) / 10,
     // 회사를 고르지 않았을 때 쓰는 '보통 참여 업체'. 직전 수행사가 아닌 참여 업체의 평균 조건.
-    typical: FEATURES.map((f, i) => { if (!f.startsWith('me') || f.startsWith('meInc')) return 0; const q = rows.filter((r) => !r.x[FEATURES.indexOf('meInc')]); return Math.round((q.reduce((a, r) => a + r.x[i], 0) / q.length) * 1e4) / 1e4; }),
+    typical: typicalOf(rows),
+    ...(door ? { door } : {}),
     ...((v) => (v ? { re: v } : {}))(reRates(rows, new Date(nowMs - 365 * DAY).toISOString().slice(0, 10))),
     check: { from: cut, n: check.n, auc: Math.round(check.auc * 1000) / 1000, bins: check.bins },
   };
