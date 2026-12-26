@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T07:54:15.230Z",
+ "updatedAt": "2026-12-26T14:57:31.015Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -112745,6 +112745,169 @@
     "files": [
      "1. 소액수의 견적 공고문.pdf",
      "2. 과업지시서.hwp"
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "id": "R26BK01924996",
+   "ord": "000",
+   "title": "(긴급) 2027년 재정통합시스템 운영 및 유지관리 용역",
+   "org": "서울특별시",
+   "amount": 192283636,
+   "deadline": "2027-01-06 16:00:00",
+   "posted": "2026-12-26 16:59:13",
+   "method": "일반경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924996&bidPbancOrd=000",
+   "keywords": [
+    "시스템",
+    "유지관리"
+   ],
+   "detail": {
+    "category": [
+     "운영 및 유지관리",
+     "소프트웨어유지및지원서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "서울특별시",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정",
+    "bidMethod": "전자입찰",
+    "joint": "(전자)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 211512000,
+    "regDeadline": "2027-01-05 18:00",
+    "bidBegin": "2027-01-04 10:00:00",
+    "opening": "2027-01-06 17:00:00",
+    "refNo": "서울특별시 재무공고 제2026-2986호",
+    "files": [
+     {
+      "name": "제안요청서.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924996&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "서울특별시 재무공고 제2026-2986호.hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924996&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     },
+     {
+      "name": "서울특별시 재무공고 제2026-2986호.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924996&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+     },
+     {
+      "name": "(행안부예규)지방자치단체 입찰시 낙찰자 결정기준(2026.11.02).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924996&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "개발소스 형상관리 및 개발환경 구축",
+     "유지관리 범위",
+     "유지관리 범위 공통사항",
+     "상용SW 유지관리",
+     "데이터베이스 관리",
+     "정기보고 및 수시보고",
+     "장애대처 방안 및 장애 처리 후 보고",
+     "재정통합시스템 운영",
+     "재정통합AI 운영",
+     "사업설명서 운영",
+     "서울위키 홈페이지 운영",
+     "유지관리 현황 관리 및 오브젝트 상세화",
+     "사업수행조직 및 인력관리",
+     "투입인력 복무기준 및 사업수행 요건"
+    ],
+    "background": [
+     "❍ 2026년 12월 구축 완료 및 2027년 1월 서비스 오픈에 따라 초기 운영 단계에서 발생할 수 있는 오류와 성능 이슈에 대한 조속한 안정화 필요",
+     "❍ 재정통합시스템 운영 중 사용자 요구사항과 예산 관련 규정·지침 변경 등에 따른 프로그램 변경 등 필요",
+     "❍ 예산편성·운영 시 안정적인 전산 지원을 위한 유지관리 체계 필요",
+     "❍ AI 모델 및 RAG의 전문적 운영"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "정보시스템개발서비스",
+      "code": "8111159901"
+     },
+     {
+      "name": "정보시스템유지관리서비스",
+      "code": "8111189901"
+     }
+    ],
+    "period": "계약체결일로부터 2027.12.31.까지",
+    "prep": {
+     "pages": 200,
+     "presentMin": 20
+    },
+    "eval": {
+     "quant": 20,
+     "qual": 70,
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "사전승인",
+     "warranty": "1년",
+     "onsite": true,
+     "jointLimit": "5개사 이내 · 최소 5%"
+    },
+    "reqs": {
+     "total": 48,
+     "groups": [
+      [
+       "MAR",
+       11
+      ],
+      [
+       "SER",
+       6
+      ],
+      [
+       "COR",
+       6
+      ],
+      [
+       "PMR",
+       6
+      ],
+      [
+       "DAR",
+       5
+      ],
+      [
+       "PER",
+       4
+      ],
+      [
+       "QUR",
+       4
+      ],
+      [
+       "PSR",
+       3
+      ]
+     ]
+    },
+    "tech": [
+     "Java/Spring",
+     "LLM/생성형AI",
+     "RAG"
+    ],
+    "files": [
+     "서울특별시 재무공고 제2026-2986호.pdf",
+     "제안요청서.hwpx"
     ],
     "skipped": []
    }
