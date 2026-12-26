@@ -40,7 +40,8 @@ function rss(title, desc, list) {
 function cal(title, list) {
   const ev = [];
   for (const b of list) {
-    for (const [kind, label, at] of [['bid', '입찰마감', kst(b.deadline)], ['reg', '참가등록마감', kst(b.detail?.regDeadline)]]) {
+    const day = (s) => (s ? kst(s.length > 10 ? s : s + ' 23:59') : null);
+    for (const [kind, label, at] of [['bid', '입찰마감', kst(b.deadline)], ['reg', '참가등록마감', kst(b.detail?.regDeadline)], ['visit', '제안서 방문제출', day(b.doc?.due?.to)], ['pre', '자격서류 제출', day(b.doc?.pre?.to)]]) {
       if (!at || at < now - 86400e3) continue;
       ev.push(['BEGIN:VEVENT', `UID:${b.id}-${kind}@public-bid-board`, `DTSTAMP:${utc(now)}`, `DTSTART:${utc(at - 3600e3)}`, `DTEND:${utc(at)}`,
         `SUMMARY:${ics(`[${label}] ${b.title}`)}`, `DESCRIPTION:${ics(`${b.org}${b.amount ? ` · 추정 ${eok(b.amount)}원` : ''}\n${link(b)}`)}`, `URL:${link(b)}`,

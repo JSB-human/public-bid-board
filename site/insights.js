@@ -1,7 +1,7 @@
 // "마감·결과"와 "업체" 화면. 진행 중 공고 화면(index.html 안 스크립트)의 공용 함수
 // (esc, won, svg, ICONS, kindOf, parseDeadline, dueLabel …)를 같이 쓴다.
 
-import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261224-design';
+import { bindSearchLibrary, renderSaved, shareButton } from './review.js?v=20261227-submit';
 import { awardTotal, companyHistoryStats, companyWinSource } from './company-stats.js?v=20261224-amount';
 import { ledgerRows, scoreRows, LEDGER_MIN } from './ledger-view.js?v=20261224-come';
 import { fateOf, fateGroup, fateText, turnout, chainIndex, chainOf } from './fate.js?v=20261224-failed';
@@ -204,6 +204,7 @@ async function renderResults() {
       const year = params.get('year');
       if (year && [...$('rYear').options].some((option) => option.value === year)) $('rYear').value = year;
     } else rs.org = '';
+    if (params.get('q')) { resetResultFilters(); $('rq').value = params.get('q'); }
     const kst = (t) => new Date(t).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
     const stale = d.lastTriedAt && d.updatedAt && Date.parse(d.lastTriedAt) - Date.parse(d.updatedAt) > 3 * 3600e3;
     $('rFoot').textContent = `출처: ${d.source || '-'} · 갱신 ${d.updatedAt ? kst(d.updatedAt) : '-'}`
@@ -333,7 +334,7 @@ function drawResults() {
         r.title, r.org, r.id, `${r.id}-${r.ord}`, categoryOf(r), r.winner?.name,
         ...(r.bidders || []).map((b) => b.name), ...(r.contract?.members || []).map((m) => m.name), fate(r)?.name,
       ].join(' ')));
-      if (!terms.every((term) => resultSearch.get(r).includes(term))) return false;
+      if (!terms.every((term) => sameWords(term).some((w) => resultSearch.get(r).includes(w)))) return false;
     }
     return true;
   });
@@ -512,7 +513,7 @@ function resultRow(r, W) {
   const roster = rosterStatus(r);
   // 왼쪽 칸: 결과(낙찰·유찰·계약…)와 개찰일. 오른쪽: 금액. 가운데 셋째 줄: 누가 가져갔는지.
   const day = !W && on ? shortDay(r.openedAt || r.deadline).replace(/^\d+\./, '') : ''; // 날짜는 묶음 머리에 있다. 폰에서 연 상세에만 적는다
-  const shortSt = { '개찰 완료': '개찰', '결과 대기': '대기', '재입찰': '재입찰' }[st] || st;
+  const shortSt = { '개찰 완료': '낙찰 전', '결과 대기': '결과 전' }[st] || st; // 개찰 완료: 가격은 열었고 업체는 아직 안 정해졌다
   return `<article class="item ${on ? (W ? 'sel' : 'open') : ''}">
     <button class="row" data-id="${esc(r.id)}" ${W ? `aria-current="${on}"` : `aria-expanded="${on}"`}>
       <span class="when st-${cls || 'none'}"><b>${esc(shortSt)}</b>${day ? `<small>${day}</small>` : ''}</span>

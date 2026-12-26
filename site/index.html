@@ -1498,7 +1498,7 @@
 <link rel="stylesheet" href="result-evidence.css?v=20261224-detail">
 <link rel="stylesheet" href="company-performance.css?v=20261224-amount">
 <link rel="stylesheet" href="theme-app.css?v=20261224-failed">
-<link rel="stylesheet" href="design.css?v=20261227-door">
+<link rel="stylesheet" href="design.css?v=20261227-submit">
 <script>
   // 저장해 둔 밝게·어둡게 선택을 그리기 전에 적용한다.
   // 고른 밝기에 맞춰 폰 브라우저의 주소줄 색도 바꾼다.
@@ -1634,8 +1634,10 @@
 
 <script type="module" src="viewer.js?v=20261222-unwrap"></script>
 <div id="boardNotice" role="status" aria-live="polite" hidden></div>
-<script type="module" src="strategy-ui.js?v=20261227-door"></script>
-<script type="module" src="insights.js?v=20261224-come"></script>
+<script type="module" src="terms.js?v=20261227-submit"></script>
+<script type="module" src="submit.js?v=20261227-submit"></script>
+<script type="module" src="strategy-ui.js?v=20261227-submit"></script>
+<script type="module" src="insights.js?v=20261227-submit"></script>
 <script>
 const state = { items: [], only: null, day: null, calendarBasis: 'bid', savedOnly: false, fitOnly: false, open: new Set(), sel: null, orgYears: new Map(), stratRev: 0 };
 // 넓은 화면에서는 목록 옆에 상세를 나란히 두고, 좁은 화면에서는 줄을 눌러 펼친다.
@@ -1676,6 +1678,13 @@ function parseDeadline(s) {
   const t = Date.parse(String(s).trim().replace(' ', 'T') + '+09:00');
   return Number.isNaN(t) ? null : t;
 }
+// 제안서 방문 제출 마감. 문서에 날짜만 있으면 같은 날 개찰 시각까지로, 그것도 없으면 그날 끝까지로 본다.
+function visitDue(x, op) {
+  const to = x.doc?.due?.to;
+  if (!to) return null;
+  if (to.length > 10) return parseDeadline(to);
+  return op !== null && dayKey(op) === to ? op : parseDeadline(to + ' 23:59');
+}
 function won(n) {
   if (n == null) return '-';
   if (n < 1e4) return n.toLocaleString('ko-KR') + '원';
@@ -1687,6 +1696,9 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 const searchKey = (s) => String(s ?? '').normalize('NFKC').toLowerCase();
+// 같은 뜻으로 쓰는 말은 함께 찾는다. 발주기관마다 '홈페이지'와 '누리집'을 섞어 쓴다.
+const SAME = [['홈페이지', '누리집', '웹사이트'], ['인공지능', 'ai'], ['유지보수', '유지관리'], ['모바일', '앱', '어플'], ['gis', '공간정보', '지리정보'], ['소프트웨어', 'sw', 's/w'], ['isp', '정보화전략계획']];
+const sameWords = (term) => SAME.find((g) => g[0] === term || g.includes(term) && term.length > 1) || [term];
 const searchTerms = (s) => searchKey(s).trim().split(/\s+/).filter(Boolean);
 const yearOf = (s) => String(s || '').match(/^([0-9]{4})-/)?.[1] || '';
 const resultDate = (r) => r.openedAt || r.deadline || '';
@@ -1761,6 +1773,8 @@ const groupHtml = ([key, items], head = '') => `<section class="day-g" data-day=
 const isOpen = (x, now) => x._dl === null || x._dl >= now;
 const imminent = (t, now) => t !== null && t >= now && t - now <= 3 * DAY;
 const isSoon = (x, now) => imminent(x._bidDeadline, now);
+// 제안서 쓸 시간이 남은 공고: 5일 넘게 남았고 참가등록도 아직 할 수 있다
+const roomy = (x, now) => x._dl !== null && x._dl - now >= 5 * DAY && (x._regDeadline === null || x._regDeadline >= now);
 const isRe = (x) => !!x.detail?.reNotice || /재공고/.test(x.title || '');
 const dayKey = (t) => { const d = kst(t); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
 
@@ -1837,10 +1851,11 @@ function render() {
   $('openFitOnly').setAttribute('aria-pressed', String(state.fitOnly));
 
   const matched = state.items.filter((x) => {
-    if (terms.length && !terms.every((term) => x._search.includes(term))) return false;
+    if (terms.length && !terms.every((term) => sameWords(term).some((w) => x._search.includes(w)))) return false;
     if (min && (x.amount ?? 0) < min) return false;
     if (openOnly && !isOpen(x, now)) return false;
     if (state.only === 'soon' && !isSoon(x, now)) return false;
+    if (state.only === 'time' && !roomy(x, now)) return false;
     if (round && (round === 'first') === isRe(x)) return false;
     if (round === 'free' && !bs?.noKnownIncumbent?.(x)) return false;
     if (state.savedOnly && !bs?.getSaved?.(x.id)) return false;
@@ -1858,7 +1873,7 @@ function render() {
     return true;
   });
   const byReg = state.calendarBasis === 'registration';
-  const getTime = byReg ? x => x._regDeadline : x => x._bidDeadline;
+  const getTime = byReg ? x => x._regDeadline : x => x._dl; // 입찰 마감이 없는 직찰은 개찰일로 묶는다
   const upcoming = openOnly ? matched : matched.filter(x => isOpen(x, now));
   window.dispatchEvent(new CustomEvent('bidcalendar:update', { detail: { timestamps: upcoming.map(getTime), now, byReg } }));
   const rows = state.day ? upcoming.filter(x => {
@@ -1870,7 +1885,7 @@ function render() {
   const chance = (x) => { if (!chanceMemo.has(x.id)) chanceMemo.set(x.id, window.BidStrategy?.winChance?.(x)?.sort ?? null); return chanceMemo.get(x.id); };
   rows.sort((a, b) => {
     const [av, bv, dir] = sort === 'chance' ? [chance(a), chance(b), -1] : sort === 'amount' ? [a.amount, b.amount, -1]
-      : sort === 'registration' ? [a._regDeadline, b._regDeadline, 1] : [a._bidDeadline, b._bidDeadline, 1];
+      : sort === 'registration' ? [a._regDeadline, b._regDeadline, 1] : [a._dl, b._dl, 1];
     if (av == null && bv == null) return 0;
     if (av == null) return 1;
     if (bv == null) return -1;
@@ -1880,7 +1895,7 @@ function render() {
   const label = [
     ...[...$('openMore').querySelectorAll('select')].filter(s => s.selectedIndex > 0)
       .map(s => (s.id === 'openRegistration' ? '등록 ' : '') + s.selectedOptions[0].text),
-    state.only === 'soon' ? '3일 안에 마감' : '',
+    state.only === 'soon' ? '3일 안에 마감' : state.only === 'time' ? '마감까지 5일 이상 · 참가등록 가능' : '',
     state.savedOnly ? '관심 공고' : '',
     state.fitOnly ? '입력 조건 일치' : '',
     state.day ? Number(state.day.slice(5, 7)) + '월 ' + Number(state.day.slice(8)) + (byReg ? '일 참가등록 마감' : '일 입찰 마감') : '',
@@ -1890,6 +1905,7 @@ function render() {
   $('openMore').querySelector('summary').textContent = moreCount ? `상세 조건 (${moreCount})` : '상세 조건';
   $('openListCount').textContent = `${countText(rows.length)}건`;
   const shortcuts = [
+    ['time', '준비 5일 이상', rows.filter(x => roomy(x, now)).length, state.only === 'time'],
     ['soon', '입찰 3일 이내', rows.filter(x => isSoon(x, now)).length, state.only === 'soon'],
     ['reg', '등록 3일 이내', rows.filter(x => imminent(x._regDeadline, now)).length, registration === 'soon'],
     ['re', '재공고', rows.filter(isRe).length, round === 're' || round === 'free'],
@@ -1905,6 +1921,8 @@ function render() {
 
   const W = wide();
   state.rows = rows;
+  const elsewhere = terms.length && rows.length <= 5 && !/^r\d{2}[a-z]{2}\d{4}/.test(terms[0]) ? elsewhereHtml($('q').value.trim(), terms) : '';
+  $('view-open').classList.toggle('searching', !!terms.length);
   if (!rows.length) {
     $('list').innerHTML = '<div class="empty">' + (round === 'free' && !bs?.analysisReady?.() ? '<b>분석 자료를 불러오는 중이에요.</b>계속 이대로면 새로고침해 주세요.' : '<b>조건에 맞는 공고가 없어요.</b>검색어나 필터를 바꿔 보세요.') + '</div>';
     $('pane').innerHTML = '';
@@ -1912,10 +1930,19 @@ function render() {
     return;
   }
   if (W && !rows.some((x) => x.id === state.sel)) state.sel = rows[0].id;
-  const byDay = sort === 'deadline' ? (x) => x._bidDeadline : sort === 'registration' ? (x) => x._regDeadline : null;
+  const byDay = sort === 'deadline' ? (x) => x._dl : sort === 'registration' ? (x) => x._regDeadline : null;
   $('list').innerHTML = grouped(rows, byDay && ((x) => { const t = byDay(x); return t == null ? '' : dayKey(t); }), (x) => rowHtml(x, now, W, byDay))
     .map((g, i) => groupHtml(g, byDay ? dayHead(g[0], g[1].length, now, i ? '' : '<i>추정가격</i>') : '')).join('');
+  if (elsewhere) $('list').insertAdjacentHTML('beforeend', elsewhere);
   showPane(W ? rows.find((x) => x.id === state.sel) : null, now);
+}
+
+// 찾는 말에 맞는 진행 중 공고가 몇 건 없으면, 곧 나올 사업과 지난 결과에서도 찾아 볼 수 있게 잇는다
+function elsewhereHtml(q, terms) {
+  const n = window.BidStrategy?.countAhead?.(terms.map(sameWords)), at = encodeURIComponent(q);
+  return `<div class="elsewhere"><b>다른 화면에서도 찾아 보세요</b>
+    <a href="#forecast?q=${at}"><span>앞으로 나올 사업</span><em>${n == null ? '발주 예측에서 찾기' : n ? `${countText(n)}건` : '없음'}</em></a>
+    <a href="#results?q=${at}"><span>지난 공고와 낙찰 결과</span><em>마감·결과에서 찾기</em></a></div>`;
 }
 
 function showPane(cur, now) {
@@ -1998,6 +2025,13 @@ function rowHtml(x, now, W, byDay) {
   else if (!closed && reg.tone === 'soon') flags.push(`<span class="flag ${daysLeft(x._regDeadline, now) === 0 ? 'urgent' : 'warn'}">참가등록 ${daysLeft(x._regDeadline, now) === 0 ? '오늘 ' + shortDate(x._regDeadline).split(' ').pop() : shortDate(x._regDeadline)}까지</span>`);
   else if (!closed && reg.tone === 'past') flags.push('<span class="flag bad">참가등록 종료</span>');
   else if (!closed && !reg.tone && x._regDeadline !== null) flags.push(`<span class="flag reg">등록 ${shortDate(x._regDeadline)}</span>`);
+  // 제안서를 직접 가져가야 하는 공고: 날짜가 나라장터 마감과 다르면 날짜까지 적는다
+  if (!closed && x.doc?.visit) {
+    const other = x._due !== null && x._due >= now && x._due !== x._bidDeadline;
+    flags.unshift(`<span class="flag visit">${other ? `제안서 ${shortDate(x._due)}까지 방문` : x._dlWord === '개찰' ? '방문 제출 · 마감은 원문 확인' : '방문 제출'}</span>`);
+  } else if (!closed && x.doc?.mail) flags.unshift('<span class="flag visit">이메일 제출</span>');
+  else if (!closed && x._dlWord === '개찰') flags.unshift('<span class="flag visit">개찰일 기준</span>');
+  if (!closed && x.doc?.pre && Date.parse(x.doc.pre.to.replace(' ', 'T') + (x.doc.pre.to.length > 10 ? '+09:00' : 'T23:59+09:00')) >= now) flags.unshift(`<span class="flag visit">자격 서류 먼저</span>`);
   if (isRe(x)) flags.push('<span class="flag re">재공고</span>');
   const regions = regionsOfBid(x);
   if (regions.length) flags.push(`<span class="flag rg">${esc(regions.join('·'))} 제한</span>`);
@@ -2046,7 +2080,7 @@ function orgHistoryBody(org, year) {
   const all = past.get(org);
   const h = all.years?.[year] || all;
   const list = h.recent.map((r) => {
-    const [st, cls] = r.lead ? ['낙찰', 'ok'] : r.failed ? ['유찰', 'bad'] : ['대기', ''];
+    const [st, cls] = r.lead ? ['낙찰', 'ok'] : r.failed ? ['유찰', 'bad'] : ['결과 전', ''];
     const who = r.lead ? r.lead.name + (r.lead.others ? ` 외 ${r.lead.others}곳` : '') : r.failed ? '유찰 사유 보기' : '결과 대기';
     return `<a href="#results" data-goto="${esc(r.id)}"><span class="hs ${cls}">${st}</span><span class="ht"><b>${esc(r.title)}</b><small>${r.date ? esc(r.date) + ' · ' : ''}${esc(who)}${r.participants ? ` · ${r.participants}곳 참여` : ''}</small></span><span class="ha">${eokS(r.amount)}</span></a>`;
   }).join('');
@@ -2075,6 +2109,22 @@ function summaryHtml(x) {
 
 
 
+// 제안서를 방문해서 내는 공고: 나라장터 마감만 보고 있으면 접수를 놓친다. 금액·마감 바로 아래에서 알린다.
+function visitNote(x, now) {
+  const doc = x.doc || {}, notes = [];
+  if (x._dl !== null && x._dl < now) return '';
+  const when = doc.due && window.BidSubmit ? window.BidSubmit.span(doc.due) : '';
+  if (doc.visit) {
+    const at = when && x._due !== null && x._due >= now ? `<b>${when}</b>에 ` : '';
+    if (x._portal === null) notes.push(at ? `나라장터로 내지 않는 공고예요. ${at}직접 방문해서 내야 해요.` : '나라장터로 내지 않고 직접 방문해서 내는 공고예요. 접수 마감은 공고문에서 확인하세요.');
+    else if (when && x._due !== null && x._due < now) notes.push(`제안서 방문 접수(${when})가 끝난 것으로 보여요. 원문에서 확인하세요.`);
+    else notes.push(at ? `제안서는 ${at}직접 방문해서 내요. 가격은 <b>${shortDate(x._portal)}까지</b> 나라장터에 써내요.` : '제안서는 직접 방문해서 내요. 나라장터에 가격만 써내면 접수되지 않아요.');
+  }
+  if (doc.mail) notes.push(`제안서는 ${doc.mail === 'post' ? '이메일이나 우편으로' : '이메일로'} 따로 내요. 나라장터에 가격만 써내면 접수되지 않아요.`);
+  if (doc.pre && window.BidSubmit) notes.push(`참가 자격 확인 서류를 <b>${window.BidSubmit.span(doc.pre)}</b> ${{ email: '이메일로 ', fax: '팩스로 ', visit: '방문해서 ' }[doc.pre.by] || ''}먼저 내야 해요.`);
+  return notes.map((n) => `<button type="button" class="due-note" data-jump="submit"><span>${n}</span><i>자세히</i></button>`).join('');
+}
+
 function detailHtml(x, now) {
   const d = x.detail || {};
   const doc = x.doc || {};
@@ -2083,7 +2133,10 @@ function detailHtml(x, now) {
   const steps = [
     ['참가등록 마감', parseDeadline(d.regDeadline)],
     ['입찰 시작', parseDeadline(d.bidBegin)],
-    ['입찰 마감', parseDeadline(x.deadline)],
+    [x.doc?.visit ? '가격 입찰 마감 (나라장터)' : '입찰 마감', parseDeadline(x.deadline)],
+    ['제안서 방문 제출 마감', x._due ?? null],
+    ['참가 자격 서류 마감', doc.pre ? parseDeadline(doc.pre.to.length > 10 ? doc.pre.to : doc.pre.to + ' 23:59') : null],
+    ['제안 발표', parseDeadline(window.BidSubmit?.showAt(x.id))],
     ['개찰', parseDeadline(d.opening)],
   ].filter(([, t]) => t !== null).sort((a, b) => a[1] - b[1]);
   const nextIdx = steps.findIndex(([, t]) => t >= now);
@@ -2135,17 +2188,18 @@ function detailHtml(x, now) {
     if (n === 0) return ['오늘', shortDate(t), 'today'];
     return [`D-${n}`, shortDate(t), t - now <= 3 * DAY ? 'soon' : ''];
   };
-  const bs = window.BidStrategy;
+  const bs = window.BidStrategy, T = window.BidTerms?.term || ((k, v) => v), sub = window.BidSubmit;
   const [bidD, bidAt, bidTone] = ddayOf(x._dl);
   const [regD, regAt, regTone] = ddayOf(x._regDeadline);
   // 제안요청서로 분류된 파일 > 이름이 제안요청서 > 과업지시서·규격서 순으로 고른다.
   const rfpIdx = [(f) => /제안\s*요청/.test(f.kind || ''), (f) => /제안\s*요청/.test(f.name), (f) => /과업|규격/.test(f.kind || '') || /과업\s*(지시|내용)|규격서/.test(f.name)]
     .map((t) => (d.files || []).findIndex((f) => t(f) && /\.(pdf|hwpx?|zip)$/i.test(f.name))).find((i) => i >= 0) ?? -1;
   const keyrow = `<div class="keyrow">
-      <div class="kf kf-amt"><small>추정가격</small><b>${won(x.amount)}</b>${d.budget != null ? `<span>배정예산 ${eokS(d.budget)}</span>` : ''}</div>
-      <div class="kf ${regTone}"><small>참가등록 마감</small><b>${regAt || '일시 미확인'}</b><span>${regAt ? regD : ''}</span></div>
-      <div class="kf ${bidTone}"><small>${x._dlWord === '개찰' ? '개찰 예정' : '입찰 마감'}</small><b>${bidAt || '일시 미확인'}</b><span>${bidAt ? bidD : ''}</span></div>
+      <div class="kf kf-amt"><small>${T('est', '추정가격')}</small><b>${won(x.amount)}</b>${d.budget != null ? `<span>${T('budget', '배정예산')} ${eokS(d.budget)}</span>` : ''}</div>
+      <div class="kf ${regTone}"><small>${T('reg', '참가등록 마감')}</small><b>${regAt || '일시 미확인'}</b><span>${regAt ? regD : ''}</span></div>
+      <div class="kf ${bidTone}"><small>${x._dlWord === '개찰' ? T('opening', '개찰 예정') : x._dlWord === '방문 제출' ? '제안서 방문 제출' : T('bid', '입찰 마감')}</small><b>${bidAt || '일시 미확인'}</b><span>${bidAt ? bidD : ''}</span></div>
     </div>
+    ${visitNote(x, now)}
     <div class="bid-tools" data-saved="${bs?.getSaved?.(x.id) ? 1 : ''}"><div class="pane-actions">
       ${rfpIdx >= 0 ? `<button class="cta" data-view="${esc(x.id)}:${rfpIdx}">제안요청서 보기</button>` : ''}
       <a class="cta ${rfpIdx >= 0 ? 'ghost' : ''}" href="${esc(x.url)}" target="_blank" rel="noopener">나라장터 원문 ${svg(OUT)}</a>
@@ -2157,18 +2211,18 @@ function detailHtml(x, now) {
   const req = [...new Set([...(x.regions || []), ...(doc.regionReq || [])])];
   addE('참가 지역', req.length ? esc(req.join('·')) + ' 업체만' : Array.isArray(x.regions) ? '등록된 제한 없음' : '지역 정보 미확인', req.length ? 'warn' : '');
   const lic = (x.licenses || []).map(({ name }) => { const [, l, c] = name.match(/^(.*?)\s*\/\s*(\d+)$/) || [null, name, '']; return `<span class="lic" title="${esc(l)}">${esc(shortIndustry(l))}${c ? ` <small>${esc(c)}</small>` : ''}</span>`; }).join('');
-  addE('면허·업종', lic ? `<span class="lics">${lic}</span>` : '등록 정보 없음');
+  addE(T('license', '면허·업종'), lic ? `<span class="lics">${lic}</span>` : '등록 정보 없음');
   const prods = (doc.direct || []).map((p) => `<span class="lic">${esc(p.name)}${p.code ? ` <small>${esc(p.code)}</small>` : ''}</span>`).join('');
-  addE('직접생산확인', prods ? `<span class="lics">${prods}</span>` : '공고문에서 확인', prods ? 'warn' : '');
-  if (d.joint) { const j = d.joint.replace(/^\((전자|없음)\)/, ''); addE('공동수급', esc(j), /불허|불가/.test(j) ? '' : 'ok'); }
+  addE(T('direct', '직접생산확인'), prods ? `<span class="lics">${prods}</span>` : '공고문에서 확인', prods ? 'warn' : '');
+  if (d.joint) { const j = d.joint.replace(/^\((전자|없음|수기)\)/, ''); addE(T('joint', '공동수급'), esc(j), /불허|불가/.test(j) ? '' : 'ok'); }
   if (doc.checks?.smeOnly) addE('기업 규모', esc(doc.checks.smeOnly));
-  if (doc.regionDuty) addE('지역업체 공동수급', '의무', 'warn');
+  if (doc.regionDuty) addE(T('duty', '지역업체 공동수급'), '의무', 'warn');
 
   // ③ 무슨 사업인가요 ④ 평가·계약
   const facts = [];
   const fact = (k, v) => { if (v) facts.push(`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`); };
-  fact('계약 방법', esc(x.method));
-  fact('낙찰 방법', esc((d.award || '').replace(/^협상에의한계약-/, '')));
+  fact('계약 방법', x.method ? T(window.BidTerms?.methodTerm(x.method), esc(x.method)) : '');
+  fact('낙찰 방법', d.award ? T(window.BidTerms?.awardTerm(d.award), esc(d.award.replace(/^협상에의한계약-/, ''))) : '');
   fact('분류', esc((d.category || []).join(' › ')));
   fact('배정예산 (부가세 포함)', d.budget != null ? won(d.budget) : '');
   const ratio = d.techRate != null && d.priceRate != null
@@ -2186,6 +2240,7 @@ function detailHtml(x, now) {
     ${bs?.renderGlance?.(x) || ''}
     <nav class="detail-jumps" aria-label="공고 상세 바로가기">
       <button type="button" data-jump="eligibility">참가 조건</button>
+      ${sub ? '<button type="button" data-jump="submit">제출 준비</button>' : ''}
       ${stratSection ? '<button type="button" data-jump="evidence">과거 분석</button>' : ''}
       <button type="button" data-jump="scope">사업 내용</button>
       <button type="button" data-jump="evaluation">평가·계약</button>
@@ -2194,7 +2249,8 @@ function detailHtml(x, now) {
     <h3 class="psec" data-section="eligibility">참가 조건</h3>
     ${fitBanner}
     <div class="elig-list">${elig.join('')}</div>
-    <div class="note">면허와 직접생산 조건은 나라장터 공고 원문에서 최종 확인하세요.</div>
+    <div class="note">면허와 직접생산 조건은 나라장터 공고 원문에서 최종 확인하세요. <button type="button" class="linkish" data-term-all>입찰 용어 풀이</button></div>
+    ${sub ? sub.section(x) : ''}
     ${stratSection ? `<section data-section="evidence">${stratSection}</section>` : ''}
     <h3 class="psec" data-section="scope">사업 내용</h3>
     <p class="summary">${summaryHtml(x)}${doc.period ? `<br><span class="period">사업기간 <b>${esc(doc.period)}</b></span>` : ''}</p>
@@ -2364,7 +2420,7 @@ $('openSplit').addEventListener('click', (e) => {
   if (!button) return;
   const filter = button.dataset.quick;
   const active = button.getAttribute('aria-pressed') === 'true';
-  if (filter === 'soon') state.only = active ? null : 'soon';
+  if (filter === 'soon' || filter === 'time') state.only = active ? null : filter;
   else if (filter === 're') $('openRound').value = active ? '' : 're';
   else $('openRegistration').value = active ? '' : filter === 'reg' ? 'soon' : 'past';
   render();
@@ -2383,7 +2439,7 @@ window.addEventListener('bidstrategy:update', () => {
   state.stratRev++;
   if (state.items.length && !$('view-open').hidden) render();
 });
-Object.assign(window, { state, eokS, KINDS, countText, wide });
+Object.assign(window, { state, eokS, KINDS, countText, wide, sameWords });
 $('cal').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || b.disabled) return;
@@ -2425,7 +2481,9 @@ fetch('data/bids.json', { cache: 'no-cache' })
       const op = dl === null && x.detail ? parseDeadline(x.detail.opening) : null;
       const search = [x.title, x.org, x.id, `${x.id}-${x.ord}`, x.method, ...(x.keywords || []),
         ...(x.detail?.category || []), ...(x.licenses || []).flatMap((l) => [l.name, l.code]), ...(x.doc?.direct || []).flatMap((p) => [p.name, p.code])];
-      return { ...x, _dl: dl ?? op, _bidDeadline: dl, _dlWord: dl === null && op !== null ? '개찰' : '마감',
+      // 제안서를 방문해서 내는 공고는 접수일이 나라장터 마감보다 빠를 수 있다. 그때는 빠른 쪽을 마감으로 본다.
+      const due = visitDue(x, op), early = due !== null && due >= Date.now() && (dl === null || due < dl);
+      return { ...x, _dl: early ? due : dl ?? op, _bidDeadline: early ? due : dl, _portal: dl, _due: due, _dlWord: early ? '방문 제출' : dl === null && op !== null ? '개찰' : '마감',
         _regDeadline: parseDeadline(x.detail?.regDeadline), _search: searchKey(search.join(' ')) };
     });
     state.loaded = true;

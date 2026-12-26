@@ -524,10 +524,12 @@ function exportIcs(rows, filename = 'public-bids-deadlines.ics') {
         'END:VEVENT',
       ].filter(Boolean).join('\r\n'));
     };
-    const bidMs = x._bidDeadline ?? window.parseDeadline?.(x.deadline);
+    const portalMs = x._portal ?? window.parseDeadline?.(x.deadline), preMs = window.BidSubmit?.dueMs(x.doc?.pre);
     const regMs = x._regDeadline ?? window.parseDeadline?.(x.detail?.regDeadline);
     const desc = `${x.org} · 추정가격 ${window.won ? window.won(x.amount) : ''} · ${x.url || ''}`;
-    if (bidMs) pushEv(`${x.id}-bid`, `[입찰마감] ${x.title}`, bidMs, desc, x.url);
+    if (portalMs) pushEv(`${x.id}-bid`, `[입찰마감] ${x.title}`, portalMs, desc, x.url);
+    if (x._due) pushEv(`${x.id}-visit`, `[제안서 방문제출] ${x.title}`, x._due, desc, x.url);
+    if (preMs) pushEv(`${x.id}-pre`, `[자격서류 제출] ${x.title}`, preMs, desc, x.url);
     if (regMs) {
       pushEv(`${x.id}-reg`, `[참가등록마감] ${x.title}`, regMs, desc, x.url);
     }
@@ -584,7 +586,7 @@ function renderRowBadges(bid) {
     out.push(`<span class="flag ${fit.status === 'no' ? 'bad' : 'fit-check'}">${escH(message)}</span>`);
   }
   const inc = store.strategy?.byBid?.[bid.id]?.incumbent;
-  if (inc && inc.type !== 'regular') out.push(`<span class="flag inc" title="유사 사업 수주사 ${escH(inc.name)}">유사 수주 ${escH(shortCo(inc.name))}</span>`);
+  if (inc && inc.type !== 'regular') out.push(`<span class="flag inc" title="지난번 비슷한 사업을 맡은 업체 ${escH(inc.name)}">지난번 ${escH(shortCo(inc.name))}</span>`);
   if (bid.doc?.eval?.briefingMandatory && fit.issue?.label !== '설명회') out.push('<span class="flag bad">설명회 확인</span>');
   return out.join('');
 }
@@ -725,7 +727,7 @@ function renderSaveBar(bid) {
       <svg viewBox="0 0 24 24" fill="${sv ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON_STAR}</svg>
       <span>${sv ? '저장됨' : '관심 저장'}</span>
     </button>
-    <button type="button" class="save-ics" data-export-one-ics="${escH(bid.id)}" title="입찰·등록 마감일 캘린더 파일(.ics) 저장" ${bid.deadline || bid.detail?.regDeadline ? '' : 'disabled'}>
+    <button type="button" class="save-ics" data-export-one-ics="${escH(bid.id)}" title="입찰·등록 마감일 캘린더 파일(.ics) 저장" ${bid.deadline || bid.detail?.regDeadline || bid._due ? '' : 'disabled'}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON_CAL}</svg>
       <span>일정 저장</span>
     </button>
@@ -1410,7 +1412,7 @@ function drawForecast() {
     if (minAmt && sizeAmt(x) < minAmt) return false;
     if (q) {
       const hay = [x.title, x.org, x.incumbent?.name, x.category].join(' ').toLowerCase();
-      if (!q.split(/\s+/).every((t) => hay.includes(t))) return false;
+      if (!q.split(/\s+/).every((t) => (window.sameWords?.(t) || [t]).some((w) => hay.includes(w)))) return false;
     }
     return true;
   });
@@ -1652,7 +1654,7 @@ const tgState = { mode: 'all', rows: new Map(), door: { tab: 'open', kind: '', m
 const openNow = (b) => { const t = b._dl ?? window.parseDeadline?.(b.deadline); return t != null && t > Date.now(); };
 
 // 입찰 마감일이 없는 공고는 개찰일로 적는다
-const dueOf = (b) => (b.deadline ? { deadline: b.deadline, due: '입찰 마감' } : { deadline: b.detail?.opening || '', due: '개찰' });
+const dueOf = (b) => (b._dlWord === '방문 제출' && b.doc?.due ? { deadline: b.doc.due.to, due: '방문 제출' } : b.deadline ? { deadline: b.deadline, due: '입찰 마감' } : { deadline: b.detail?.opening || '', due: '개찰' });
 
 function targetRows(shape, model) {
   const p = store.profile, rows = [], out = [];
@@ -1986,7 +1988,7 @@ function drawDoor() {
       <select id="doorKind" aria-label="분야"><option value="">전체 분야</option>${Object.entries(kinds).filter(([k]) => has.has(k)).map(([k, t]) => `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${escH(t)}</option>`).join('')}</select></div>
     ${shown.length ? `<ol class="tg-list">${shown.map(doorRowHtml).join('')}</ol>` : '<div class="empty"><b>지금은 조건에 맞는 사업이 없어요.</b>다른 분야나 공고 상태를 골라 보세요.</div>'}
     ${rows.length > shown.length ? `<button type="button" class="door-more" data-door-more>${window.countText(rows.length - shown.length)}건 더 보기</button>` : ''}
-    <p class="note">협상 계약만 담았고, 마감이 ${DOOR.days}일 안쪽이거나 참가등록이 끝난 공고는 뺐어요. 수주 가능성은 ${store.profile.bizno ? '우리 회사가' : '보통 업체가'} 참여했을 때의 확률이에요.</p></section>`;
+    <p class="note">협상 계약만 담았고, 마감이 ${DOOR.days}일 안쪽이거나 참가등록이 끝난 공고는 뺐어요. 수주 가능성은 ${store.profile.bizno ? '우리 회사가' : '보통 업체가'} 참여했을 때의 확률이에요.</p></section>${window.BidSubmit?.needsHtml() || ''}`;
 }
 // 첫 화면: 회사를 고르지 않은 사람에게 이 목록으로 가는 길을 한 줄로 알린다
 function updateDoorEntry() {
@@ -2024,7 +2026,7 @@ async function renderTargetsView() {
     root.addEventListener('change', (e) => { if (e.target.id === 'doorKind') { Object.assign(tgState.door, { kind: e.target.value, more: false }); drawDoor(); } if (e.target.dataset.olk) toggleOutlook(e.target.dataset.olk, e.target.checked); });
     root.addEventListener('toggle', (e) => { if (e.target.matches('.olk-pick')) tgState.pick = e.target.open; if (e.target.open && e.target.matches('.tg-item')) openTargetBrief(e.target); }, true);
     const again = () => { if (!root.hidden) renderTargetsView(); };
-    window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') again(); });
+    window.addEventListener('bidstrategy:update', (e) => { if (e.detail?.reason === 'profile') again(); if (e.detail?.reason === 'submit' && !root.hidden) drawDoor(); });
     window.addEventListener('bids:ready', again);
   }
   const p = store.profile;
@@ -2121,7 +2123,7 @@ function sheetData(bid, ins, brief) {
         : ['과거 투찰률', pr.n > 0 && pr.median != null ? pct2(pr.median) : '', pr.n > 0 && pr.median != null ? `가운데 절반 ${pct2(pr.p25)}~${pct2(pr.p75)}` : ''],
     ],
     groups: [
-      { h: '일정', half: true, rows: [['참가등록 마감', when(d.regDeadline)], ['입찰 시작', when(d.bidBegin).replace('지남', '시작됨')], ['입찰 마감', when(bid.deadline)], ['개찰', when(d.opening)]] },
+      { h: '일정', half: true, rows: [['참가등록 마감', when(d.regDeadline)], ['입찰 시작', when(d.bidBegin).replace('지남', '시작됨')], ['입찰 마감', when(bid.deadline)], bid.doc?.visit && ['제안서 방문 제출', bid.doc.due ? when(bid.doc.due.to) : bid.deadline ? '입찰 마감과 같음' : '날짜는 원문 확인'], ['개찰', when(d.opening)]] },
       { h: '참가 자격', half: true, rows: fit.reasons.filter((r) => !['입찰 마감', '등록 마감', '참가등록'].includes(r.label)).map((r) => [r.label, r.text, r.tone]) },
       { h: '경쟁', rows: [
         inc && ['직전 수행사', [shortCo(inc.name) + (theirs ? '' : ' (우리 회사)'), inc.prevDate && `${inc.prevDate.slice(0, 7).replace('-', '.')} 개찰`, inc.prevParticipants && `${inc.prevParticipants}곳 참여`].filter(Boolean).join(' · ')],
@@ -2287,6 +2289,11 @@ window.BidStrategy = {
   noKnownIncumbent: (bid) => { const ch = store.strategy?.byBid?.[bid.id]?.ch; return !!ch && ch.type !== 'sole' && !ch.inc; },
   renderRfpDeepSection,
   renderForecastView,
+  // 발주 예측에서 찾는 말이 들어간 사업 수. 아직 자료를 받지 않았으면 받고 null 을 준다
+  countAhead: (words) => {
+    if (!store.forecast) { fetchJson('forecast', 'data/forecast.json'); return null; }
+    return store.forecast.items.filter((x) => !x.posted && words.every((g) => { const hay = [x.title, x.org, x.incumbent?.name, x.category].join(' ').toLowerCase(); return g.some((w) => hay.includes(w)); })).length;
+  },
   renderTargetsView,
   rivalHtml,
   exportCsv,

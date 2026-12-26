@@ -48,6 +48,8 @@ function updateCount() {
   byId('savedCount').title = changed ? `바뀐 공고 ${changed}건` : '';
 }
 
+// 챙긴 서류 수: 체크를 시작한 공고에만 보인다
+const paperChip = (id, href, over) => { const p = !over && window.BidSubmit?.progress(id); return p ? `<a class="saved-papers" href="${href}">서류 ${p.done}/${p.all}</a>` : ''; };
 function savedRow({ x, saved, archived, closed }, now) {
   const options = Object.entries(window.BidStrategy.STAGES).map(([value, entry]) =>
     `<option value="${value}" ${value === saved.stage ? 'selected' : ''}>${entry.label}</option>`
@@ -67,7 +69,8 @@ function savedRow({ x, saved, archived, closed }, now) {
     </div>
     <div class="saved-deadlines">
       ${closed || archived ? `<a href="${href}">${closed ? '마감·결과 확인' : '목록에서 제외 · 결과 확인'} ↗</a>` : date(x._regDeadline, '등록')}
-      ${date(x._bidDeadline, '입찰') || (!archived && !closed ? '<span>입찰 마감 미정</span>' : '')}
+      ${date(x._bidDeadline, x._dlWord === '방문 제출' ? '방문 제출' : '입찰') || (!archived && !closed ? '<span>입찰 마감 미정</span>' : '')}
+      ${paperChip(x.id, href, closed || archived)}
     </div>
     <select aria-label="${esc(x.title || x.id)} 검토 단계" data-save-stage="${esc(x.id)}">${options}</select>
     <input class="save-memo" type="text" maxlength="200" data-save-memo="${esc(x.id)}" aria-label="${esc(x.title || x.id)} 검토 메모" placeholder="검토 메모" value="${esc(saved.memo)}">
@@ -156,6 +159,7 @@ window.addEventListener('bidmemo:update', (event) => {
   }
 });
 window.addEventListener('bids:ready', renderSaved);
+window.addEventListener('bidpapers:change', renderSaved);
 updateCount();
 
 // 같은 조건으로 새 공고를 다시 찾을 수 있도록 결과가 아닌 검색 조건만 보관한다.

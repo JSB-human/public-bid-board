@@ -14,9 +14,12 @@ import path from 'node:path';
 import { unzip, unwrap, hwpxText, hwpText, hwpParaText } from '../site/hwp.js';
 import { bigFirms, briefingRequired, companySize, jointRule, licenseNeed, onsiteCount, pickPeriod, pmGrade, pmYears, presentationAbsent, presentMinutes, proposalPages, quantScore, regionLimit, subcontract } from './rfp-rules.mjs';
 import { techTags } from './tech-tags.mjs';
+import { splitParts } from './publish-docs.mjs';
+import { submitInfo, realDue } from './submit-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIDS = path.join(ROOT, 'site', 'data', 'bids.json');
+const SUBMIT = path.join(ROOT, 'site', 'data', 'submit.json'); // 공고별 제출 서류·방법. 배포할 때마다 다시 만들므로 저장소에는 넣지 않는다.
 const TEXT_DIR = path.join(ROOT, 'cache', 'text'); // 공고별 원문 글자. 규칙을 고치면 다시 받지 않고 이것으로 다시 뽑는다.
 const MAX_BYTES = 30 * 1024 * 1024;
 const TEXT_VERSION = 4; // 2: HWP 읽기 추가, 3: kordoc 으로 읽기, 4: e발주 제안요청서 읽기
@@ -489,6 +492,7 @@ const data = JSON.parse(await readFile(BIDS, 'utf8'));
 await mkdir(TEXT_DIR, { recursive: true });
 const work = await mkdtemp(path.join(tmpdir(), 'bid-docs-'));
 let downloaded = 0, failed = 0;
+const submit = {}, nowKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
 
 for (const item of data.items) {
   const textFile = path.join(TEXT_DIR, item.id + '.txt');
@@ -523,6 +527,16 @@ for (const item of data.items) {
     const need = licenseNeed(raw.text.replace(/\s+/g, ' '));
     if (need) doc.lic = need;
   }
+  // 아직 마감되지 않은 공고만: 무엇을 언제까지 어떻게 내야 하는지
+  const near = String(item.deadline || item.detail?.opening || '').slice(0, 16);
+  if (near > nowKst && raw.text.trim()) {
+    const info = submitInfo(splitParts(raw.text), near, { onsite: /직찰/.test(item.detail?.bidMethod || ''), again: /재공고/.test(item.detail?.kind || '') });
+    if (Object.keys(info).length) submit[item.id] = info;
+    const due = realDue(info, item); if (due) doc.due = due;
+    if (info.how?.way === 'visit') doc.visit = 1; // 제안서를 방문해서 낸다
+    if (info.how?.way === 'mail') doc.mail = info.how.post ? 'post' : 'email'; // 제안서를 이메일(이나 우편)로 낸다
+    if (info.pre) doc.pre = info.pre; // 입찰 마감 전에 따로 내는 참가 자격 서류
+  }
   doc.files = raw.files;
   doc.skipped = raw.skipped;
   item.doc = doc;
@@ -543,6 +557,8 @@ const keep = new Set(data.items.map((x) => x.id + '.txt'));
 for (const f of await readdir(TEXT_DIR)) if (!keep.has(f)) await rm(path.join(TEXT_DIR, f), { force: true });
 
 await writeFile(BIDS, JSON.stringify(data, null, 1) + '\n');
+await writeFile(SUBMIT, JSON.stringify({ bids: submit }) + '\n');
+console.log(`제출 안내 ${Object.keys(submit).length}건 (서류 목록 ${Object.values(submit).filter((x) => x.papers).length}건, 방문 제출 ${Object.values(submit).filter((x) => x.how?.way === 'visit').length}건)`);
 const withScope = data.items.filter((x) => x.doc?.scope?.length).length;
 console.log(`첨부 새로 읽음 ${downloaded}건, 실패 ${failed}건, 사업 내용 추출 ${withScope}/${data.items.length}건`);
 if (removed.length) console.log('본문 지역 조건으로 제외:\n  ' + removed.join('\n  '));
