@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T02:38:13.313Z",
+ "updatedAt": "2026-12-27T07:37:58.562Z",
  "items": [
   {
    "bizno": "1478602432",
@@ -75128,10 +75128,10 @@
    "name": "(주)글로벌텔레콤",
    "ceo": "서승현",
    "stats": {
-    "bids": 89,
-    "wins": 57,
-    "wonAmount": 30476244813,
-    "contractCount": 34,
+    "bids": 90,
+    "wins": 58,
+    "wonAmount": 31114244813,
+    "contractCount": 35,
     "firstBidAmount": 26464369150,
     "firstBidCount": 22,
     "unpricedCount": 1,
@@ -75284,6 +75284,21 @@
      "role": "주계약업체",
      "share": 51,
      "contractAmount": 371025000
+    },
+    {
+     "id": "R26BK01872786",
+     "title": "2027년 본관청사 영상·음향설비 유지관리 용역",
+     "org": "서울특별시",
+     "amount": 678948182,
+     "openedAt": "2026-12-15 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 638000000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 638000000
     },
     {
      "id": "R26BK01869671",
@@ -76660,7 +76675,7 @@
     {
      "bizno": "1218140540",
      "name": "영현정보통신(주)",
-     "count": 16
+     "count": 17
     },
     {
      "bizno": "2018603701",
@@ -86126,7 +86141,7 @@
    "name": "영현정보통신(주)",
    "ceo": "김두식",
    "stats": {
-    "bids": 82,
+    "bids": 83,
     "wins": 10,
     "wonAmount": 5918773000,
     "contractCount": 7,
@@ -86328,6 +86343,21 @@
      "rank": null,
      "bidAmount": 76275570,
      "rate": 86.638,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01872786",
+     "title": "2027년 본관청사 영상·음향설비 유지관리 용역",
+     "org": "서울특별시",
+     "amount": 678948182,
+     "openedAt": "2026-12-15 17:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": 597520000,
+     "rate": null,
      "won": false,
      "role": "입찰",
      "share": null,
@@ -169140,6 +169170,14 @@
    "status": null,
    "nps": [
     {
+     "ym": "202512",
+     "cnt": 84
+    },
+    {
+     "ym": "202601",
+     "cnt": 45
+    },
+    {
      "ym": "202602",
      "cnt": 61
     },
@@ -169174,6 +169212,10 @@
     {
      "ym": "202610",
      "cnt": 176
+    },
+    {
+     "ym": "202611",
+     "cnt": 151
     }
    ],
    "dart": [],
@@ -204938,9 +204980,9 @@
    "ceo": "김교중",
    "stats": {
     "bids": 41,
-    "wins": 3,
-    "wonAmount": 575729984,
-    "contractCount": 2,
+    "wins": 4,
+    "wonAmount": 911433784,
+    "contractCount": 3,
     "firstBidAmount": 862980000,
     "firstBidCount": 1,
     "unpricedCount": 0,
@@ -205129,10 +205171,10 @@
      "rank": 1,
      "bidAmount": 335703800,
      "rate": 87.311,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 335703800
     },
     {
      "id": "R26BK01869728",
@@ -230629,9 +230671,9 @@
    "ceo": "이종태",
    "stats": {
     "bids": 36,
-    "wins": 9,
-    "wonAmount": 2978455000,
-    "contractCount": 6,
+    "wins": 10,
+    "wonAmount": 3076215000,
+    "contractCount": 7,
     "firstBidAmount": 376395850,
     "firstBidCount": 3,
     "unpricedCount": 0,
@@ -230795,10 +230837,10 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 97760000
     },
     {
      "id": "R26BK01848583",
@@ -259651,12 +259693,12 @@
    "ceo": "이학수",
    "stats": {
     "bids": 32,
-    "wins": 29,
+    "wins": 30,
     "wonAmount": 8726586548,
     "contractCount": 20,
     "firstBidAmount": 9665616300,
     "firstBidCount": 8,
-    "unpricedCount": 1,
+    "unpricedCount": 2,
     "partners": 20,
     "lastAt": "2026-12-11 11:00:00"
    },
@@ -259792,7 +259834,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -260424,12 +260466,12 @@
    "ceo": "김형찬",
    "stats": {
     "bids": 32,
-    "wins": 24,
+    "wins": 25,
     "wonAmount": 9475796134,
     "contractCount": 15,
     "firstBidAmount": 8857660000,
     "firstBidCount": 6,
-    "unpricedCount": 3,
+    "unpricedCount": 4,
     "partners": 22,
     "lastAt": "2026-12-11 11:00:00"
    },
@@ -260545,7 +260587,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -426467,12 +426509,12 @@
    "ceo": "조풍래",
    "stats": {
     "bids": 17,
-    "wins": 9,
+    "wins": 11,
     "wonAmount": 1855257900,
     "contractCount": 6,
-    "firstBidAmount": 789000000,
-    "firstBidCount": 3,
-    "unpricedCount": 0,
+    "firstBidAmount": 1111472000,
+    "firstBidCount": 4,
+    "unpricedCount": 1,
     "partners": 0,
     "lastAt": "2026-12-17 11:01:00"
    },
@@ -426593,7 +426635,7 @@
      "rank": 1,
      "bidAmount": 322472000,
      "rate": 99.997,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -426623,7 +426665,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -445938,12 +445980,12 @@
    "ceo": "이정우",
    "stats": {
     "bids": 16,
-    "wins": 12,
+    "wins": 13,
     "wonAmount": 2958628762,
     "contractCount": 9,
     "firstBidAmount": 633034000,
     "firstBidCount": 3,
-    "unpricedCount": 0,
+    "unpricedCount": 1,
     "partners": 5,
     "lastAt": "2026-12-16 16:00:00"
    },
@@ -446079,7 +446121,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -503885,12 +503927,12 @@
    "ceo": "이미훈",
    "stats": {
     "bids": 13,
-    "wins": 4,
+    "wins": 5,
     "wonAmount": 881389000,
     "contractCount": 3,
     "firstBidAmount": 35380000,
     "firstBidCount": 1,
-    "unpricedCount": 0,
+    "unpricedCount": 1,
     "partners": 0,
     "lastAt": "2026-12-16 13:00:00"
    },
@@ -504006,7 +504048,7 @@
      "rank": 1,
      "bidAmount": null,
      "rate": null,
-     "won": false,
+     "won": true,
      "role": "입찰",
      "share": null,
      "contractAmount": null
@@ -550784,6 +550826,365 @@
    ]
   },
   {
+   "bizno": "5068191973",
+   "name": "주식회사 코어시스템즈",
+   "ceo": "황명진",
+   "stats": {
+    "bids": 11,
+    "wins": 8,
+    "wonAmount": 2070905000,
+    "contractCount": 7,
+    "firstBidAmount": 400000000,
+    "firstBidCount": 1,
+    "unpricedCount": 0,
+    "partners": 1,
+    "lastAt": "2026-12-16 15:00:00"
+   },
+   "basic": {
+    "opened": "2015-02-26",
+    "region": "서울특별시 금천구",
+    "address": "서울특별시 금천구 벚꽃로 298, 제8층 제813호, 제814호(가산동, 대륭포스트타워6차)",
+    "employees": 17,
+    "homepage": "www.cores.co.kr",
+    "kinds": "물품,일반용역,용역,공사"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": true
+    },
+    {
+     "name": "정보통신공사업",
+     "code": "0036",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    },
+    {
+     "name": "개인위치정보사업",
+     "code": "6116",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202510",
+     "cnt": 24
+    },
+    {
+     "ym": "202511",
+     "cnt": 24
+    },
+    {
+     "ym": "202512",
+     "cnt": 24
+    },
+    {
+     "ym": "202601",
+     "cnt": 24
+    },
+    {
+     "ym": "202602",
+     "cnt": 24
+    },
+    {
+     "ym": "202603",
+     "cnt": 25
+    },
+    {
+     "ym": "202604",
+     "cnt": 25
+    },
+    {
+     "ym": "202605",
+     "cnt": 25
+    },
+    {
+     "ym": "202606",
+     "cnt": 24
+    },
+    {
+     "ym": "202607",
+     "cnt": 24
+    },
+    {
+     "ym": "202608",
+     "cnt": 25
+    },
+    {
+     "ym": "202609",
+     "cnt": 25
+    },
+    {
+     "ym": "202610",
+     "cnt": 25
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01854370",
+     "title": "2027년 경기교통공사 버스 운송비용 정산시스템 유지관리 사업",
+     "org": "경기교통공사",
+     "amount": 531963636,
+     "openedAt": "2026-12-16 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 567600000
+    },
+    {
+     "id": "R26BK01768886",
+     "title": "(긴급)경기도 교통비 지원 플랫폼 운영 및 유지관리",
+     "org": "경기교통공사",
+     "amount": 436363636,
+     "openedAt": "2026-12-08 15:00:00",
+     "status": "개찰완료",
+     "rank": 2,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01837291",
+     "title": "2027년 군산시 무상교통 플랫폼 운영 용역 계약의뢰(협상에 의한 계약)",
+     "org": "전북특별자치도 군산시",
+     "amount": 86363636,
+     "openedAt": "2026-11-30 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 85500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 85500000
+    },
+    {
+     "id": "R26BK01825120",
+     "title": "2027년 화성시 무상교통 플랫폼 운영 용역",
+     "org": "경기도 화성시",
+     "amount": 454545455,
+     "openedAt": "2026-11-23 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 402500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 402500000
+    },
+    {
+     "id": "R26BK01264245",
+     "title": "2026년 마을버스 정보시스템 정보이용 용역",
+     "org": "경기도 성남시",
+     "amount": 160909091,
+     "openedAt": "2026-01-15 11:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 159300000,
+     "rate": 89.385,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 159300000
+    },
+    {
+     "id": "R25BK01160320",
+     "title": "경기교통공사 버스 운송비용 정산시스템 유지관리 사업",
+     "org": "경기교통공사",
+     "amount": 389000000,
+     "openedAt": "2025-12-10 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 405600000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 405600000
+    },
+    {
+     "id": "R25BK01148048",
+     "title": "2026년 군산시 무상교통 플랫폼 운영 용역(협상에 의한 계약)",
+     "org": "전북특별자치도 군산시",
+     "amount": 86363636,
+     "openedAt": "2025-11-26 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 85500000,
+     "rate": null,
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 85500000
+    },
+    {
+     "id": "R25BK01096094",
+     "title": "(긴급) 꿈이음센터 정보시스템 구축사업 용역",
+     "org": "재단법인군산교육발전진흥재단",
+     "amount": 468363636,
+     "openedAt": "2025-10-31 16:00:00",
+     "status": "개찰완료",
+     "rank": 3,
+     "bidAmount": 463680000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R25BK00575510",
+     "title": "2025년 성남시 마을버스 정보시스템 정보이용 용역",
+     "org": "경기도 성남시",
+     "amount": 151810909,
+     "openedAt": "2025-01-20 11:00:00",
+     "status": "개찰완료",
+     "rank": 5,
+     "bidAmount": 151000000,
+     "rate": 90.266,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20241234454",
+     "title": "2025년 화성시 무상교통 플랫폼 운영 용역",
+     "org": "경기도 화성시",
+     "amount": 400000000,
+     "openedAt": "2024-12-20 17:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 400000000,
+     "rate": 100,
+     "won": true,
+     "role": "주계약업체",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "20240439577",
+     "title": "24~26년 경기도 버스운송관리시스템(BMS) 운영 유지관리 용역",
+     "org": "경기도청 북부청사",
+     "amount": 661063636,
+     "openedAt": "2024-05-01 11:01:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": 715500000,
+     "rate": 99.893,
+     "won": true,
+     "role": "주계약업체",
+     "share": 51,
+     "contractAmount": 364905000
+    }
+   ],
+   "partners": [
+    {
+     "bizno": "2158622444",
+     "name": "(주)동림티엔에스",
+     "count": 1,
+     "share": 49
+    }
+   ],
+   "rivals": [
+    {
+     "bizno": "1388174581",
+     "name": "주식회사 인피아드",
+     "count": 2
+    },
+    {
+     "bizno": "1308678555",
+     "name": "주식회사 에스앤티",
+     "count": 2
+    },
+    {
+     "bizno": "1348718556",
+     "name": "주식회사 서울소프트",
+     "count": 1
+    },
+    {
+     "bizno": "2068186828",
+     "name": "(주)피엘앤씨테크놀로지",
+     "count": 1
+    },
+    {
+     "bizno": "6418103466",
+     "name": "(주)택스티넘",
+     "count": 1
+    },
+    {
+     "bizno": "2938700864",
+     "name": "주식회사 브라이센코리아",
+     "count": 1
+    },
+    {
+     "bizno": "4028185785",
+     "name": "주식회사 아람솔루션",
+     "count": 1
+    },
+    {
+     "bizno": "4098653561",
+     "name": "웨이즈원 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "2368702137",
+     "name": "주식회사 디에스정보기술",
+     "count": 1
+    },
+    {
+     "bizno": "5048170012",
+     "name": "(주)성화이아이",
+     "count": 1
+    },
+    {
+     "bizno": "1328136032",
+     "name": "두손 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1328182574",
+     "name": "다산정보통신(주)",
+     "count": 1
+    },
+    {
+     "bizno": "1098651964",
+     "name": "셀코정보기술 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "1198603630",
+     "name": "유에프엠시스템즈 주식회사",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "6138161025",
    "name": "주식회사 유니드",
    "ceo": "김희영",
@@ -576392,345 +576793,6 @@
      "bizno": "1078677070",
      "name": "씨지에스아이티(주)",
      "count": 4
-    }
-   ]
-  },
-  {
-   "bizno": "5068191973",
-   "name": "주식회사 코어시스템즈",
-   "ceo": "황명진",
-   "stats": {
-    "bids": 10,
-    "wins": 7,
-    "wonAmount": 1985405000,
-    "contractCount": 6,
-    "firstBidAmount": 400000000,
-    "firstBidCount": 1,
-    "unpricedCount": 0,
-    "partners": 1,
-    "lastAt": "2026-12-16 15:00:00"
-   },
-   "basic": {
-    "opened": "2015-02-26",
-    "region": "서울특별시 금천구",
-    "address": "서울특별시 금천구 벚꽃로 298, 제8층 제813호, 제814호(가산동, 대륭포스트타워6차)",
-    "employees": 17,
-    "homepage": "www.cores.co.kr",
-    "kinds": "물품,일반용역,용역,공사"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": true
-    },
-    {
-     "name": "정보통신공사업",
-     "code": "0036",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    },
-    {
-     "name": "개인위치정보사업",
-     "code": "6116",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202510",
-     "cnt": 24
-    },
-    {
-     "ym": "202511",
-     "cnt": 24
-    },
-    {
-     "ym": "202512",
-     "cnt": 24
-    },
-    {
-     "ym": "202601",
-     "cnt": 24
-    },
-    {
-     "ym": "202602",
-     "cnt": 24
-    },
-    {
-     "ym": "202603",
-     "cnt": 25
-    },
-    {
-     "ym": "202604",
-     "cnt": 25
-    },
-    {
-     "ym": "202605",
-     "cnt": 25
-    },
-    {
-     "ym": "202606",
-     "cnt": 24
-    },
-    {
-     "ym": "202607",
-     "cnt": 24
-    },
-    {
-     "ym": "202608",
-     "cnt": 25
-    },
-    {
-     "ym": "202609",
-     "cnt": 25
-    },
-    {
-     "ym": "202610",
-     "cnt": 25
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01854370",
-     "title": "2027년 경기교통공사 버스 운송비용 정산시스템 유지관리 사업",
-     "org": "경기교통공사",
-     "amount": 531963636,
-     "openedAt": "2026-12-16 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 567600000
-    },
-    {
-     "id": "R26BK01768886",
-     "title": "(긴급)경기도 교통비 지원 플랫폼 운영 및 유지관리",
-     "org": "경기교통공사",
-     "amount": 436363636,
-     "openedAt": "2026-12-08 15:00:00",
-     "status": "개찰완료",
-     "rank": 2,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01825120",
-     "title": "2027년 화성시 무상교통 플랫폼 운영 용역",
-     "org": "경기도 화성시",
-     "amount": 454545455,
-     "openedAt": "2026-11-23 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 402500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 402500000
-    },
-    {
-     "id": "R26BK01264245",
-     "title": "2026년 마을버스 정보시스템 정보이용 용역",
-     "org": "경기도 성남시",
-     "amount": 160909091,
-     "openedAt": "2026-01-15 11:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 159300000,
-     "rate": 89.385,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 159300000
-    },
-    {
-     "id": "R25BK01160320",
-     "title": "경기교통공사 버스 운송비용 정산시스템 유지관리 사업",
-     "org": "경기교통공사",
-     "amount": 389000000,
-     "openedAt": "2025-12-10 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 405600000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 405600000
-    },
-    {
-     "id": "R25BK01148048",
-     "title": "2026년 군산시 무상교통 플랫폼 운영 용역(협상에 의한 계약)",
-     "org": "전북특별자치도 군산시",
-     "amount": 86363636,
-     "openedAt": "2025-11-26 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 85500000,
-     "rate": null,
-     "won": true,
-     "role": "주계약업체",
-     "share": 100,
-     "contractAmount": 85500000
-    },
-    {
-     "id": "R25BK01096094",
-     "title": "(긴급) 꿈이음센터 정보시스템 구축사업 용역",
-     "org": "재단법인군산교육발전진흥재단",
-     "amount": 468363636,
-     "openedAt": "2025-10-31 16:00:00",
-     "status": "개찰완료",
-     "rank": 3,
-     "bidAmount": 463680000,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R25BK00575510",
-     "title": "2025년 성남시 마을버스 정보시스템 정보이용 용역",
-     "org": "경기도 성남시",
-     "amount": 151810909,
-     "openedAt": "2025-01-20 11:00:00",
-     "status": "개찰완료",
-     "rank": 5,
-     "bidAmount": 151000000,
-     "rate": 90.266,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20241234454",
-     "title": "2025년 화성시 무상교통 플랫폼 운영 용역",
-     "org": "경기도 화성시",
-     "amount": 400000000,
-     "openedAt": "2024-12-20 17:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 400000000,
-     "rate": 100,
-     "won": true,
-     "role": "주계약업체",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "20240439577",
-     "title": "24~26년 경기도 버스운송관리시스템(BMS) 운영 유지관리 용역",
-     "org": "경기도청 북부청사",
-     "amount": 661063636,
-     "openedAt": "2024-05-01 11:01:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": 715500000,
-     "rate": 99.893,
-     "won": true,
-     "role": "주계약업체",
-     "share": 51,
-     "contractAmount": 364905000
-    }
-   ],
-   "partners": [
-    {
-     "bizno": "2158622444",
-     "name": "(주)동림티엔에스",
-     "count": 1,
-     "share": 49
-    }
-   ],
-   "rivals": [
-    {
-     "bizno": "1388174581",
-     "name": "주식회사 인피아드",
-     "count": 2
-    },
-    {
-     "bizno": "1308678555",
-     "name": "주식회사 에스앤티",
-     "count": 2
-    },
-    {
-     "bizno": "1348718556",
-     "name": "주식회사 서울소프트",
-     "count": 1
-    },
-    {
-     "bizno": "2068186828",
-     "name": "(주)피엘앤씨테크놀로지",
-     "count": 1
-    },
-    {
-     "bizno": "2938700864",
-     "name": "주식회사 브라이센코리아",
-     "count": 1
-    },
-    {
-     "bizno": "4028185785",
-     "name": "주식회사 아람솔루션",
-     "count": 1
-    },
-    {
-     "bizno": "4098653561",
-     "name": "웨이즈원 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "2368702137",
-     "name": "주식회사 디에스정보기술",
-     "count": 1
-    },
-    {
-     "bizno": "5048170012",
-     "name": "(주)성화이아이",
-     "count": 1
-    },
-    {
-     "bizno": "1328136032",
-     "name": "두손 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1328182574",
-     "name": "다산정보통신(주)",
-     "count": 1
-    },
-    {
-     "bizno": "1098651964",
-     "name": "셀코정보기술 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "1198603630",
-     "name": "유에프엠시스템즈 주식회사",
-     "count": 1
     }
    ]
   },
@@ -813273,6 +813335,10 @@
     {
      "ym": "202610",
      "cnt": 10
+    },
+    {
+     "ym": "202611",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -819899,9 +819965,9 @@
    "ceo": "신양인",
    "stats": {
     "bids": 5,
-    "wins": 2,
-    "wonAmount": 157139000,
-    "contractCount": 1,
+    "wins": 3,
+    "wonAmount": 335565800,
+    "contractCount": 2,
     "firstBidAmount": 0,
     "firstBidCount": 0,
     "unpricedCount": 1,
@@ -820001,10 +820067,10 @@
      "rank": 6,
      "bidAmount": 178426800,
      "rate": 90.973,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
+     "won": true,
+     "role": "주계약업체",
+     "share": 100,
+     "contractAmount": 178426800
     },
     {
      "id": "R25BK01161684",
@@ -905975,6 +906041,10 @@
     {
      "ym": "202610",
      "cnt": 8
+    },
+    {
+     "ym": "202611",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -976668,6 +976738,210 @@
    ]
   },
   {
+   "bizno": "6418103466",
+   "name": "(주)택스티넘",
+   "ceo": "이경구",
+   "stats": {
+    "bids": 3,
+    "wins": 0,
+    "wonAmount": 0,
+    "contractCount": 0,
+    "firstBidAmount": 0,
+    "firstBidCount": 0,
+    "unpricedCount": 0,
+    "partners": 0,
+    "lastAt": "2026-12-23 15:00:00"
+   },
+   "basic": {
+    "opened": "2024-11-11",
+    "region": "서울특별시 영등포구 여의도동",
+    "address": "서울특별시 영등포구 의사당대로 83 (여의도동) 서울시핀테크랩 4층 104호",
+    "employees": 2,
+    "homepage": "https://tinumlabs.com/",
+    "kinds": "물품,일반용역,용역"
+   },
+   "industries": [
+    {
+     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+     "code": "1468",
+     "main": true
+    },
+    {
+     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+     "code": "1426",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+     "code": "1469",
+     "main": false
+    },
+    {
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+     "code": "1470",
+     "main": false
+    }
+   ],
+   "status": null,
+   "nps": [
+    {
+     "ym": "202610",
+     "cnt": 3
+    }
+   ],
+   "dart": [],
+   "history": [
+    {
+     "id": "R26BK01886837",
+     "title": "국가유산채널 홈페이지 유지관리(2027~2029년)",
+     "org": "국가유산진흥원",
+     "amount": 89235000,
+     "openedAt": "2026-12-23 15:00:00",
+     "status": "개찰완료",
+     "rank": 1,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01870442",
+     "title": "2027년 수원새빛돌봄 플랫폼 유지관리 용역(협상)",
+     "org": "경기도 수원시",
+     "amount": 54454545,
+     "openedAt": "2026-12-14 17:00:00",
+     "status": "개찰완료",
+     "rank": 6,
+     "bidAmount": null,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    },
+    {
+     "id": "R26BK01837291",
+     "title": "2027년 군산시 무상교통 플랫폼 운영 용역 계약의뢰(협상에 의한 계약)",
+     "org": "전북특별자치도 군산시",
+     "amount": 86363636,
+     "openedAt": "2026-11-30 17:00:00",
+     "status": "개찰완료",
+     "rank": null,
+     "bidAmount": 77000000,
+     "rate": null,
+     "won": false,
+     "role": "입찰",
+     "share": null,
+     "contractAmount": null
+    }
+   ],
+   "partners": [],
+   "rivals": [
+    {
+     "bizno": "6528101134",
+     "name": "주식회사 타이드플로",
+     "count": 2
+    },
+    {
+     "bizno": "1223516686",
+     "name": "비에이블",
+     "count": 2
+    },
+    {
+     "bizno": "8698802443",
+     "name": "주식회사 코리아커넥트",
+     "count": 1
+    },
+    {
+     "bizno": "1198682071",
+     "name": "주식회사 젠트러스트",
+     "count": 1
+    },
+    {
+     "bizno": "8728803244",
+     "name": "인테그로 주식회사(Integro Co., Ltd.)",
+     "count": 1
+    },
+    {
+     "bizno": "8688601734",
+     "name": "주식회사 혜성정보시스템",
+     "count": 1
+    },
+    {
+     "bizno": "4738102020",
+     "name": "주식회사 데이터쿡",
+     "count": 1
+    },
+    {
+     "bizno": "1038701482",
+     "name": "코드엣지 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6738703505",
+     "name": "주식회사 플렉스랩스",
+     "count": 1
+    },
+    {
+     "bizno": "6098703673",
+     "name": "주식회사 탑정보",
+     "count": 1
+    },
+    {
+     "bizno": "1728803523",
+     "name": "주식회사 당찬아이들",
+     "count": 1
+    },
+    {
+     "bizno": "3497600410",
+     "name": "써드맨",
+     "count": 1
+    },
+    {
+     "bizno": "1138684483",
+     "name": "주식회사 더블루캔버스",
+     "count": 1
+    },
+    {
+     "bizno": "4948103782",
+     "name": "유한회사 세일랩",
+     "count": 1
+    },
+    {
+     "bizno": "4098626424",
+     "name": "주식회사 엔유비즈",
+     "count": 1
+    },
+    {
+     "bizno": "7998600201",
+     "name": "주식회사 정파사",
+     "count": 1
+    },
+    {
+     "bizno": "3918601817",
+     "name": "다알시스 주식회사",
+     "count": 1
+    },
+    {
+     "bizno": "6728802761",
+     "name": "(주)나눔비타민",
+     "count": 1
+    },
+    {
+     "bizno": "5430503305",
+     "name": "에스제이알랩",
+     "count": 1
+    },
+    {
+     "bizno": "5558602496",
+     "name": "주식회사 에이콘즈",
+     "count": 1
+    }
+   ]
+  },
+  {
    "bizno": "1078824918",
    "name": "주식회사 아틀라스디엑스",
    "ceo": "정상훈",
@@ -980307,6 +980581,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 20
+    },
+    {
+     "ym": "202611",
      "cnt": 20
     }
    ],
@@ -991146,6 +991424,10 @@
     {
      "ym": "202610",
      "cnt": 18
+    },
+    {
+     "ym": "202611",
+     "cnt": 17
     }
    ],
    "dart": [],
@@ -1001140,6 +1001422,10 @@
     {
      "ym": "202610",
      "cnt": 13
+    },
+    {
+     "ym": "202611",
+     "cnt": 14
     }
    ],
    "dart": [],
@@ -1001911,6 +1002197,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 5
+    },
+    {
+     "ym": "202611",
      "cnt": 5
     }
    ],
@@ -1079272,6 +1079562,10 @@
     {
      "ym": "202610",
      "cnt": 11
+    },
+    {
+     "ym": "202611",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -1094733,6 +1095027,10 @@
     {
      "ym": "202610",
      "cnt": 11
+    },
+    {
+     "ym": "202611",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -1096526,6 +1096824,10 @@
     {
      "ym": "202610",
      "cnt": 36
+    },
+    {
+     "ym": "202611",
+     "cnt": 35
     }
    ],
    "dart": [],
@@ -1100239,195 +1100541,6 @@
     {
      "bizno": "2208131391",
      "name": "호진산업기연(주)",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "bizno": "6418103466",
-   "name": "(주)택스티넘",
-   "ceo": "이경구",
-   "stats": {
-    "bids": 2,
-    "wins": 0,
-    "wonAmount": 0,
-    "contractCount": 0,
-    "firstBidAmount": 0,
-    "firstBidCount": 0,
-    "unpricedCount": 0,
-    "partners": 0,
-    "lastAt": "2026-12-23 15:00:00"
-   },
-   "basic": {
-    "opened": "2024-11-11",
-    "region": "서울특별시 영등포구 여의도동",
-    "address": "서울특별시 영등포구 의사당대로 83 (여의도동) 서울시핀테크랩 4층 104호",
-    "employees": 2,
-    "homepage": "https://tinumlabs.com/",
-    "kinds": "물품,일반용역,용역"
-   },
-   "industries": [
-    {
-     "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
-     "code": "1468",
-     "main": true
-    },
-    {
-     "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
-     "code": "1426",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
-     "code": "1469",
-     "main": false
-    },
-    {
-     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
-     "code": "1470",
-     "main": false
-    }
-   ],
-   "status": null,
-   "nps": [
-    {
-     "ym": "202610",
-     "cnt": 3
-    }
-   ],
-   "dart": [],
-   "history": [
-    {
-     "id": "R26BK01886837",
-     "title": "국가유산채널 홈페이지 유지관리(2027~2029년)",
-     "org": "국가유산진흥원",
-     "amount": 89235000,
-     "openedAt": "2026-12-23 15:00:00",
-     "status": "개찰완료",
-     "rank": 1,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    },
-    {
-     "id": "R26BK01870442",
-     "title": "2027년 수원새빛돌봄 플랫폼 유지관리 용역(협상)",
-     "org": "경기도 수원시",
-     "amount": 54454545,
-     "openedAt": "2026-12-14 17:00:00",
-     "status": "개찰완료",
-     "rank": 6,
-     "bidAmount": null,
-     "rate": null,
-     "won": false,
-     "role": "입찰",
-     "share": null,
-     "contractAmount": null
-    }
-   ],
-   "partners": [],
-   "rivals": [
-    {
-     "bizno": "6528101134",
-     "name": "주식회사 타이드플로",
-     "count": 2
-    },
-    {
-     "bizno": "1223516686",
-     "name": "비에이블",
-     "count": 2
-    },
-    {
-     "bizno": "8698802443",
-     "name": "주식회사 코리아커넥트",
-     "count": 1
-    },
-    {
-     "bizno": "1198682071",
-     "name": "주식회사 젠트러스트",
-     "count": 1
-    },
-    {
-     "bizno": "8728803244",
-     "name": "인테그로 주식회사(Integro Co., Ltd.)",
-     "count": 1
-    },
-    {
-     "bizno": "8688601734",
-     "name": "주식회사 혜성정보시스템",
-     "count": 1
-    },
-    {
-     "bizno": "4738102020",
-     "name": "주식회사 데이터쿡",
-     "count": 1
-    },
-    {
-     "bizno": "1038701482",
-     "name": "코드엣지 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6738703505",
-     "name": "주식회사 플렉스랩스",
-     "count": 1
-    },
-    {
-     "bizno": "6098703673",
-     "name": "주식회사 탑정보",
-     "count": 1
-    },
-    {
-     "bizno": "1728803523",
-     "name": "주식회사 당찬아이들",
-     "count": 1
-    },
-    {
-     "bizno": "3497600410",
-     "name": "써드맨",
-     "count": 1
-    },
-    {
-     "bizno": "1138684483",
-     "name": "주식회사 더블루캔버스",
-     "count": 1
-    },
-    {
-     "bizno": "4948103782",
-     "name": "유한회사 세일랩",
-     "count": 1
-    },
-    {
-     "bizno": "4098626424",
-     "name": "주식회사 엔유비즈",
-     "count": 1
-    },
-    {
-     "bizno": "7998600201",
-     "name": "주식회사 정파사",
-     "count": 1
-    },
-    {
-     "bizno": "3918601817",
-     "name": "다알시스 주식회사",
-     "count": 1
-    },
-    {
-     "bizno": "6728802761",
-     "name": "(주)나눔비타민",
-     "count": 1
-    },
-    {
-     "bizno": "5430503305",
-     "name": "에스제이알랩",
-     "count": 1
-    },
-    {
-     "bizno": "5558602496",
-     "name": "주식회사 에이콘즈",
      "count": 1
     }
    ]
@@ -1117214,6 +1117327,10 @@
     {
      "ym": "202610",
      "cnt": 40
+    },
+    {
+     "ym": "202611",
+     "cnt": 39
     }
    ],
    "dart": [],
@@ -1263621,6 +1263738,10 @@
     {
      "ym": "202610",
      "cnt": 14
+    },
+    {
+     "ym": "202611",
+     "cnt": 13
     }
    ],
    "dart": [],
@@ -1263923,6 +1264044,10 @@
     {
      "ym": "202610",
      "cnt": 3
+    },
+    {
+     "ym": "202611",
+     "cnt": 3
     }
    ],
    "dart": [],
@@ -1264060,6 +1264185,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 12
+    },
+    {
+     "ym": "202611",
      "cnt": 12
     }
    ],
@@ -1264323,6 +1264452,10 @@
     {
      "ym": "202610",
      "cnt": 52
+    },
+    {
+     "ym": "202611",
+     "cnt": 50
     }
    ],
    "dart": [],
@@ -1264472,6 +1264605,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 69
+    },
+    {
+     "ym": "202611",
      "cnt": 69
     }
    ],
@@ -1264710,6 +1264847,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 7
+    },
+    {
+     "ym": "202611",
      "cnt": 7
     }
    ],
@@ -1265196,6 +1265337,10 @@
     {
      "ym": "202610",
      "cnt": 16
+    },
+    {
+     "ym": "202611",
+     "cnt": 15
     }
    ],
    "dart": [],
@@ -1265394,6 +1265539,10 @@
     {
      "ym": "202610",
      "cnt": 20
+    },
+    {
+     "ym": "202611",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -1265627,6 +1265776,10 @@
     {
      "ym": "202610",
      "cnt": 49
+    },
+    {
+     "ym": "202611",
+     "cnt": 47
     }
    ],
    "dart": [],
@@ -1265770,6 +1265923,10 @@
     {
      "ym": "202610",
      "cnt": 9
+    },
+    {
+     "ym": "202611",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -1265918,6 +1266075,10 @@
     {
      "ym": "202610",
      "cnt": 38
+    },
+    {
+     "ym": "202611",
+     "cnt": 36
     }
    ],
    "dart": [],
@@ -1266050,6 +1266211,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 6
+    },
+    {
+     "ym": "202611",
      "cnt": 6
     }
    ],
@@ -1266278,6 +1266443,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 12
+    },
+    {
+     "ym": "202611",
      "cnt": 12
     }
    ],
@@ -1266651,6 +1266820,10 @@
     {
      "ym": "202610",
      "cnt": 12
+    },
+    {
+     "ym": "202611",
+     "cnt": 12
     }
    ],
    "dart": [],
@@ -1266933,6 +1267106,10 @@
     {
      "ym": "202610",
      "cnt": 6
+    },
+    {
+     "ym": "202611",
+     "cnt": 7
     }
    ],
    "dart": [],
@@ -1267220,6 +1267397,10 @@
     {
      "ym": "202610",
      "cnt": 21
+    },
+    {
+     "ym": "202611",
+     "cnt": 21
     }
    ],
    "dart": [],
@@ -1267383,6 +1267564,10 @@
     {
      "ym": "202610",
      "cnt": 16
+    },
+    {
+     "ym": "202611",
+     "cnt": 16
     }
    ],
    "dart": [],
@@ -1267526,6 +1267711,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 12
+    },
+    {
+     "ym": "202611",
      "cnt": 12
     }
    ],
@@ -1267778,6 +1267967,10 @@
     {
      "ym": "202610",
      "cnt": 5
+    },
+    {
+     "ym": "202611",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -1268000,6 +1268193,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 7
+    },
+    {
+     "ym": "202611",
      "cnt": 7
     }
    ],
@@ -1268313,6 +1268510,10 @@
     {
      "ym": "202610",
      "cnt": 3
+    },
+    {
+     "ym": "202611",
+     "cnt": 4
     }
    ],
    "dart": [],
@@ -1268748,6 +1268949,10 @@
     {
      "ym": "202610",
      "cnt": 4
+    },
+    {
+     "ym": "202611",
+     "cnt": 4
     }
    ],
    "dart": [],
@@ -1269175,6 +1269380,10 @@
     {
      "ym": "202610",
      "cnt": 48
+    },
+    {
+     "ym": "202611",
+     "cnt": 47
     }
    ],
    "dart": [],
@@ -1269537,6 +1269746,10 @@
     {
      "ym": "202610",
      "cnt": 7
+    },
+    {
+     "ym": "202611",
+     "cnt": 8
     }
    ],
    "dart": [],
@@ -1269769,6 +1269982,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 90
+    },
+    {
+     "ym": "202611",
      "cnt": 90
     }
    ],
@@ -1270515,6 +1270732,10 @@
     {
      "ym": "202610",
      "cnt": 5
+    },
+    {
+     "ym": "202611",
+     "cnt": 5
     }
    ],
    "dart": [],
@@ -1270742,6 +1270963,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 4
+    },
+    {
+     "ym": "202611",
      "cnt": 4
     }
    ],
@@ -1270971,6 +1271196,10 @@
     {
      "ym": "202610",
      "cnt": 0
+    },
+    {
+     "ym": "202611",
+     "cnt": 52
     }
    ],
    "dart": [],
@@ -1271218,6 +1271447,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 5
+    },
+    {
+     "ym": "202611",
      "cnt": 5
     }
    ],
@@ -1271482,6 +1271715,10 @@
     {
      "ym": "202610",
      "cnt": 17
+    },
+    {
+     "ym": "202611",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -1271745,6 +1271982,10 @@
     {
      "ym": "202610",
      "cnt": 3
+    },
+    {
+     "ym": "202611",
+     "cnt": 0
     }
    ],
    "dart": [],
@@ -1271988,6 +1272229,10 @@
     {
      "ym": "202610",
      "cnt": 10
+    },
+    {
+     "ym": "202611",
+     "cnt": 10
     }
    ],
    "dart": [],
@@ -1272220,6 +1272465,10 @@
     },
     {
      "ym": "202610",
+     "cnt": 9
+    },
+    {
+     "ym": "202611",
      "cnt": 9
     }
    ],
@@ -1272489,6 +1272738,10 @@
     {
      "ym": "202610",
      "cnt": 9
+    },
+    {
+     "ym": "202611",
+     "cnt": 9
     }
    ],
    "dart": [],
@@ -1272732,6 +1272985,10 @@
     {
      "ym": "202610",
      "cnt": 6
+    },
+    {
+     "ym": "202611",
+     "cnt": 6
     }
    ],
    "dart": [],
@@ -1272950,6 +1273207,10 @@
     {
      "ym": "202610",
      "cnt": 16
+    },
+    {
+     "ym": "202611",
+     "cnt": 15
     }
    ],
    "dart": [],
@@ -1273093,6 +1273354,10 @@
     {
      "ym": "202610",
      "cnt": 12
+    },
+    {
+     "ym": "202611",
+     "cnt": 11
     }
    ],
    "dart": [],
@@ -1273450,6 +1273715,10 @@
     {
      "ym": "202610",
      "cnt": 17
+    },
+    {
+     "ym": "202611",
+     "cnt": 16
     }
    ],
    "dart": [],
