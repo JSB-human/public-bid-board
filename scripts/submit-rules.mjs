@@ -6,7 +6,7 @@ export const PAPERS = [
   ['joint', /공동\s*(?:수급|이행|도급)\s*(?:체\s*)?(?:표준\s*)?협정서|공동수급\s*(?:구성원|업체)[^,]{0,6}(?:서류|현황)/],
   ['applyreg', /(?:경쟁\s*)?입찰\s*참가\s*자격\s*등록증/],
   ['apply', /입찰\s*참가\s*(?:신청|등록)\s*(?:신청\s*)?서|입찰\s*등록\s*신청서|제안서\s*제출\s*신청서|제안\s*참가\s*신청서/],
-  ['bondpay', /입찰\s*(?:이행\s*)?보증\s*(?:보험)?\s*(?:증권|증서|서)(?!약)/],
+  ['bondpay', /입찰\s*(?:이행\s*)?보증\s*(?:보험)?\s*(?:증권|증서|서)(?!약)|입찰\s*보증금\s*(?:또는|및|\/|,)\s*(?:이행\s*)?보증\s*(?:보험)?\s*(?:증권|증서|서)(?!약)/],
   ['bondnote', /입찰\s*보증금?[^,]{0,12}(?:지급|납부|면제)?\s*(?:각서|확약서)|보증금\s*지급\s*(?:각서|확약서)/],
   ['sealuse', /사용\s*인감\s*(?:계|신고서|확인서)/],
   ['seal', /(?:법인)?\s*인감\s*증명서?/],
@@ -18,7 +18,7 @@ export const PAPERS = [
   ['swcert', /(?:소프트웨어|S\/?W)\s*사업자?\s*(?:일반\s*현황\s*(?:관리)?\s*)?(?:관리\s*)?(?:신고\s*)?(?:확인서?|신고필?증|등록증)|일반\s*현황\s*(?:관리)?\s*확인서/i],
   ['credit', /신용\s*평가\s*(?:등급)?\s*(?:확인서|서)|경영\s*상태\s*(?:확인서|평가)|신용\s*등급\s*(?:평가|확인)서?/],
   ['record', /(?:용역|사업)?\s*(?:수행|이행|납품|유사\s*사업)?\s*실적\s*(?:증명서|확인서|증명원|증빙)/],
-  ['tax', /(?:국세|지방세|4대\s*보험)[^,]{0,24}(?:완납|납세|납부)\s*(?:증명서?|확인서)|납세\s*증명서?|(?:국세|지방세)\s*완납/],
+  ['tax', /세금\s*(?:완납|납부|납세)\s*(?:증명서?|확인서)|(?:국세|지방세|4대\s*보험)[^,]{0,24}(?:,\s*(?:4대|건강)[^,]{0,18})?(?:완납|납세|납부)\s*(?:증명서?|확인서)|납세\s*증명서?|(?:국세|지방세)\s*완납/],
   ['insure', /4대\s*(?:사회)?\s*보험[^,\n]{0,24}(?:명부|확인서|증명서?|내역)|(?:건강|국민)\s*(?:보험|연금)[^,\n]{0,24}(?:명부|확인서|확인원|증명서?)/],
   ['proxy', /위임장/],
   ['employ', /재직\s*증명서/],
@@ -50,7 +50,7 @@ const tidy = (s) => strip(s.replace(/\s+/g, ' ')).replace(/\s*[|│]\s*/g, ' ').
 
 export function papersIn(line) {
   let rest = line; const out = [];
-  for (const [k, re] of PAPERS) { const m = rest.match(re); if (m) { out.push(k); rest = rest.replace(new RegExp(re.source, re.flags.replace('g', '') + 'g'), ' '); } }
+  for (const [k, re] of PAPERS) { const m = rest.match(re); if (m) { out.push(k); if (k === 'tax' && /국세|지방세/.test(m[0]) && /(?:4대|건강|국민)\s*(?:보험|연금)/.test(m[0])) out.push('insure'); rest = rest.replace(new RegExp(re.source, re.flags.replace('g', '') + 'g'), ' '); } }
   return out;
 }
 // 서류 이야기가 아닌 줄: 기간·방법 안내, 나라장터 화면 설명
@@ -75,9 +75,9 @@ export function paperList(text) {
     if (short && HEAD.test(l) && SIDE.test(l)) { skip = i + 3; continue; }
     if (short && AFTER.test(l)) after = i;
     if (short && /(?:제출|구비)\s*서류|제안서\s*(?:등\s*)?(?:의\s*)?(?:제출|접수)|제출\s*목록|입찰\s*(?:참가)?\s*(?:등록|신청)/.test(l) && !AFTER.test(l)) titled = i;
-    if (short && STOP.test(l)) { g = null; continue; }
+    if (short && STOP.test(l) && !papersIn(l).some((k) => /^bond/.test(k))) { g = null; continue; } // '입찰보증금 또는 보증서'는 목록의 한 줄이다
     if (i <= skip || l.length > 110 || !PAPERISH.test(l) || TALK.test(l.replace(/\([^)]*\)/g, '')) || SIDE.test(l) || NOTLIST.test(l) || l.length > 110 || SENTENCE.test(l.replace(/\([^)]*\)/g, '')) || (l.length > 60 && !COUNT.test(l))) continue;
-    const body = short && HEAD.test(l) ? l.split(/[:：]/).slice(1).join(':') : l;
+    const body = short && HEAD.test(l) ? l.split(/[:：]/).slice(1).join(':') || (COUNT.test(l) ? l.replace(HEAD, '') : '') : l; // '제출서류 • 참가신청서 1부'처럼 제목과 첫 서류가 한 줄인 표
     if (TITLE.test(body) && !COUNT.test(body)) continue;
     let ks = papersIn(body); if (!ks.length) continue;
     if (ks.includes('corp') && ks.includes('biz') && /개인\s*(?:사업자)?/.test(body)) ks = ks.filter((k) => k !== 'biz'); // '개인사업자는 사업자등록증'은 등기부 대신 내는 것
@@ -238,6 +238,30 @@ export function bidBond(flat) {
 }
 // 공고 하나. parts: 공고문·제안요청서 글 묶음, near: 입찰 마감(없으면 개찰) 일시
 // onsite: 나라장터에 '직찰'로 올라온 공고. again: 재공고(제안요청서의 날짜는 지난 공고 것일 수 있어 쓰지 않는다)
+// 하도급 계획서는 목록에 없고 "제출하여야 한다"는 문장으로만 적힌 공고가 많다. 입찰할 때 내라고 적은 문장만 쓴다.
+//   { t, always }  always: 맡길 일이 없어도 '계획 없음'으로 써서 내라는 공고
+export function subPlan(text) {
+  const L = text.split('\n').map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean); let hit = null, later = false;
+  // "하도급이 없는 경우에도 '없음'으로 표시하여 제출". PDF 에서는 줄이 끊겨 있어 이어 붙인 글에서 찾는다
+  const all = L.join(' ').match(/하도급[^.]{0,30}?없(?:는\s*경우(?:에는|에도|도)?|더라도|어도)[^.]{0,60}?(?:없음|0%|계획서)[^.]{0,40}?제출/);
+  if (all) return { t: tidy(all[0]), always: true };
+  for (let i = 0; i < L.length; i++) {
+    if (!/하도급\s*(?:계약\s*)?계획서/.test(L[i]) || L[i].length > 260) continue;
+    const l = /제출|작성/.test(L[i]) || !L[i + 1] ? L[i] : `${L[i]} ${L[i + 1]}`.slice(0, 260);
+    if (!/제출\s*(?:하여야|해야|하며|할\s*것|한다|바람|하시기|필수)|반드시[^.]{0,20}제출|작성하여\s*제출/.test(l)) continue;
+    if (/공동수급협정서|재하도급|보고|낙찰자는|선정된/.test(l)) continue;
+    if (/계약\s*(?:체결\s*)?(?:시|후)/.test(l) && !/입찰\s*(?:및|시|\/)|제안\s*시|입찰서/.test(l.replace(/\(\s*입찰\s*시\s*\)/g, ''))) { later = true; continue; } // 계약할 때 낼 것
+    const form = /^위와\s*같이/.test(tidy(l)); // 서식 안의 문구. 다른 문장이 없을 때만 근거로 쓴다
+    const always = /계획이?\s*없(?:더라도|어도)[^.]{0,40}계획서[^.]{0,16}제출|하도급을?\s*하지\s*않(?:는|을)\s*경우[^.]{0,20}내용을?\s*(?:명시|기재|표기)|계획\s*없음\s*[’'”"」]?\s*(?:으로|이라고|을|를)?\s*(?:작성|기재|명기)[^.]{0,8}제출/.test(l);
+    if (hit && !(always && !hit.always) && !(hit.form && !form)) continue;
+    // 긴 문장은 '계획서를 제출' 부분이 보이게 앞을 줄인다
+    const t = tidy(l), m = t.match(/계획서.*?제출[가-힣]{0,6}/), end = m ? m.index + m[0].length : t.length, t2 = t.length <= 120 ? t : `${end > 120 ? '… ' : ''}${t.slice(Math.max(0, end - 118), end)}${end < t.length ? ' …' : ''}`;
+    hit = { t: t2, form, ...(always ? { always: true } : {}) };
+  }
+  if (!hit || (hit.form && later)) return null;
+  delete hit.form;
+  return hit;
+}
 export function submitInfo(parts, near, { onsite = false, again = false } = {}) {
   const lists = parts.map((p) => ({ kind: p.kind, name: p.name, r: paperList(p.text) })).filter((x) => x.r);
   const top = (kind) => lists.filter((x) => x.kind === kind).sort((a, b) => b.r.papers.length - a.r.papers.length)[0];
@@ -251,6 +275,12 @@ export function submitInfo(parts, near, { onsite = false, again = false } = {}) 
   const notice = parts.filter((p) => p.kind === 'notice').map((p) => p.text).join('\n'), rfp = parts.filter((p) => p.kind === 'rfp').map((p) => p.text).join('\n');
   const way = submitWay(notice, near, onsite && !!notice), way2 = way?.way === 'visit' ? null : submitWay(rfp, near, onsite && !way);
   // 공고문이 분명하지 않을 때만 제안요청서를 따른다. 조달청이 대신 낸 공고는 제안요청서의 '직접 제출'이 옛 문구일 때가 많다
+  if (out.papers) {
+    const from = subPlan(notice) ? 'notice' : 'rfp', sub = subPlan(from === 'notice' ? notice : rfp), any = [notice, rfp].map(subPlan).find((x) => x?.always);
+    const old2 = out.papers.flatMap((g) => g.list).find((q) => q.k === 'subcon');
+    if (old2) { if (any) Object.assign(old2, any); }
+    else if (sub) { let g = out.papers.find((x) => x.from === from); if (!g) out.papers.push(g = { from, list: [] }); g.list.push({ k: 'subcon', ...sub, ...(any ? { always: true } : {}) }); }
+  }
   const w = way2?.way === 'visit' && (!way || (way.way === 'online' && !way.sure && way2.firm)) ? way2 : way || way2; 
   if (w?.way === 'visit' && !w.place && w === way) { const q = submitWay(rfp, near); if (q?.place) w.place = q.place; }
   if (w) { if (w === way2) { delete w.to; delete w.from; delete w.src; } out.how = w; }

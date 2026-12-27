@@ -1,7 +1,7 @@
 // 제출 안내 읽기 규칙 시험. 문장은 실제 공고문의 모양을 따랐다(기관·전화는 바꿈).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { paperList, papersIn, whenIn, submitWay, earlyPapers, askTels, presentAt, bidBond, submitInfo, realDue } from './submit-rules.mjs';
+import { subPlan, paperList, papersIn, whenIn, submitWay, earlyPapers, askTels, presentAt, bidBond, submitInfo, realDue } from './submit-rules.mjs';
 
 const near = '2027-01-14 12:00';
 
@@ -78,6 +78,32 @@ test('제안요청서의 방문 제출은 공고문이 온라인이라고 분명
   const rfp = { kind: 'rfp', name: 'b', text: '다. 제출방법 : 방문 제출(※우편 및 이메일 접수 불가)\n제안서 접수' };
   assert.equal(submitInfo([{ kind: 'notice', name: 'a', text: '제안서는 e-발주시스템으로 온라인 제출' }, rfp], near).how.way, 'online');
   assert.equal(submitInfo([{ kind: 'notice', name: 'a', text: '제안서 평가는 추후 알림' }, rfp], near).how.way, 'visit');
+});
+
+test('목록 안의 입찰보증금 줄에서 목록을 끊지 않고, 제목과 같은 줄에 적힌 서류도 읽는다', () => {
+  const r = paperList(`6. 입찰등록 및 제출서류
+제출서류 • 입찰참가신청서 1부 서식3
+② 사업자등록증
+③ 법인등기부등본
+④ 국세/지방세 납세증명서 각 1부
+⑤ 입찰보증금 또는 보증서(입찰금액의 100분의5이상)
+⑥ 실적증명서
+⑦ 정성적평가 제안서 5부`).papers.map((p) => p.k);
+  for (const k of ['apply', 'biz', 'corp', 'tax', 'bondpay', 'record', 'qualp']) assert.ok(r.includes(k), k);
+});
+
+test('세금완납증명서와 세금·보험을 한 줄에 적은 서류', () => {
+  assert.deepEqual(papersIn('가. 세금완납증명서'), ['tax']);
+  assert.deepEqual(papersIn('국세 및 지방세, 건강보험·국민연금 완납증명서 각1부').sort(), ['insure', 'tax']);
+});
+
+test('하도급 계획서: 입찰할 때 내라는 문장만 쓴다', () => {
+  assert.ok(subPlan('본 사업의 일부를 하도급하려는 경우 입찰 시 및 계약체결 시 소프트웨어사업 하도급계획서를 제출하여야 함'));
+  assert.equal(subPlan('하도급하려는 경우 계약체결 후 소프트웨어사업 하도급 계획서(입찰 시)를 제출하여야 함\n위와 같이 소프트웨어사업 하도급 계획서를 제출하며 지침을 지킨다'), null);
+  assert.equal(subPlan('하도급 계획서의 적정성을 평가한다'), null);
+  assert.equal(subPlan('제안사는 하도급 계획이 없더라도 소프트웨어사업 하도급 계획서를 반드시 제출').always, true);
+  assert.equal(subPlan('하도급하려는 경우 입찰 시 하도급계획서를 제출하여야 함').always, undefined);
+  assert.equal(subPlan('반드시 제안요청서의 소프트웨어사업 하도급 계획서 등\n해당 평가자료를 하도급 계획서 제출항목에 각각 제출하여 주시기 바랍니다.(하도급이\n없는 경우에도 ‘없음’으로 표시하여 반드시 제출)').always, true);
 });
 
 test('참가 자격 서류를 먼저 내는 공고', () => {

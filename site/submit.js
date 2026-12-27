@@ -115,7 +115,7 @@ export function body(x, now) {
   const list = GROUPS.map(([kind, title]) => {
     const it = [...found.values()].filter((p) => PAPER[p.k][1] === kind); if (!it.length) return '';
     const got = it.filter((p) => have.has(p.k)).length;
-    return `<details class="pg" data-pg="${kind}" ${openGroup(x.id, kind, all) ? 'open' : ''}><summary><b>${title}</b><span>${got ? `${got}/` : ''}${it.length}개</span></summary>${it.map((p) => `<div class="pp"><label><input type="checkbox" data-paper="${E(x.id)}:${p.k}" ${have.has(p.k) ? 'checked' : ''}><span><b>${PAPER[p.k][0]}</b>${/선택\s*사항/.test(p.t) ? '<small>꼭 내지 않아도 되는 선택 서류로 적혀 있어요</small>' : PAPER[p.k][2] ? `<small>${PAPER[p.k][2]}</small>` : ''}</span></label>${p.t ? `<details><summary>원문</summary><q>${E(p.t)}</q><small>${FROM[p.from]}</small></details>` : ''}</div>`).join('')}</details>`;
+    return `<details class="pg" data-pg="${kind}" ${openGroup(x.id, kind, all) ? 'open' : ''}><summary><b>${title}</b><span>${got ? `${got}/` : ''}${it.length}개</span></summary>${it.map((p) => `<div class="pp"><label><input type="checkbox" data-paper="${E(x.id)}:${p.k}" ${have.has(p.k) ? 'checked' : ''}><span><b>${PAPER[p.k][0]}</b>${/선택\s*사항/.test(p.t) ? '<small>꼭 내지 않아도 되는 선택 서류로 적혀 있어요</small>' : p.always ? '<small>맡길 일이 없어도 ‘없음’이라고 적어서 내야 해요</small>' : PAPER[p.k][2] ? `<small>${PAPER[p.k][2]}</small>` : ''}</span></label>${p.t ? `<details><summary>원문</summary><q>${E(p.t)}</q><small>${FROM[p.from]}</small></details>` : ''}</div>`).join('')}</details>`;
   }).join('');
   const papers = sole ? '' : list
     ? `<div class="sb-papers" data-all="${all}"><div class="sb-head"><b>챙길 서류</b><span data-paper-count>${done ? `${all}개 중 ${done}개 준비` : `${all}개`}</span></div>${list}
