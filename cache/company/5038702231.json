@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 노드인프라",
+  "ceo": "양영석",
+  "opened": "2021-05-28",
+  "region": "서울특별시 관악구 봉천동",
+  "address": "서울특별시 관악구 관악로12길 10, 2층(봉천동)",
+  "employees": 5,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-28T08:11:22.386Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-28T08:12:14.590Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-28T08:12:15.726Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-28T08:12:15.726Z"
+ }
+}
