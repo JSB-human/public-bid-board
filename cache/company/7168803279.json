@@ -1,0 +1,55 @@
+{
+ "basic": {
+  "name": "아이티코리아 주식회사",
+  "ceo": "이은숙",
+  "opened": "2025-03-06",
+  "region": "충청남도 보령시 웅천읍 구룡리",
+  "address": "충청남도 보령시 웅천읍 산업단지길 14 , 2층 202호(주1동)",
+  "employees": 5,
+  "homepage": "https://blog.naver.com/itkorea77",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-28T19:12:01.439Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  },
+  {
+   "name": "옥외광고사업",
+   "code": "2604",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-28T19:12:01.639Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-28T19:12:02.086Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-28T19:12:02.086Z"
+ }
+}

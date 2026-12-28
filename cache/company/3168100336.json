@@ -1,0 +1,60 @@
+{
+ "basic": {
+  "name": "주식회사 우리정보통신",
+  "ceo": "강두현",
+  "opened": "2001-01-26",
+  "region": "충청남도 서산시",
+  "address": "충청남도 서산시 덕지천로 371 (오남동)",
+  "employees": 6,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-28T19:12:08.152Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  },
+  {
+   "name": "방사선발생장치 판매허가자",
+   "code": "3520",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-28T19:12:08.354Z",
+ "nps": {
+  "months": {
+   "202611": 4
+  },
+  "found": true,
+  "fetchedAt": "2026-12-28T19:12:08.789Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-28T19:12:08.789Z"
+ }
+}

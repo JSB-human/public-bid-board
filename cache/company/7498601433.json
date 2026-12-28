@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 우진정보통신",
+  "ceo": "오선영",
+  "opened": "2020-02-05",
+  "region": "충청남도 당진시",
+  "address": "충청남도 당진시 아미로 657(대덕동)",
+  "employees": 8,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-28T19:12:00.601Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-28T19:12:00.799Z",
+ "nps": {
+  "months": {
+   "202611": 8
+  },
+  "found": true,
+  "fetchedAt": "2026-12-28T19:12:01.232Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-28T19:12:01.232Z"
+ }
+}

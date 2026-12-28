@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "디엑스정보통신 주식회사",
+  "ceo": "이진숙",
+  "opened": "2023-03-03",
+  "region": "충청남도 논산시",
+  "address": "충청남도 논산시 체육로 101-0 (취암동)B동101",
+  "employees": 4,
+  "homepage": "www.dxit.co.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-28T19:12:04.850Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(디지털콘텐츠개발서비스사업)",
+   "code": "1469",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-28T19:12:05.048Z",
+ "nps": {
+  "months": {
+   "202611": 4
+  },
+  "found": true,
+  "fetchedAt": "2026-12-28T19:12:05.478Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-28T19:12:05.478Z"
+ }
+}
