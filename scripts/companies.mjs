@@ -14,6 +14,7 @@ import { ROOT, config, API, apiKey, num, stats, callApi, corpKey, budgetLeft as 
 import { unzip } from '../site/hwp.js';
 import { companyHistoryStats } from '../site/company-stats.js';
 import { fillAll } from './contract-amount.mjs';
+import { writeCompanyViews } from './company-split.mjs';
 
 const RESULTS = path.join(ROOT, 'site', 'data', 'results.json');
 const OUT = path.join(ROOT, 'site', 'data', 'companies.json');
@@ -297,7 +298,10 @@ const out = ranked.map((c) => {
     rivals: top(c.rivals, 20),
   };
 });
-await writeFile(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), items: out }, null, 1) + '\n');
+// 들여쓰기 없이 한 줄로 쓴다(파일이 40%쯤 작아진다). 화면용 목록·상세 조각도 같은 자료로 함께 만든다.
+const payload = { updatedAt: new Date().toISOString(), items: out };
+await writeFile(OUT, JSON.stringify(payload) + '\n');
+await writeCompanyViews(payload);
 console.log(`회사 정보: 이번에 ${enriched}곳 갱신, API 호출 ${stats.calls}회 | 저장 ${out.length}곳`);
 await saveUsage();
 console.log(`API 사용량(오늘): 조달업체 ${usageOf(API.usr)}, 국민연금 ${usageOf(API.nps)}`);

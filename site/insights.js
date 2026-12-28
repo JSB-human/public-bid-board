@@ -736,17 +736,20 @@ async function renderCompanies() {
     if (name) { let org = name; try { org = decodeURIComponent(name); } catch {} drawAgency(org); nameTab(org); } else drawAgencyList();
     return;
   }
+  const m = location.hash.match(/^#company\/(\d+)/);
   try {
-    await load('companies');
+    // 목록은 가벼운 요약만, 상세는 그 업체가 든 조각만 읽는다. 전체 자료(companies.json)는 관계도만 쓴다.
+    await load(m ? companyShard(m[1]) : 'company-list');
   } catch {
+    show('cList');
     $('cList').innerHTML = `<section class="hero"><h1>업체</h1></section>${emptyState('아직 업체 데이터가 없어요', '마감 공고 결과가 모이면 함께 만들어져요.')}`;
     return;
   }
-  const m = location.hash.match(/^#company\/(\d+)/);
   if (m) { show('cDetail'); drawCompany(m[1]); nameTab($('companyName')?.firstChild?.textContent.trim() || '업체 분석'); }
   else { show('cList'); drawCompanyList(); }
 }
 
+const companyShard = (bizno) => 'co/' + String(bizno).slice(-2).padStart(2, '0');
 const dirTabs = (on) => `<nav class="dir-tabs" aria-label="업체·기관 전환"><a href="#companies"${on === 'co' ? ' aria-current="page"' : ''}>업체</a><a href="#agencies"${on === 'ag' ? ' aria-current="page"' : ''}>발주기관</a><a href="#galaxy">관계도</a></nav>`;
 
 // ---------- 기관 분석 (scripts/agency-insight.mjs) ----------
@@ -851,8 +854,7 @@ function drawCompanyList() {
   // 상세에서 돌아왔을 때 필터와 목록의 스크롤 위치를 유지한다.
   if (el.dataset.ready) return;
   el.dataset.ready = '1';
-  const all = data.companies.items;
-  const years = yearsOf(all.flatMap((c) => c.history), resultDate);
+  const years = data['company-list'].years;
   el.innerHTML = `
     <div class="company-directory-head board-page-head">
       <h1>업체 분석</h1>${dirTabs('co')}
@@ -903,14 +905,14 @@ function drawCompanyList() {
 }
 
 function setCompanyPeriod() {
-  cs.companies = data.companies.items;
+  cs.companies = data['company-list'].items;
   if (cs.year) {
     cs.companies = [];
-    for (const company of data.companies.items) {
-      const history = company.history.filter((bid) => yearOf(resultDate(bid)) === cs.year);
-      if (!history.length) continue;
-      const stats = { ...companyHistoryStats(history), lastAt: resultDate(history[0]), partners: company.stats.partners };
-      cs.companies.push({ ...company, stats });
+    for (const company of data['company-list'].items) {
+      // 연도별 합계는 scripts/company-split.mjs 가 미리 계산해 둔다.
+      const year = company.y?.[cs.year];
+      if (!year) continue;
+      cs.companies.push({ ...company, stats: { ...year, partners: company.stats.partners } });
     }
   }
   drawCompanyRows();
@@ -962,13 +964,14 @@ function drawCompanyRows() {
         <td class="num" data-label="수주액">${amountCell(wonAmount + firstBidAmount, contractCount + firstBidCount)}</td>
         <td class="num" data-label="계약 확인">${amountCell(wonAmount, contractCount)}</td>
         <td class="num" data-label="금액 미확인">${countText(unpricedCount)}건</td>
-        <td class="num hide-s">${c.stats.partners ?? c.partners.length}</td><td class="num hide-s">${emp ?? '–'}</td>
+        <td class="num hide-s">${c.stats.partners ?? c.partners?.length ?? 0}</td><td class="num hide-s">${emp ?? '–'}</td>
       </tr>`;
     }).join('')}</tbody></table></div>${rows.length > cs.limit ? `<button class="more-btn" id="cMore">${countText(Math.min(300, rows.length - cs.limit))}곳 더 보기 (남은 ${countText(rows.length - cs.limit)}곳)</button>` : ''}`;
 }
 
 function drawCompany(bizno) {
-  const c = data.byBizno.get(bizno);
+  const shard = data[companyShard(bizno)];
+  const c = shard?.items[bizno];
   const el = $('cDetail');
   if (!c) { el.innerHTML = `<p class="back"><a href="#companies">← 업체 목록</a></p>${emptyState('업체를 찾지 못했어요', '목록에서 다시 골라 주세요.')}`; return; }
   const region = c.basic?.region;
@@ -982,7 +985,7 @@ function drawCompany(bizno) {
   }
   const years = [...historyByYear.keys()].sort();
   const yearlyStats = new Map(years.map((year) => [year, companyHistoryStats(historyByYear.get(year))]));
-  const snapshot = Date.parse(data.companies.updatedAt);
+  const snapshot = Date.parse(shard.updatedAt);
   const updatedAt = Number.isFinite(snapshot) ? dots(new Date(snapshot + 9 * 3600e3).toISOString().slice(0, 10)) : '';
   const ntsText = bizStatusText(c.status);
   // 마지막 입찰이 1년 넘었으면 머리에 표시(쉬고 있을 뿐 영업 중일 수 있다)

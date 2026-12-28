@@ -385,7 +385,7 @@ await mkdir(path.dirname(STATE), { recursive: true });
 const checkedSomething = done > 0 || excludedNow > 0 || (recentOk && failed === 0);
 const updatedAt = checkedSomething || !data.updatedAt ? new Date().toISOString() : data.updatedAt;
 if (!checkedSomething) console.warn('결과를 하나도 확인하지 못해 갱신 시각을 그대로 둡니다.');
-await writeFile(OUT, JSON.stringify({ updatedAt, lastTriedAt: new Date().toISOString(), source: '조달청 나라장터 낙찰정보·계약정보서비스', items }, null, 1) + '\n');
+await writeFile(OUT, JSON.stringify({ updatedAt, lastTriedAt: new Date().toISOString(), source: '조달청 나라장터 낙찰정보·계약정보서비스', items }) + '\n'); // 한 줄로 써서 파일을 줄인다
 // 아직 공고 정보도 못 채운 후보는 다음 실행으로 넘긴다
 state.pending = {};
 for (const [id, c] of candidates) if (!state.excluded[id] && !results.get(id)?.title) state.pending[id] = { ord: c.ord || '000', keyword: c.keyword, open: c.open, win: c.win };

@@ -205,6 +205,6 @@ try { prevMeta = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
 const meta = key
   ? { updatedAt: new Date().toISOString(), source: '조달청 나라장터 입찰공고정보서비스' }
   : { updatedAt: prevMeta.updatedAt, source: prevMeta.source };
-await writeFile(OUT, JSON.stringify({ ...meta, items }, null, 1) + '\n');
+await writeFile(OUT, JSON.stringify({ ...meta, items }) + '\n'); // 한 줄로 써서 파일을 줄인다
 console.log(`저장: ${items.length}건 (이번에 받은 ${fetched.size}건)`);
 await saveUsage();
