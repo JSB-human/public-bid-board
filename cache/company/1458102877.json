@@ -1,0 +1,48 @@
+{
+ "basic": {
+  "name": "주식회사 오성테크",
+  "ceo": "김윤현",
+  "opened": "2023-10-18",
+  "region": "인천광역시 남동구",
+  "address": "인천광역시 남동구 앵고개로490번길 53, 남동공단142블럭 20로트 2층 1호(고잔동)",
+  "employees": 3,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-29T18:13:13.406Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "건물(시설)관리용역",
+   "code": "1260",
+   "main": false
+  },
+  {
+   "name": "시약판매업",
+   "code": "7468",
+   "main": false
+  },
+  {
+   "name": "기타자유업종",
+   "code": "9999",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-29T18:13:13.599Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-29T18:13:13.807Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-29T18:13:14.158Z"
+ }
+}

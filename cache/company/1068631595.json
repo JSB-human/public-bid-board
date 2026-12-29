@@ -1,0 +1,40 @@
+{
+ "basic": {
+  "name": "솔라윈시스템(주)",
+  "ceo": "허성미",
+  "opened": "2004-10-07",
+  "region": "서울특별시 금천구 가산동",
+  "address": "서울특별시 금천구 가산디지털2로 165 (가산동) 백상스타타워2차 701호",
+  "employees": 10,
+  "homepage": "http://www.solarwin.net",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-29T18:13:12.483Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-29T18:13:12.698Z",
+ "nps": {
+  "months": {
+   "202611": 6
+  },
+  "found": true,
+  "fetchedAt": "2026-12-29T18:13:13.213Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-29T18:13:13.213Z"
+ }
+}

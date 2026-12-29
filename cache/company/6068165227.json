@@ -1,0 +1,60 @@
+{
+ "basic": {
+  "name": "상헌엔터테크주식회사",
+  "ceo": "방상헌",
+  "opened": "2001-01-20",
+  "region": "부산광역시 사상구",
+  "address": "부산광역시 사상구 사상로551번길 37 (모라동)",
+  "employees": 9,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-29T18:13:03.425Z"
+ },
+ "industries": [
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": true
+  },
+  {
+   "name": "소독업",
+   "code": "1192",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)",
+   "code": "1470",
+   "main": false
+  },
+  {
+   "name": "기상장비업",
+   "code": "3562",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-29T18:13:03.626Z",
+ "nps": {
+  "months": {
+   "202611": 4
+  },
+  "found": true,
+  "fetchedAt": "2026-12-29T18:13:04.069Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-29T18:13:04.069Z"
+ }
+}

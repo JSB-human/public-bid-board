@@ -1,0 +1,38 @@
+{
+ "basic": {
+  "name": "주식회사 뉴럴코드",
+  "ceo": "김종하",
+  "opened": "2020-10-27",
+  "region": "서울특별시 강남구 대치동",
+  "address": "서울특별시 강남구 테헤란로70길 12, 402-제이478호(대치동, H타워) ",
+  "employees": 2,
+  "homepage": "",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-29T18:13:14.953Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-29T18:13:15.144Z",
+ "nps": {
+  "months": {},
+  "found": false,
+  "fetchedAt": "2026-12-29T18:13:15.353Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-29T18:13:15.353Z"
+ }
+}

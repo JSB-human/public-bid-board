@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 엠마헬스케어",
+  "ceo": "손량희",
+  "opened": "2017-09-25",
+  "region": "경기도 성남시 수정구 태평동",
+  "address": "경기도 성남시 수정구 제일로 195 (태평동)",
+  "employees": 10,
+  "homepage": "www.emmahc.com",
+  "kinds": "물품,일반용역,용역",
+  "hq": "본사",
+  "fetchedAt": "2026-12-29T18:13:18.359Z"
+ },
+ "industries": [
+  {
+   "name": "의료기기제조업",
+   "code": "5309",
+   "main": true
+  },
+  {
+   "name": "학술.연구용역",
+   "code": "1169",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-29T18:13:18.550Z",
+ "nps": {
+  "months": {
+   "202611": 10
+  },
+  "found": true,
+  "fetchedAt": "2026-12-29T18:13:18.980Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-29T18:13:18.980Z"
+ }
+}
