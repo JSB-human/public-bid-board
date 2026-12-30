@@ -1,0 +1,85 @@
+{
+ "basic": {
+  "name": "이도테라원 주식회사",
+  "ceo": "정종찬",
+  "opened": "2026-06-01",
+  "region": "인천광역시 서구 백석동",
+  "address": "인천광역시 서구 드림로 174, 1층 (백석동, 1동(사무동))",
+  "employees": 1300,
+  "homepage": "https://yidoterraone.com",
+  "kinds": "일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-30T11:27:40.317Z"
+ },
+ "industries": [
+  {
+   "name": "안전진단전문기관(교량 및 터널분야)",
+   "code": "1395",
+   "main": true
+  },
+  {
+   "name": "토목건축공사업",
+   "code": "0003",
+   "main": false
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "전기공사업",
+   "code": "0037",
+   "main": false
+  },
+  {
+   "name": "시설경비업무",
+   "code": "1164",
+   "main": false
+  },
+  {
+   "name": "산업·환경설비공사업",
+   "code": "1449",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": false
+  },
+  {
+   "name": "일반소방시설관리업",
+   "code": "1508",
+   "main": false
+  },
+  {
+   "name": "전기안전관리업무를 전문으로 하는자",
+   "code": "4636",
+   "main": false
+  },
+  {
+   "name": "건설엔지니어링업(설계,사업관리-건설사업관리)",
+   "code": "4969",
+   "main": false
+  },
+  {
+   "name": "구조물해체ㆍ비계공사업",
+   "code": "4995",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-30T11:27:40.501Z",
+ "nps": {
+  "months": {
+   "202611": 0
+  },
+  "found": true,
+  "fetchedAt": "2026-12-30T11:27:41.219Z"
+ },
+ "dart": {
+  "corpCode": "02053866",
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-30T11:27:42.865Z"
+ }
+}
