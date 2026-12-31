@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T18:47:22.245Z",
+ "updatedAt": "2026-12-31T00:08:52.855Z",
  "source": "조달청 나라장터 입찰공고정보서비스",
  "items": [
   {
@@ -97032,6 +97032,153 @@
      "name": "소프트웨어사업자(컴퓨터관련서비스사업)/1468"
     }
    ]
+  },
+  {
+   "id": "R26BK01924958",
+   "ord": "000",
+   "title": "2027년 연속간행물 자료 디지털화 및 지식정보자원 공유기반 구축 사업",
+   "org": "문화체육관광부 국립중앙도서관",
+   "amount": 1181818182,
+   "deadline": "2027-01-12 10:00:00",
+   "posted": "2026-12-31 08:17:06",
+   "method": "제한경쟁",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924958&bidPbancOrd=000",
+   "keywords": [
+    "디지털"
+   ],
+   "detail": {
+    "category": [
+     "DB구축 및 자료입력",
+     "데이터서비스"
+    ],
+    "kind": "등록공고",
+    "reNotice": false,
+    "noticeOrg": "조달청 서울지방조달청",
+    "award": "협상에의한계약-협상에 의한 낙찰자 결정(SW사업)",
+    "bidMethod": "전자입찰",
+    "joint": "(전자)공동이행",
+    "techRate": 90,
+    "priceRate": 10,
+    "budget": 1310285000,
+    "regDeadline": "2027-01-11 18:00",
+    "bidBegin": "2027-01-08 10:00:00",
+    "opening": "2027-01-12 11:00:00",
+    "refNo": "",
+    "files": [
+     {
+      "name": "(제안요청서)2027년 연속간행물 자료 디지털화 및 지식정보자원 공유기반 구축 사업 (수정).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadRfpFile.do?rfpNo=R26DH00067617&rfpOrd=000&rfpUntyAtchFileNo=11",
+      "kind": "제안요청서"
+     },
+     {
+      "name": "입찰공고서_1470, 데이터(온발_국가_협상_차등3_중기간).hwpx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924958&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+     },
+     {
+      "name": "입찰공고서_1470, 데이터(온발_국가_협상_차등3_중기간).pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01924958&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+     }
+    ]
+   },
+   "regions": [],
+   "licenses": [
+    {
+     "group": "1",
+     "name": "소프트웨어사업자(데이터베이스제작및검색서비스사업)/1470"
+    }
+   ],
+   "doc": {
+    "scope": [
+     "□ 사업범위 구분 대상 및 구축내용 수량 비고 일반공정 연속간행물 자료 7,000호 / 1,225,000면 대상자료 본문 스캔, 이미지보정, 목차 및 메타데이터 작성, 저작권 조사, OCR 변환, 연동점검 등 원문 DB 일반공정 학술지 XML 기반 텍스트 자료 1,000건(점) / 10,000면 메타데이터·원문·태그 입력 및 검증, 연동점검 등",
+     "□ 사업 세부 내용 [일반공정Ⅰ] 연속간행물 자료 원문 DB 구축 7,000호 1,225,000면",
+     "ㅇ 대상 자료의 실물 소재 파악, 자료 상태 확인 및 내·외부 디지털화 원문 구축 여부, 전자책·전자저널(디지털콘텐츠 포함) 발행 여부 등을 파악하여 디지털 대상 자료 선정",
+     "ㅇ 디지털 원문(이미지) 구축 형식 및 기준 구분 압축형식 해상도 보존용 고서·고지도 TIFF, 24bit, color 300~600PPI 현대 간행물 JPEG, 24bit, color 열람(서비스)용 JPEG, 24bit, color 300PPI 섬네일 JPEG, 24bit color 96PPI",
+     "ㅇ 디지털 원문 자료의 호 단위 목차 및 호·기사 단위 메타데이터(MODS) 작성",
+     "ㅇ 디지털 원문 자료 OCR 관련 파일 변환",
+     "- Hidden Text PDF(또는 북마크 PDF*) 파일",
+     "- Hidden Text PDF(인식율 포함)의 XML, Text**, JSON 파일",
+     "* Hidden Text PDF 변환 불가 시 북마크 PDF 변환",
+     "** 문서의 레이아웃 및 텍스트 정보를 포함하고 다른 포맷으로 변경할 수 있어야 함",
+     "ㅇ 대상 자료 저작권 조사 및 저작권 관리시스템 업로드",
+     "- 저작권 여부 및 권리자 불명 저작물 조사",
+     "- 저작물 내의 저작자 모두 조사(기사(콘텐츠)별, 저작자별)",
+     "ㅇ 구축 물량 전량 검수 및 품질점검, 연동점검"
+    ],
+    "background": [
+     "ㅇ 국가대표도서관으로서 국가문헌의 대규모 디지털화를 통한 지식 문화콘텐츠 망라적 수집, 영구보존 및 공유·서비스 기반 구축 필요",
+     "ㅇ 국가문헌의 디지털화를 통한 자료의 보존 및 산화·훼손 방지 대응 시급",
+     "ㅇ 디지털화 자료를 온라인을 통해 개인 및 국내외 협약도서관에 제공함으로써 국가지식정보자원의 접근성 및 활용성 제고"
+    ],
+    "regionReq": [],
+    "regionEvidence": "",
+    "regionDuty": false,
+    "direct": [
+     {
+      "name": "직접생산확인 필요(품목은 원문 확인)",
+      "code": ""
+     }
+    ],
+    "period": "",
+    "prep": {
+     "pmYears": 3,
+     "pages": 300,
+     "presentMin": 15
+    },
+    "eval": {
+     "cutoff": 85,
+     "priceFloor80": true
+    },
+    "checks": {
+     "smeOnly": "중소기업·소상공인",
+     "noLarge": true,
+     "noMid": true,
+     "subcontract": "사전승인",
+     "warranty": "1년",
+     "onsite": true,
+     "jointLimit": "5개사 이내 · 최소 10%"
+    },
+    "reqs": {
+     "total": 25,
+     "groups": [
+      [
+       "PSR",
+       7
+      ],
+      [
+       "DAR",
+       6
+      ],
+      [
+       "PMR",
+       5
+      ],
+      [
+       "SER",
+       3
+      ],
+      [
+       "QUR",
+       2
+      ],
+      [
+       "TER",
+       1
+      ],
+      [
+       "COR",
+       1
+      ]
+     ]
+    },
+    "tech": [
+     "LLM/생성형AI"
+    ],
+    "files": [
+     "입찰공고서_1470, 데이터(온발_국가_협상_차등3_중기간).pdf",
+     "(제안요청서)2027년 연속간행물 자료 디지털화 및 지식정보자원 공유기반 구축 사업 (수정).hwpx"
+    ],
+    "skipped": []
+   }
   }
  ]
 }
