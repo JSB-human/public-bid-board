@@ -1,0 +1,45 @@
+{
+ "basic": {
+  "name": "주식회사 아레나",
+  "ceo": "권태환",
+  "opened": "2016-09-08",
+  "region": "부산광역시 해운대구",
+  "address": "부산광역시 해운대구 센텀동로 35 (우동) 401호",
+  "employees": 4,
+  "homepage": "http://www.arenas.kr",
+  "kinds": "물품,일반용역,용역,공사",
+  "hq": "본사",
+  "fetchedAt": "2026-12-31T15:06:58.649Z"
+ },
+ "industries": [
+  {
+   "name": "소프트웨어사업자(컴퓨터관련서비스사업)",
+   "code": "1468",
+   "main": true
+  },
+  {
+   "name": "정보통신공사업",
+   "code": "0036",
+   "main": false
+  },
+  {
+   "name": "소프트웨어사업자(패키지소프트웨어개발.공급사업)",
+   "code": "1426",
+   "main": false
+  }
+ ],
+ "industriesOk": "2026-12-31T15:06:58.881Z",
+ "nps": {
+  "months": {
+   "202611": 4
+  },
+  "found": true,
+  "fetchedAt": "2026-12-31T15:06:59.328Z"
+ },
+ "dart": {
+  "corpCode": null,
+  "listed": false,
+  "years": [],
+  "fetchedAt": "2026-12-31T15:06:59.328Z"
+ }
+}
